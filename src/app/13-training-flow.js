@@ -328,6 +328,8 @@
     sweep: "L",
     back: "R",
     shook: "R",
+    jback: "R",
+    jshook: "R",
   };
   const DEF = {
     hook: "L",
@@ -359,6 +361,8 @@
     "shook",
     "tornado",
     "dblk",
+    "jback",
+    "jshook",
     "sweep",
     "lowk",
     "knee",

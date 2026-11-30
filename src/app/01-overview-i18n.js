@@ -1333,6 +1333,8 @@
       grpHint: "Gruppe = gemischt, mit und ohne Low Kicks: Partnerblöcke für alle Paare; in Kick Light und K1 steht bei jedem Low Kick der Ersatz (Rundkick zum Körper), das Thema passt für beide.",
       grpTag: "Gruppe (mit und ohne Low Kicks)",
       grpLk: "Ohne Low Kicks: statt Low Kick ein Rundkick zum Körper, gleiche Seite.",
+      crossOn: "Cross nach dem hohen Kick hinten: den Schwung aus dem Zurückziehen des Kick-Beins in den Cross mitnehmen.",
+      spinOn: "Nach dem hohen Kick hinten: beim Zurückziehen des Kick-Beins kleiner Schritt nach vorne, dann aus der Drehung weiter.",
       grpSpar: "Gemischte Gruppe: Sparringspaare nach einer Regel – entweder beide mit Low Kicks oder beide ohne.",
       sparMode: {
         p: "Partner-Sparring",
@@ -2931,6 +2933,8 @@
       grpHint: "Group = mixed, with and without low kicks: partner blocks for every pair; in Kick Light and K1 every low kick shows its stand-in (roundhouse kick to the body), the theme fits both.",
       grpTag: "Group (with and without low kicks)",
       grpLk: "Without low kicks: a roundhouse kick to the body instead of the low kick, same side.",
+      crossOn: "Cross after the rear head kick: take the swing of pulling the kicking leg back into the cross.",
+      spinOn: "After the rear head kick: a small step forward as the kicking leg comes back, then on out of the turn.",
       grpSpar: "Mixed group: sparring pairs under one rule – both with low kicks or both without.",
       sparMode: {
         p: "Partner sparring",

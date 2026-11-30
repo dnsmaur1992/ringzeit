@@ -7685,7 +7685,7 @@ test("30.11.2026: Light and Full Contact combinations have content – a change 
       for(let i=0;i<120;i++){const c=flowCombo('pads',null).filter(x=>FT[x]);n++;tot+=c.length;
         if(c.includes('dblk'))dbl++;round+=c.filter(x=>x==='round').length;
         if(c.length>=3&&!lcfcOk(c,flowCtx()))bad.push(disc+lv+' rules '+c);
-        if(c.some((x,j)=>j>0&&KICKS.has(x)&&KICKS.has(c[j-1])&&!(c[j-1]==='side'&&(x==='round'||x==='roundh'))))bad.push('kick on kick '+c);
+        if(c.some((x,j)=>j>0&&KICKS.has(x)&&KICKS.has(c[j-1])&&!(c[j-1]==='side'&&(x==='round'||x==='roundh'))&&!(['roundh','brazil'].includes(c[j-1])&&['back','shook','jback','jshook','tornado'].includes(x))))bad.push('kick on kick '+c);
         if(c.some((x,j)=>KICKS.has(x)&&c.indexOf(x)!==j))bad.push('same kick '+c);}
       buildDisc=null;}
     S.profile.disc='kl';buildDisc='kl';let kl=0;for(let i=0;i<200;i++)if(flowCombo('pads',null).includes('dblk'))kl++;buildDisc=null;
@@ -7693,7 +7693,7 @@ test("30.11.2026: Light and Full Contact combinations have content – a change 
     return {bad:bad.slice(0,6),dbl:dbl/n,round:round/tot,kl,kid,okFc:lcfcOk(['jab','cross','jab','cross'],(S.profile.disc='fc',buildDisc='fc',flowCtx()))};})())`));
   assert.deepEqual(r.bad, []);
   assert.ok(r.dbl > 0.02, "the double kick comes up " + r.dbl);
-  assert.ok(r.round < 0.12, "the roundhouse to the body is no filler " + r.round);
+  assert.ok(r.round < 0.14, "the roundhouse to the body is no filler (Full Contact uses it more for body damage since 30.11.) " + r.round);
   assert.equal(r.kl, 0, "the double kick belongs to Light and Full Contact");
   assert.equal(r.kid, 0, "not for children");
   assert.equal(r.okFc, false, "a combination without a kick is boxing");
@@ -7721,4 +7721,40 @@ test("30.11.2026: Light Contact and Full Contact feel different – control and 
   assert.deepEqual([r.lc.six, r.fc.six], [0, 0]);
   assert.ok(r.html && r.mode, "the tone is shown in the list and in the training mode");
   assert.equal(r.focus, false);
+});
+
+test("30.11.2026: after a rear kick to the head only the cross, a spinning kick carrying the turn on, or out – no lead hook, uppercut or jab", () => {
+  const a = app();
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{
+    S.profile.lang='de';S.profile.sport='kickboxing';S.profile.limits=[];S.profile.birthYear=1992;S.log=[];
+    const bad=[],next={};let rear=0;
+    for(const disc of ['lc','kl','fc','k1'])for(const lv of [0,1,2]){S.profile.disc=disc;S.profile.level=lv;buildDisc=disc;
+      for(let i=0;i<200;i++){const c=flowCombo('pads',null),sd=rawSides(c);
+        c.forEach((x,j)=>{if((x==='roundh'||x==='brazil')&&sd[j]==='R'){rear++;const n=c[j+1]||'(Ende)';next[n]=(next[n]||0)+1;
+          if(!['cross','crossb','back','shook','jback','jshook','tornado','step','stepb','(Ende)'].includes(n))bad.push(disc+lv+' '+c.join('-'));}});
+        c.forEach((x,j)=>{if(['jback','jshook'].includes(x)&&!(['roundh','brazil'].includes(c[j-1])&&sd[j-1]==='R'))bad.push('jump spin without the turn '+c.join('-'));});}
+      buildDisc=null;}
+    S.profile.disc='kl';S.profile.level=2;buildDisc='kl';const cx={...flowCtx(),lvl:2};const ok=[flowW(['jab','cross','hook','roundh'],'back',cx),flowW(['jab','cross','hook','roundh'],'cross',cx),flowW(['jab','cross','hook','roundh'],'hook',cx),flowW(['cross','hook'],'cross',cx)];buildDisc=null;
+    return {bad:bad.slice(0,5),rear,next,ok};})())`));
+  assert.deepEqual(r.bad, []);
+  assert.ok(r.rear > 50, "rear head kicks still come " + r.rear);
+  assert.ok(r.ok[0] > 0 && r.ok[1] > 0, "spinning back kick and cross after the rear high kick " + r.ok);
+  assert.equal(r.ok[2], 0, "no lead hook after the rear high kick");
+  assert.ok(r.ok[3] > 0);
+});
+
+test("30.11.2026: a cross or a spinning kick after the rear head kick carries its cue (swing from pulling the leg back / small step, then on out of the turn); jumping spinning kicks only out of that turn", () => {
+  const a = app();
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{
+    S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='kl';S.profile.limits=[];S.profile.birthYear=1992;S.profile.level=2;S.log=[];
+    let spin=0,cross=0,html=[false,false],jump=0;
+    for(let i=0;i<40&&!(html[0]&&html[1]);i++){const s=buildSession('2026-12-0'+(1+i%7),'T','gym',['bag'],{sport:'kickboxing',disc:'kl',min:90});
+      for(const b of s.blocks)for(const it of b.items){if(it.spinOn){spin++;html[0]=html[0]||reactHtml(it).includes(t('spinOn'));}if(it.crossOn){cross++;html[1]=html[1]||reactHtml(it).includes(t('crossOn'));}
+        if(it.combo&&it.combo.some(x=>x==='jback'||x==='jshook'))jump++;}}
+    buildDisc='kl';const cx={...flowCtx(),lvl:2};const w=[flowW(['jab','cross','hook'],'jback',cx),flowW(['jab','cross','hook','roundh'],'jback',cx),flowW(['jab','cross','hook','roundh'],'tornado',cx)];buildDisc=null;
+    return {spin,cross,html,jump,w};})())`));
+  assert.ok(r.cross > 0 && r.html[1], "cross cue " + JSON.stringify(r));
+  assert.ok(r.spin > 0 && r.html[0], "spin cue " + JSON.stringify(r));
+  assert.equal(r.w[0], 0, "no jumping spinning kick without the turn");
+  assert.ok(r.w[1] > 0 && r.w[2] > 0);
 });

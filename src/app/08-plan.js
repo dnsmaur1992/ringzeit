@@ -1092,7 +1092,7 @@
     return out;
   }
   /* head-height kicks: they need warm hips, so never in the opening round(s) */
-  const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk"]);
+  const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk", "jshook"]);
   const LOWER = {
     roundh: "round",
     axe: "front",
@@ -1101,6 +1101,8 @@
     shook: "back",
     tornado: "round",
     dblk: "round",
+    jback: "back",
+    jshook: "back",
     jknee: "knee",
   };
   /* Partner rounds get a counter action by the partner now and then – an exception, more with a higher level
@@ -1235,7 +1237,11 @@
       const a = pool[Math.floor(Math.random() * pool.length)],
         ds = COUNTER_ATT[a].d.filter(([d, l]) => lvl >= l && !(kid && !["parry", "step", "block"].includes(d)) && !(ka && d === "check"));
       usedAtt.add(a);
-      if (a === "lowk" && ds.length === 2) return { a, d: lowTurn++ % 2 ? "step" : "check" };
+      if (a === "lowk" && ds.length === 2) {
+        const d = lowTurn % 2 ? "step" : "check";
+        lowTurn = d === "check" ? 1 : 0;
+        return { a, d };
+      }
       return { a, d: (ds[Math.floor(Math.random() * ds.length)] || [KICKS.has(a) ? "block" : "parry"])[0] };
     };
     /* in the middle of the combo (28.11.2026): the partner's counter fits the distance A is at (after a hook or uppercut
@@ -1267,11 +1273,10 @@
         ds = pool.filter((x) => x.a === a).map((x) => x.d);
       usedAtt.add(a);
       if (a === "lowk") {
-        if (ds.includes(want)) {
-          lowTurn++;
-          return { a, d: want };
-        }
-        return { a, d: ds[0] };
+        // (30.11.2026: the next low kick gets the other defence than this one, also when this one was forced)
+        const d = ds.includes(want) ? want : ds[0];
+        lowTurn = d === "check" ? 1 : 0;
+        return { a, d };
       }
       return { a, d: ds[Math.floor(Math.random() * ds.length)] };
     };
@@ -1341,8 +1346,11 @@
   /* Partner rounds with a counter action: who does what, in order, as framed groups – A (attacker, light blue)
      and B (partner, yellow). Inside the frames the usual technique chips; a defence is a plain chip. */
   function reactHtml(it) {
-    const h = reactHtml0(it);
-    return it.lk && h ? h + `<div class="last lkalt">${esc(t("grpLk"))}</div>` : h;
+    let h = reactHtml0(it);
+    if (it.lk && h) h += `<div class="last lkalt">${esc(t("grpLk"))}</div>`;
+    if (it.spinOn && h) h += `<div class="last lkalt">${esc(t("spinOn"))}</div>`;
+    if (it.crossOn && h) h += `<div class="last lkalt">${esc(t("crossOn"))}</div>`;
+    return h;
   }
   function reactHtml0(it) {
     const R = it.react,
@@ -1677,9 +1685,10 @@
     if (lowTime()) for (const r of out) if (r.combo) r.combo = lowerFlow(r.combo, r.k, theme, r.mine);
     // (safety net after all changes: still no body shot – a cross or jab of a combo goes to the body; same side,
     // same distance, so the movement stays right)
-    if (!out.some((r) => r.combo && r.combo.some((x) => BODY.includes(x)))) {
+    // (30.11.2026: Full Contact two, as above – the easing of the first round can take one away again)
+    for (let m = out.filter((r) => r.combo && r.combo.some((x) => BODY.includes(x))).length; m < bodyWant; m++) {
       const ok = (c) => c.includes("cross") || c.slice(0, -1).includes("jab"),
-        r = out.find((x) => x.combo && !x.mine && ok(x.combo));
+        r = out.find((x) => x.combo && !x.mine && !x.combo.some((y) => BODY.includes(y)) && ok(x.combo));
       if (r) {
         const i = r.combo.lastIndexOf("cross") >= 0 ? r.combo.lastIndexOf("cross") : r.combo.slice(0, -1).lastIndexOf("jab");
         r.combo = r.combo.map((x, k) => (k === i ? (x === "cross" ? "crossb" : "jabb") : x));
@@ -2167,6 +2176,16 @@
     let s;
     try {
       s = buildSessionCore(dateStr, type, loc, eqIn, opts);
+      // a spinning kick out of the turn of a rear head kick: the small step when the kicking leg comes back (30.11.2026)
+      if (buildSport === "kickboxing")
+        s.blocks.forEach((b) => b.items.forEach((it) => {
+          if (!Array.isArray(it.combo)) return;
+          const sd = rawSides(it.combo);
+          const after = (set) => it.combo.some((x, i) => i > 0 && set.includes(x) && ["roundh", "brazil"].includes(it.combo[i - 1]) && sd[i - 1] === "R");
+          if (after(["back", "shook", "jback", "jshook", "tornado"])) it.spinOn = 1;
+          // the cross after it: its swing comes from pulling the kicking leg back
+          if (after(["cross", "crossb"])) it.crossOn = 1;
+        }));
       // Light and Full Contact feel different (30.11.2026): every combo item carries the tone of the discipline –
       // Light Contact control and points, Full Contact power and effect
       if (buildSport === "kickboxing" && (discOf() === "lc" || discOf() === "fc"))

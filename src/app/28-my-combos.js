@@ -13,6 +13,8 @@
       "shook",
       "tornado",
       "dblk",
+      "jback",
+      "jshook",
       "sweep",
       "lowk",
       "knee",

@@ -171,20 +171,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Jab, Cross, Roundhouse Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Jab, Cross, Roundhouse body – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Roundhouse Körper, Haken, Cross Körper – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Roundhouse body, Hook, Cross body – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, Jab, Cross, Roundhouse Körper verbunden, kontrolliert.",
-            "en": "Jab, Jab, Cross, Roundhouse body linked, with control."
+            "de": "Jab, Roundhouse Körper, Haken, Cross Körper verbunden, kontrolliert.",
+            "en": "Jab, Roundhouse body, Hook, Cross body linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, Jab, Cross, Roundhouse Körper, danach heraus aus der Distanz.",
-            "en": "Jab, Jab, Cross, Roundhouse body, then out of range."
+            "de": "Jab, Roundhouse Körper, Haken, Cross Körper, danach heraus aus der Distanz.",
+            "en": "Jab, Roundhouse body, Hook, Cross body, then out of range."
            }
           ]
          }
@@ -204,10 +204,8 @@
           "k": "partner",
           "combo": [
            "jab",
-           "jab",
-           "cross",
            "round",
-           "cross",
+           "hook",
            "step"
           ],
           "pb": {
@@ -242,12 +240,10 @@
           "k": "partner",
           "combo": [
            "jab",
-           "jab",
-           "cross",
            "round",
-           "cross",
-           "hookb",
            "hook",
+           "crossb",
+           "jab",
            "roundh",
            "step"
           ],
@@ -273,8 +269,8 @@
           },
           "react": {
            "mid": {
-            "at": 5,
-            "a": "cross",
+            "at": 3,
+            "a": "jab",
             "d": "parry"
            }
           },
@@ -324,12 +320,10 @@
           "kind": "round",
           "k": "bag",
           "combo": [
+           "jab",
            "front",
-           "cross",
            "jab",
-           "round",
-           "jab",
-           "cross",
+           "hookb",
            "step"
           ],
           "w": 180,
@@ -340,10 +334,13 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "cross",
            "jab",
            "round",
+           "jab",
+           "cross",
            "hook",
+           "cross",
+           "hookb",
            "step"
           ],
           "w": 180,
@@ -380,7 +377,7 @@
          },
          {
           "kind": "hard",
-          "id": "abs"
+          "id": "arms"
          }
         ],
         "fitnessLevel": 0
@@ -391,15 +388,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 74
-         },
-         {
-          "kind": "ex",
-          "id": 72
+          "id": 73
          },
          {
           "kind": "ex",
           "id": 75
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 0
@@ -573,36 +570,26 @@
        {
         "dose": null,
         "timer": {
-         "phases": 5,
-         "seconds": 70,
+         "phases": 3,
+         "seconds": 65,
          "choices": [
-          20
+          30
          ],
-         "perSet": 20
+         "perSet": 30
         }
        }
       ],
       [
        {
-        "dose": "je Seite 45 s",
+        "dose": "60–90 s halten",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
+         "phases": 1,
+         "seconds": 60,
          "choices": [
-          45
+          60,
+          90
          ],
-         "perSet": 45
-        }
-       },
-       {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
+         "perSet": 60
         }
        },
        {
@@ -614,6 +601,17 @@
           30
          ],
          "perSet": 30
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -770,9 +768,10 @@
            "cross",
            "hook",
            "roundh",
-           "hook",
+           "cross",
            "step"
           ],
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -799,6 +798,7 @@
            "hook",
            "step"
           ],
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -809,10 +809,11 @@
            "crossb",
            "hook",
            "roundh",
-           "jab",
            "cross",
-           "hookb"
+           "hook",
+           "crossb"
           ],
+          "crossOn": 1,
           "tone": "lc"
          }
         ],
@@ -1591,7 +1592,7 @@
            "cross",
            "jab",
            "roundh",
-           "hookb"
+           "cross"
           ],
           "pb": {
            "b": 1,
@@ -1618,6 +1619,7 @@
            "o": "side"
           },
           "ease": 1,
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -1628,9 +1630,9 @@
            "cross",
            "jab",
            "roundh",
-           "hookb",
            "cross",
-           "hook"
+           "hook",
+           "round"
           ],
           "pb": {
            "b": 2,
@@ -1663,6 +1665,7 @@
            "i": "jab",
            "o": "back"
           },
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -1686,13 +1689,14 @@
           "combo": [
            "jab",
            "roundh",
-           "jab",
-           "front",
-           "jabb",
-           "cross"
+           "cross",
+           "round",
+           "cross",
+           "hook"
           ],
           "w": 180,
           "fin": 1,
+          "crossOn": 1,
           "tone": "lc"
          }
         ],
@@ -3666,20 +3670,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Jab, Cross, Roundhouse Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Jab, Cross, Roundhouse body – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Roundhouse Körper, Haken, Cross Körper – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Roundhouse body, Hook, Cross body – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, Jab, Cross, Roundhouse Körper verbunden, kontrolliert.",
-            "en": "Jab, Jab, Cross, Roundhouse body linked, with control."
+            "de": "Jab, Roundhouse Körper, Haken, Cross Körper verbunden, kontrolliert.",
+            "en": "Jab, Roundhouse body, Hook, Cross body linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, Jab, Cross, Roundhouse Körper, danach heraus aus der Distanz.",
-            "en": "Jab, Jab, Cross, Roundhouse body, then out of range."
+            "de": "Jab, Roundhouse Körper, Haken, Cross Körper, danach heraus aus der Distanz.",
+            "en": "Jab, Roundhouse body, Hook, Cross body, then out of range."
            }
           ]
          }
@@ -3699,10 +3703,8 @@
           "k": "partner",
           "combo": [
            "jab",
-           "jab",
-           "cross",
            "round",
-           "cross",
+           "hook",
            "step"
           ],
           "pb": {
@@ -3737,12 +3739,10 @@
           "k": "partner",
           "combo": [
            "jab",
-           "jab",
-           "cross",
            "round",
-           "cross",
-           "hookb",
            "hook",
+           "crossb",
+           "jab",
            "roundh",
            "step"
           ],
@@ -3768,8 +3768,8 @@
           },
           "react": {
            "mid": {
-            "at": 5,
-            "a": "cross",
+            "at": 3,
+            "a": "jab",
             "d": "parry"
            }
           },
@@ -3819,12 +3819,10 @@
           "kind": "round",
           "k": "bag",
           "combo": [
+           "jab",
            "front",
-           "cross",
            "jab",
-           "round",
-           "jab",
-           "cross",
+           "hookb",
            "step"
           ],
           "w": 180,
@@ -3835,10 +3833,13 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "cross",
            "jab",
            "round",
+           "jab",
+           "cross",
            "hook",
+           "cross",
+           "hookb",
            "step"
           ],
           "w": 180,
@@ -3875,7 +3876,7 @@
          },
          {
           "kind": "hard",
-          "id": "abs"
+          "id": "arms"
          }
         ],
         "fitnessLevel": 0
@@ -3886,15 +3887,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 74
-         },
-         {
-          "kind": "ex",
-          "id": 72
+          "id": 73
          },
          {
           "kind": "ex",
           "id": 75
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 0
@@ -4062,36 +4063,26 @@
        {
         "dose": null,
         "timer": {
-         "phases": 5,
-         "seconds": 70,
+         "phases": 3,
+         "seconds": 65,
          "choices": [
-          20
+          30
          ],
-         "perSet": 20
+         "perSet": 30
         }
        }
       ],
       [
        {
-        "dose": "je Seite 45 s",
+        "dose": "60–90 s halten",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
+         "phases": 1,
+         "seconds": 60,
          "choices": [
-          45
+          60,
+          90
          ],
-         "perSet": 45
-        }
-       },
-       {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
+         "perSet": 60
         }
        },
        {
@@ -4103,6 +4094,17 @@
           30
          ],
          "perSet": 30
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -5018,7 +5020,7 @@
            "cross",
            "jab",
            "roundh",
-           "hookb"
+           "cross"
           ],
           "pb": {
            "b": 1,
@@ -5045,6 +5047,7 @@
            "o": "side"
           },
           "ease": 1,
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -5055,9 +5058,9 @@
            "cross",
            "jab",
            "roundh",
-           "hookb",
            "cross",
-           "hook"
+           "hook",
+           "round"
           ],
           "pb": {
            "b": 2,
@@ -5090,6 +5093,7 @@
            "i": "jab",
            "o": "back"
           },
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -5113,13 +5117,14 @@
           "combo": [
            "jab",
            "roundh",
-           "jab",
-           "front",
-           "jabb",
-           "cross"
+           "cross",
+           "round",
+           "cross",
+           "hook"
           ],
           "w": 180,
           "fin": 1,
+          "crossOn": 1,
           "tone": "lc"
          }
         ],
@@ -6927,20 +6932,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Uppercut, Haken, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Uppercut, Hook, High kick head – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross, Roundhouse Körper, Haken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross, Roundhouse body, Hook – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf verbunden, kontrolliert.",
-            "en": "Jab, Uppercut, Hook, High kick head linked, with control."
+            "de": "Jab, Cross, Roundhouse Körper, Haken verbunden, kontrolliert.",
+            "en": "Jab, Cross, Roundhouse body, Hook linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf, danach heraus aus der Distanz.",
-            "en": "Jab, Uppercut, Hook, High kick head, then out of range."
+            "de": "Jab, Cross, Roundhouse Körper, Haken, danach heraus aus der Distanz.",
+            "en": "Jab, Cross, Roundhouse body, Hook, then out of range."
            }
           ]
          }
@@ -6960,9 +6965,9 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
-           "hook",
-           "roundh"
+           "cross",
+           "round",
+           "hook"
           ],
           "pb": {
            "b": 1,
@@ -6985,8 +6990,8 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "side"
+           "i": "angle",
+           "o": "back"
           },
           "ease": 1,
           "tone": "lc"
@@ -6996,11 +7001,11 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
+           "cross",
+           "round",
            "hook",
            "roundh",
-           "hookb",
-           "cross",
+           "crossb",
            "sweep"
           ],
           "pb": {
@@ -7025,14 +7030,14 @@
           },
           "react": {
            "mid": {
-            "at": 4,
-            "a": "hookb",
-            "d": "block"
+            "at": 5,
+            "a": "cross",
+            "d": "parry"
            }
           },
           "dist": {
-           "i": "slide",
-           "o": "side"
+           "i": "backIn",
+           "o": null
           },
           "tone": "lc"
          },
@@ -7041,6 +7046,8 @@
           "k": "partner",
           "combo": [
            "jab",
+           "cross",
+           "round",
            "cross",
            "sweep"
           ],
@@ -7074,12 +7081,13 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "jab",
-           "roundh",
-           "upper",
+           "hook",
            "cross",
-           "sweep",
-           "step"
+           "hook",
+           "upper",
+           "jab",
+           "cross",
+           "sweep"
           ],
           "w": 180,
           "fin": 1,
@@ -7090,7 +7098,9 @@
           "k": "bag",
           "combo": [
            "jabb",
+           "front",
            "jab",
+           "hook",
            "cross",
            "sweep"
           ],
@@ -7143,7 +7153,7 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          },
          {
           "kind": "ex",
@@ -7151,7 +7161,7 @@
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 76
          }
         ],
         "fitnessLevel": 1
@@ -7336,17 +7346,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -7366,6 +7365,17 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [
+          120
+         ],
+         "perSet": 120
         }
        }
       ]
@@ -7546,9 +7556,10 @@
            "jabb",
            "jab",
            "roundh",
-           "hook",
+           "cross",
            "step"
           ],
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -8282,20 +8293,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, High Kick Kopf, Jab, Cross – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, High kick head, Jab, Cross – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, High Kick Kopf, Cross, Haken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, High kick head, Cross, Hook – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, High Kick Kopf, Jab, Cross verbunden, kontrolliert.",
-            "en": "Jab, High kick head, Jab, Cross linked, with control."
+            "de": "Jab, High Kick Kopf, Cross, Haken verbunden, kontrolliert.",
+            "en": "Jab, High kick head, Cross, Hook linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, High Kick Kopf, Jab, Cross, danach heraus aus der Distanz.",
-            "en": "Jab, High kick head, Jab, Cross, then out of range."
+            "de": "Jab, High Kick Kopf, Cross, Haken, danach heraus aus der Distanz.",
+            "en": "Jab, High kick head, Cross, Hook, then out of range."
            }
           ]
          }
@@ -8316,8 +8327,8 @@
           "combo": [
            "jab",
            "roundh",
-           "jab",
-           "cross"
+           "cross",
+           "hook"
           ],
           "pb": {
            "b": 1,
@@ -8344,6 +8355,7 @@
            "o": "back"
           },
           "ease": 1,
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -8352,8 +8364,8 @@
           "combo": [
            "jab",
            "roundh",
-           "jab",
            "cross",
+           "hook",
            "upper",
            "hookb"
           ],
@@ -8380,14 +8392,15 @@
           "react": {
            "mid": {
             "at": 4,
-            "a": "upper",
-            "d": "parry"
+            "a": "crossb",
+            "d": "block"
            }
           },
           "dist": {
            "i": "backIn",
            "o": null
           },
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -8414,12 +8427,13 @@
            "cross",
            "jab",
            "roundh",
+           "cross",
            "hookb",
-           "hook",
-           "shook"
+           "brazil"
           ],
           "w": 180,
           "fin": 1,
+          "crossOn": 1,
           "tone": "lc"
          }
         ],
@@ -10444,20 +10458,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Uppercut, Haken, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Uppercut, Hook, High kick head – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross, Roundhouse Körper, Haken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross, Roundhouse body, Hook – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf verbunden, kontrolliert.",
-            "en": "Jab, Uppercut, Hook, High kick head linked, with control."
+            "de": "Jab, Cross, Roundhouse Körper, Haken verbunden, kontrolliert.",
+            "en": "Jab, Cross, Roundhouse body, Hook linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf, danach heraus aus der Distanz.",
-            "en": "Jab, Uppercut, Hook, High kick head, then out of range."
+            "de": "Jab, Cross, Roundhouse Körper, Haken, danach heraus aus der Distanz.",
+            "en": "Jab, Cross, Roundhouse body, Hook, then out of range."
            }
           ]
          }
@@ -10477,9 +10491,9 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
-           "hook",
-           "roundh"
+           "cross",
+           "round",
+           "hook"
           ],
           "pb": {
            "b": 1,
@@ -10502,8 +10516,8 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "side"
+           "i": "angle",
+           "o": "back"
           },
           "ease": 1,
           "tone": "lc"
@@ -10513,11 +10527,11 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
+           "cross",
+           "round",
            "hook",
            "roundh",
-           "hookb",
-           "cross",
+           "crossb",
            "sweep"
           ],
           "pb": {
@@ -10542,14 +10556,14 @@
           },
           "react": {
            "mid": {
-            "at": 4,
-            "a": "hookb",
-            "d": "block"
+            "at": 5,
+            "a": "cross",
+            "d": "parry"
            }
           },
           "dist": {
-           "i": "slide",
-           "o": "side"
+           "i": "backIn",
+           "o": null
           },
           "tone": "lc"
          },
@@ -10558,6 +10572,8 @@
           "k": "partner",
           "combo": [
            "jab",
+           "cross",
+           "round",
            "cross",
            "sweep"
           ],
@@ -10591,12 +10607,13 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "jab",
-           "roundh",
-           "upper",
+           "hook",
            "cross",
-           "sweep",
-           "step"
+           "hook",
+           "upper",
+           "jab",
+           "cross",
+           "sweep"
           ],
           "w": 180,
           "fin": 1,
@@ -10607,7 +10624,9 @@
           "k": "bag",
           "combo": [
            "jabb",
+           "front",
            "jab",
+           "hook",
            "cross",
            "sweep"
           ],
@@ -10660,7 +10679,7 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          },
          {
           "kind": "ex",
@@ -10668,7 +10687,7 @@
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 76
          }
         ],
         "fitnessLevel": 1
@@ -10848,17 +10867,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -10878,6 +10886,17 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [
+          120
+         ],
+         "perSet": 120
         }
        }
       ]
@@ -10931,20 +10950,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Frontkick Körper, Cross Körper, Haken, Uppercut – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Front kick body, Cross body, Hook, Uppercut – back into your stance after each."
+            "de": "Die Techniken einzeln: Frontkick Körper, Cross, Uppercut, Cross – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Front kick body, Cross, Uppercut, Cross – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Frontkick Körper, Cross Körper, Haken, Uppercut verbunden, kontrolliert.",
-            "en": "Front kick body, Cross body, Hook, Uppercut linked, with control."
+            "de": "Frontkick Körper, Cross, Uppercut, Cross verbunden, kontrolliert.",
+            "en": "Front kick body, Cross, Uppercut, Cross linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Frontkick Körper, Cross Körper, Haken, Uppercut, danach heraus aus der Distanz.",
-            "en": "Front kick body, Cross body, Hook, Uppercut, then out of range."
+            "de": "Frontkick Körper, Cross, Uppercut, Cross, danach heraus aus der Distanz.",
+            "en": "Front kick body, Cross, Uppercut, Cross, then out of range."
            }
           ]
          }
@@ -10977,17 +10996,18 @@
           "k": "dist",
           "combo": [
            "front",
-           "crossb",
-           "hook",
+           "cross",
            "upper",
-           "jab",
-           "hook",
-           "roundh"
+           "cross",
+           "hookb",
+           "roundh",
+           "shook"
           ],
           "dist": {
            "i": "slide",
            "o": "back"
           },
+          "spinOn": 1,
           "tone": "lc"
          },
          {
@@ -11042,11 +11062,10 @@
           "k": "shadow",
           "combo": [
            "front",
-           "dblk",
            "cross",
+           "upper",
            "hook",
            "roundh",
-           "hook",
            "step"
           ],
           "tone": "lc"
@@ -11081,11 +11100,11 @@
         "items": [
          {
           "kind": "hard",
-          "id": "fBare"
+          "id": "fGlove"
          },
          {
           "kind": "hard",
-          "id": "shinbag"
+          "id": "bodybag"
          }
         ],
         "fitnessLevel": 1
@@ -11096,15 +11115,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 76
+          "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 74
          },
          {
           "kind": "ex",
           "id": 73
-         },
-         {
-          "kind": "ex",
-          "id": 75
          }
         ],
         "fitnessLevel": 1
@@ -11261,8 +11280,8 @@
        {
         "dose": null,
         "timer": {
-         "phases": 3,
-         "seconds": 45,
+         "phases": 5,
+         "seconds": 70,
          "choices": [
           20
          ],
@@ -11271,19 +11290,35 @@
        },
        {
         "dose": null,
-        "timer": null
+        "timer": {
+         "phases": 11,
+         "seconds": 145,
+         "choices": [],
+         "perSet": 0
+        }
        }
       ],
       [
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        },
        {
@@ -11296,17 +11331,6 @@
           90
          ],
          "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
         }
        }
       ]
@@ -11746,20 +11770,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, High Kick Kopf, Jab, Cross – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, High kick head, Jab, Cross – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, High Kick Kopf, Cross, Haken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, High kick head, Cross, Hook – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, High Kick Kopf, Jab, Cross verbunden, kontrolliert.",
-            "en": "Jab, High kick head, Jab, Cross linked, with control."
+            "de": "Jab, High Kick Kopf, Cross, Haken verbunden, kontrolliert.",
+            "en": "Jab, High kick head, Cross, Hook linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, High Kick Kopf, Jab, Cross, danach heraus aus der Distanz.",
-            "en": "Jab, High kick head, Jab, Cross, then out of range."
+            "de": "Jab, High Kick Kopf, Cross, Haken, danach heraus aus der Distanz.",
+            "en": "Jab, High kick head, Cross, Hook, then out of range."
            }
           ]
          }
@@ -11780,8 +11804,8 @@
           "combo": [
            "jab",
            "roundh",
-           "jab",
-           "cross"
+           "cross",
+           "hook"
           ],
           "pb": {
            "b": 1,
@@ -11808,6 +11832,7 @@
            "o": "back"
           },
           "ease": 1,
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -11816,8 +11841,8 @@
           "combo": [
            "jab",
            "roundh",
-           "jab",
            "cross",
+           "hook",
            "upper",
            "hookb"
           ],
@@ -11844,14 +11869,15 @@
           "react": {
            "mid": {
             "at": 4,
-            "a": "upper",
-            "d": "parry"
+            "a": "crossb",
+            "d": "block"
            }
           },
           "dist": {
            "i": "backIn",
            "o": null
           },
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -11878,12 +11904,13 @@
            "cross",
            "jab",
            "roundh",
+           "cross",
            "hookb",
-           "hook",
-           "shook"
+           "brazil"
           ],
           "w": 180,
           "fin": 1,
+          "crossOn": 1,
           "tone": "lc"
          }
         ],
@@ -13675,20 +13702,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab Körper, Jab, Cross, Haken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab body, Jab, Cross, Hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, High Kick Kopf, Haken, Low Kick Oberschenkel – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, High kick head, Hook, Low kick thigh – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab Körper, Jab, Cross, Haken verbunden, kontrolliert.",
-            "en": "Jab body, Jab, Cross, Hook linked, with control."
+            "de": "Cross, High Kick Kopf, Haken, Low Kick Oberschenkel verbunden, kontrolliert.",
+            "en": "Cross, High kick head, Hook, Low kick thigh linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab Körper, Jab, Cross, Haken, danach heraus aus der Distanz.",
-            "en": "Jab body, Jab, Cross, Hook, then out of range."
+            "de": "Cross, High Kick Kopf, Haken, Low Kick Oberschenkel, danach heraus aus der Distanz.",
+            "en": "Cross, High kick head, Hook, Low kick thigh, then out of range."
            }
           ]
          }
@@ -13707,11 +13734,11 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jabb",
-           "jab",
            "cross",
+           "roundh",
            "hook",
-           "roundh"
+           "lowk",
+           "cross"
           ],
           "pb": {
            "b": 1,
@@ -13734,8 +13761,8 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "back"
+           "i": "slide",
+           "o": "side"
           },
           "ease": 1
          },
@@ -13743,13 +13770,13 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jabb",
-           "jab",
            "cross",
-           "hook",
            "roundh",
+           "hook",
            "lowk",
            "cross",
+           "jabb",
+           "lowk",
            "sweep"
           ],
           "pb": {
@@ -13775,22 +13802,21 @@
           "react": {
            "mid": {
             "at": 1,
-            "a": "front",
+            "a": "jab",
             "d": "step"
            }
           },
           "dist": {
-           "i": "pivotIn",
-           "o": null
+           "i": "jab",
+           "o": "pivot"
           }
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jab",
            "hook",
-           "round",
+           "upper",
            "sweep"
           ],
           "pb": {
@@ -13814,7 +13840,7 @@
            ]
           },
           "dist": {
-           "i": "angle",
+           "i": "jab",
            "o": "pivot"
           }
          },
@@ -13822,11 +13848,11 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "cross",
            "jab",
-           "roundh",
-           "lowk",
-           "cross",
+           "hook",
+           "round",
+           "round",
+           "upper",
            "sweep"
           ],
           "w": 180,
@@ -13836,11 +13862,10 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "roundh",
-           "hookb",
-           "lowk",
            "jab",
+           "lowk",
            "roundh",
+           "cross",
            "sweep"
           ],
           "w": 180,
@@ -13880,7 +13905,7 @@
          },
          {
           "kind": "hard",
-          "id": "arms"
+          "id": "checks"
          }
         ],
         "fitnessLevel": 1
@@ -13891,15 +13916,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 73
-         },
-         {
-          "kind": "ex",
-          "id": 76
-         },
-         {
-          "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 74
+         },
+         {
+          "kind": "ex",
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -14065,26 +14090,14 @@
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 60,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          60,
-          90
+          45
          ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
@@ -14096,6 +14109,18 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "60–90 s halten",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
         }
        }
       ]
@@ -14198,25 +14223,28 @@
            "jab",
            "jab",
            "roundh",
-           "lowk",
-           "cross"
+           "cross",
+           "round"
           ],
           "dist": {
            "i": "slide",
            "o": "back"
-          }
+          },
+          "crossOn": 1
          },
          {
           "kind": "round",
           "k": "shadow",
           "combo": [
            "front",
-           "brazil",
-           "jab",
+           "lowk",
+           "hook",
            "roundh",
-           "jab",
-           "hook"
-          ]
+           "cross",
+           "lowk",
+           "roundh"
+          ],
+          "crossOn": 1
          },
          {
           "kind": "round",
@@ -14237,12 +14265,13 @@
           "combo": [
            "front",
            "cross",
-           "lowk",
-           "upper",
-           "hook",
+           "hookb",
            "roundh",
-           "round"
-          ]
+           "cross",
+           "round",
+           "upper"
+          ],
+          "crossOn": 1
          },
          {
           "kind": "round",
@@ -14346,15 +14375,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 73
-         },
-         {
-          "kind": "ex",
-          "id": 74
-         },
-         {
-          "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 75
+         },
+         {
+          "kind": "ex",
+          "id": 76
          }
         ],
         "fitnessLevel": 1
@@ -14536,37 +14565,36 @@
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       },
+       {
+        "dose": "je Seite 30 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 65,
+         "choices": [
+          30
+         ],
+         "perSet": 30
+        }
+       },
+       {
+        "dose": "2 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
+         "seconds": 120,
          "choices": [
-          60,
-          90
+          120
          ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
-        }
-       },
-       {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
+         "perSet": 120
         }
        }
       ]
@@ -16977,20 +17005,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab Körper, Jab, Cross, Haken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab body, Jab, Cross, Hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, High Kick Kopf, Haken, Low Kick Oberschenkel – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, High kick head, Hook, Low kick thigh – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab Körper, Jab, Cross, Haken verbunden, kontrolliert.",
-            "en": "Jab body, Jab, Cross, Hook linked, with control."
+            "de": "Cross, High Kick Kopf, Haken, Low Kick Oberschenkel verbunden, kontrolliert.",
+            "en": "Cross, High kick head, Hook, Low kick thigh linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab Körper, Jab, Cross, Haken, danach heraus aus der Distanz.",
-            "en": "Jab body, Jab, Cross, Hook, then out of range."
+            "de": "Cross, High Kick Kopf, Haken, Low Kick Oberschenkel, danach heraus aus der Distanz.",
+            "en": "Cross, High kick head, Hook, Low kick thigh, then out of range."
            }
           ]
          }
@@ -17009,11 +17037,11 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jabb",
-           "jab",
            "cross",
+           "roundh",
            "hook",
-           "roundh"
+           "lowk",
+           "cross"
           ],
           "pb": {
            "b": 1,
@@ -17036,8 +17064,8 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "back"
+           "i": "slide",
+           "o": "side"
           },
           "ease": 1
          },
@@ -17045,13 +17073,13 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jabb",
-           "jab",
            "cross",
-           "hook",
            "roundh",
+           "hook",
            "lowk",
            "cross",
+           "jabb",
+           "lowk",
            "sweep"
           ],
           "pb": {
@@ -17077,22 +17105,21 @@
           "react": {
            "mid": {
             "at": 1,
-            "a": "front",
+            "a": "jab",
             "d": "step"
            }
           },
           "dist": {
-           "i": "pivotIn",
-           "o": null
+           "i": "jab",
+           "o": "pivot"
           }
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jab",
            "hook",
-           "round",
+           "upper",
            "sweep"
           ],
           "pb": {
@@ -17116,7 +17143,7 @@
            ]
           },
           "dist": {
-           "i": "angle",
+           "i": "jab",
            "o": "pivot"
           }
          },
@@ -17124,11 +17151,11 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "cross",
            "jab",
-           "roundh",
-           "lowk",
-           "cross",
+           "hook",
+           "round",
+           "round",
+           "upper",
            "sweep"
           ],
           "w": 180,
@@ -17138,11 +17165,10 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "roundh",
-           "hookb",
-           "lowk",
            "jab",
+           "lowk",
            "roundh",
+           "cross",
            "sweep"
           ],
           "w": 180,
@@ -17182,7 +17208,7 @@
          },
          {
           "kind": "hard",
-          "id": "arms"
+          "id": "checks"
          }
         ],
         "fitnessLevel": 1
@@ -17193,15 +17219,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 73
-         },
-         {
-          "kind": "ex",
-          "id": 76
-         },
-         {
-          "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 74
+         },
+         {
+          "kind": "ex",
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -17368,26 +17394,14 @@
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 60,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          60,
-          90
+          45
          ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
@@ -17399,6 +17413,18 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "60–90 s halten",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
         }
        }
       ]
@@ -17561,10 +17587,11 @@
           "combo": [
            "front",
            "roundh",
-           "jabb",
-           "roundh",
-           "hook"
-          ]
+           "cross",
+           "lowk",
+           "cross"
+          ],
+          "crossOn": 1
          }
         ],
         "fitnessLevel": 1
@@ -20172,20 +20199,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: High Kick Kopf, Haken, Roundhouse Körper, Haken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: High kick head, Hook, Roundhouse body, Hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Jab Körper, Cross, Haken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Jab body, Cross, Hook – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "High Kick Kopf, Haken, Roundhouse Körper, Haken verbunden, kontrolliert.",
-            "en": "High kick head, Hook, Roundhouse body, Hook linked, with control."
+            "de": "Jab, Jab Körper, Cross, Haken verbunden, kontrolliert.",
+            "en": "Jab, Jab body, Cross, Hook linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "High Kick Kopf, Haken, Roundhouse Körper, Haken, danach heraus aus der Distanz.",
-            "en": "High kick head, Hook, Roundhouse body, Hook, then out of range."
+            "de": "Jab, Jab Körper, Cross, Haken, danach heraus aus der Distanz.",
+            "en": "Jab, Jab body, Cross, Hook, then out of range."
            }
           ]
          }
@@ -20204,10 +20231,8 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "roundh",
-           "hook",
-           "round",
-           "hook",
+           "jab",
+           "jabb",
            "cross"
           ],
           "pb": {
@@ -20231,7 +20256,7 @@
            ]
           },
           "dist": {
-           "i": "jab",
+           "i": "angle",
            "o": "side"
           },
           "ease": 1,
@@ -20242,10 +20267,11 @@
           "kind": "round",
           "k": "partner",
           "combo": [
+           "jab",
+           "jabb",
+           "cross",
+           "hook",
            "roundh",
-           "hook",
-           "round",
-           "hook",
            "cross",
            "sweep"
           ],
@@ -20271,26 +20297,27 @@
           },
           "react": {
            "mid": {
-            "at": 2,
-            "a": "cross",
-            "d": "slip"
+            "at": 4,
+            "a": "hook",
+            "d": "block"
            }
           },
           "dist": {
-           "i": "slide",
-           "o": "pivot"
+           "i": "pivotIn",
+           "o": null
           },
           "pace": true,
+          "crossOn": 1,
           "tone": "fc"
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jab",
+           "front",
            "cross",
-           "round",
-           "upper",
+           "hook",
+           "cross",
            "sweep"
           ],
           "pb": {
@@ -20314,8 +20341,8 @@
            ]
           },
           "dist": {
-           "i": "angle",
-           "o": "back"
+           "i": "jab",
+           "o": "pivot"
           },
           "pace": true,
           "tone": "fc"
@@ -20325,7 +20352,8 @@
           "k": "bag",
           "combo": [
            "jab",
-           "roundh",
+           "cross",
+           "jab",
            "hook",
            "cross",
            "sweep"
@@ -20339,12 +20367,11 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "front",
-           "cross",
+           "jab",
+           "hook",
            "round",
+           "jab",
            "cross",
-           "upper",
-           "crossb",
            "sweep"
           ],
           "w": 120,
@@ -20399,15 +20426,15 @@
         "items": [
          {
           "kind": "ex",
+          "id": 73
+         },
+         {
+          "kind": "ex",
           "id": 74
          },
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
-          "id": 73
+          "id": 72
          }
         ],
         "fitnessLevel": 2
@@ -20583,6 +20610,18 @@
       ],
       [
        {
+        "dose": "60–90 s halten",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -20594,26 +20633,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
-        }
-       },
-       {
-        "dose": "60–90 s halten",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "perSet": 45
         }
        }
       ]
@@ -20748,9 +20775,10 @@
            "cross",
            "hookb",
            "roundh",
-           "hook"
+           "cross"
           ],
           "pace": true,
+          "crossOn": 1,
           "tone": "fc"
          },
          {
@@ -20847,9 +20875,10 @@
            "jab",
            "hook",
            "roundh",
-           "hook"
+           "cross"
           ],
           "pace": false,
+          "crossOn": 1,
           "tone": "fc"
          },
          {
@@ -21729,8 +21758,8 @@
            "cross",
            "hookb",
            "roundh",
-           "jabb",
-           "cross"
+           "cross",
+           "round"
           ],
           "pb": {
            "b": 2,
@@ -21764,6 +21793,7 @@
            "o": null
           },
           "pace": true,
+          "crossOn": 1,
           "tone": "fc"
          },
          {
@@ -23682,20 +23712,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: High Kick Kopf, Haken, Roundhouse Körper, Haken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: High kick head, Hook, Roundhouse body, Hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Jab Körper, Cross, Haken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Jab body, Cross, Hook – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "High Kick Kopf, Haken, Roundhouse Körper, Haken verbunden, kontrolliert.",
-            "en": "High kick head, Hook, Roundhouse body, Hook linked, with control."
+            "de": "Jab, Jab Körper, Cross, Haken verbunden, kontrolliert.",
+            "en": "Jab, Jab body, Cross, Hook linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "High Kick Kopf, Haken, Roundhouse Körper, Haken, danach heraus aus der Distanz.",
-            "en": "High kick head, Hook, Roundhouse body, Hook, then out of range."
+            "de": "Jab, Jab Körper, Cross, Haken, danach heraus aus der Distanz.",
+            "en": "Jab, Jab body, Cross, Hook, then out of range."
            }
           ]
          }
@@ -23714,10 +23744,8 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "roundh",
-           "hook",
-           "round",
-           "hook",
+           "jab",
+           "jabb",
            "cross"
           ],
           "pb": {
@@ -23741,7 +23769,7 @@
            ]
           },
           "dist": {
-           "i": "jab",
+           "i": "angle",
            "o": "side"
           },
           "ease": 1,
@@ -23752,10 +23780,11 @@
           "kind": "round",
           "k": "partner",
           "combo": [
+           "jab",
+           "jabb",
+           "cross",
+           "hook",
            "roundh",
-           "hook",
-           "round",
-           "hook",
            "cross",
            "sweep"
           ],
@@ -23781,26 +23810,27 @@
           },
           "react": {
            "mid": {
-            "at": 2,
-            "a": "cross",
-            "d": "slip"
+            "at": 4,
+            "a": "hook",
+            "d": "block"
            }
           },
           "dist": {
-           "i": "slide",
-           "o": "pivot"
+           "i": "pivotIn",
+           "o": null
           },
           "pace": true,
+          "crossOn": 1,
           "tone": "fc"
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jab",
+           "front",
            "cross",
-           "round",
-           "upper",
+           "hook",
+           "cross",
            "sweep"
           ],
           "pb": {
@@ -23824,8 +23854,8 @@
            ]
           },
           "dist": {
-           "i": "angle",
-           "o": "back"
+           "i": "jab",
+           "o": "pivot"
           },
           "pace": true,
           "tone": "fc"
@@ -23835,7 +23865,8 @@
           "k": "bag",
           "combo": [
            "jab",
-           "roundh",
+           "cross",
+           "jab",
            "hook",
            "cross",
            "sweep"
@@ -23849,12 +23880,11 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "front",
-           "cross",
+           "jab",
+           "hook",
            "round",
+           "jab",
            "cross",
-           "upper",
-           "crossb",
            "sweep"
           ],
           "w": 120,
@@ -23909,15 +23939,15 @@
         "items": [
          {
           "kind": "ex",
+          "id": 73
+         },
+         {
+          "kind": "ex",
           "id": 74
          },
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
-          "id": 73
+          "id": 72
          }
         ],
         "fitnessLevel": 2
@@ -24094,6 +24124,18 @@
       ],
       [
        {
+        "dose": "60–90 s halten",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -24105,26 +24147,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
-        }
-       },
-       {
-        "dose": "60–90 s halten",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "perSet": 45
         }
        }
       ]
@@ -24259,9 +24289,10 @@
            "cross",
            "hookb",
            "roundh",
-           "hook"
+           "cross"
           ],
           "pace": true,
+          "crossOn": 1,
           "tone": "fc"
          },
          {
@@ -25127,8 +25158,8 @@
            "cross",
            "hookb",
            "roundh",
-           "jabb",
-           "cross"
+           "cross",
+           "round"
           ],
           "pb": {
            "b": 2,
@@ -25162,6 +25193,7 @@
            "o": null
           },
           "pace": true,
+          "crossOn": 1,
           "tone": "fc"
          },
          {
@@ -27475,9 +27507,9 @@
           "combo": [
            "hook",
            "upper",
-           "jab",
+           "hook",
            "round",
-           "side",
+           "jab",
            "cross"
           ],
           "ease": 1
@@ -27501,32 +27533,9 @@
           "kind": "round",
           "k": "shadow",
           "combo": [
-           "hook",
-           "upper",
-           "hook",
-           "roundh",
-           "axe"
-          ]
-         },
-         {
-          "kind": "round",
-          "k": "bag",
-          "combo": [
-           "jab",
+           "jabb",
            "cross",
-           "hook",
-           "upper",
-           "jab",
-           "upper"
-          ]
-         },
-         {
-          "kind": "round",
-          "k": "shadow",
-          "combo": [
-           "cross",
-           "jab",
-           "cross",
+           "round",
            "roundh"
           ]
          },
@@ -27535,9 +27544,33 @@
           "k": "bag",
           "combo": [
            "jab",
+           "hook",
+           "cross",
            "jab",
            "cross",
-           "hook"
+           "hook",
+           "upper"
+          ]
+         },
+         {
+          "kind": "round",
+          "k": "shadow",
+          "combo": [
+           "jab",
+           "upper",
+           "hook",
+           "roundh"
+          ]
+         },
+         {
+          "kind": "round",
+          "k": "bag",
+          "combo": [
+           "jab",
+           "hook",
+           "cross",
+           "upper",
+           "cross"
           ]
          },
          {
@@ -27555,10 +27588,10 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "cross",
+           "jab",
            "hook",
            "upper",
-           "jab",
+           "hook",
            "cross"
           ]
          },
@@ -27566,12 +27599,12 @@
           "kind": "round",
           "k": "shadow",
           "combo": [
-           "jab",
+           "front",
            "cross",
-           "jab",
            "roundh",
+           "round",
            "upper",
-           "cross",
+           "hook",
            "roundh"
           ]
          },
@@ -27579,13 +27612,10 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "jabb",
            "jab",
-           "crossb",
            "hook",
-           "upper",
-           "hook",
-           "hookb"
+           "cross",
+           "upper"
           ]
          }
         ],
@@ -27614,7 +27644,7 @@
         "items": [
          {
           "kind": "hard",
-          "id": "fGlove",
+          "id": "fWraps",
           "h": 1
          },
          {
@@ -27631,7 +27661,7 @@
         "items": [
          {
           "kind": "ex",
-          "id": 74
+          "id": 75
          },
          {
           "kind": "ex",
@@ -27639,7 +27669,7 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 74
          }
         ],
         "fitnessLevel": 2
@@ -27812,11 +27842,11 @@
         "dose": null,
         "timer": {
          "phases": 5,
-         "seconds": 70,
+         "seconds": 100,
          "choices": [
-          20
+          30
          ],
-         "perSet": 20
+         "perSet": 30
         }
        },
        {
@@ -27826,14 +27856,14 @@
       ],
       [
        {
-        "dose": "je Seite 45 s",
+        "dose": "je Seite 30 s",
         "timer": {
          "phases": 3,
-         "seconds": 95,
+         "seconds": 65,
          "choices": [
-          45
+          30
          ],
-         "perSet": 45
+         "perSet": 30
         }
        },
        {
@@ -27848,14 +27878,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        }
       ]
@@ -28312,20 +28342,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Haken, Roundhouse Körper, Jab – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Hook, Roundhouse body, Jab – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, High Kick Kopf, Cross, Jab – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, High kick head, Cross, Jab – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, Haken, Roundhouse Körper, Jab verbunden, kontrolliert.",
-            "en": "Jab, Hook, Roundhouse body, Jab linked, with control."
+            "de": "Jab, High Kick Kopf, Cross, Jab verbunden, kontrolliert.",
+            "en": "Jab, High kick head, Cross, Jab linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, Haken, Roundhouse Körper, Jab, danach heraus aus der Distanz.",
-            "en": "Jab, Hook, Roundhouse body, Jab, then out of range."
+            "de": "Jab, High Kick Kopf, Cross, Jab, danach heraus aus der Distanz.",
+            "en": "Jab, High kick head, Cross, Jab, then out of range."
            }
           ]
          }
@@ -28345,8 +28375,10 @@
           "k": "partner",
           "combo": [
            "jab",
-           "hook",
-           "round"
+           "roundh",
+           "cross",
+           "jab",
+           "axe"
           ],
           "pb": {
            "b": 1,
@@ -28372,17 +28404,19 @@
            "i": "angle",
            "o": "side"
           },
-          "ease": 1
+          "ease": 1,
+          "crossOn": 1
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
            "jab",
-           "hook",
-           "round",
+           "roundh",
+           "cross",
            "jab",
-           "round",
+           "axe",
+           "jabb",
            "roundh"
           ],
           "pb": {
@@ -28408,25 +28442,25 @@
           "react": {
            "mid": {
             "at": 4,
-            "a": "side",
-            "d": "step"
+            "a": "upper",
+            "d": "parry"
            }
           },
           "dist": {
-           "i": "jab",
+           "i": "slide",
            "o": "pivot"
-          }
+          },
+          "crossOn": 1
          },
          {
           "kind": "round",
           "k": "bag",
           "combo": [
+           "jabb",
+           "hookb",
            "jab",
-           "jab",
-           "upper",
-           "hook",
-           "upper",
-           "hookb"
+           "cross",
+           "hook"
           ],
           "w": 180,
           "fin": 1
@@ -28435,13 +28469,10 @@
           "kind": "round",
           "k": "bag",
           "combo": [
+           "jabb",
            "jab",
-           "upper",
-           "jab",
-           "hook",
            "cross",
-           "hook",
-           "upper"
+           "hook"
           ],
           "w": 180,
           "fin": 1
@@ -28467,7 +28498,7 @@
          },
          {
           "kind": "ex",
-          "id": 19
+          "id": 9
          }
         ],
         "sets": "3×",
@@ -28496,15 +28527,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 74
-         },
-         {
-          "kind": "ex",
           "id": 75
          },
          {
           "kind": "ex",
           "id": 76
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 2
@@ -28666,7 +28697,7 @@
         }
        },
        {
-        "dose": "45 s (ca. 10 m hin und zurück), 15 s Pause",
+        "dose": "45 s Belastung, 15 s Pause",
         "timer": {
          "phases": 2,
          "seconds": 60,
@@ -28701,17 +28732,6 @@
       ],
       [
        {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
-        }
-       },
-       {
         "dose": "je Seite 30 s",
         "timer": {
          "phases": 3,
@@ -28731,6 +28751,17 @@
           120
          ],
          "perSet": 120
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -31022,12 +31053,12 @@
           "kind": "round",
           "k": "shadow",
           "combo": [
+           "side",
+           "cross",
+           "upper",
+           "cross",
            "round",
-           "jab",
-           "cross",
-           "hook",
-           "cross",
-           "upper"
+           "round"
           ],
           "ease": 1
          },
@@ -31050,11 +31081,10 @@
           "kind": "round",
           "k": "shadow",
           "combo": [
-           "hook",
-           "upper",
-           "hook",
-           "roundh",
-           "axe"
+           "jabb",
+           "cross",
+           "round",
+           "roundh"
           ]
          },
          {
@@ -31062,10 +31092,11 @@
           "k": "bag",
           "combo": [
            "jab",
+           "hook",
+           "cross",
+           "jab",
            "cross",
            "hook",
-           "upper",
-           "jab",
            "upper"
           ]
          },
@@ -31073,9 +31104,9 @@
           "kind": "round",
           "k": "shadow",
           "combo": [
-           "cross",
            "jab",
-           "cross",
+           "upper",
+           "hook",
            "roundh"
           ]
          },
@@ -31083,11 +31114,11 @@
           "kind": "round",
           "k": "evade",
           "combo": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "evade": {
-           "d": "parry"
+           "d": "block"
           }
          },
          {
@@ -31095,8 +31126,11 @@
           "k": "shadow",
           "combo": [
            "jab",
+           "round",
            "jab",
-           "crossb",
+           "cross",
+           "hookb",
+           "cross",
            "roundh"
           ]
          }
@@ -31126,7 +31160,7 @@
         "items": [
          {
           "kind": "hard",
-          "id": "fGlove",
+          "id": "fBare",
           "h": 1
          },
          {
@@ -31143,15 +31177,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 76
-         },
-         {
-          "kind": "ex",
           "id": 75
          },
          {
           "kind": "ex",
           "id": 74
+         },
+         {
+          "kind": "ex",
+          "id": 76
          }
         ],
         "fitnessLevel": 2
@@ -31321,17 +31355,6 @@
       ],
       [
        {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
-        }
-       },
-       {
         "dose": "je Seite 30 s",
         "timer": {
          "phases": 3,
@@ -31351,6 +31374,17 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [
+          120
+         ],
+         "perSet": 120
         }
        }
       ]
@@ -31796,20 +31830,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Haken, Roundhouse Körper, Jab – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Hook, Roundhouse body, Jab – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, High Kick Kopf, Cross, Jab – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, High kick head, Cross, Jab – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, Haken, Roundhouse Körper, Jab verbunden, kontrolliert.",
-            "en": "Jab, Hook, Roundhouse body, Jab linked, with control."
+            "de": "Jab, High Kick Kopf, Cross, Jab verbunden, kontrolliert.",
+            "en": "Jab, High kick head, Cross, Jab linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, Haken, Roundhouse Körper, Jab, danach heraus aus der Distanz.",
-            "en": "Jab, Hook, Roundhouse body, Jab, then out of range."
+            "de": "Jab, High Kick Kopf, Cross, Jab, danach heraus aus der Distanz.",
+            "en": "Jab, High kick head, Cross, Jab, then out of range."
            }
           ]
          }
@@ -31829,8 +31863,10 @@
           "k": "partner",
           "combo": [
            "jab",
-           "hook",
-           "round"
+           "roundh",
+           "cross",
+           "jab",
+           "axe"
           ],
           "pb": {
            "b": 1,
@@ -31856,17 +31892,19 @@
            "i": "angle",
            "o": "side"
           },
-          "ease": 1
+          "ease": 1,
+          "crossOn": 1
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
            "jab",
-           "hook",
-           "round",
+           "roundh",
+           "cross",
            "jab",
-           "round",
+           "axe",
+           "jabb",
            "roundh"
           ],
           "pb": {
@@ -31892,25 +31930,25 @@
           "react": {
            "mid": {
             "at": 4,
-            "a": "side",
-            "d": "step"
+            "a": "upper",
+            "d": "parry"
            }
           },
           "dist": {
-           "i": "jab",
+           "i": "slide",
            "o": "pivot"
-          }
+          },
+          "crossOn": 1
          },
          {
           "kind": "round",
           "k": "bag",
           "combo": [
+           "jabb",
+           "hookb",
            "jab",
-           "jab",
-           "upper",
-           "hook",
-           "upper",
-           "hookb"
+           "cross",
+           "hook"
           ],
           "w": 180,
           "fin": 1
@@ -31919,13 +31957,10 @@
           "kind": "round",
           "k": "bag",
           "combo": [
+           "jabb",
            "jab",
-           "upper",
-           "jab",
-           "hook",
            "cross",
-           "hook",
-           "upper"
+           "hook"
           ],
           "w": 180,
           "fin": 1
@@ -31951,7 +31986,7 @@
          },
          {
           "kind": "ex",
-          "id": 19
+          "id": 9
          }
         ],
         "sets": "2×",
@@ -31980,15 +32015,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 74
-         },
-         {
-          "kind": "ex",
           "id": 75
          },
          {
           "kind": "ex",
           "id": 76
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 2
@@ -32145,7 +32180,7 @@
         }
        },
        {
-        "dose": "45 s (ca. 10 m hin und zurück), 15 s Pause",
+        "dose": "45 s Belastung, 15 s Pause",
         "timer": {
          "phases": 2,
          "seconds": 60,
@@ -32180,17 +32215,6 @@
       ],
       [
        {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
-        }
-       },
-       {
         "dose": "je Seite 30 s",
         "timer": {
          "phases": 3,
@@ -32210,6 +32234,17 @@
           120
          ],
          "perSet": 120
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -33845,14 +33880,14 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Haken, Cross, Fußfeger – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Hook, Cross, Foot sweep – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, Fußfeger – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, Foot sweep – back into your stance after each."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Haken, Cross, Fußfeger, danach heraus aus der Distanz.",
-            "en": "Hook, Cross, Foot sweep, then out of range."
+            "de": "Cross, Fußfeger, danach heraus aus der Distanz.",
+            "en": "Cross, Foot sweep, then out of range."
            }
           ]
          }
@@ -33872,7 +33907,7 @@
           "k": "partner",
           "combo": [
            "jab",
-           "cross",
+           "upper",
            "sweep"
           ],
           "pb": {
@@ -33893,7 +33928,7 @@
           },
           "dist": {
            "i": "jab",
-           "o": "back"
+           "o": "side"
           },
           "ease": 1,
           "tone": "lc"
@@ -33902,7 +33937,6 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "hook",
            "cross",
            "sweep"
           ],
@@ -33924,7 +33958,7 @@
           },
           "dist": {
            "i": "jab",
-           "o": "back"
+           "o": "side"
           },
           "tone": "lc"
          },
@@ -33932,8 +33966,8 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "hook",
-           "upper",
+           "jabb",
+           "cross",
            "sweep"
           ],
           "pb": {
@@ -33957,8 +33991,8 @@
            ]
           },
           "react": {
-           "pre": {
-            "a": "cross",
+           "post": {
+            "a": "jab",
             "d": "parry"
            }
           },
@@ -33974,8 +34008,7 @@
           "combo": [
            "jab",
            "cross",
-           "sweep",
-           "step"
+           "sweep"
           ],
           "w": 90,
           "fin": 1,
@@ -34031,7 +34064,7 @@
          },
          {
           "kind": "ex",
-          "id": 74
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -34193,14 +34226,15 @@
         }
        },
        {
-        "dose": "je Seite 45 s",
+        "dose": "60–90 s halten",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
+         "phases": 1,
+         "seconds": 60,
          "choices": [
-          45
+          60,
+          90
          ],
-         "perSet": 45
+         "perSet": 60
         }
        }
       ]
@@ -34324,9 +34358,8 @@
           "kind": "round",
           "k": "shadow",
           "combo": [
-           "roundh",
-           "hookb",
-           "upper"
+           "jab",
+           "roundh"
           ],
           "tone": "lc"
          },
@@ -34396,11 +34429,11 @@
          },
          {
           "kind": "ex",
-          "id": 74
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 75
          }
         ],
         "fitnessLevel": 1
@@ -34567,14 +34600,14 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 30 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 65,
          "choices": [
-          120
+          30
          ],
-         "perSet": 120
+         "perSet": 30
         }
        }
       ]
@@ -36707,14 +36740,14 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Haken, Cross, Fußfeger – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Hook, Cross, Foot sweep – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, Fußfeger – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, Foot sweep – back into your stance after each."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Haken, Cross, Fußfeger, danach heraus aus der Distanz.",
-            "en": "Hook, Cross, Foot sweep, then out of range."
+            "de": "Cross, Fußfeger, danach heraus aus der Distanz.",
+            "en": "Cross, Foot sweep, then out of range."
            }
           ]
          }
@@ -36734,7 +36767,7 @@
           "k": "partner",
           "combo": [
            "jab",
-           "cross",
+           "upper",
            "sweep"
           ],
           "pb": {
@@ -36755,7 +36788,7 @@
           },
           "dist": {
            "i": "jab",
-           "o": "back"
+           "o": "side"
           },
           "ease": 1,
           "tone": "lc"
@@ -36764,7 +36797,6 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "hook",
            "cross",
            "sweep"
           ],
@@ -36786,7 +36818,7 @@
           },
           "dist": {
            "i": "jab",
-           "o": "back"
+           "o": "side"
           },
           "tone": "lc"
          },
@@ -36794,8 +36826,8 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "hook",
-           "upper",
+           "jabb",
+           "cross",
            "sweep"
           ],
           "pb": {
@@ -36819,8 +36851,8 @@
            ]
           },
           "react": {
-           "pre": {
-            "a": "cross",
+           "post": {
+            "a": "jab",
             "d": "parry"
            }
           },
@@ -36836,8 +36868,7 @@
           "combo": [
            "jab",
            "cross",
-           "sweep",
-           "step"
+           "sweep"
           ],
           "w": 90,
           "fin": 1,
@@ -36893,7 +36924,7 @@
          },
          {
           "kind": "ex",
-          "id": 74
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -37057,14 +37088,15 @@
         }
        },
        {
-        "dose": "je Seite 45 s",
+        "dose": "60–90 s halten",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
+         "phases": 1,
+         "seconds": 60,
          "choices": [
-          45
+          60,
+          90
          ],
-         "perSet": 45
+         "perSet": 60
         }
        }
       ]
@@ -39510,20 +39542,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab Körper, Jab, Cross, Haken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab body, Jab, Cross, Hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, High Kick Kopf, Haken, Low Kick Oberschenkel – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, High kick head, Hook, Low kick thigh – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab Körper, Jab, Cross, Haken verbunden, kontrolliert.",
-            "en": "Jab body, Jab, Cross, Hook linked, with control."
+            "de": "Cross, High Kick Kopf, Haken, Low Kick Oberschenkel verbunden, kontrolliert.",
+            "en": "Cross, High kick head, Hook, Low kick thigh linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab Körper, Jab, Cross, Haken, danach heraus aus der Distanz.",
-            "en": "Jab body, Jab, Cross, Hook, then out of range."
+            "de": "Cross, High Kick Kopf, Haken, Low Kick Oberschenkel, danach heraus aus der Distanz.",
+            "en": "Cross, High kick head, Hook, Low kick thigh, then out of range."
            }
           ]
          }
@@ -39542,11 +39574,11 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jabb",
-           "jab",
            "cross",
+           "roundh",
            "hook",
-           "roundh"
+           "lowk",
+           "cross"
           ],
           "pb": {
            "b": 1,
@@ -39569,8 +39601,8 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "back"
+           "i": "slide",
+           "o": "side"
           },
           "ease": 1
          },
@@ -39578,13 +39610,13 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jabb",
-           "jab",
            "cross",
-           "hook",
            "roundh",
+           "hook",
            "lowk",
            "cross",
+           "jabb",
+           "lowk",
            "sweep"
           ],
           "pb": {
@@ -39610,22 +39642,21 @@
           "react": {
            "mid": {
             "at": 1,
-            "a": "front",
+            "a": "jab",
             "d": "step"
            }
           },
           "dist": {
-           "i": "pivotIn",
-           "o": null
+           "i": "jab",
+           "o": "pivot"
           }
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jab",
            "hook",
-           "round",
+           "upper",
            "sweep"
           ],
           "pb": {
@@ -39649,7 +39680,7 @@
            ]
           },
           "dist": {
-           "i": "angle",
+           "i": "jab",
            "o": "pivot"
           }
          },
@@ -39657,11 +39688,11 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "cross",
            "jab",
-           "roundh",
-           "lowk",
-           "cross",
+           "hook",
+           "round",
+           "round",
+           "upper",
            "sweep"
           ],
           "w": 180,
@@ -39671,11 +39702,10 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "roundh",
-           "hookb",
-           "lowk",
            "jab",
+           "lowk",
            "roundh",
+           "cross",
            "sweep"
           ],
           "w": 180,
@@ -39715,7 +39745,7 @@
          },
          {
           "kind": "hard",
-          "id": "arms"
+          "id": "checks"
          }
         ],
         "fitnessLevel": 1
@@ -39726,15 +39756,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 73
-         },
-         {
-          "kind": "ex",
-          "id": 76
-         },
-         {
-          "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 74
+         },
+         {
+          "kind": "ex",
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -39919,26 +39949,14 @@
       ],
       [
        {
-        "dose": "hold 60–90 s",
+        "dose": "45 s per side",
         "timer": {
-         "phases": 1,
-         "seconds": 60,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          60,
-          90
+          45
          ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "2 min",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
@@ -39950,6 +39968,18 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "hold 60–90 s",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
         }
        }
       ]
@@ -40067,9 +40097,10 @@
            "jab",
            "jab",
            "roundh",
-           "lowk",
-           "cross"
-          ]
+           "cross",
+           "round"
+          ],
+          "crossOn": 1
          },
          {
           "kind": "round",
@@ -42990,20 +43021,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab Körper, Jab, Cross, Haken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab body, Jab, Cross, Hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, High Kick Kopf, Haken, Low Kick Oberschenkel – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, High kick head, Hook, Low kick thigh – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab Körper, Jab, Cross, Haken verbunden, kontrolliert.",
-            "en": "Jab body, Jab, Cross, Hook linked, with control."
+            "de": "Cross, High Kick Kopf, Haken, Low Kick Oberschenkel verbunden, kontrolliert.",
+            "en": "Cross, High kick head, Hook, Low kick thigh linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab Körper, Jab, Cross, Haken, danach heraus aus der Distanz.",
-            "en": "Jab body, Jab, Cross, Hook, then out of range."
+            "de": "Cross, High Kick Kopf, Haken, Low Kick Oberschenkel, danach heraus aus der Distanz.",
+            "en": "Cross, High kick head, Hook, Low kick thigh, then out of range."
            }
           ]
          }
@@ -43022,11 +43053,11 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jabb",
-           "jab",
            "cross",
+           "roundh",
            "hook",
-           "roundh"
+           "lowk",
+           "cross"
           ],
           "pb": {
            "b": 1,
@@ -43049,8 +43080,8 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "back"
+           "i": "slide",
+           "o": "side"
           },
           "ease": 1
          },
@@ -43058,13 +43089,13 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jabb",
-           "jab",
            "cross",
-           "hook",
            "roundh",
+           "hook",
            "lowk",
            "cross",
+           "jabb",
+           "lowk",
            "sweep"
           ],
           "pb": {
@@ -43090,22 +43121,21 @@
           "react": {
            "mid": {
             "at": 1,
-            "a": "front",
+            "a": "jab",
             "d": "step"
            }
           },
           "dist": {
-           "i": "pivotIn",
-           "o": null
+           "i": "jab",
+           "o": "pivot"
           }
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jab",
            "hook",
-           "round",
+           "upper",
            "sweep"
           ],
           "pb": {
@@ -43129,7 +43159,7 @@
            ]
           },
           "dist": {
-           "i": "angle",
+           "i": "jab",
            "o": "pivot"
           }
          },
@@ -43137,11 +43167,11 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "cross",
            "jab",
-           "roundh",
-           "lowk",
-           "cross",
+           "hook",
+           "round",
+           "round",
+           "upper",
            "sweep"
           ],
           "w": 180,
@@ -43151,11 +43181,10 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "roundh",
-           "hookb",
-           "lowk",
            "jab",
+           "lowk",
            "roundh",
+           "cross",
            "sweep"
           ],
           "w": 180,
@@ -43195,7 +43224,7 @@
          },
          {
           "kind": "hard",
-          "id": "arms"
+          "id": "checks"
          }
         ],
         "fitnessLevel": 1
@@ -43206,15 +43235,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 73
-         },
-         {
-          "kind": "ex",
-          "id": 76
-         },
-         {
-          "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 74
+         },
+         {
+          "kind": "ex",
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -43394,26 +43423,14 @@
       ],
       [
        {
-        "dose": "hold 60–90 s",
+        "dose": "45 s per side",
         "timer": {
-         "phases": 1,
-         "seconds": 60,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          60,
-          90
+          45
          ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "2 min",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
@@ -43425,6 +43442,18 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "hold 60–90 s",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
         }
        }
       ]
@@ -43478,20 +43507,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Frontkick Körper, High Kick Kopf, Körperhaken, Uppercut – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Front kick body, High kick head, Body hook, Uppercut – back into your stance after each."
+            "de": "Die Techniken einzeln: Frontkick Körper, High Kick Kopf, Cross, Fußfeger – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Front kick body, High kick head, Cross, Foot sweep – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Frontkick Körper, High Kick Kopf, Körperhaken, Uppercut verbunden, kontrolliert.",
-            "en": "Front kick body, High kick head, Body hook, Uppercut linked, with control."
+            "de": "Frontkick Körper, High Kick Kopf, Cross, Fußfeger verbunden, kontrolliert.",
+            "en": "Front kick body, High kick head, Cross, Foot sweep linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Frontkick Körper, High Kick Kopf, Körperhaken, Uppercut, danach heraus aus der Distanz.",
-            "en": "Front kick body, High kick head, Body hook, Uppercut, then out of range."
+            "de": "Frontkick Körper, High Kick Kopf, Cross, Fußfeger, danach heraus aus der Distanz.",
+            "en": "Front kick body, High kick head, Cross, Foot sweep, then out of range."
            }
           ]
          }
@@ -43524,14 +43553,15 @@
           "combo": [
            "front",
            "roundh",
-           "hookb",
-           "upper",
-           "hookb"
+           "cross",
+           "sweep",
+           "front"
           ],
           "dist": {
            "i": "slide",
            "o": "back"
-          }
+          },
+          "crossOn": 1
          },
          {
           "kind": "round",
@@ -46206,20 +46236,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Uppercut, Haken, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Uppercut, Hook, High kick head – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross, Roundhouse Körper, Haken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross, Roundhouse body, Hook – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf verbunden, kontrolliert.",
-            "en": "Jab, Uppercut, Hook, High kick head linked, with control."
+            "de": "Jab, Cross, Roundhouse Körper, Haken verbunden, kontrolliert.",
+            "en": "Jab, Cross, Roundhouse body, Hook linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf, danach heraus aus der Distanz.",
-            "en": "Jab, Uppercut, Hook, High kick head, then out of range."
+            "de": "Jab, Cross, Roundhouse Körper, Haken, danach heraus aus der Distanz.",
+            "en": "Jab, Cross, Roundhouse body, Hook, then out of range."
            }
           ]
          }
@@ -46239,9 +46269,9 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
-           "hook",
-           "roundh"
+           "cross",
+           "round",
+           "hook"
           ],
           "pb": {
            "b": 1,
@@ -46264,8 +46294,8 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "side"
+           "i": "angle",
+           "o": "back"
           },
           "ease": 1,
           "tone": "lc"
@@ -46275,11 +46305,11 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
+           "cross",
+           "round",
            "hook",
            "roundh",
-           "hookb",
-           "cross",
+           "crossb",
            "sweep"
           ],
           "pb": {
@@ -46304,14 +46334,14 @@
           },
           "react": {
            "mid": {
-            "at": 4,
-            "a": "hookb",
-            "d": "block"
+            "at": 5,
+            "a": "cross",
+            "d": "parry"
            }
           },
           "dist": {
-           "i": "slide",
-           "o": "side"
+           "i": "backIn",
+           "o": null
           },
           "tone": "lc"
          },
@@ -46320,6 +46350,8 @@
           "k": "partner",
           "combo": [
            "jab",
+           "cross",
+           "round",
            "cross",
            "sweep"
           ],
@@ -46353,12 +46385,13 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "jab",
-           "roundh",
-           "upper",
+           "hook",
            "cross",
-           "sweep",
-           "step"
+           "hook",
+           "upper",
+           "jab",
+           "cross",
+           "sweep"
           ],
           "w": 180,
           "fin": 1,
@@ -46369,7 +46402,9 @@
           "k": "bag",
           "combo": [
            "jabb",
+           "front",
            "jab",
+           "hook",
            "cross",
            "sweep"
           ],
@@ -46422,11 +46457,11 @@
         "items": [
          {
           "kind": "ex",
-          "id": 69
+          "id": 60
          },
          {
           "kind": "ex",
-          "id": 60
+          "id": 62
          },
          {
           "kind": "ex",
@@ -46623,11 +46658,11 @@
       ],
       [
        {
-        "dose": "je Seite 5",
+        "dose": "10 Wechsel",
         "timer": null
        },
        {
-        "dose": "10 Wechsel",
+        "dose": "je Seite 5",
         "timer": null
        },
        {
@@ -46704,20 +46739,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Frontkick Körper, Cross Körper, Jab, Haken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Front kick body, Cross body, Jab, Hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Frontkick Körper, Cross, Brazilian Kick Kopf, Cross – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Front kick body, Cross, Brazilian kick head, Cross – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Frontkick Körper, Cross Körper, Jab, Haken verbunden, kontrolliert.",
-            "en": "Front kick body, Cross body, Jab, Hook linked, with control."
+            "de": "Frontkick Körper, Cross, Brazilian Kick Kopf, Cross verbunden, kontrolliert.",
+            "en": "Front kick body, Cross, Brazilian kick head, Cross linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Frontkick Körper, Cross Körper, Jab, Haken, danach heraus aus der Distanz.",
-            "en": "Front kick body, Cross body, Jab, Hook, then out of range."
+            "de": "Frontkick Körper, Cross, Brazilian Kick Kopf, Cross, danach heraus aus der Distanz.",
+            "en": "Front kick body, Cross, Brazilian kick head, Cross, then out of range."
            }
           ]
          }
@@ -46750,11 +46785,11 @@
           "k": "dist",
           "combo": [
            "front",
-           "crossb",
-           "jab",
-           "hook",
-           "roundh",
-           "hook"
+           "cross",
+           "brazil",
+           "cross",
+           "hookb",
+           "upper"
           ],
           "dist": {
            "i": "slide",
@@ -46814,11 +46849,10 @@
           "k": "shadow",
           "combo": [
            "front",
-           "dblk",
            "cross",
+           "upper",
            "hook",
            "roundh",
-           "hook",
            "step"
           ],
           "tone": "lc"
@@ -46829,12 +46863,13 @@
           "combo": [
            "front",
            "cross",
-           "round",
            "upper",
-           "hook",
            "cross",
-           "upper"
+           "hookb",
+           "roundh",
+           "shook"
           ],
+          "spinOn": 1,
           "tone": "lc"
          }
         ],
@@ -47592,8 +47627,8 @@
           "combo": [
            "jab",
            "roundh",
-           "jab",
            "cross",
+           "hook",
            "upper",
            "hookb"
           ],
@@ -47629,6 +47664,7 @@
            "o": null
           },
           "ease": 1,
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -47654,10 +47690,11 @@
            "cross",
            "hookb",
            "roundh",
-           "hook"
+           "cross"
           ],
           "w": 180,
           "fin": 1,
+          "crossOn": 1,
           "tone": "lc"
          }
         ],
@@ -49680,20 +49717,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Uppercut, Haken, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Uppercut, Hook, High kick head – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross, Roundhouse Körper, Haken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross, Roundhouse body, Hook – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf verbunden, kontrolliert.",
-            "en": "Jab, Uppercut, Hook, High kick head linked, with control."
+            "de": "Jab, Cross, Roundhouse Körper, Haken verbunden, kontrolliert.",
+            "en": "Jab, Cross, Roundhouse body, Hook linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf, danach heraus aus der Distanz.",
-            "en": "Jab, Uppercut, Hook, High kick head, then out of range."
+            "de": "Jab, Cross, Roundhouse Körper, Haken, danach heraus aus der Distanz.",
+            "en": "Jab, Cross, Roundhouse body, Hook, then out of range."
            }
           ]
          }
@@ -49713,9 +49750,9 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
-           "hook",
-           "roundh"
+           "cross",
+           "round",
+           "hook"
           ],
           "pb": {
            "b": 1,
@@ -49738,8 +49775,8 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "side"
+           "i": "angle",
+           "o": "back"
           },
           "ease": 1,
           "tone": "lc"
@@ -49749,11 +49786,11 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
+           "cross",
+           "round",
            "hook",
            "roundh",
-           "hookb",
-           "cross",
+           "crossb",
            "sweep"
           ],
           "pb": {
@@ -49778,14 +49815,14 @@
           },
           "react": {
            "mid": {
-            "at": 4,
-            "a": "hookb",
-            "d": "block"
+            "at": 5,
+            "a": "cross",
+            "d": "parry"
            }
           },
           "dist": {
-           "i": "slide",
-           "o": "side"
+           "i": "backIn",
+           "o": null
           },
           "tone": "lc"
          },
@@ -49794,6 +49831,8 @@
           "k": "partner",
           "combo": [
            "jab",
+           "cross",
+           "round",
            "cross",
            "sweep"
           ],
@@ -49827,12 +49866,13 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "jab",
-           "roundh",
-           "upper",
+           "hook",
            "cross",
-           "sweep",
-           "step"
+           "hook",
+           "upper",
+           "jab",
+           "cross",
+           "sweep"
           ],
           "w": 180,
           "fin": 1,
@@ -49843,7 +49883,9 @@
           "k": "bag",
           "combo": [
            "jabb",
+           "front",
            "jab",
+           "hook",
            "cross",
            "sweep"
           ],
@@ -49896,11 +49938,11 @@
         "items": [
          {
           "kind": "ex",
-          "id": 69
+          "id": 60
          },
          {
           "kind": "ex",
-          "id": 60
+          "id": 62
          },
          {
           "kind": "ex",
@@ -50093,11 +50135,11 @@
       ],
       [
        {
-        "dose": "je Seite 5",
+        "dose": "10 Wechsel",
         "timer": null
        },
        {
-        "dose": "10 Wechsel",
+        "dose": "je Seite 5",
         "timer": null
        },
        {
@@ -50277,9 +50319,10 @@
            "cross",
            "hook",
            "roundh",
-           "hook",
+           "cross",
            "step"
           ],
+          "crossOn": 1,
           "tone": "lc"
          }
         ],
@@ -51011,8 +51054,8 @@
           "combo": [
            "jab",
            "roundh",
-           "jab",
            "cross",
+           "hook",
            "upper",
            "hookb"
           ],
@@ -51048,6 +51091,7 @@
            "o": null
           },
           "ease": 1,
+          "crossOn": 1,
           "tone": "lc"
          },
          {
@@ -51073,10 +51117,11 @@
            "cross",
            "hookb",
            "roundh",
-           "hook"
+           "cross"
           ],
           "w": 180,
           "fin": 1,
+          "crossOn": 1,
           "tone": "lc"
          }
         ],
@@ -52868,20 +52913,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Roundhouse Körper, Frontkick Körper, Roundhouse Körper, Sidekick Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Roundhouse body, Front kick body, Roundhouse body, Side kick body – back into your stance after each."
+            "de": "Die Techniken einzeln: Sidekick Körper, Frontkick Körper, Roundhouse Körper, Low Kick Oberschenkel – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Side kick body, Front kick body, Roundhouse body, Low kick thigh – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Roundhouse Körper, Frontkick Körper, Roundhouse Körper, Sidekick Körper verbunden, kontrolliert.",
-            "en": "Roundhouse body, Front kick body, Roundhouse body, Side kick body linked, with control."
+            "de": "Sidekick Körper, Frontkick Körper, Roundhouse Körper, Low Kick Oberschenkel verbunden, kontrolliert.",
+            "en": "Side kick body, Front kick body, Roundhouse body, Low kick thigh linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Roundhouse Körper, Frontkick Körper, Roundhouse Körper, Sidekick Körper, danach heraus aus der Distanz.",
-            "en": "Roundhouse body, Front kick body, Roundhouse body, Side kick body, then out of range."
+            "de": "Sidekick Körper, Frontkick Körper, Roundhouse Körper, Low Kick Oberschenkel, danach heraus aus der Distanz.",
+            "en": "Side kick body, Front kick body, Roundhouse body, Low kick thigh, then out of range."
            }
           ]
          }
@@ -52900,11 +52945,10 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "round",
+           "side",
            "front",
            "round",
-           "side",
-           "front"
+           "lowk"
           ],
           "pb": {
            "b": 1,
@@ -52927,8 +52971,8 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "pivot"
+           "i": "pivotIn",
+           "o": null
           },
           "ease": 1
          },
@@ -52936,14 +52980,14 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "round",
-           "front",
-           "round",
            "side",
            "front",
+           "round",
            "lowk",
-           "brazil",
-           "roundh"
+           "round",
+           "roundh",
+           "shook",
+           "side"
           ],
           "pb": {
            "b": 2,
@@ -52967,23 +53011,24 @@
           },
           "react": {
            "mid": {
-            "at": 3,
-            "a": "upper",
-            "d": "step"
+            "at": 1,
+            "a": "jab",
+            "d": "parry"
            }
           },
           "dist": {
-           "i": "slide",
-           "o": "pivot"
-          }
+           "i": "jab",
+           "o": "back"
+          },
+          "spinOn": 1
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
-           "roundh",
-           "front",
-           "round"
+           "round",
+           "round",
+           "lowk"
           ],
           "pb": {
            "b": 3,
@@ -53006,9 +53051,23 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "back"
+           "i": "low",
+           "o": "side"
           }
+         },
+         {
+          "kind": "round",
+          "k": "bag",
+          "combo": [
+           "lowk",
+           "brazil",
+           "lowk",
+           "round",
+           "front",
+           "side"
+          ],
+          "w": 180,
+          "fin": 1
          },
          {
           "kind": "round",
@@ -53016,23 +53075,12 @@
           "combo": [
            "round",
            "lowk",
-           "front",
-           "round"
+           "roundh",
+           "shook"
           ],
           "w": 180,
-          "fin": 1
-         },
-         {
-          "kind": "round",
-          "k": "bag",
-          "combo": [
-           "side",
-           "lowk",
-           "front",
-           "round"
-          ],
-          "w": 180,
-          "fin": 1
+          "fin": 1,
+          "spinOn": 1
          }
         ],
         "fitnessLevel": 1
@@ -53079,7 +53127,7 @@
         "items": [
          {
           "kind": "ex",
-          "id": 72
+          "id": 76
          },
          {
           "kind": "ex",
@@ -53087,7 +53135,7 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 75
          }
         ],
         "fitnessLevel": 1
@@ -53272,14 +53320,14 @@
       ],
       [
        {
-        "dose": "je Seite 45 s",
+        "dose": "2 Min.",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
+         "phases": 1,
+         "seconds": 120,
          "choices": [
-          45
+          120
          ],
-         "perSet": 45
+         "perSet": 120
         }
        },
        {
@@ -53295,14 +53343,14 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 30 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 65,
          "choices": [
-          120
+          30
          ],
-         "perSet": 120
+         "perSet": 30
         }
        }
       ]
@@ -53441,19 +53489,21 @@
            "cross",
            "lowk",
            "roundh",
-           "jabb",
+           "cross",
            "roundh"
-          ]
+          ],
+          "crossOn": 1
          },
          {
           "kind": "round",
           "k": "bag",
           "combo": [
            "roundh",
-           "front",
+           "shook",
            "round",
-           "round"
-          ]
+           "front"
+          ],
+          "spinOn": 1
          },
          {
           "kind": "round",
@@ -53483,9 +53533,10 @@
           "combo": [
            "front",
            "roundh",
-           "hookb",
-           "lowk"
-          ]
+           "cross",
+           "upper"
+          ],
+          "crossOn": 1
          }
         ],
         "fitnessLevel": 1
@@ -53517,7 +53568,7 @@
         "items": [
          {
           "kind": "hard",
-          "id": "fGlove"
+          "id": "fBare"
          },
          {
           "kind": "hard",
@@ -53532,7 +53583,7 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
+          "id": 76
          },
          {
           "kind": "ex",
@@ -53540,7 +53591,7 @@
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 75
          }
         ],
         "fitnessLevel": 1
@@ -53710,8 +53761,8 @@
        {
         "dose": null,
         "timer": {
-         "phases": 5,
-         "seconds": 70,
+         "phases": 3,
+         "seconds": 45,
          "choices": [
           20
          ],
@@ -53725,14 +53776,14 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
+        "dose": "2 Min.",
         "timer": {
-         "phases": 3,
-         "seconds": 65,
+         "phases": 1,
+         "seconds": 120,
          "choices": [
-          30
+          120
          ],
-         "perSet": 30
+         "perSet": 120
         }
        },
        {
@@ -53748,14 +53799,14 @@
         }
        },
        {
-        "dose": "je Seite 45 s",
+        "dose": "je Seite 30 s",
         "timer": {
          "phases": 3,
-         "seconds": 95,
+         "seconds": 65,
          "choices": [
-          45
+          30
          ],
-         "perSet": 45
+         "perSet": 30
         }
        }
       ]
@@ -56297,20 +56348,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Roundhouse Körper, Frontkick Körper, Roundhouse Körper, Sidekick Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Roundhouse body, Front kick body, Roundhouse body, Side kick body – back into your stance after each."
+            "de": "Die Techniken einzeln: Sidekick Körper, Frontkick Körper, Roundhouse Körper, Low Kick Oberschenkel – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Side kick body, Front kick body, Roundhouse body, Low kick thigh – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Roundhouse Körper, Frontkick Körper, Roundhouse Körper, Sidekick Körper verbunden, kontrolliert.",
-            "en": "Roundhouse body, Front kick body, Roundhouse body, Side kick body linked, with control."
+            "de": "Sidekick Körper, Frontkick Körper, Roundhouse Körper, Low Kick Oberschenkel verbunden, kontrolliert.",
+            "en": "Side kick body, Front kick body, Roundhouse body, Low kick thigh linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Roundhouse Körper, Frontkick Körper, Roundhouse Körper, Sidekick Körper, danach heraus aus der Distanz.",
-            "en": "Roundhouse body, Front kick body, Roundhouse body, Side kick body, then out of range."
+            "de": "Sidekick Körper, Frontkick Körper, Roundhouse Körper, Low Kick Oberschenkel, danach heraus aus der Distanz.",
+            "en": "Side kick body, Front kick body, Roundhouse body, Low kick thigh, then out of range."
            }
           ]
          }
@@ -56329,11 +56380,10 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "round",
+           "side",
            "front",
            "round",
-           "side",
-           "front"
+           "lowk"
           ],
           "pb": {
            "b": 1,
@@ -56356,8 +56406,8 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "pivot"
+           "i": "pivotIn",
+           "o": null
           },
           "ease": 1
          },
@@ -56365,14 +56415,14 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "round",
-           "front",
-           "round",
            "side",
            "front",
+           "round",
            "lowk",
-           "brazil",
-           "roundh"
+           "round",
+           "roundh",
+           "shook",
+           "side"
           ],
           "pb": {
            "b": 2,
@@ -56396,23 +56446,24 @@
           },
           "react": {
            "mid": {
-            "at": 3,
-            "a": "upper",
-            "d": "step"
+            "at": 1,
+            "a": "jab",
+            "d": "parry"
            }
           },
           "dist": {
-           "i": "slide",
-           "o": "pivot"
-          }
+           "i": "jab",
+           "o": "back"
+          },
+          "spinOn": 1
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
-           "roundh",
-           "front",
-           "round"
+           "round",
+           "round",
+           "lowk"
           ],
           "pb": {
            "b": 3,
@@ -56435,9 +56486,23 @@
            ]
           },
           "dist": {
-           "i": "jab",
-           "o": "back"
+           "i": "low",
+           "o": "side"
           }
+         },
+         {
+          "kind": "round",
+          "k": "bag",
+          "combo": [
+           "lowk",
+           "brazil",
+           "lowk",
+           "round",
+           "front",
+           "side"
+          ],
+          "w": 180,
+          "fin": 1
          },
          {
           "kind": "round",
@@ -56445,23 +56510,12 @@
           "combo": [
            "round",
            "lowk",
-           "front",
-           "round"
+           "roundh",
+           "shook"
           ],
           "w": 180,
-          "fin": 1
-         },
-         {
-          "kind": "round",
-          "k": "bag",
-          "combo": [
-           "side",
-           "lowk",
-           "front",
-           "round"
-          ],
-          "w": 180,
-          "fin": 1
+          "fin": 1,
+          "spinOn": 1
          }
         ],
         "fitnessLevel": 1
@@ -56508,7 +56562,7 @@
         "items": [
          {
           "kind": "ex",
-          "id": 72
+          "id": 76
          },
          {
           "kind": "ex",
@@ -56516,7 +56570,7 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 75
          }
         ],
         "fitnessLevel": 1
@@ -56696,14 +56750,14 @@
       ],
       [
        {
-        "dose": "je Seite 45 s",
+        "dose": "2 Min.",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
+         "phases": 1,
+         "seconds": 120,
          "choices": [
-          45
+          120
          ],
-         "perSet": 45
+         "perSet": 120
         }
        },
        {
@@ -56719,14 +56773,14 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 30 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 65,
          "choices": [
-          120
+          30
          ],
-         "perSet": 120
+         "perSet": 30
         }
        }
       ]
@@ -56838,10 +56892,11 @@
           "combo": [
            "front",
            "roundh",
-           "hookb",
-           "upper",
-           "hookb"
-          ]
+           "cross",
+           "sweep",
+           "front"
+          ],
+          "crossOn": 1
          },
          {
           "kind": "round",
@@ -56863,9 +56918,10 @@
            "cross",
            "lowk",
            "roundh",
-           "jabb",
+           "cross",
            "roundh"
-          ]
+          ],
+          "crossOn": 1
          },
          {
           "kind": "round",
@@ -64453,20 +64509,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: High Kick Kopf, Jab, Low Kick Oberschenkel, Körperhaken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: High kick head, Jab, Low kick thigh, Body hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Haken, Cross, Low Kick Oberschenkel, Cross Körper – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Hook, Cross, Low kick thigh, Cross body – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "High Kick Kopf, Jab, Low Kick Oberschenkel, Körperhaken verbunden, kontrolliert.",
-            "en": "High kick head, Jab, Low kick thigh, Body hook linked, with control."
+            "de": "Haken, Cross, Low Kick Oberschenkel, Cross Körper verbunden, kontrolliert.",
+            "en": "Hook, Cross, Low kick thigh, Cross body linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "High Kick Kopf, Jab, Low Kick Oberschenkel, Körperhaken, danach heraus aus der Distanz.",
-            "en": "High kick head, Jab, Low kick thigh, Body hook, then out of range."
+            "de": "Haken, Cross, Low Kick Oberschenkel, Cross Körper, danach heraus aus der Distanz.",
+            "en": "Hook, Cross, Low kick thigh, Cross body, then out of range."
            }
           ]
          }
@@ -64485,10 +64541,10 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "roundh",
-           "jab",
+           "hook",
+           "cross",
            "lowk",
-           "hookb",
+           "crossb",
            "hook"
           ],
           "pb": {
@@ -64512,8 +64568,8 @@
            ]
           },
           "dist": {
-           "i": "slide",
-           "o": "pivot"
+           "i": "angle",
+           "o": "back"
           },
           "ease": 1
          },
@@ -64521,12 +64577,13 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "roundh",
-           "jab",
-           "lowk",
-           "hookb",
            "hook",
+           "cross",
            "lowk",
+           "crossb",
+           "hook",
+           "roundh",
+           "cross",
            "sweep"
           ],
           "pb": {
@@ -64551,23 +64608,24 @@
           },
           "react": {
            "mid": {
-            "at": 5,
-            "a": "jab",
-            "d": "parry"
+            "at": 4,
+            "a": "cross",
+            "d": "slipx"
            }
           },
           "dist": {
-           "i": "slide",
-           "o": "pivot"
-          }
+           "i": "backIn",
+           "o": null
+          },
+          "crossOn": 1
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jabb",
-           "jab",
-           "front",
+           "cross",
+           "hook",
+           "round",
            "sweep"
           ],
           "pb": {
@@ -64591,31 +64649,32 @@
            ]
           },
           "dist": {
-           "i": "angle",
-           "o": "back"
+           "i": "slide",
+           "o": "side"
           }
          },
          {
           "kind": "round",
           "k": "bag",
           "combo": [
-           "hook",
-           "upper",
-           "jab",
-           "lowk",
-           "hook",
            "round",
+           "jab",
+           "hook",
+           "roundh",
+           "cross",
            "sweep"
           ],
           "w": 180,
-          "fin": 1
+          "fin": 1,
+          "crossOn": 1
          },
          {
           "kind": "round",
           "k": "bag",
           "combo": [
-           "cross",
-           "upper",
+           "jab",
+           "lowk",
+           "jab",
            "round",
            "sweep"
           ],
@@ -64667,15 +64726,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 73
+          "id": 76
+         },
+         {
+          "kind": "ex",
+          "id": 72
          },
          {
           "kind": "ex",
           "id": 75
-         },
-         {
-          "kind": "ex",
-          "id": 76
          }
         ],
         "fitnessLevel": 2
@@ -64860,15 +64919,25 @@
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "2 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
+         "seconds": 120,
          "choices": [
-          60,
-          90
+          120
          ],
-         "perSet": 60
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        },
        {
@@ -64880,17 +64949,6 @@
           30
          ],
          "perSet": 30
-        }
-       },
-       {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
         }
        }
       ]
@@ -64944,20 +65002,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Frontkick Körper, Cross Körper, Jab, Jab – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Front kick body, Cross body, Jab, Jab – back into your stance after each."
+            "de": "Die Techniken einzeln: Frontkick Körper, Low Kick Oberschenkel, Haken, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Front kick body, Low kick thigh, Hook, High kick head – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Frontkick Körper, Cross Körper, Jab, Jab verbunden, kontrolliert.",
-            "en": "Front kick body, Cross body, Jab, Jab linked, with control."
+            "de": "Frontkick Körper, Low Kick Oberschenkel, Haken, High Kick Kopf verbunden, kontrolliert.",
+            "en": "Front kick body, Low kick thigh, Hook, High kick head linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Frontkick Körper, Cross Körper, Jab, Jab, danach heraus aus der Distanz.",
-            "en": "Front kick body, Cross body, Jab, Jab, then out of range."
+            "de": "Frontkick Körper, Low Kick Oberschenkel, Haken, High Kick Kopf, danach heraus aus der Distanz.",
+            "en": "Front kick body, Low kick thigh, Hook, High kick head, then out of range."
            }
           ]
          }
@@ -64989,17 +65047,18 @@
           "k": "dist",
           "combo": [
            "front",
-           "crossb",
-           "jab",
-           "jab",
-           "roundh",
            "lowk",
-           "cross"
+           "hook",
+           "roundh",
+           "cross",
+           "lowk",
+           "roundh"
           ],
           "dist": {
            "i": "slide",
            "o": "back"
-          }
+          },
+          "crossOn": 1
          },
          {
           "kind": "round",
@@ -65032,12 +65091,11 @@
           "k": "shadow",
           "combo": [
            "front",
-           "cross",
-           "lowk",
-           "upper",
+           "crossb",
+           "roundh",
            "hook",
            "roundh",
-           "round"
+           "cross"
           ]
          },
          {
@@ -65115,7 +65173,7 @@
         "items": [
          {
           "kind": "hard",
-          "id": "fGlove"
+          "id": "fWraps"
          },
          {
           "kind": "hard",
@@ -65130,15 +65188,15 @@
         "items": [
          {
           "kind": "ex",
+          "id": 72
+         },
+         {
+          "kind": "ex",
           "id": 75
          },
          {
           "kind": "ex",
-          "id": 73
-         },
-         {
-          "kind": "ex",
-          "id": 76
+          "id": 74
          }
         ],
         "fitnessLevel": 2
@@ -65316,12 +65374,12 @@
        {
         "dose": null,
         "timer": {
-         "phases": 5,
-         "seconds": 70,
+         "phases": 3,
+         "seconds": 65,
          "choices": [
-          20
+          30
          ],
-         "perSet": 20
+         "perSet": 30
         }
        },
        {
@@ -65336,6 +65394,17 @@
       ],
       [
        {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       },
+       {
         "dose": "je Seite 30 s",
         "timer": {
          "phases": 3,
@@ -65347,26 +65416,14 @@
         }
        },
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 60,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          60,
-          90
+          45
          ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
+         "perSet": 45
         }
        }
       ]
@@ -67958,20 +68015,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: High Kick Kopf, Jab, Low Kick Oberschenkel, Körperhaken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: High kick head, Jab, Low kick thigh, Body hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Haken, Cross, Low Kick Oberschenkel, Cross Körper – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Hook, Cross, Low kick thigh, Cross body – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "High Kick Kopf, Jab, Low Kick Oberschenkel, Körperhaken verbunden, kontrolliert.",
-            "en": "High kick head, Jab, Low kick thigh, Body hook linked, with control."
+            "de": "Haken, Cross, Low Kick Oberschenkel, Cross Körper verbunden, kontrolliert.",
+            "en": "Hook, Cross, Low kick thigh, Cross body linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "High Kick Kopf, Jab, Low Kick Oberschenkel, Körperhaken, danach heraus aus der Distanz.",
-            "en": "High kick head, Jab, Low kick thigh, Body hook, then out of range."
+            "de": "Haken, Cross, Low Kick Oberschenkel, Cross Körper, danach heraus aus der Distanz.",
+            "en": "Hook, Cross, Low kick thigh, Cross body, then out of range."
            }
           ]
          }
@@ -67990,10 +68047,10 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "roundh",
-           "jab",
+           "hook",
+           "cross",
            "lowk",
-           "hookb",
+           "crossb",
            "hook"
           ],
           "pb": {
@@ -68017,8 +68074,8 @@
            ]
           },
           "dist": {
-           "i": "slide",
-           "o": "pivot"
+           "i": "angle",
+           "o": "back"
           },
           "ease": 1
          },
@@ -68026,12 +68083,13 @@
           "kind": "round",
           "k": "partner",
           "combo": [
-           "roundh",
-           "jab",
-           "lowk",
-           "hookb",
            "hook",
+           "cross",
            "lowk",
+           "crossb",
+           "hook",
+           "roundh",
+           "cross",
            "sweep"
           ],
           "pb": {
@@ -68056,23 +68114,24 @@
           },
           "react": {
            "mid": {
-            "at": 5,
-            "a": "jab",
-            "d": "parry"
+            "at": 4,
+            "a": "cross",
+            "d": "slipx"
            }
           },
           "dist": {
-           "i": "slide",
-           "o": "pivot"
-          }
+           "i": "backIn",
+           "o": null
+          },
+          "crossOn": 1
          },
          {
           "kind": "round",
           "k": "partner",
           "combo": [
-           "jabb",
-           "jab",
-           "front",
+           "cross",
+           "hook",
+           "round",
            "sweep"
           ],
           "pb": {
@@ -68096,31 +68155,32 @@
            ]
           },
           "dist": {
-           "i": "angle",
-           "o": "back"
+           "i": "slide",
+           "o": "side"
           }
          },
          {
           "kind": "round",
           "k": "bag",
           "combo": [
-           "hook",
-           "upper",
-           "jab",
-           "lowk",
-           "hook",
            "round",
+           "jab",
+           "hook",
+           "roundh",
+           "cross",
            "sweep"
           ],
           "w": 180,
-          "fin": 1
+          "fin": 1,
+          "crossOn": 1
          },
          {
           "kind": "round",
           "k": "bag",
           "combo": [
-           "cross",
-           "upper",
+           "jab",
+           "lowk",
+           "jab",
            "round",
            "sweep"
           ],
@@ -68172,15 +68232,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 73
+          "id": 76
+         },
+         {
+          "kind": "ex",
+          "id": 72
          },
          {
           "kind": "ex",
           "id": 75
-         },
-         {
-          "kind": "ex",
-          "id": 76
          }
         ],
         "fitnessLevel": 2
@@ -68360,15 +68420,25 @@
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "2 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
+         "seconds": 120,
          "choices": [
-          60,
-          90
+          120
          ],
-         "perSet": 60
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        },
        {
@@ -68380,17 +68450,6 @@
           30
          ],
          "perSet": 30
-        }
-       },
-       {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
         }
        }
       ]
@@ -68554,10 +68613,11 @@
           "combo": [
            "front",
            "roundh",
-           "jabb",
-           "roundh",
-           "hook"
-          ]
+           "cross",
+           "lowk",
+           "cross"
+          ],
+          "crossOn": 1
          }
         ],
         "fitnessLevel": 2
@@ -71165,20 +71225,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Uppercut, Haken, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Uppercut, Hook, High kick head – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross, Roundhouse Körper, Haken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross, Roundhouse body, Hook – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf verbunden, kontrolliert.",
-            "en": "Jab, Uppercut, Hook, High kick head linked, with control."
+            "de": "Jab, Cross, Roundhouse Körper, Haken verbunden, kontrolliert.",
+            "en": "Jab, Cross, Roundhouse body, Hook linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf, danach heraus aus der Distanz.",
-            "en": "Jab, Uppercut, Hook, High kick head, then out of range."
+            "de": "Jab, Cross, Roundhouse Körper, Haken, danach heraus aus der Distanz.",
+            "en": "Jab, Cross, Roundhouse body, Hook, then out of range."
            }
           ]
          }
@@ -71198,9 +71258,9 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
-           "hook",
-           "roundh"
+           "cross",
+           "round",
+           "hook"
           ],
           "pb": {
            "b": 1,
@@ -71224,7 +71284,7 @@
           },
           "dist": {
            "i": "slide",
-           "o": "back"
+           "o": "pivot"
           },
           "ease": 1,
           "tone": "lc"
@@ -71234,11 +71294,11 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
+           "cross",
+           "round",
            "hook",
            "roundh",
-           "hookb",
-           "cross",
+           "crossb",
            "sweep"
           ],
           "pb": {
@@ -71264,13 +71324,13 @@
           "react": {
            "mid": {
             "at": 1,
-            "a": "cross",
-            "d": "parry"
+            "a": "round",
+            "d": "block"
            }
           },
           "dist": {
-           "i": "pivotIn",
-           "o": null
+           "i": "angle",
+           "o": "back"
           },
           "tone": "lc"
          },
@@ -71278,12 +71338,12 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "jab",
            "cross",
-           "hookb",
-           "cross",
-           "upper",
            "hook",
+           "upper",
+           "jab",
+           "hook",
+           "cross",
            "sweep"
           ],
           "w": 180,
@@ -71294,11 +71354,11 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "side",
+           "round",
+           "upper",
            "cross",
-           "hook",
-           "cross",
-           "sweep"
+           "sweep",
+           "step"
           ],
           "w": 180,
           "fin": 1,
@@ -71361,7 +71421,7 @@
          },
          {
           "kind": "hard",
-          "id": "abs"
+          "id": "arms"
          }
         ],
         "fitnessLevel": 1
@@ -71376,11 +71436,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 73
          },
          {
           "kind": "ex",
-          "id": 73
+          "id": 75
          }
         ],
         "fitnessLevel": 1
@@ -71562,12 +71622,12 @@
        {
         "dose": null,
         "timer": {
-         "phases": 5,
-         "seconds": 70,
+         "phases": 3,
+         "seconds": 65,
          "choices": [
-          20
+          30
          ],
-         "perSet": 20
+         "perSet": 30
         }
        }
       ],
@@ -71584,17 +71644,6 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -71604,6 +71653,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 30 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 65,
+         "choices": [
+          30
+         ],
+         "perSet": 30
         }
        }
       ]
@@ -71709,12 +71769,13 @@
            "cross",
            "hook",
            "roundh",
-           "hook"
+           "shook"
           ],
           "dist": {
            "i": "jab",
            "o": "pivot"
           },
+          "spinOn": 1,
           "tone": "lc"
          },
          {
@@ -71758,11 +71819,10 @@
           "k": "bag",
           "combo": [
            "front",
-           "dblk",
            "crossb",
+           "upper",
            "hook",
            "roundh",
-           "hook",
            "step"
           ],
           "tone": "lc"
@@ -71824,7 +71884,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "shinbag"
          }
         ],
         "fitnessLevel": 1
@@ -71835,15 +71895,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 73
-         },
-         {
-          "kind": "ex",
-          "id": 72
+          "id": 75
          },
          {
           "kind": "ex",
           "id": 74
+         },
+         {
+          "kind": "ex",
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -72023,15 +72083,32 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
+       {
+        "dose": "je Seite 30 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 65,
+         "choices": [
+          30
+         ],
+         "perSet": 30
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       },
        {
         "dose": "60–90 s halten",
         "timer": {
@@ -72042,28 +72119,6 @@
           90
          ],
          "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
-        }
-       },
-       {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
         }
        }
       ]
@@ -74602,20 +74657,20 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Uppercut, Haken, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Uppercut, Hook, High kick head – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross, Roundhouse Körper, Haken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross, Roundhouse body, Hook – back into your stance after each."
            },
            {
             "t": "link",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf verbunden, kontrolliert.",
-            "en": "Jab, Uppercut, Hook, High kick head linked, with control."
+            "de": "Jab, Cross, Roundhouse Körper, Haken verbunden, kontrolliert.",
+            "en": "Jab, Cross, Roundhouse body, Hook linked, with control."
            },
            {
             "t": "work",
             "f": 0,
-            "de": "Jab, Uppercut, Haken, High Kick Kopf, danach heraus aus der Distanz.",
-            "en": "Jab, Uppercut, Hook, High kick head, then out of range."
+            "de": "Jab, Cross, Roundhouse Körper, Haken, danach heraus aus der Distanz.",
+            "en": "Jab, Cross, Roundhouse body, Hook, then out of range."
            }
           ]
          }
@@ -74635,9 +74690,9 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
-           "hook",
-           "roundh"
+           "cross",
+           "round",
+           "hook"
           ],
           "pb": {
            "b": 1,
@@ -74661,7 +74716,7 @@
           },
           "dist": {
            "i": "slide",
-           "o": "back"
+           "o": "pivot"
           },
           "ease": 1,
           "tone": "lc"
@@ -74671,11 +74726,11 @@
           "k": "partner",
           "combo": [
            "jab",
-           "upper",
+           "cross",
+           "round",
            "hook",
            "roundh",
-           "hookb",
-           "cross",
+           "crossb",
            "sweep"
           ],
           "pb": {
@@ -74701,13 +74756,13 @@
           "react": {
            "mid": {
             "at": 1,
-            "a": "cross",
-            "d": "parry"
+            "a": "round",
+            "d": "block"
            }
           },
           "dist": {
-           "i": "pivotIn",
-           "o": null
+           "i": "angle",
+           "o": "back"
           },
           "tone": "lc"
          },
@@ -74715,12 +74770,12 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "jab",
            "cross",
-           "hookb",
-           "cross",
-           "upper",
            "hook",
+           "upper",
+           "jab",
+           "hook",
+           "cross",
            "sweep"
           ],
           "w": 180,
@@ -74731,11 +74786,11 @@
           "kind": "round",
           "k": "bag",
           "combo": [
-           "side",
+           "round",
+           "upper",
            "cross",
-           "hook",
-           "cross",
-           "sweep"
+           "sweep",
+           "step"
           ],
           "w": 180,
           "fin": 1,
@@ -74798,7 +74853,7 @@
          },
          {
           "kind": "hard",
-          "id": "abs"
+          "id": "arms"
          }
         ],
         "fitnessLevel": 1
@@ -74813,11 +74868,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 73
          },
          {
           "kind": "ex",
-          "id": 73
+          "id": 75
          }
         ],
         "fitnessLevel": 1
@@ -75000,12 +75055,12 @@
        {
         "dose": null,
         "timer": {
-         "phases": 5,
-         "seconds": 70,
+         "phases": 3,
+         "seconds": 65,
          "choices": [
-          20
+          30
          ],
-         "perSet": 20
+         "perSet": 30
         }
        }
       ],
@@ -75022,17 +75077,6 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -75042,6 +75086,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 30 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 65,
+         "choices": [
+          30
+         ],
+         "perSet": 30
         }
        }
       ]
@@ -75147,12 +75202,13 @@
            "crossb",
            "hook",
            "roundh",
-           "hook"
+           "shook"
           ],
           "dist": {
            "i": "jab",
            "o": "pivot"
           },
+          "spinOn": 1,
           "tone": "lc"
          },
          {
