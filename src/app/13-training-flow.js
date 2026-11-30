@@ -412,6 +412,9 @@
     ),
     type: sess.type,
     run: !!sess.run,
+    // kind of endurance (29.11.2026); an older run unit counts as basic endurance
+    end: sess.enduPick === "base" || (sess.run && !sess.enduPick) ? "base" : "iv",
+    ivk: sess.enduPick && sess.enduPick !== "base" ? sess.enduPick : "auto",
     sport: sess.sport || mainSport(),
     tstyle: sess.tstyle || tkdStyle(),
     disc: sess.disc || S.profile.disc,
@@ -433,6 +436,7 @@
       ((su.sport || mainSport()) === "taekwondo" && (su.tstyle || tkdStyle()) !== base.tstyle) ||
       ((su.sport || mainSport()) === "kickboxing" && (su.disc || S.profile.disc) !== base.disc) ||
       !!su.run !== base.run ||
+      (su.type === "K" && ((su.end || "iv") !== base.end || ((su.end || "iv") === "iv" && (su.ivk || "auto") !== base.ivk))) ||
       eqKey(su.eq, su.type, su.loc) !== eqKey(base.eq, base.type, base.loc)
     );
   }
@@ -460,8 +464,15 @@
     if (low) h += `<div class="field"><span class="sub">${t("life").lowSetup}</span></div>`;
     if (fight)
       h += `<div class="field"><span class="lab">${t("pbQ")}</span><div class="seg">${(low ? ["bag", "none"] : ["bag", "partner", "group", "none"]).map((k) => `<button type="button" data-pb="${k}" aria-pressed="${k === "none" ? !has("partner") && !has("bag") : k === "partner" ? has(k) && !has("group") : has(k)}">${t("pb")[k]}</button>`).join("")}</div>${has("group") && !low ? `<span class="sub">${t("grpHint")}</span>` : ""}</div>`;
-    if (ty === "K" && setup.loc === "out")
-      h += `<div class="field"><span class="lab">${t("runQ")}</span><div class="seg">${["iv", "run", "free"].map((k) => `<button type="button" data-run="${k}" aria-pressed="${k === "free" ? setup.run === "free" : setup.run !== "free" && (k === "run") === (!!setup.run && !kneeAnk())}" ${k !== "iv" && kneeAnk() ? "disabled" : ""}>${t("runOpt")[k]}</button>`).join("")}</div>${setup.run === "free" ? `<span class="sub">${t("freeRunHint")}</span>` : ""}${kneeAnk() ? `<span class="sub">${t("runLock")}</span>` : ""}</div>`;
+    // conditioning (29.11.2026): basic endurance or intervals (with the kind), outdoors also the free run
+    if (ty === "K" && !low) {
+      const es = setup.run === "free" ? "free" : setup.end === "base" ? "base" : "iv",
+        ik = setup.ivk || "auto",
+        out = setup.loc === "out";
+      h += `<div class="field"><span class="lab">${t("enduQ")}</span><div class="seg">${(out ? ["base", "iv", "free"] : ["base", "iv"]).map((k) => `<button type="button" data-endu="${k}" aria-pressed="${es === k}" ${k === "free" && kneeAnk() ? "disabled" : ""}>${t("enduOpt")[k]}</button>`).join("")}</div>${es === "free" ? `<span class="sub">${t("freeRunHint")}</span>` : es === "base" ? `<span class="sub">${t("ivkHint").base}</span>` : ""}${out && kneeAnk() ? `<span class="sub">${t("runLock")}</span>` : ""}</div>`;
+      if (es === "iv")
+        h += `<div class="field"><span class="lab">${t("ivkQ")}</span><div class="seg g3">${["auto", "x4", "thr", "lac", "alac", "fight"].map((k) => `<button type="button" data-ivk="${k}" aria-pressed="${ik === k}">${t("ivk")[k]}</button>`).join("")}</div><span class="sub">${t("ivkHint")[ik]}</span></div>`;
+    }
     const runOnly = !!setup.run && setup.run !== "free" && canRun(ty, setup.loc),
       studio = !low && setup.loc === "studio" && (ty === "S" || ty === "K");
     if (studio) h += `<div class="field"><span class="sub">${t("studioNote")}</span></div>`;

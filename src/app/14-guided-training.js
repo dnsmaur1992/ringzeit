@@ -155,6 +155,8 @@
     await loading("loadingSess");
     S.sessions[d] = buildSession(d, ty, ui.setup.loc, ui.setup.eq.slice(), {
       run: ui.setup.run === "free" ? false : ui.setup.run,
+      end: ui.setup.end,
+      ivk: ui.setup.ivk,
       sport: ui.setup.sport,
       tstyle: ui.setup.tstyle,
       disc: ui.setup.disc,

@@ -214,7 +214,7 @@
         moved = now && now !== sess.type && !(S.ov && S.ov[ds] && S.ov[ds].t) && [suggestOn(ds, true), suggestOn(ds)].includes(sess.type) && sess.type !== "M" && now !== "M";
       const sig = ldSig(loadRole(ds));
       if (!moved && (sess.ld || "") === sig) continue;
-      S.sessions[ds] = buildSession(ds, moved ? now : sess.type, sess.loc, sess.eq, { min: sess.min, run: !!sess.run, sport: sess.sport || mainSport(), tstyle: sess.tstyle, disc: sess.disc });
+      S.sessions[ds] = buildSession(ds, moved ? now : sess.type, sess.loc, sess.eq, { min: sess.min, run: !!sess.run, sport: sess.sport || mainSport(), tstyle: sess.tstyle, disc: sess.disc, ...enduOpts(sess) });
       changed = true;
     }
     if (changed) store.save();

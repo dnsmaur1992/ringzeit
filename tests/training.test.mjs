@@ -2607,7 +2607,7 @@ const PLYO_UNITS = [
 const plyoSet = (a, sp, sty, disc, lv, extra = "") =>
   a.run(`S.profile.sport='${sp}';S.profile.disc='${disc || "lc"}';S.profile.birthYear=1995;S.profile.level=${lv};S.profile.limits=[];S.sessions={};S.log=[];${sty ? `S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${sty}'});` : ""}${extra}`);
 const plyoBuild = (a, ty, sp, sty, disc, ds = "2026-11-09") =>
-  JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','${ty}','gym',['bag','rope','weights'],{sport:'${sp}'${sty ? `,tstyle:'${sty}'` : ""}${disc ? `,disc:'${disc}'` : ""}});S.sessions['u'+Object.keys(S.sessions).length]=s;buildDate='${ds}';const L=plyoLimits();buildDate=null;return JSON.stringify({s,load:plyoBudget(s),L})})()`));
+  JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','${ty}','gym',['bag','rope','weights'],{sport:'${sp}'${sty ? `,tstyle:'${sty}'` : ""}${disc ? `,disc:'${disc}'` : ""}${ty === "K" ? ",end:'iv',ivk:'fight'" : ""}});S.sessions['u'+Object.keys(S.sessions).length]=s;buildDate='${ds}';const L=plyoLimits();buildDate=null;return JSON.stringify({s,load:plyoBudget(s),L})})()`));
 // Schritt 5 (E13): Federzeit, counted landings and intensive landings of a unit stay within the limits of its fitness level
 const within = (o, L) => o.fed <= L.fed && o.land <= L.land && o.int <= L.int;
 test("17.11.2026 E35 seeded: with a counter focus the partner attacks with what the focus counters – counter actions and the defence round; the quick answer stays in the focus", () => {
@@ -4106,7 +4106,7 @@ test("3-U cases 5–7: a corrected or deleted entry rebuilds only sessions that 
 test("3-U case 12: free run – no timer, minutes + km + effort; load 240, pace 5:20 /km, distance without effect on the load", async () => {
   const a = app();
   a.run("ui.sel=iso(today());ui.tab='session';ui.setup={ds:ui.sel,type:'K',loc:'out',eq:[],run:'free',sport:'kickboxing',min:60};");
-  assert.match(a.run("setupFields(ui.setup,'K')"), /data-run="free" aria-pressed="true"/);
+  assert.match(a.run("setupFields(ui.setup,'K')"), /data-endu="free" aria-pressed="true"/);
   assert.match(a.run("renderSession()"), /Lauf eintragen/);
   await a.click({ id: "buildSess", dataset: {} });
   assert.equal(a.run("ui.sheet.kind"), "freerun");
@@ -4300,15 +4300,15 @@ test("3-D A10: explosive sets without weights use explosive exercises; slow word
   assert.ok(withW.every((r) => r.cats.every((c) => c === "str")));
 });
 
-test("session setup: with 'Freier Lauf' only that option is pressed (not 'Intervalle' as well)", () => {
+test("session setup: with 'Freier Lauf' only that option is pressed (not 'Intervall' as well) – 29.11.2026: kind of endurance", () => {
   const a = app();
-  const pressed = (run) => {
-    const html = a.run(`setupFields({ds:'x',type:'K',loc:'out',eq:[],run:${JSON.stringify(run)},sport:'kickboxing',min:60},'K')`);
-    return ["iv", "run", "free"].filter((k) => new RegExp(`data-run="${k}" aria-pressed="true"`).test(html));
+  const pressed = (run, end) => {
+    const html = a.run(`setupFields({ds:'x',type:'K',loc:'out',eq:[],run:${JSON.stringify(run)},end:${JSON.stringify(end)},sport:'kickboxing',min:60},'K')`);
+    return ["base", "iv", "free"].filter((k) => new RegExp(`data-endu="${k}" aria-pressed="true"`).test(html));
   };
-  assert.deepEqual(pressed("free"), ["free"]);
-  assert.deepEqual(pressed(true), ["run"]);
-  assert.deepEqual(pressed(false), ["iv"]);
+  assert.deepEqual(pressed("free", "iv"), ["free"]);
+  assert.deepEqual(pressed(true, "base"), ["base"]);
+  assert.deepEqual(pressed(false, "iv"), ["iv"]);
 });
 
 /* ---------- Boxing (4a-U) ---------- */
@@ -7586,4 +7586,91 @@ test("28.11.2026: the question before a unit is heavy bag, partner or group – 
   assert.match(h, /Sandsack, Partner oder Gruppe\?/);
   assert.match(h, /data-pb="group" aria-pressed="true"/);
   assert.match(h, /data-pb="partner" aria-pressed="false"/);
+});
+
+test("29.11.2026: a deload week can be set aside by hand – the planned one directly, a protective one only after the question; undo brings it back", async () => {
+  const a = app();
+  prior(a);
+  a.run("changeLog(()=>S.log.push({id:'big',date:'2026-11-02',src:'own',type:'T',sport:'kickboxing',minutes:120,rpe:10,tHi:7}))");
+  assert.equal(a.run("weekLoad().deload"), true);
+  assert.equal(a.run("weekLoad().why"), "proj");
+  assert.match(a.run("renderWeek()"), /data-dlskip="on"/);
+  await a.click({ dataset: { dlskip: "on" } });
+  assert.equal(a.run("weekLoad().deload"), true, "protective: only after the question");
+  assert.match(a.run("renderWeek()"), /data-dlskip="force"/);
+  await a.click({ dataset: { dlskip: "cancel" } });
+  assert.equal(a.run("weekLoad().deload"), true);
+  await a.click({ dataset: { dlskip: "on" } });
+  await a.click({ dataset: { dlskip: "force" } });
+  assert.equal(a.run("weekLoad().deload"), false);
+  assert.equal(a.run("weekLoad().skipped"), "proj");
+  assert.match(a.run("renderWeek()"), /data-dlskip="undo"/);
+  assert.equal(a.run("JSON.stringify(S.profile.dlSkip)"), '["2026-11-02"]');
+  await a.click({ dataset: { dlskip: "undo" } });
+  assert.equal(a.run("weekLoad().deload"), true, "undo");
+  // the planned deload (every 5th plan week): directly
+  const b = app();
+  b.run("S.profile.planStart='2026-10-05';S.log=[];loadCache={};");
+  assert.equal(b.run("weekLoad().why"), "plan");
+  await b.click({ dataset: { dlskip: "on" } });
+  assert.equal(b.run("weekLoad().deload"), false);
+  assert.equal(b.run("weekLoad('2026-11-30').deload"), false, "next week is untouched (no deload there anyway)");
+});
+
+test("29.11.2026: conditioning – basic endurance or an interval kind with its protocol; protection for children, deload, taper, the day after", () => {
+  const a = app();
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{
+    S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='kl';S.profile.limits=[];S.profile.birthYear=1992;S.profile.level=1;S.log=[];S.profile.planStart='';loadCache={};
+    const B=(k,loc='gym',eq=['rope'],ds='2026-11-04')=>buildSession(ds,'K',loc,eq,{end:k==='base'?'base':'iv',ivk:k==='base'?undefined:k,run:k==='base'&&loc==='out',min:60});
+    const cb=(s)=>s.blocks.find(b=>b.rounds);
+    const o={};
+    for(const k of ['base','x4','thr','lac','alac']){const s=B(k),b=cb(s);o[k]={endu:s.endu,w:b.w,b:b.b,n:b.items.length,ivx:b.ivx,ids:[...new Set(b.items.map(i=>i.id))],cue:b.items[0].cue,rpe:s.rpe};}
+    o.outBase=B('base','out',[]).blocks.map(b=>b.key);
+    o.studioLac=cb(B('lac','studio',[])).items[0].id;
+    const f=B('fight');o.fight={endu:f.endu,ivOnly:f.blocks.some(b=>b.items.some(i=>/^cond\\.iv_/.test(i.id||'')))};
+    S.profile.birthYear=2016;o.kid=B('x4').endu;o.kidNote=B('lac').notes.some(n=>/Kinder/.test(n));S.profile.birthYear=1992;
+    S.log.push({id:'y',date:'2026-11-03',src:'own',type:'T',sport:'kickboxing',minutes:90,rpe:9,tHi:7});loadCache={};
+    o.yday=B('x4').endu;S.log=[];loadCache={};
+    S.profile.planStart='2026-10-05';loadCache={};o.deload=[weekLoad('2026-11-04').why,B('lac').endu,B('alac').endu];S.profile.planStart='';loadCache={};
+    const ivk=new Set();for(const ds of ['2026-11-04','2026-11-11','2026-11-18','2026-11-25'])ivk.add(buildSession(ds,'K','gym',['rope'],{min:60}).endu);o.auto=[...ivk];
+    o.html=(()=>{const h=setupFields({ds:'x',type:'K',loc:'gym',eq:[],run:false,end:'iv',ivk:'x4',sport:'kickboxing',min:60},'K');return [/data-ivk="x4" aria-pressed="true"/.test(h),/Sauerstoffaufnahme/.test(h),/data-endu="free"/.test(h)];})();
+    return o;})())`));
+  assert.deepEqual([r.x4.w, r.x4.b, r.x4.n, r.x4.rpe], [240, 180, 4, "7–8"]);
+  assert.deepEqual([r.thr.w, r.thr.b, r.thr.rpe], [600, 120, "6–7"]);
+  assert.deepEqual([r.lac.w, r.lac.b, r.lac.n, r.lac.rpe], [30, 180, 5, "8–9"]);
+  assert.deepEqual([r.alac.w, r.alac.b, r.alac.n], [8, 60, 15]);
+  assert.equal(r.base.rpe, "3–4");
+  for (const k of ["base", "x4", "thr", "lac", "alac"]) {
+    assert.equal(r[k].ivx, k, "the protocol pause is not shortened by the density progression");
+    assert.equal(r[k].cue, k);
+    assert.ok(r[k].ids.every((id) => id.startsWith("cond.iv_")), k + " " + r[k].ids);
+  }
+  assert.ok(r.base.ids.length >= 2, "basic endurance changes the modality");
+  assert.ok(r.x4.ids.length === 1, "one modality for a protocol");
+  assert.ok(r.outBase.includes("run"), "outdoors basic endurance is a run");
+  assert.equal(r.studioLac, "cond.iv_bike");
+  assert.deepEqual([r.fight.endu, r.fight.ivOnly], ["fight", false], "the modality rows never go into a normal circuit");
+  assert.equal(r.kid, "alac");
+  assert.ok(r.kidNote);
+  assert.equal(r.yday, "base", "the day after a hard entry: basic endurance");
+  assert.deepEqual(r.deload, ["plan", "base", "alac"], "deload week: no lactic work, alactic stays");
+  assert.ok(r.auto.length >= 2 && r.auto.includes("fight"), "automatic: by phase, fight rounds every other week " + r.auto);
+  assert.deepEqual(r.html, [true, true, false], "interval kind visible; indoors no free run");
+});
+
+test("29.11.2026: combinations of the grading programme start combos – only those that keep the movement rules and sides", () => {
+  const a = app();
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{
+    S.profile.lang='de';S.profile.sport='kickboxing';S.profile.limits=[];S.profile.birthYear=1992;
+    const bad=[];let seeded=0,n=0;const used=new Set();
+    for(const disc of ['kl','lc','k1','fc'])for(const lv of [0,1,2]){S.profile.disc=disc;S.profile.level=lv;buildDisc=disc;
+      const al=kbAllowed(),ctx=flowCtx();
+      for(let i=0;i<200;i++){const sd=examSeed(al,[4,8],ctx,null);if(!sd)continue;used.add(sd.join('-'));
+        const rs=rawSides(sd);if(!EXAM_SEEDS.some(x=>x.c.join()===sd.join()&&rs.every((s,j)=>s===x.sd[j])&&x.st<=(lv===0?2:lv===1?4:5)))bad.push('side/stage '+sd);}
+      for(let i=0;i<150;i++){const c=flowCombo('pads',null);n++;if(!flowOk(c))bad.push('rules '+c);if(EXAM_SEEDS.some(x=>x.c.length>=2&&x.c.every((y,j)=>c[j]===y)))seeded++;}
+      buildDisc=null;}
+    return {bad:bad.slice(0,5),share:seeded/n,used:[...used]};})())`));
+  assert.deepEqual(r.bad, []);
+  assert.ok(r.share > 0.3, "about every third combo (plus natural ones) starts like a grading combo " + r.share);
+  assert.ok(r.used.length >= 10, r.used.join(" "));
 });

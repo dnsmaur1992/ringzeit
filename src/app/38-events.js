@@ -678,6 +678,32 @@
       render();
       return;
     }
+    // deload week set aside by hand: planned ones directly, protective ones (effort, load jump) only after the question
+    if (ds.dlskip) {
+      const w = weekLoad();
+      if (ds.dlskip === "on" && w.why !== "plan") ui.dlAsk = true;
+      else if (ds.dlskip === "cancel") ui.dlAsk = false;
+      else {
+        ui.dlAsk = false;
+        const reset = deloadSkip(ds.dlskip !== "undo");
+        store.save();
+        if (reset) toast(t("dlSkip").done);
+      }
+      render();
+      return;
+    }
+    // kind of endurance: basic endurance (outdoors a run), intervals or the free run
+    if (ds.endu) {
+      ui.setup.run = ds.endu === "free" ? "free" : ds.endu === "base";
+      if (ds.endu !== "free") ui.setup.end = ds.endu;
+      render();
+      return;
+    }
+    if (ds.ivk) {
+      ui.setup.ivk = ds.ivk;
+      render();
+      return;
+    }
     if (ds.stype) {
       ui.setup.type = ds.stype;
       ui.setup.min = sessMin(ds.stype);

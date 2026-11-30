@@ -370,13 +370,24 @@
   function computeLoad(mon) {
     const ds = iso(mon),
       cur = ds === iso(monday(today()));
-    return deloadFor({
+    const r = deloadFor({
       log: S.log,
       mon,
       phase: phaseInfo(ds).phase,
       ramp: !!(rampOn(ds) || rampOn(iso(addDays(mon, 3)))),
       planStart: S.profile.planStart ? iso(monday(parse(S.profile.planStart))) : "",
       projected: cur ? projectWeek({ log: S.log, monISO: ds, plannedDays: plannedAhead(mon) }) : null,
+    });
+    // set aside by hand for this week (29.11.2026): the week trains normally, the reason stays known for the undo
+    return r.deload && (S.profile.dlSkip || []).includes(ds) ? { deload: false, skipped: r.why } : r;
+  }
+  /* "train normally this week" and its undo: open sessions of the week are rebuilt (started ones stay) */
+  function deloadSkip(on) {
+    const key = iso(monday(today()));
+    return changeLog(() => {
+      const l = (S.profile.dlSkip || []).filter((x) => x !== key && x >= iso(addDays(today(), -60)));
+      S.profile.dlSkip = on ? l.concat(key) : l;
+      loadCache = {};
     });
   }
   /* Planned own and club sessions from today to Sunday that have no entry yet. Planned values only – never entries.
@@ -445,6 +456,8 @@
   }
   /* exercises that need a lot of free floor (about 10–20 m run or a long jump): hall and outdoors only, never in the
      fitness gym (12.11.2026); at home they are already excluded by their places */
+  // the modalities of the endurance kinds (29.11.2026) only come with their protocol, never into a normal circuit
+  const IV_ONLY = (e) => e.key.startsWith("cond.iv_");
   const NO_STUDIO = new Set(["cond.bear_crawl", "cond.sprints", "pow.broad_jumps"]);
   function okEx(e, loc, eq) {
     if (isBox() && BOXT.BOX_NO_EX.has(e.key)) return false; // no kick exercises in boxing
@@ -502,7 +515,7 @@
     return k ? SPORT_FOCUS[k][cat] || null : null;
   };
   function pickEx(cat, n, loc, eq, used, prefer) {
-    let pool = shuffle(EX.filter((e) => e.cat === cat && okEx(e, loc, eq) && !used.has(e.id)));
+    let pool = shuffle(EX.filter((e) => e.cat === cat && !IV_ONLY(e) && okEx(e, loc, eq) && !used.has(e.id)));
     // regions that were hard the day before: exercises that load them come later (below every explicit preference)
     if (buildLight.length) pool.sort((a, b) => lightPenalty(a) - lightPenalty(b));
     // about three in four focus exercises get the bonus in each pick, so the sport shows clearly and variety stays
@@ -511,7 +524,7 @@
       score = focus ? (e) => (prefer ? prefer(e) : 0) + (bonus.get(e.id) || 0) : prefer;
     if (score) pool.sort((a, b) => score(b) - score(a));
     if (pool.length < n)
-      pool = pool.concat(shuffle(EX.filter((e) => e.cat === cat && okEx(e, loc, eq) && !pool.includes(e))));
+      pool = pool.concat(shuffle(EX.filter((e) => e.cat === cat && !IV_ONLY(e) && okEx(e, loc, eq) && !pool.includes(e))));
     const out = pool.slice(0, n);
     out.forEach((e) => used.add(e.id));
     return out.map((e) => ({ kind: "ex", id: e.id }));
@@ -1710,6 +1723,54 @@
   };
   /* A Zone 2–3 run replaces interval conditioning outdoors (not with knee/ankle limits) */
   const canRun = (type, loc) => type === "K" && loc === "out" && !kneeAnk();
+  /* Kind of endurance of a conditioning unit (Betreiber 29.11.2026): basic endurance or intervals, the interval kind
+     chosen or automatic. Protocols: 4×4 (VO2max) 4 min hard / 3 min easy; threshold 10 min brisk / 2 min easy; lactic
+     30 s all-out / 3 min; alactic 8 s / 60 s; fight rounds = the round circuit as before. Automatic follows the phase
+     (every other week the fight rounds). Protection: children no 4×4, threshold or lactic work (alactic instead), under 16
+     no lactic work; no 4×4 or lactic work in a deload week, in the recovery phase, after a KO or the day after a hard
+     entry (basic endurance instead), before the tournament (taper) alactic only. */
+  const IVK = ["x4", "thr", "lac", "alac", "fight"];
+  const IV_PROT = {
+    x4: { w: () => 240, b: 180, n: [3, 4, 4], rpe: ["7–8", 8] },
+    thr: { w: (lv) => (lv === 0 ? 480 : 600), b: 120, n: [2, 3, 3], rpe: ["6–7", 7] },
+    lac: { w: () => 30, b: 180, n: [4, 5, 6], rpe: ["8–9", 9] },
+    alac: { w: () => 8, b: 60, n: [10, 15, 20], min: 6, rpe: ["6–7", 7] },
+    base: { w: () => 600, b: 60, rpe: ["3–4", 4] },
+  };
+  function enduPlan(type, opts, dateStr, ph, load, ko) {
+    if (type !== "K" || lowTime()) return null;
+    const m = opts.end === "base" ? "base" : "iv",
+      pick = m === "iv" && (IVK.includes(opts.ivk) || opts.ivk === "auto") ? opts.ivk : "auto";
+    if (m === "base") return { m, k: "base", pick: "base", why: null };
+    let k = pick;
+    if (k === "auto") {
+      const odd = Math.floor((monday(parse(dateStr)) - new Date(2026, 0, 5)) / (7 * 864e5)) % 2 !== 0;
+      k = ph.phase === "recover" ? "base" : ph.phase === "taper" ? "alac" : odd ? "fight" : ph.phase === "peak" ? "lac" : ph.phase === "base" ? "thr" : "x4";
+      if (ageGroup() === "kids" && k !== "fight") k = odd || k === "base" ? "base" : "alac";
+    }
+    let why = null;
+    const hardYday = S.log.some((e) => e.date === iso(addDays(parse(dateStr), -1)) && e.rpe >= 8);
+    if (ageGroup() === "kids" && ["x4", "thr", "lac"].includes(k)) (k = "alac"), (why = "kid");
+    else if (young() && k === "lac") (k = "alac"), (why = "young");
+    if (["x4", "lac"].includes(k)) {
+      if (ph.phase === "taper") (k = "alac"), (why = "taper");
+      else if (load.deload) (k = "base"), (why = "deload");
+      else if (ph.phase === "recover" || ko) (k = "base"), (why = "recover");
+      else if (hardYday) (k = "base"), (why = "yday");
+    }
+    return { m: k === "base" ? "base" : "iv", k, pick, why: pick === "auto" ? null : why };
+  }
+  /* the modality of an interval or endurance block: what the place, the equipment and the limits allow */
+  const IV_MOD = {
+    base: ["cond.iv_machine", "cond.iv_run", "cond.iv_rope", "cond.iv_bag", "cond.iv_shadow"],
+    x4: ["cond.iv_machine", "cond.iv_run", "cond.iv_rope", "cond.iv_bag", "cond.iv_shadow"],
+    thr: ["cond.iv_machine", "cond.iv_run", "cond.iv_rope", "cond.iv_bag", "cond.iv_shadow"],
+    lac: ["cond.iv_bike", "cond.iv_sprint", "cond.iv_bag_max", "cond.iv_shadow_max", "cond.iv_shadow"],
+    alac: ["cond.iv_bike", "cond.iv_sprint", "cond.iv_shadow_max", "cond.iv_bag_max", "cond.iv_shadow"],
+  };
+  // a rebuilt unit keeps its chosen kind of endurance
+  const enduOpts = (s) => (s && s.enduPick ? (s.enduPick === "base" ? { end: "base" } : { end: "iv", ivk: s.enduPick }) : {});
+  const ivMods = (k, loc, eq) => IV_MOD[k].filter((id) => okEx(EX[id], loc, eq) && !(loc === "studio" && id === "cond.iv_sprint"));
   /*
    * Hardening (Abhärtung) closes every session except mobility. p = with partner, b = on the bag, s = solo.
    * Always light and progressive; youth athletes get the gentle variants only.
@@ -2206,6 +2267,11 @@
       return n;
     };
     const rpe = rpeRange(type, dateStr);
+    // conditioning: basic endurance or the interval kind (29.11.2026); the stand-in is explained
+    const endu = enduPlan(type, opts, dateStr, ph, load, ko),
+      enduF = endu ? { endu: endu.k, enduPick: endu.pick } : {};
+    let rpeOv = null;
+    if (endu && endu.why) notes.push(t("enduWhy")(t("ivk")[endu.pick], t("ivk")[endu.k], endu.why));
     buildLight = type === "M" ? [] : lightRegions({ log: S.log, date: dateStr });
     if (buildLight.length) notes.push(t("lightNote")(buildLight, lightInfo(dateStr).club));
     if (fasting) notes.push(t("fast").note);
@@ -2295,7 +2361,7 @@
       const warm = 8,
         cool = 7,
         main = D - warm - cool - 6,
-        iv = fitnessLevel() > 0 && !load.deload && !soft && ph.phase !== "base" && main >= 30;
+        iv = !(endu && endu.m === "base") && fitnessLevel() > 0 && !load.deload && !soft && ph.phase !== "base" && main >= 30;
       const reps = iv ? (fitnessLevel() === 2 ? 4 : 3) : 0,
         ivMin = reps * 5,
         z2a = iv ? Math.round((main - ivMin) / 2) : main;
@@ -2321,6 +2387,7 @@
         loc,
         eq,
         run: true,
+        ...enduF,
         blk,
         blocks,
         notes,
@@ -2436,6 +2503,46 @@
           id: x.id,
         })),
       });
+    } else if (type === "K" && endu && endu.k !== "fight") {
+      // basic endurance or a fixed interval protocol (29.11.2026): the pauses belong to the protocol – no density
+      // progression on them; what is left of the main part goes to the trunk
+      const P = IV_PROT[endu.k],
+        lv = Math.min(2, fitnessLevel() || 0),
+        bb = P.b,
+        mods = ivMods(endu.k, loc, eq),
+        use = mods.length ? mods : ["cond.iv_shadow"],
+        room = rest * 0.9 * 60;
+      let n, w;
+      if (endu.k === "base") {
+        n = Math.max(2, Math.round(room / 60 / 11));
+        w = Math.max(240, Math.floor((room - (n - 1) * bb) / n / 60) * 60);
+      } else {
+        w = P.w(lv);
+        n = P.n[lv];
+        if (masters) n = Math.max(2, n - 1);
+        if (load.deload) n = Math.max(2, Math.round(n * 0.7));
+        if (ramp) n = Math.max(2, Math.round(n * ramp.f));
+        n = Math.max(P.min || 2, Math.min(n, Math.floor((room + bb) / (w + bb))));
+      }
+      const main = Math.min(rest, Math.round((n * w + (n - 1) * bb) / 60));
+      blocks.push({
+        key: "cond",
+        min: main,
+        rounds: true,
+        w,
+        b: bb,
+        ivx: endu.k,
+        // basic endurance changes the modality every part (up to three); an interval protocol stays on one
+        items: Array.from({ length: n }, (_, i) => ({ kind: "round", k: "ex", id: endu.k === "base" ? use[i % Math.min(3, use.length)] : use[0], cue: endu.k })),
+      });
+      // short protocols (lactic, alactic) leave time: strength endurance before the trunk, as after the fight rounds
+      const left = rest - main,
+        coreMax = Math.round(rest * 0.3);
+      if (left > coreMax + 5) {
+        blocks.push({ key: "str", min: left - coreMax, items: pickEx("str", 3, loc, eq, used), sets: supSets });
+        blocks.push({ key: "core", min: coreMax, items: pickEx("str", 3, loc, eq, used), sets: supSets });
+      } else if (left >= 4) blocks.push({ key: "core", min: left, items: pickEx("str", 3, loc, eq, used), sets: supSets });
+      rpeOv = P.rpe;
     } else if (type === "K") {
       // boxing: conditioning in 3-minute rounds with 1 minute rest and a larger share (≈ 33 of 39 min, 7b B7)
       const br = bk === "end" ? blockRounds(bi, dateStr) : null,
@@ -2704,8 +2811,9 @@
       eq,
       blocks,
       notes,
-      rpe: rpe.txt,
-      tHi: rpe.hi,
+      rpe: rpeOv ? rpeOv[0] : rpe.txt,
+      tHi: rpeOv ? rpeOv[1] : rpe.hi,
+      ...enduF,
       theme: theme ? theme.id : null,
       min: D,
       blk,

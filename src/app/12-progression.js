@@ -662,7 +662,7 @@
     if (["T", "C", "K"].includes(sess.type)) {
       const b = roundBlock(sess),
         wave = pr.block ? 1 : pr.data.level === "collecting" ? 0.9 : [0.9, 0.95, 1, 1.05, 1][pr.week - 1];
-      if (b && b.w && b.b) {
+      if (b && b.w && b.b && !b.ivx) {
         const old = b.b,
           factor = (sess.effortDose?.active
             ? sess.effortDose.eligible ? sess.effortDose.factor : Math.min(1, sess.effortDose.factor, 1 + pr.step * 0.05)

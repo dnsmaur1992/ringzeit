@@ -20,7 +20,7 @@
       if (ds < from || doneOn(ds) || started ||
           (!newLogic && [0,1,2].includes(sess.techniqueLevel) && Object.prototype.hasOwnProperty.call(sess, "effortDose"))) continue;
       S.sessions[ds] = buildSession(ds, sess.type, sess.loc, sess.eq, {
-        min: sess.min, run: !!sess.run, sport: sess.sport || mainSport(), tstyle: sess.tstyle, disc: sess.disc,
+        min: sess.min, run: !!sess.run, sport: sess.sport || mainSport(), tstyle: sess.tstyle, disc: sess.disc, ...enduOpts(sess),
       });
       changed = true;
     }

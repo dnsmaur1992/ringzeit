@@ -94,6 +94,7 @@
     if (p.birth && !sanDate(p.birth)) p.birth = "";
     for (const k of ["planStart", "ackSafe", "autoLoadSince", "lastBackup"]) if (p[k] && !sanDate(String(p[k]).slice(0, 10))) delete p[k];
     p.limits = sanArr(p.limits).filter(sanKey);
+    if (p.dlSkip != null) p.dlSkip = sanArr(p.dlSkip).filter((x) => typeof x === "string" && sanDate(x)).slice(-12);
     p.comps = sanArr(p.comps).filter((c) => {
       if (!sanObj(c) || !sanDate(c.date)) return cnt.n++, false;
       if (typeof c.id !== "string") c.id = "c" + c.date.replace(/-/g, "");
@@ -188,6 +189,7 @@
       sanField(b, "min", 0, 300);
       if (b.key != null && !sanKey(b.key)) delete b.key;
       if (b.lbl != null && !sanKey(b.lbl)) delete b.lbl;
+      if (b.ivx != null && !sanKey(b.ivx)) delete b.ivx;
       if (b.sets != null) b.sets = sanTxt(b.sets, 200) ?? "";
       b.items = b.items.filter((it) => {
         if (!sanObj(it)) return cnt.n++, false;
@@ -216,6 +218,7 @@
     if (s.notes != null) s.notes = sanArr(s.notes).map((x) => sanTxt(x, 500)).filter((x) => x !== undefined);
     if (s.rpe != null && !(typeof s.rpe === "string" && /^[0-9–\-. ]{1,12}$/.test(s.rpe))) delete s.rpe;
     if (s.eq != null) s.eq = sanArr(s.eq).filter(sanKey);
+    for (const f of ["endu", "enduPick"]) if (s[f] != null && !sanKey(s[f])) delete s[f];
     if (s.loc != null && !sanKey(s.loc)) s.loc = "home";
     return s;
   }

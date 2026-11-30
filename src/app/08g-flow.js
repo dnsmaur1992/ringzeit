@@ -132,7 +132,20 @@
     if (run > (ctx.lvl >= 1 ? 2 : 1) && !ctx.kickOnly) return 0;
     // the rear hook (and rear body hook) is rare – the hook is the lead hand's punch
     const rare = (b === "hook" || b === "hookb") && sb === "R" ? 0.25 : 1;
-    return (FLOW_GOOD.has(a + ">" + b) ? 3 : 1) * kbFreq(b, ctx) * rare;
+    return (FLOW_GOOD.has(a + ">" + b) ? 3 : 1) * kbFreq(b, ctx) * rare * compW(c, A, B, ctx);
+  }
+  /* competition patterns (Betreiber 29.11.2026; Romanenko 2025, semifinals and finals of the WAKO World Championships 2022
+     and European Championships 2023): with leg kicks (Kick Light, K1) hand–foot and foot–hand pairs are the most frequent
+     combination, then two punches and "two punches + kick"; Full Contact and Light Contact mostly two punches, then
+     hand–foot. The builder weighs these steps up – frequencies, not proof of effect. */
+  function compW(c, A, B, ctx) {
+    if (ctx.box || ctx.kickOnly) return 1;
+    const lk = ctx.d === "kl" || ctx.d === "k1",
+      p2 = c.length >= 2 && FT[c[c.length - 2]] && FT[c[c.length - 2]].h && A.h;
+    if (B.k && p2) return lk ? 1.6 : 1.3;
+    if ((A.h && B.k) || (A.k && B.h)) return lk ? 1.4 : 1.2;
+    if (A.h && B.h) return lk ? 1 : 1.25;
+    return 1;
   }
   const flowEnd = (c, ctx) => {
     const x = c[c.length - 1];
@@ -155,7 +168,7 @@
   const flowOkG = (c, ctx) => flowOk(c, ctx) && (!grpLk() || !c.includes("lowk") || flowOk(lkSub(c), ctx));
   function flowCtx(extra = {}) {
     const lvl = techniqueLevel() || 0;
-    return { lvl, tkd: isTkd(), box: isBox(), itf: isTkd() && tkm() === ITFT, focus: lvl === 0 || isBox() || isTkd() ? "bal" : S.profile.focus, ...extra };
+    return { lvl, d: discOf(), tkd: isTkd(), box: isBox(), itf: isTkd() && tkm() === ITFT, focus: lvl === 0 || isBox() || isTkd() ? "bal" : S.profile.focus, ...extra };
   }
   const wPick = (list) => {
     let r = Math.random() * list.reduce((s, x) => s + x.w, 0);
@@ -261,6 +274,35 @@
         return {};
     }
   }
+  /* the combinations of the grading programme (BFVKB/WAKO, adults, stages 1–5) as the start of a combo (Betreiber
+     29.11.2026): technique.side, the stage. Only those that keep the movement rules and sides of the builder are used –
+     e.g. "jab – punch – rear roundhouse kick" (two on the right) does not; the builder then carries them on. */
+  const EXAM_SEEDS = [
+    [1, "jab.L cross.R"], [1, "cross.R jab.L"], [1, "jab.L cross.R jab.L"],
+    [2, "jab.L hook.R"], [2, "hook.L cross.R"], [2, "cross.R hook.L"], [2, "hook.L hook.R"], [2, "hook.R hook.L"],
+    [3, "jab.L upper.R"], [3, "hook.R upper.L"], [3, "hook.L upper.R"], [3, "upper.R hook.L"], [3, "upper.R jab.L"],
+    [4, "jab.L jab.L"], [4, "jab.L hook.L"], [4, "upper.R hook.R jab.L"],
+    [1, "jab.L cross.R front.R"], [1, "front.L jab.L cross.R jab.L"], [1, "jab.L cross.R jab.L front.L"],
+    [2, "jab.L cross.R round.L"], [2, "round.L cross.R hook.L"], [2, "jab.L cross.R round.R"],
+    [3, "side.L jab.L cross.R jab.L"], [3, "jab.L cross.R jab.L back.R"], [3, "side.L back.R"],
+    [4, "axe.L cross.R"],
+    [5, "jab.L sweep.R"], [5, "jab.L cross.R sweep.L"], [5, "jab.L cross.R hookk.L"], [5, "jab.L cross.R hookk.R"], [5, "jab.L cross.R jab.L shook.R"],
+  ].map(([st, s]) => ({ st, c: s.split(" ").map((x) => x.split(".")[0]), sd: s.split(" ").map((x) => x.split(".")[1]) }));
+  function examSeed(allowed, len, ctx, start) {
+    const lvl = techniqueLevel() || 0,
+      top = ageGroup() === "kids" ? 2 : lvl === 0 ? 2 : lvl === 1 ? 4 : 5,
+      ok = EXAM_SEEDS.filter(({ st, c, sd }) => {
+        if (st > top || c.length >= len[1] || !c.every((x) => allowed.has(x))) return false;
+        if (start && start.some((x, i) => c[i] !== x)) return false;
+        const rs = rawSides(c);
+        if (rs.some((s, i) => s !== sd[i])) return false;
+        const f = FT[c[0]];
+        if (!f || !f.open || (ctx.lvl === 0 && f.head)) return false;
+        for (let i = 1; i < c.length; i++) if (!flowW(c.slice(0, i), c[i], ctx)) return false;
+        return true;
+      });
+    return ok.length ? ok[Math.floor(Math.random() * ok.length)].c : null;
+  }
   /* one combo for a kickboxing or boxing round: kind (shadow, bag, pads) and the focus of the unit; o.must = a
      technique that has to be in it, o.len = other length, o.avoid = combos the unit has already */
   function flowCombo(kind, theme, o = {}) {
@@ -287,7 +329,11 @@
       const kc = flowGen({ allowed: new Set([...allowed].filter((x) => KICKS.has(x))), len: [4, 5], ctx: { kickOnly: true }, avoid: o.avoid, must: gOk });
       if (kc) return kc;
     }
-    const first = () => flowGen({ ...base, start: o.start || (fs.start && fs.start.every((x) => allowed.has(x)) ? fs.start : null), end: fs.end && [...fs.end].some((x) => allowed.has(x)) ? fs.end : null, must, exit: fs.exit && !o.noExit });
+    const st0 = o.start || (fs.start && fs.start.every((x) => allowed.has(x)) ? fs.start : null),
+      spec0 = { ...base, start: st0, end: fs.end && [...fs.end].some((x) => allowed.has(x)) ? fs.end : null, must, exit: fs.exit && !o.noExit },
+      // a combination of the grading programme as the start – about every third combo
+      seed = !o.start && !kickOnly && !handOnly && Math.random() < 0.35 ? examSeed(allowed, len, flowCtx(), st0) : null,
+      first = () => (seed && flowGen({ ...spec0, start: seed })) || flowGen(spec0);
     // strict (partner theme blocks, 28.11.2026): the theme is never dropped – no combo rather than one without it
     if (o.strict) return first();
     const one = () =>

@@ -120,6 +120,16 @@ export const EX_KEYS = [
   "str.machine_shoulder_press", // 111
   "cond.cross_trainer_intervals", // 112
   "warm.cardio_machine", // 113
+  // interval kinds of the conditioning unit (29.11.2026): modality only – the protocol comes from the unit
+  "cond.iv_run", // 114
+  "cond.iv_rope", // 115
+  "cond.iv_shadow", // 116
+  "cond.iv_bag", // 117
+  "cond.iv_machine", // 118
+  "cond.iv_sprint", // 119
+  "cond.iv_bike", // 120
+  "cond.iv_shadow_max", // 121
+  "cond.iv_bag_max", // 122
 ];
 const LEGACY = new Map(EX_KEYS.map((k, i) => [k, i]));
 /** old numeric id → stable id (anything else is returned unchanged) */

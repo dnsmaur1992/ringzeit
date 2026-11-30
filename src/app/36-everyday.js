@@ -31,7 +31,7 @@
     lifeReplan();
     // the opened unit comes straight back in the new length – same kind, place and equipment, nothing to rebuild by hand
     for (const [d, x] of opened)
-      S.sessions[d] = buildSession(d, x.type, x.loc, x.eq, { run: !!x.run, sport: x.sport || mainSport(), tstyle: x.tstyle, disc: x.disc, min: sessMin(x.type) });
+      S.sessions[d] = buildSession(d, x.type, x.loc, x.eq, { run: !!x.run, sport: x.sport || mainSport(), tstyle: x.tstyle, disc: x.disc, min: sessMin(x.type), ...enduOpts(x) });
     store.save();
   }
   /* the switch at the unit: one tap, persistent like the one in the profile */
@@ -120,6 +120,7 @@
           sport: sess.sport,
           tstyle: sess.tstyle,
           disc: sess.disc,
+          ...enduOpts(sess),
         });
         clearSessionTimer();
       }

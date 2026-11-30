@@ -281,8 +281,16 @@
       }
       h += `<div class="note warn">${esc(prepText(ph, "P"))}${extra}</div>`;
     }
-    if (load.deload)
-      h += `<div class="note warn">${load.why === "rpe" ? t("deloadRpe") : load.why === "acwr" ? t("deloadAcwr") : load.why === "proj" ? t("deloadProj") : t("deloadPlan")}</div>`;
+    // a deload week can be set aside by hand (29.11.2026): planned ones directly, protective ones after a question
+    if (load.deload) {
+      const D = t("dlSkip");
+      h += `<div class="note warn">${load.why === "rpe" ? t("deloadRpe") : load.why === "acwr" ? t("deloadAcwr") : load.why === "proj" ? t("deloadProj") : t("deloadPlan")}${
+        ui.dlAsk && load.why !== "plan"
+          ? `<br><b>${esc(D.ask)}</b><span class="minirow"><button type="button" class="btn ghost" data-dlskip="force">${esc(D.force)}</button><button type="button" class="btn ghost" data-dlskip="cancel">${esc(D.cancel)}</button></span>`
+          : `<span class="minirow"><button type="button" class="btn ghost" data-dlskip="on">${esc(D.btn)}</button></span>`
+      }</div>`;
+    } else if (load.skipped)
+      h += `<div class="note">${esc(t("dlSkip").off)}<span class="minirow"><button type="button" class="btn ghost" data-dlskip="undo">${esc(t("dlSkip").undo)}</button></span></div>`;
     // 7k: on rest days (nothing left to do today, no break) and in deload weeks a small offer to wind down
     {
       const td = iso(today()),
