@@ -98,8 +98,10 @@
       ctx = flowCtx(),
       fs = tkd ? {} : focusSpec(theme),
       kid = ageGroup() === "kids",
-      bigLen = kid ? [3, 3] : [6, 8],
-      shortLen = kid ? [2, 3] : [3, 5],
+      // (30.11.2026: kickboxing big 4–6, short 3–4 – shorter, but only fluent steps; boxing and taekwondo as before)
+      fl = !tkd && !isBox(),
+      bigLen = kid ? [3, 3] : fl ? [4, 6] : [6, 8],
+      shortLen = kid ? [2, 3] : fl ? [3, 4] : [3, 5],
       nBig = n >= 4 ? 2 : 1;
     // what every unit of the sport carries (17.11.2026): a head kick, Kick Light/K1 low kick, a body shot
     const need = [];
@@ -194,6 +196,21 @@
         out.push({ c: strip(c), role: "short", big: -1, mine: false });
       }
     }
+    // (30.11.2026: with only fluent steps a theme can run out of short combinations – then one without the strict
+    // theme rule; and when the fluent ones are used up a block repeats the one before)
+    // first with the theme kept and a little more room in the length; children: when a narrow theme has no more fluent
+    // short combinations, a block repeats one – repetition is fine for children, a dropped theme is not
+    for (let t = 0; out.length < n && t < 80; t++) {
+      const g = tkd
+          ? tkdFlow("pads", false, theme, { len: shortLen, avoid: seen })
+          : flowCombo("pads", theme, t < 20 || !kid ? { len: [2, shortLen[1]], noExit: true, strict: true, avoid: seen } : { len: shortLen, noExit: true, avoid: seen }),
+        c = g && strip(g);
+      if (c && !seen.has(c.join())) {
+        seen.add(c.join());
+        out.push({ c, role: "short", big: -1, mine: false });
+      }
+    }
+    if (!out.length) out.push({ c: strip(tkd ? tkdFlow("pads", false, theme, { len: shortLen }) : flowCombo("pads", theme, { len: shortLen, noExit: true })), role: "short", big: -1, mine: false });
     while (out.length < n) out.push({ ...out[out.length - 1] });
     // themes with a way out (against taller / smaller): every block ends with the step out (taekwondo: the step back)
     return out.slice(0, n).map((x) => ({ ...x, c: exit && !x.mine && x.c[x.c.length - 1] !== exT ? [...x.c, exT] : x.c }));

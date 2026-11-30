@@ -15,6 +15,7 @@
       "dblk",
       "jback",
       "jshook",
+      "swfront",
       "sweep",
       "lowk",
       "knee",

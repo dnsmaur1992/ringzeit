@@ -19,6 +19,8 @@ function app(opts = {}) {
   const jobs = new Map();
   const nodes = new Map(),
     listeners = new Map(),
+    // window listeners run after the document's (bubble phase) – the audio arming of 30.11.2026 sits there
+    winListeners = new Map(),
     calls = [],
     saved = new Map();
   function node(id) {
@@ -81,7 +83,14 @@ function app(opts = {}) {
       jobs.delete(id);
     },
     navigator: opts.navigator || {},
-    window: { addEventListener() {}, scrollTo() {} },
+    window: {
+      addEventListener(name, fn) {
+        const arr = winListeners.get(name) || [];
+        arr.push(fn);
+        winListeners.set(name, arr);
+      },
+      scrollTo() {},
+    },
     document: {
       visibilityState: "visible",
       querySelector() {
@@ -144,6 +153,7 @@ function app(opts = {}) {
       },
     };
     for (const listener of listeners.get("click") || []) await listener({ target });
+    for (const listener of winListeners.get("click") || []) await listener({ target });
   }
   return {
     run,
@@ -154,6 +164,7 @@ function app(opts = {}) {
     jobs,
     async emit(name, target = {}) {
       for (const fn of listeners.get(name) || []) await fn({ target });
+      for (const fn of winListeners.get(name) || []) await fn({ target });
     },
     advance(ms) {
       const until = nowMs + ms;
@@ -1629,39 +1640,42 @@ test("free timer: switching coach calls on also switches the voice on; the timer
   assert.match(a.node("ftimer").innerHTML, /data-voice="1"/);
 });
 
-test("speech is primed with a muted utterance on taps until it started, and again after returning to the app", async () => {
+test("30.11.2026: music keeps playing – taps, tab changes and opening the free round timer wake no audio and no speech; the tap that starts a timer primes speech (muted), again after returning to the app", async () => {
   const a = app();
-  a.run("globalThis.spoken=[];globalThis.speechSynthesis={speak(u){spoken.push(u)},cancel(){},resume(){},speaking:false,pending:false,paused:false};window.speechSynthesis=speechSynthesis;globalThis.SpeechSynthesisUtterance=function(t){this.text=t};S.profile.voice=true");
+  a.run("globalThis.spoken=[];globalThis.speechSynthesis={speak(u){spoken.push(u)},cancel(){},resume(){},speaking:false,pending:false,paused:false};window.speechSynthesis=speechSynthesis;globalThis.SpeechSynthesisUtterance=function(t){this.text=t};S.profile.voice=true;globalThis.armed=0;const ua=unlockAudio;unlockAudio=()=>{armed++;ua()};");
   await a.emit("pointerdown");
+  await a.click({ dataset: {} });
+  a.run("openFt()");
+  await a.click({ dataset: {} });
+  a.elapse(2000);
+  await a.click({ dataset: {} });
+  assert.equal(a.run("spoken.length"), 0, "nothing spoken while nothing runs");
+  assert.equal(a.run("armed"), 0, "no audio woken while nothing runs");
+  assert.equal(a.run("navigator.audioSession ? navigator.audioSession.type : 'ambient'"), "ambient");
+  // a timer runs now: the tap (window listener after the app's handler) arms audio and speech
+  const tap = () => a.run("(()=>{const e=ui.exerciseTimer;ui.exerciseTimer={running:true};armAudio();ui.exerciseTimer=e})()");
+  tap();
+  assert.equal(a.run("armed"), 1, "the start tap wakes audio");
   assert.equal(a.run("spoken.length"), 1);
   assert.equal(a.run("spoken[0].volume"), 0);
-  assert.ok(a.run("spoken[0].text.length") > 0);
+  a.run("spoken[0].onstart()");
   a.elapse(2000);
-  await a.emit("pointerdown");
-  assert.equal(a.run("spoken.length"), 2, "not confirmed yet: tries again");
-  a.run("spoken[1].onstart()");
-  a.elapse(2000);
-  await a.emit("pointerdown");
-  assert.equal(a.run("spoken.length"), 2, "confirmed: no more priming");
+  tap();
+  assert.equal(a.run("spoken.length"), 1, "confirmed: no more priming");
   await a.emit("visibilitychange");
   a.elapse(2000);
-  await a.emit("pointerdown");
-  assert.equal(a.run("spoken.length"), 3, "back in the app: primed again");
-  a.run("S.profile.voice=false;speechPrimed=false");
-  a.elapse(2000);
-  await a.emit("pointerdown");
-  assert.equal(a.run("spoken.length"), 3, "voice off: silent");
+  tap();
+  assert.equal(a.run("spoken.length"), 2, "back in the app: primed again");
 });
 
-test("free timer start tap: the priming dot is not cancelled by the timer and the start speaks right away", async () => {
+test("free timer start tap: the start speaks right away and is not cancelled; opening the free timer stays silent", async () => {
   const a = app();
   a.run("globalThis.log=[];globalThis.speechSynthesis={speak(u){log.push('speak:'+u.text)},cancel(){log.push('cancel')},resume(){},speaking:false,pending:false,paused:false};window.speechSynthesis=speechSynthesis;globalThis.SpeechSynthesisUtterance=function(t){this.text=t};S.profile.voice=true;openFt();ui.ft.cfg.coach=true;ui.ft.cfg.prep=true");
   await a.emit("pointerdown");
+  assert.equal(a.run("log.length"), 0, "opening the free timer: silent");
   await a.click({ dataset: { ftx: "start" } });
   const log = JSON.parse(a.run("JSON.stringify(log)"));
-  assert.equal(log[0], "speak:.");
-  assert.ok(!log.includes("cancel"), "start must not cancel the priming dot");
-  assert.ok(log.includes("speak:Bereit machen"));
+  assert.ok(log.lastIndexOf("speak:Bereit machen") > log.lastIndexOf("cancel"), "the start speech is not cancelled " + JSON.stringify(log));
   a.advance(4000);
   assert.ok(!a.run("primeU"), "priming guard released after a moment");
 });
@@ -5853,9 +5867,10 @@ test("7f: kick chains – WT more chain rounds and longer chains, ITF weaker, ki
   const i2 = stats("taekwondo", "itf", 2);
   assert.ok(i2.k3 >= 0.35, "ITF L2 ≥3 kicks " + i2.k3);
   assert.ok(i2.k3 < w2.k3, "ITF weaker than WT " + i2.k3 + " " + w2.k3);
-  // (30.11.2026) kick chains in Kick Light and K1 – not in Light and Full Contact (kick on kick needs a purpose there)
+  // (30.11.2026) no kick chains in kickboxing any more – kick on kick is not on the fluent list (only out of the turn
+  // of a rear head kick); kick-only rounds stay where a limit asks for them
   const k1 = stats("kickboxing", "", 1, { disc: "kl" }), k0 = stats("kickboxing", "", 0, { disc: "kl" });
-  assert.ok(k1.pure >= 0.1 && k1.pure <= 0.4, "kickboxing L1 kick chains " + k1.pure);
+  assert.ok(k1.pure < 0.1, "kickboxing L1 no kick chains " + k1.pure);
   assert.ok(k0.pure < 0.1, "kickboxing L0 none of the new chains " + k0.pure);
   // low kicks only in KL and K1; knee limit: no chains with risky kicks
   for (let i = 0; i < 200; i++) {
@@ -7429,14 +7444,16 @@ test("Teil 43: partner units (technique and conditioning, all sports, children, 
         if(kid&&S2.some(x=>x[0]==='full'))bad.push('children competition pace '+tag);
         if(sp!=='taekwondo'&&!it.dist)bad.push('entry/exit '+tag);
         if(!it.mine&&!flowOk(it.combo))bad.push('flow '+tag+' '+it.combo.join('-'));
-        if(seen.has(it.combo.join())&&n<=4)bad.push('same block twice '+tag);seen.add(it.combo.join());
+        // (30.11.2026: children may repeat a block when a narrow theme has no more fluent short combinations)
+        if(seen.has(it.combo.join())&&n<=4&&!kid)bad.push('same block twice '+tag);seen.add(it.combo.join());
         if(it.six)st.six++;});
       if(disc==='fc'&&sp==='kickboxing'&&n>=1)st.fc++;
       if(!rb.items[0].ease)bad.push('ease '+tag);
       // 28.11.2026: two big combinations (6–8, children 3), each built up in two blocks (first 3–5 actions, children 2, then
       // the whole); the blocks left over short ones (3–5, children 2–3); against taller/smaller every block ends with the step out
       // (boxing "against smaller: keep the range" has only jab and cross – its whole combination may be shorter)
-      const LEN={part:kid?[2,2]:[3,5],full:kid?[3,3]:sp==='boxing'&&s.theme==='shortOpp'?[4,8]:[6,8],short:kid?[2,3]:[3,5]};
+      // (30.11.2026: big 4–6, short 3–4 – shorter, but only fluent steps; a theme that runs out of fluent combos may go shorter)
+      const LEN={part:kid?[2,2]:[3,5],full:kid?[3,3]:sp==='boxing'?(s.theme==='shortOpp'?[4,8]:[6,8]):sp==='taekwondo'?[6,8]:[4,6],short:kid?[2,3]:sp==='boxing'||sp==='taekwondo'?[3,5]:[2,4]};
       // (children: no build-up – every block its own short combination)
       const roles=rb.items.map(x=>x.pb.r).join(),wantRoles=(kid?Array(n).fill('short'):n===1?['full']:n===2?['part','full']:n===3?['part','full','short']:['part','full','part','full',...Array(n-4).fill('short')]).join();
       if(roles!==wantRoles)bad.push('structure '+tag+' '+roles);
@@ -7673,7 +7690,8 @@ test("29.11.2026: combinations of the grading programme start combos – only th
     return {bad:bad.slice(0,5),share:seeded/n,used:[...used]};})())`));
   assert.deepEqual(r.bad, []);
   assert.ok(r.share > 0.3, "about every third combo (plus natural ones) starts like a grading combo " + r.share);
-  assert.ok(r.used.length >= 10, r.used.join(" "));
+  // (30.11.2026: only grading combos whose every step is on the fluent list – fewer, but sure)
+  assert.ok(r.used.length >= 4, r.used.join(" "));
 });
 
 test("30.11.2026: Light and Full Contact combinations have content – a change of height (a kick counts), a punch package, a kick, kick on kick only with a purpose, the same kick never twice; Full Contact a power pair out of the rotation; the double kick on every level", () => {
@@ -7757,4 +7775,23 @@ test("30.11.2026: a cross or a spinning kick after the rear head kick carries it
   assert.ok(r.spin > 0 && r.html[0], "spin cue " + JSON.stringify(r));
   assert.equal(r.w[0], 0, "no jumping spinning kick without the turn");
   assert.ok(r.w[1] > 0 && r.w[2] > 0);
+});
+
+test("30.11.2026: kickboxing combinations only take fluent steps (the operator's list, with sides) and open with jab, front kick, side kick or low kick; no jab → lead hook, no cross → lead front kick (the switch front kick instead); big 4–6", () => {
+  const a = app();
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{
+    S.profile.lang='de';S.profile.sport='kickboxing';S.profile.limits=[];S.profile.birthYear=1992;S.log=[];
+    const bad=[];let sw=0,n=0,jr=0,jc=0;
+    for(const disc of ['lc','kl','fc','k1'])for(const lv of [0,1,2]){S.profile.disc=disc;S.profile.level=lv;
+      for(let i=0;i<6;i++){const s=buildSession('2026-12-0'+(1+i%7),'T','gym',i%2?['partner']:['bag'],{sport:'kickboxing',disc,min:90});buildDisc=disc;
+        for(const b of s.blocks)for(const it of b.items){if(!Array.isArray(it.combo)||it.mine||it.evade)continue;const c=it.combo.filter(x=>FT[x]);if(c.length<2)continue;n++;const sd=rawSides(c);
+          if(!['jab','jabb','front','side','lowk','cross'].includes(c[0]))bad.push('open '+c.join('-'));
+          for(let j=1;j<c.length;j++){if(!fluentW(c[j-1],sd[j-1],c[j],sd[j]))bad.push(disc+lv+' step '+c[j-1]+sd[j-1]+'>'+c[j]+sd[j]+' in '+c.join('-'));
+            if(c[j]==='swfront'){sw++;if(c[j-1]!=='cross'&&c[j-1]!=='crossb')bad.push('switch '+c.join('-'));}
+            if(c[j-1]==='jab'&&(c[j]==='round'||c[j]==='roundh'))jr++;if(c[j-1]==='jab'&&c[j]==='cross')jc++;}}
+        buildDisc=null;}}
+    return {bad:[...new Set(bad)].slice(0,8),sw,n,jr,jc};})())`));
+  assert.deepEqual(r.bad, []);
+  assert.ok(r.sw > 0, "the switch front kick comes " + r.sw);
+  assert.ok(r.jr < r.jc / 3, "jab → rear roundhouse rarer than jab → cross " + JSON.stringify(r));
 });

@@ -62,12 +62,16 @@
       speechSynthesis.speak(u);
     } catch (e) {}
   }
-  const unlockOnce = () => {
-    unlockAudio();
-    ["pointerdown", "touchend", "click"].forEach((x) => document.removeEventListener(x, unlockOnce, true));
+  /* Music in the background (Betreiber 30.11.2026): opening the app, switching tabs or opening the free round timer
+     must not touch it. Audio and speech are only woken by the tap that starts something that sounds – the listener sits
+     on the window in the bubble phase, so it runs after the app's own click handling, still inside the tap: if a timer,
+     a workout or a relaxation now runs, the bells, the audio graph and the speech are unlocked; otherwise nothing plays. */
+  const armAudio = () => {
+    try {
+      if (timerRunning()) unlockAudio();
+    } catch (e) {}
   };
-  ["pointerdown", "touchend", "click"].forEach((x) => document.addEventListener(x, unlockOnce, true));
-  ["pointerdown", "touchend", "click"].forEach((x) => document.addEventListener(x, primeSpeech, true));
+  ["click", "touchend"].forEach((x) => window.addEventListener(x, armAudio, false));
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") speechPrimed = false;
   });
@@ -330,6 +334,8 @@
           actx.suspend()?.catch(() => {});
         } catch (e) {}
       }
+      // nothing runs any more: back to "ambient", the music is left alone again
+      if (!timerRunning()) applyAudioMode();
     }, 5000);
   }
   function syncTimers() {
@@ -492,9 +498,10 @@
   /* Music while training (iPhone): "pause" = bell and voice interrupt the music (default, works on silent mode);
        "mix" = music keeps playing and the bell sounds on top (needs the ring/silent switch on ring) */
   const audioSessionOk = () => typeof navigator !== "undefined" && "audioSession" in navigator;
+  // idle (nothing running): "ambient" – the app never interrupts other audio; while a timer runs the chosen mode
   function applyAudioMode() {
     try {
-      if (audioSessionOk()) navigator.audioSession.type = S.profile.mixMusic ? "ambient" : "auto";
+      if (audioSessionOk()) navigator.audioSession.type = S.profile.mixMusic || !timerRunning() ? "ambient" : "auto";
     } catch (e) {}
   }
   const roundBlock = (sess) => sess && sess.blocks.find((b) => b.rounds);

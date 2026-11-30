@@ -44,14 +44,55 @@
     // jumping spinning kicks – only out of the turn of a rear head kick (30.11.2026)
     jback: { r: "L", k: 1, push: 1, spin: 1, jump: 1 },
     jshook: { r: "M", k: 1, head: 1, spin: 1, jump: 1 },
+    // switch, then the front kick with the leg that went back (instead of cross → lead front kick, 30.11.2026)
+    swfront: { r: "L", k: 1, push: 1 },
   };
   // the same side twice: only these real doubles (also in the V/H labels)
-  const FLOW_DBL = new Set(["jab>jab", "jab>jabb", "jabb>jab", "jab>hook", "hookb>hook", "hook>hookb", "roundh>cross", "brazil>cross", "roundh>back", "roundh>shook", "brazil>back", "brazil>shook", "roundh>jback", "roundh>jshook", "brazil>jback", "brazil>jshook", "roundh>tornado", "brazil>tornado"]);
+  const FLOW_DBL = new Set(["jab>jab", "jab>jabb", "jabb>jab", "jab>hook", "hookb>hook", "hook>hookb", "roundh>cross", "brazil>cross", "roundh>back", "roundh>shook", "brazil>back", "brazil>shook", "roundh>jback", "roundh>jshook", "brazil>jback", "brazil>jshook", "roundh>tornado", "brazil>tornado", "dblk>cross"]);
   /* after a rear kick to the head (Betreiber 30.11.2026) hip and shoulder are far forward – a hook with the lead side
      would first have to bring them back. What goes on: the cross, a spinning kick that carries the turn on (land forward,
      spin on – spinning back kick or spinning hook kick with the leg that is behind then), or out (the step, or the end
      of the combo) */
   const REAR_HIGH = new Set(["roundh", "brazil"]);
+  /* Only fluent transitions (Betreiber 30.11.2026: "lieber kürzer, dafür gesichert flüssig"): a kickboxing combination
+     only takes steps from this list – technique and side (L lead, R rear) → technique and side, with a weight. Checked
+     with the operator; body versions count like the head version (jab body like jab …). Openers: jab, front kick, side
+     kick, low kick. Everything not on the list does not come – the combination stays shorter instead. Boxing, taekwondo
+     and pure kick rounds keep their own rules. */
+  const FLUENT = {
+    "jabL>crossR": 3, "jabL>jabL": 2, "jabL>upperR": 1.5,
+    "crossR>hookL": 3, "crossR>upperL": 1.5,
+    "hookL>crossR": 3, "hookL>upperR": 2,
+    "hookbL>hookL": 2,
+    "upperR>hookL": 2, "upperL>crossR": 2,
+    "jabL>roundR": 0.5, "jabL>roundhR": 0.35,
+    "crossR>roundL": 2, "crossR>roundhL": 1.5, "crossR>swfrontL": 1.2, "crossR>dblkL": 1, "crossR>sweepL": 0.6,
+    "hookL>lowkR": 3, "hookL>roundR": 2, "hookL>roundhR": 1.5, "hookL>dblkR": 1, "hookL>kneeR": 2, "hookbL>roundhR": 1.5,
+    "frontL>crossR": 2, "sideL>crossR": 2,
+    "lowkR>hookL": 2.5, "roundR>hookL": 2, "roundL>crossR": 2, "kneeR>hookL": 2,
+    "roundhR>crossR": 2, "roundhR>backR": 1, "roundhR>shookR": 1, "roundhR>tornadoR": 0.5, "roundhR>jbackR": 0.6, "roundhR>jshookR": 0.5,
+    "brazilR>crossR": 2, "brazilR>backR": 1, "brazilR>shookR": 1,
+    "dblkR>crossR": 2,
+  };
+  const FLUENT_OPEN = new Set(["jab", "jabb", "front", "side", "lowk"]);
+  // (against the opposite stance the cross leads – only as the theme's own start)
+  const FLUENT_OPEN_OK = new Set([...FLUENT_OPEN, "cross"]);
+  const HEADV = { jabb: "jab", crossb: "cross" };
+  const fluentOn = (ctx) => !ctx.box && !ctx.tkd && !ctx.kickOnly;
+  // which techniques may follow a technique at all (any side) – a quick pre-filter before the full rules
+  const BODYV = { jab: ["jabb"], cross: ["crossb"], hook: ["hookb"] };
+  const FLUENT_NEXT = (() => {
+    const m = {};
+    for (const k of Object.keys(FLUENT)) {
+      const [x, y] = k.split(">").map((s) => s.slice(0, -1));
+      for (const a of [x, ...(BODYV[x] || [])]) for (const b of [y, ...(BODYV[y] || [])]) (m[a] = m[a] || new Set()).add(b);
+    }
+    return m;
+  })();
+  function fluentW(a, sa, b, sb) {
+    const k = (x, s, y, t) => FLUENT[x + s + ">" + y + t];
+    return k(a, sa, b, sb) || k(HEADV[a] || a, sa, b, sb) || k(a, sa, HEADV[b] || b, sb) || k(HEADV[a] || a, sa, HEADV[b] || b, sb) || (b === "hookb" && k(HEADV[a] || a, sa, "hook", sb)) || 0;
+  }
   // (also jumping out of the turn – jumping spinning back or hook kick, tornado; a small step when the kicking leg comes
   // back, shown with the combo)
   const AFTER_REAR_HIGH = new Set(["cross", "crossb", "back", "shook", "jback", "jshook", "tornado", "step", "stepb"]);
@@ -66,7 +107,8 @@
   const FREQ = { dblk: 0.6, jback: 0.5, jshook: 0.4, jab: 3, cross: 3, hook: 2.5, round: 2, lowk: 2, knee: 1.5, roundh: 1.2, front: 1.2, upper: 1.2, side: 1, jabb: 1, crossb: 1, hookb: 1, axe: 0.4, back: 0.4, sweep: 0.3, brazil: 0.3, hookk: 0.3, jknee: 0.3, shook: 0.25, tornado: 0.15 };
   const FK_FREQ = { dol: 3, ap: 1.5, dolh: 1.5, yeop: 1.2, jir: 1.2, mireo: 0.8, nae: 0.7, ban: 0.6, dwi: 0.6, dhu: 0.35, ttdol: 0.25, ttyeop: 0.25, dung: 0.8, stepf: 1, slide: 1, swch: 0.6, turn: 0.5 };
   // "more boxing" / "more kicks" in the profile: the preferred side comes up clearly more often; ITF is hand-foot
-  const kbFreq = (x, ctx) => (FREQ[x] || 1) * (ctx.focus === "kick" ? (KICKS.has(x) ? 1.9 : 0.6) : ctx.focus === "box" ? (KICKS.has(x) ? 0.55 : 1.6) : 1);
+  // (30.11.2026: a little stronger – the fluent list leaves fewer ways to a kick)
+  const kbFreq = (x, ctx) => (FREQ[x] || 1) * (ctx.focus === "kick" ? (KICKS.has(x) ? 2.3 : 0.55) : ctx.focus === "box" ? (KICKS.has(x) ? 0.55 : 1.6) : 1);
   const fkFreq = (x, ctx) => (isSerId(x) ? 0.3 : FK_FREQ[x] || 1) * (x === "jir" || x === "dung" ? (ctx.itf ? 8 : 0.6) : 1);
   const SPECIAL = new Set(["back", "shook", "tornado", "jknee", "axe", "hookk", "sweep", "brazil", "dblk", "jback", "jshook"]);
   const FLOW_SPIN_FROM = new Set(["jab", "side", "hook", "round", "roundh", "front"]);
@@ -123,6 +165,9 @@
       sa = sd[sd.length - 2],
       sb = sd[sd.length - 1];
     const rearHigh = REAR_HIGH.has(a) && sa === "R";
+    // the fluent list decides (kickboxing): no entry, no step
+    const fw = fluentOn(ctx) ? fluentW(a, sa, b, sb) : 1;
+    if (!fw) return 0;
     if (rearHigh && !AFTER_REAR_HIGH.has(b)) return 0;
     if (ONLY_AFTER_REAR_HIGH.has(b) && !rearHigh) return 0;
     // (the cross after a rear head kick only out of it – not out of anything else on the right)
@@ -143,7 +188,8 @@
     if (B.spin && !(rearHigh && !A.spin) && (A.spin || sa !== "L" || !FLOW_SPIN_FROM.has(a) || (b === "back" && a === "hook"))) return 0;
     if (B.jump && !A.h && !rearHigh) return 0;
     if (b === "sweep" && sa !== "R") return 0;
-    if (REAR_PUNCH.has(a) && sb === "L" && (B.push || b === "hookk" || b === "axe")) return 0;
+    // (the switch front kick is the way out of this: switch first, then the leg that went back – 30.11.2026)
+    if (REAR_PUNCH.has(a) && sb === "L" && b !== "swfront" && (B.push || b === "hookk" || b === "axe")) return 0;
     /* Light and Full Contact (30.11.2026): without the low kick as the anchor a combination needs a purpose – kick on kick
        only as side kick → roundhouse (the same-leg double is one technique, dblk), the same kick never twice, the
        roundhouse to the body no filler */
@@ -157,7 +203,7 @@
     if (run > (ctx.lvl >= 1 ? 2 : 1) && !ctx.kickOnly) return 0;
     // the rear hook (and rear body hook) is rare – the hook is the lead hand's punch
     const rare = (b === "hook" || b === "hookb") && sb === "R" ? 0.25 : 1;
-    return (FLOW_GOOD.has(a + ">" + b) ? 3 : 1) * kbFreq(b, ctx) * rare * compW(c, A, B, ctx) * (lcfc(ctx) && b === "round" ? (ctx.d === "fc" ? 0.8 : 0.45) : 1) * (ctx.d === "fc" && lcfc(ctx) ? (POWER_PAIR.has(a + ">" + b) && a !== "jab" ? 1.8 : B.pow ? 1.2 : 1) * (B.body ? 1.4 : 1) : 1) * (ctx.d === "lc" && lcfc(ctx) ? (b === "jab" || b === "cross" || b === "roundh" ? 1.3 : B.body && B.h ? 0.7 : 1) : 1);
+    return (fluentOn(ctx) ? fw : FLOW_GOOD.has(a + ">" + b) ? 3 : 1) * kbFreq(b, ctx) * rare * compW(c, A, B, ctx) * (lcfc(ctx) && b === "round" ? (ctx.d === "fc" ? 0.8 : 0.45) : 1) * (ctx.d === "fc" && lcfc(ctx) ? (POWER_PAIR.has(a + ">" + b) && a !== "jab" ? 1.8 : B.pow ? 1.2 : 1) * (B.body ? 1.4 : 1) : 1) * (ctx.d === "lc" && lcfc(ctx) ? (b === "jab" || b === "cross" || b === "roundh" ? 1.3 : B.body && B.h ? 0.7 : 1) : 1);
   }
   const lcfc = (ctx) => !ctx.box && !ctx.tkd && !ctx.kickOnly && (ctx.d === "lc" || ctx.d === "fc");
   /* the height of a technique: head, body, low (sweep) – the double kick goes body to head itself */
@@ -173,8 +219,10 @@
       kicks = c.filter((x) => FT[x] && FT[x].k).length,
       punches = c.filter((x) => FT[x] && FT[x].h).length;
     if (!lv.includes("X") && !lv.some((v, i) => i > 0 && v !== lv[i - 1])) return false;
-    if (!c.some((x, i) => i > 0 && FT[x] && FT[x].h && FT[c[i - 1]] && FT[c[i - 1]].h)) return false;
-    if (ctx.d === "fc" && !c.some((x, i) => i > 0 && POWER_PAIR.has(c[i - 1] + ">" + x) && c[i - 1] !== "jab")) return false;
+    // (30.11.2026: shorter combinations with only fluent steps – the punch package and the power pair from 5 actions on;
+    // a short one keeps the change of height and the kick)
+    if (c.length >= 5 && !c.some((x, i) => i > 0 && FT[x] && FT[x].h && FT[c[i - 1]] && FT[c[i - 1]].h)) return false;
+    if (c.length >= 5 && ctx.d === "fc" && !c.some((x, i) => i > 0 && POWER_PAIR.has(c[i - 1] + ">" + x) && c[i - 1] !== "jab")) return false;
     // kickboxing, not boxing: at least one kick (or the sweep) in every combination
     if (kicks < 1 || (ctx.d === "lc" && punches < kicks)) return false;
     return true;
@@ -205,6 +253,7 @@
     if (!ctx.tkd && core.every((x) => KICKS.has(x))) ctx = { ...ctx, kickOnly: true };
     const f = ctx.tkd ? fkOf(core[0]) : FT[core[0]];
     if (!f || !(f.open || ctx.anyOpen) || (ctx.lvl === 0 && f.head && !ctx.anyOpen)) return false;
+    if (!ctx.anyOpen && fluentOn(ctx) && !FLUENT_OPEN_OK.has(core[0])) return false;
     for (let i = 1; i < core.length; i++) if (!flowW(core.slice(0, i), core[i], ctx)) return false;
     return core.length === 1 ? !!ctx.single : flowEnd(core, ctx);
   }
@@ -235,13 +284,14 @@
       while (ok && c.length < L) {
         const last = c.length === L - 1,
           cand = (c.length
-            ? allowed.map((x) => ({ id: x, w: flowW(c, x, ctx) }))
-            : allowed.map((x) => ({ id: x, w: (info(x).open || 0) * (ctx.tkd ? fkFreq(x, ctx) : kbFreq(x, ctx)) * (ctx.lvl === 0 && info(x).head ? 0 : 1) }))
+            ? (fluentOn(ctx) ? allowed.filter((x) => FLUENT_NEXT[c[c.length - 1]] && FLUENT_NEXT[c[c.length - 1]].has(x)) : allowed).map((x) => ({ id: x, w: flowW(c, x, ctx) }))
+            : allowed.map((x) => ({ id: x, w: (info(x).open || 0) * (ctx.tkd ? fkFreq(x, ctx) : kbFreq(x, ctx)) * (ctx.lvl === 0 && info(x).head ? 0 : 1) * (fluentOn(ctx) && !FLUENT_OPEN.has(x) ? 0 : 1) }))
           ).filter((x) => x.w > 0 && (!last || ((!spec.end || spec.end.has(x.id)) && flowEnd([...c, x.id], ctx))));
         if (!cand.length) ok = false;
         else c.push(wPick(cand));
       }
       if (!ok || c.length < Math.max(2, lo) || !flowEnd(c, ctx)) continue;
+      if (fluentOn(ctx) && !ctx.anyOpen && !(spec.start ? FLUENT_OPEN_OK : FLUENT_OPEN).has(c[0])) continue;
       if (spec.end && !spec.end.has(c[c.length - 1])) continue;
       const kc = ctx.tkd ? c.reduce((n, x) => n + (isSerId(x) ? tkm().SERIES[x].p.filter(([y]) => tkm().KICKS.has(y)).length : info(x).k ? 1 : 0), 0) : 0;
       if (spec.kicks && kc < spec.kicks) continue;
@@ -255,7 +305,7 @@
 
   /* ---- the specs per sport: which techniques, how long, and what the focus of the unit asks for ---- */
   const KB_LVL = [
-    ["jab", "jabb", "cross", "crossb", "hook", "hookb", "front", "round", "roundh", "side", "lowk", "knee", "dblk"],
+    ["jab", "jabb", "cross", "crossb", "hook", "hookb", "front", "round", "roundh", "side", "lowk", "knee", "dblk", "swfront"],
     ["upper", "axe", "sweep", "brazil", "shook"],
     ["back", "hookk", "tornado", "jknee", "jback", "jshook"],
   ];
@@ -278,7 +328,8 @@
     return new Set(s);
   }
   // length (Betreiber 26.11.2026): 4–7 actions for everyone and everywhere (also Light Contact); children 2–3
-  const COMBO_LEN = [4, 7];
+  // (30.11.2026: 4–6 – shorter, but fluent)
+  const COMBO_LEN = [4, 6];
   const kbLen = () => (ageGroup() === "kids" ? [2, 3] : COMBO_LEN.slice());
   const BODY_HEAD = new Set(["jabb>jab", "hookb>hook", "crossb>hook", "hookb>roundh", "round>roundh", "crossb>roundh", "jabb>roundh", "hookb>upper", "crossb>upper"]);
   const hasPair = (c, set) => c.some((x, i) => i > 0 && set.has(c[i - 1] + ">" + x));
@@ -343,7 +394,7 @@
         const rs = rawSides(c);
         if (rs.some((s, i) => s !== sd[i])) return false;
         const f = FT[c[0]];
-        if (!f || !f.open || (ctx.lvl === 0 && f.head)) return false;
+        if (!f || !f.open || (ctx.lvl === 0 && f.head) || (fluentOn(ctx) && !FLUENT_OPEN.has(c[0]))) return false;
         for (let i = 1; i < c.length; i++) if (!flowW(c.slice(0, i), c[i], ctx)) return false;
         return true;
       });
@@ -370,9 +421,10 @@
       len = o.len || (isBox() && (lim.includes("wrist") || lim.includes("shoulder")) && ageGroup() !== "kids" ? [4, 4] : kbLen()),
       base = { allowed, len, ctx: { kickOnly }, avoid: o.avoid };
     // kick chains (7f): from level 1 about every fifth combo only kicks – not for children, not with a knee/ankle limit;
-    // "more boxing" fewer, "more kicks" more; not in Light and Full Contact – there kick on kick needs a purpose (30.11.2026)
+    // "more boxing" fewer, "more kicks" more; not in Light and Full Contact – there kick on kick needs a purpose (30.11.2026);
+    // (30.11.2026, later: no kick chains in kickboxing at all – kick on kick is not on the fluent list)
     const chainP = p.focus === "box" ? 0.08 : p.focus === "kick" ? 0.3 : 0.22;
-    if (!kickOnly && !handOnly && !isBox() && !o.must && !o.len && !fs.start && !fs.end && !fs.must && techniqueLevel() >= 1 && ageGroup() !== "kids" && !ka && !["lc", "fc"].includes(discOf()) && Math.random() < chainP) {
+    if (!kickOnly && !handOnly && !isBox() && !o.must && !o.len && !fs.start && !fs.end && !fs.must && techniqueLevel() >= 1 && ageGroup() !== "kids" && !ka && !["lc", "fc"].includes(discOf()) && !fluentOn(flowCtx()) && Math.random() < chainP) {
       const kc = flowGen({ allowed: new Set([...allowed].filter((x) => KICKS.has(x))), len: [4, 5], ctx: { kickOnly: true }, avoid: o.avoid, must: gOk });
       if (kc) return kc;
     }
