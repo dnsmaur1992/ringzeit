@@ -232,3 +232,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 28.11. | Abwehr nach Körpermechanik: keine Doppeldeckung, Slip nur außen (innen nur mit Haken über den Jab), Slip mit Cross, aktives Blocken mit Gegenseite danach; kein Körper-Jab → Körper-Cross, höchstens zwei Techniken von einer Seite | 337 |
 | 28.11. | Gruppe als dritte Wahl (Sandsack, Partner, Gruppe): gemischt mit/ohne Low Kicks, Ersatz Rundkick Körper bei Kombinationen mit Low Kick, Thema für beide | 339 |
 | 29.11. | Kondition: Grundausdauer/Intervall mit Intervallart (4×4, Schwelle, laktazid, alaktazid, Kampfrunden, automatisch) und Schutzregeln; Prüfungskombis als Kombi-Anfang, Wettkampfmuster gewichtet; Entlastungswoche manuell aussetzen | 342 |
+| 30.11. | Light/Full Contact: Kombinationen mit Höhenwechsel, Schlagpaket und Kick, Kick auf Kick nur mit Zweck, Doppelkick (alle Stufen); Full Contact mit Kraftpaar aus der Drehung | 343 |

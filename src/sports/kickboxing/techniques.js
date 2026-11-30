@@ -19,6 +19,7 @@ export const TECH = {
   brazil: ["Brazilian Kick Kopf", "Brazilian kick head"],
   shook: ["Spinning Hook Kick Kopf", "Spinning hook kick head"],
   tornado: ["Tornado Kick Kopf", "Tornado kick head"],
+  dblk: ["Doppelkick Körper–Kopf (gleiches Bein)", "Double kick body–head (same leg)"],
   jknee: ["Gesprungenes Knie Kopf", "Flying knee head"],
   sweep: ["Fußfeger", "Foot sweep"],
   lowk: ["Low Kick Oberschenkel", "Low kick thigh"],
@@ -38,15 +39,16 @@ export const KICKS = new Set([
   "brazil",
   "shook",
   "tornado",
+  "dblk",
   "sweep",
   "lowk",
   "knee",
   "jknee",
 ]);
 export const STRIKE = new Set(["jab", "cross", "jabb", "crossb", "hook", "hookb", "upper", ...KICKS]);
-export const RISKY = new Set(["back", "hookk", "brazil", "shook", "tornado", "sweep", "lowk", "knee", "jknee"]);
+export const RISKY = new Set(["back", "hookk", "brazil", "shook", "tornado", "dblk", "sweep", "lowk", "knee", "jknee"]);
 /* demanding spinning and jumping techniques – not in kids mode */
-export const ADV = new Set(["brazil", "shook", "tornado", "jknee"]);
+export const ADV = new Set(["brazil", "shook", "tornado", "jknee", "dblk"]);
 /* the disciplines with leg kicks (low kick; K1 also knees) – the combos themselves come from the movement builder
    (src/app/08g-flow.js, Teil 43) */
 export const EXTRA = { kl: true, k1: true };

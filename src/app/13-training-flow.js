@@ -341,6 +341,7 @@
     knee: "R",
     brazil: "R",
     tornado: "R",
+    dblk: "L",
     jknee: "R",
   };
   const SIDED = new Set([
@@ -357,6 +358,7 @@
     "brazil",
     "shook",
     "tornado",
+    "dblk",
     "sweep",
     "lowk",
     "knee",

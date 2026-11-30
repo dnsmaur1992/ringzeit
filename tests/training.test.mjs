@@ -5853,7 +5853,8 @@ test("7f: kick chains – WT more chain rounds and longer chains, ITF weaker, ki
   const i2 = stats("taekwondo", "itf", 2);
   assert.ok(i2.k3 >= 0.35, "ITF L2 ≥3 kicks " + i2.k3);
   assert.ok(i2.k3 < w2.k3, "ITF weaker than WT " + i2.k3 + " " + w2.k3);
-  const k1 = stats("kickboxing", "", 1), k0 = stats("kickboxing", "", 0);
+  // (30.11.2026) kick chains in Kick Light and K1 – not in Light and Full Contact (kick on kick needs a purpose there)
+  const k1 = stats("kickboxing", "", 1, { disc: "kl" }), k0 = stats("kickboxing", "", 0, { disc: "kl" });
   assert.ok(k1.pure >= 0.1 && k1.pure <= 0.4, "kickboxing L1 kick chains " + k1.pure);
   assert.ok(k0.pure < 0.1, "kickboxing L0 none of the new chains " + k0.pure);
   // low kicks only in KL and K1; knee limit: no chains with risky kicks
@@ -7673,4 +7674,27 @@ test("29.11.2026: combinations of the grading programme start combos – only th
   assert.deepEqual(r.bad, []);
   assert.ok(r.share > 0.3, "about every third combo (plus natural ones) starts like a grading combo " + r.share);
   assert.ok(r.used.length >= 10, r.used.join(" "));
+});
+
+test("30.11.2026: Light and Full Contact combinations have content – a change of height (a kick counts), a punch package, a kick, kick on kick only with a purpose, the same kick never twice; Full Contact a power pair out of the rotation; the double kick on every level", () => {
+  const a = app();
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{
+    S.profile.lang='de';S.profile.sport='kickboxing';S.profile.limits=[];S.profile.birthYear=1992;S.log=[];
+    const bad=[];let n=0,dbl=0,round=0,tot=0;
+    for(const disc of ['lc','fc'])for(const lv of [0,1,2]){S.profile.disc=disc;S.profile.level=lv;buildDisc=disc;
+      for(let i=0;i<120;i++){const c=flowCombo('pads',null).filter(x=>FT[x]);n++;tot+=c.length;
+        if(c.includes('dblk'))dbl++;round+=c.filter(x=>x==='round').length;
+        if(c.length>=3&&!lcfcOk(c,flowCtx()))bad.push(disc+lv+' rules '+c);
+        if(c.some((x,j)=>j>0&&KICKS.has(x)&&KICKS.has(c[j-1])&&!(c[j-1]==='side'&&(x==='round'||x==='roundh'))))bad.push('kick on kick '+c);
+        if(c.some((x,j)=>KICKS.has(x)&&c.indexOf(x)!==j))bad.push('same kick '+c);}
+      buildDisc=null;}
+    S.profile.disc='kl';buildDisc='kl';let kl=0;for(let i=0;i<200;i++)if(flowCombo('pads',null).includes('dblk'))kl++;buildDisc=null;
+    S.profile.disc='fc';S.profile.level=2;S.profile.birthYear=2016;buildDisc='fc';let kid=0;for(let i=0;i<200;i++)if(flowCombo('pads',null).includes('dblk'))kid++;buildDisc=null;
+    return {bad:bad.slice(0,6),dbl:dbl/n,round:round/tot,kl,kid,okFc:lcfcOk(['jab','cross','jab','cross'],(S.profile.disc='fc',buildDisc='fc',flowCtx()))};})())`));
+  assert.deepEqual(r.bad, []);
+  assert.ok(r.dbl > 0.02, "the double kick comes up " + r.dbl);
+  assert.ok(r.round < 0.12, "the roundhouse to the body is no filler " + r.round);
+  assert.equal(r.kl, 0, "the double kick belongs to Light and Full Contact");
+  assert.equal(r.kid, 0, "not for children");
+  assert.equal(r.okFc, false, "a combination without a kick is boxing");
 });

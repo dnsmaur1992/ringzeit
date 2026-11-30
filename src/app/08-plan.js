@@ -1091,7 +1091,7 @@
     return out;
   }
   /* head-height kicks: they need warm hips, so never in the opening round(s) */
-  const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee"]);
+  const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk"]);
   const LOWER = {
     roundh: "round",
     axe: "front",
@@ -1099,6 +1099,7 @@
     brazil: "round",
     shook: "back",
     tornado: "round",
+    dblk: "round",
     jknee: "knee",
   };
   /* Partner rounds get a counter action by the partner now and then – an exception, more with a higher level
