@@ -979,17 +979,18 @@
       en: ["Control", "Light, controlled hits only. Every hit that's too hard costs a point.", null],
     },
     {
-      id: "sixkick",
+      // Full Contact (30.11.2026): power and effect instead of counting kicks
+      id: "power",
       disc: ["fc"],
       de: [
-        "6 Kicks zählen",
-        "Mindestens 6 Kicks in der Runde – der Partner zählt laut mit.",
-        "Mindestens 6 Kicks in der Runde – laut mitzählen.",
+        "Wirkung",
+        "Jeder Treffer mit voller Drehung durch das Ziel – Kraftpaare und Körpertreffer. Lieber weniger, dafür voll. B hält fest dagegen.",
+        "Jeder Treffer mit voller Drehung durch das Ziel – Kraftpaare und Körpertreffer. Lieber weniger, dafür voll.",
       ],
       en: [
-        "Count 6 kicks",
-        "At least 6 kicks this round – your partner counts out loud.",
-        "At least 6 kicks this round – count out loud.",
+        "Effect",
+        "Every hit with full rotation through the target – power pairs and body shots. Fewer, but full. B holds firm.",
+        "Every hit with full rotation through the target – power pairs and body shots. Fewer, but full.",
       ],
     },
     {
@@ -1297,20 +1298,26 @@
     // short for that gets it at the end
     const at = o.mid ? (cuts.length ? "mid" : "post") : spots[Math.floor(Math.random() * spots.length)],
       r = {};
-    const sdC = c ? rawSides(c) : [];
+    const sdC = c ? rawSides(c) : [],
+      spent = (focus.length ? focus.map((x) => x.att) : atts).every((x) => usedAtt.has(x));
     let at2 = at;
     if (at === "mid") {
       // a cut where the partner has a fitting attack – a fresh one first
       const order = cuts.slice().sort(() => Math.random() - 0.5),
         lists = order.map((i) => ({ i, l: cands(c[i - 1], c[i], sdC[i]) })).filter((x) => x.l.length),
         hit = lists.find((x) => x.l.some((y) => !usedAtt.has(y.a))) || lists[0];
-      if (hit) r.mid = { at: hit.i, ...choose(hit.l) };
+      // (30.11.2026: no fresh attack at any cut – at the end instead, where every attack fits; once every attack has
+      // come, repeats are unavoidable anyway)
+      if (hit && (spent || hit.l.some((y) => !usedAtt.has(y.a)))) r.mid = { at: hit.i, ...choose(hit.l) };
       else at2 = "post";
     }
     if (at2 === "pre") {
       const l = c ? cands(null, c[0], sdC[0]) : [];
-      r.pre = l.length ? choose(l) : pick(lowOk && Math.random() < 0.5);
-    } else if (at2 === "post") r.post = answer(pick(lowOk && Math.random() < 0.35));
+      if (l.length && (spent || l.some((y) => !usedAtt.has(y.a)))) r.pre = choose(l);
+      else if (!l.length && (!c || spent)) r.pre = pick(lowOk && Math.random() < 0.5);
+      else at2 = "post";
+    }
+    if (at2 === "post") r.post = answer(pick(lowOk && Math.random() < 0.35));
     // Wettkampf: in some rounds the partner comes in twice – before your combo and again after it
     const dbl = discOf() === "fc" ? [0, 0.25, 0.6][lvl] : lvl >= 2 ? 0.4 : 0;
     // only with an attack not used yet in this unit – no partner attack twice (17.11.2026: with 6 rounds × 2 actions
@@ -1532,10 +1539,7 @@
     }
     // broad focus: footwork rounds; evade & counter rounds solo (with a partner the partner's counter actions do it)
     if (theme && theme.kinds && !(partner && theme.kinds === "evade")) focusKinds(kinds, theme, easy);
-    if (discOf() === "fc" && n >= 3 && !ka) {
-      const idx = Math.min(2, n - 1);
-      if (["shadow", "bag"].includes(kinds[idx]) || !partner) kinds[idx] = "sixkick";
-    }
+    // (30.11.2026: no 6-kick round any more – Full Contact trains power and effect instead, see the tone of the unit)
     // Grundabdeckung (E10/E11/E17–E19, 17.11.2026): a range & exit round and a defence round in every technique unit
     const cover = coverSlots(kinds, type, theme, easy, partner);
     const lvlK = techniqueLevel() || 0,
@@ -1564,10 +1568,6 @@
         } else r.combo = combo(kk, theme);
 
       }
-      if (k === "sixkick")
-        r.combo = ["front", "round", "side", "roundh", "round", "front"].filter(
-          (x) => !(techniqueLevel() === 0 && x === "roundh"),
-        );
       // range & exit: its own round, or – with a partner – a partner round carrying entry and exit (pads or a target)
       if (k === "dist" || ki === cover.dist) Object.assign(r, distRound(theme));
       return r;
@@ -1688,13 +1688,6 @@
     // kids: at most 3 techniques (the opener and the finishing technique stay)
     if (ageGroup() === "kids")
       for (const r of out) if (r.combo && !r.mine) while (r.combo.length > 3) r.combo.splice(1, 1);
-    // Full Contact with a partner: the 6-kick rule on one partner round (not the opening round)
-    if (partner && discOf() === "fc" && n >= 3 && !ka) {
-      const pr = out.filter((r) => PARTNER_K.has(r.k) && r.combo).slice(1),
-        withK = pr.filter((r) => r.combo.some((x) => KICKS.has(x)));
-      const r = (withK.length ? withK : pr)[0];
-      if (r) r.six = 1;
-    }
     // counter actions as an exception (reactCount), on the final combos; later rounds are preferred because a
     // counter action makes a round harder – the opening round never gets one when there is a choice
     if (partner) {
@@ -2174,6 +2167,10 @@
     let s;
     try {
       s = buildSessionCore(dateStr, type, loc, eqIn, opts);
+      // Light and Full Contact feel different (30.11.2026): every combo item carries the tone of the discipline –
+      // Light Contact control and points, Full Contact power and effect
+      if (buildSport === "kickboxing" && (discOf() === "lc" || discOf() === "fc"))
+        s.blocks.forEach((b) => b.items.forEach((it) => Array.isArray(it.combo) && it.kind === "round" && (it.tone = discOf())));
       // a mixed group: every item with a low kick shows its stand-in
       if (grpLk()) {
         s.grp = 1;

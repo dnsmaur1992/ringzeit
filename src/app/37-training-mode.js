@@ -1,4 +1,8 @@
   /* ============ Training mode (full screen) ============ */
+  // the tone of Light or Full Contact on a combo item (30.11.2026)
+  const toneTxt = (it) => (it && it.tone && t("tone")[it.tone]) || "";
+  // Full Contact: the partner holds the gloves as pads – full power on them, so no "controlled contact" there
+  const pNote = (it) => (it && it.tone === "fc" ? t("partnerSwap") : t("partnerNote"));
   /* Title, description and combo of one round item, used by the training mode */
   function roundInfo(it, el = 0) {
     const lg = S.profile.lang === "de" ? 0 : 1;
@@ -8,7 +12,7 @@
         sess = S.sessions[ui.sel];
       return {
         title: pbHead(it),
-        desc: [pbNow(it, i, lg).replace(/\.?$/, "."), t("partnerNote"), it.six && it.pb.st[i][0] === "tempo" ? t("pBlk").six : "", guardCue(it), i === 0 ? paceTxt(it) : it.pace ? t("paceIv") : ""].filter(Boolean).join(" "),
+        desc: [pbNow(it, i, lg).replace(/\.?$/, "."), pNote(it), toneTxt(it), guardCue(it), i === 0 ? paceTxt(it) : it.pace ? t("paceIv") : ""].filter(Boolean).join(" "),
         combo: it.combo,
         item: it.pb.st[i][0] === "react" ? it : null,
         label: (it.mine ? "★ " + t("myc").lbl + " · " : "") + pbTheme(sess),
@@ -38,7 +42,7 @@
     return {
       title: r[lg],
       // partner rounds: no long text, only the short rule (the A/B frames show the rest)
-      desc: (PARTNER_K.has(it.k) ? (it.dist ? distTxt(it, lg) + " " : "") + t("partnerNote") : roundDesc(it, lg)) + (it.six ? " " + t("sixPartner") : "") + (guardCue(it) ? " " + guardCue(it) : "") + (paceTxt(it) ? " " + paceTxt(it) : ""),
+      desc: (PARTNER_K.has(it.k) ? (it.dist ? distTxt(it, lg) + " " : "") + pNote(it) : roundDesc(it, lg)) + (toneTxt(it) ? " " + toneTxt(it) : "") + (guardCue(it) ? " " + guardCue(it) : "") + (paceTxt(it) ? " " + paceTxt(it) : ""),
       combo: it.combo,
       item: it,
       label: it.mine ? "★ " + t("myc").lbl : undefined,

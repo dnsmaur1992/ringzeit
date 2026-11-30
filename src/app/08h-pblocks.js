@@ -122,7 +122,7 @@
       // (a theme that does not fit 6–8 actions – e.g. boxing at range: a little shorter, but with the theme)
       for (let t = 0; t < 4; t++) {
         const c = gen(kid ? bigLen : [4, bigLen[1]], { avoid });
-        if (c) return c;
+        if (c && (!avoid || !avoid.has(c.join()))) return c;
       }
       return gen(bigLen, { avoid }) || (tkd ? tkdFlow("pads", false, theme, { len: bigLen }) : flowCombo("pads", theme, { len: bigLen, noExit: true }));
     };
@@ -152,7 +152,8 @@
       } else {
         // the second one carries what the first did not
         const nd = b === 0 ? need : need.filter((x) => !has(bigs[0].c, x)).concat(need.filter((x) => has(bigs[0].c, x)));
-        for (let t = 0; t < 14 && (!c || (n >= 2 && !partOk(c))); t++) c = strip(big(nd, seen));
+        // (30.11.2026: the second big one is never the first again)
+        for (let t = 0; t < 14 && (!c || (n >= 2 && !partOk(c)) || seen.has(c.join())); t++) c = strip(big(nd, seen));
       }
       seen.add(c.join());
       bigs.push({ c, m });
@@ -232,7 +233,6 @@
     });
     items[0].ease = 1;
     // Full Contact: the 6-kick rule in the pace stage of the first whole combination
-    if (discOf() === "fc" && !isBox() && !isTkd() && !kneeAnk()) (items.find((x) => x.pb.r === "full") || items[0]).six = 1;
     return items;
   }
   /* texts: "Block 1 von 3 · 10 Min. am Stück", the stage plan, the current stage */

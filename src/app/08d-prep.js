@@ -41,7 +41,7 @@
     if (!rb) return null;
     const th = focusOf(s.theme) || {},
       rounds = rb.items,
-      ref = rounds.find((r) => r.combo && !r.evade && !r.ease && !r.six) || rounds.find((r) => r.combo && !r.evade),
+      ref = rounds.find((r) => r.combo && !r.evade && !r.ease) || rounds.find((r) => r.combo && !r.evade),
       ev = rounds.find((r) => r.evade && r.combo),
       reactR = rounds.find((r) => r.react && (r.react.pre || r.react.mid || r.react.post)),
       sp = s.sport || buildSport,

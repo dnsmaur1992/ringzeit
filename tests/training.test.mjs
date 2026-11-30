@@ -3781,7 +3781,7 @@ test("no combo twice in one session – except within a partner block (25.11.202
   assert.ok(r < 0.03, String(r));
 });
 
-test("Full Contact vs Leichtkontakt: 6-kick rule with a partner, more body and pressure in FC; control in LC (26.11.2026: combos 4–7 for LC too)", () => {
+test("Full Contact vs Leichtkontakt: more body and pressure in FC; control in LC (26.11.2026: combos 4–7 for LC too; 30.11.2026: no 6-kick round any more)", () => {
   const a = app();
   seedRandom(a, 20261118); // reproducible: the same 600 sessions in every run
   const r = JSON.parse(a.run(`JSON.stringify((() => { S.profile.limits = []; S.profile.birthYear = 1995; const o = {};
@@ -3800,7 +3800,7 @@ test("Full Contact vs Leichtkontakt: 6-kick rule with a partner, more body and p
     o.lcCue = guardCue({ k: "partner" }); o.lcBag = roundDesc({ k: "bag" }, 0);
     S.profile.disc = "fc"; o.fcBag = roundDesc({ k: "bag" }, 0); S.profile.disc = "kl"; o.klBag = roundDesc({ k: "bag" }, 0); o.klCue = guardCue({ k: "partner" });
     return o; })())`));
-  assert.equal(r.six, 100, JSON.stringify(r)); assert.equal(r.sixFirst, 0, JSON.stringify(r));
+  assert.equal(r.six, 0, JSON.stringify(r)); assert.equal(r.sixFirst, 0, JSON.stringify(r));
   assert.equal(r.body2, 100, JSON.stringify(r));
   assert.ok(r.dblFc > r.dblKl, JSON.stringify(r));
   assert.equal(r.long, 0);
@@ -7449,7 +7449,7 @@ test("Teil 43: partner units (technique and conditioning, all sports, children, 
       if(!pbTheme(s))bad.push('theme '+tag);}
     return {bad:[...new Set(bad)].slice(0,10),units:st.units,thread:st.thread,multi:st.multi,six:st.six,fc:st.fc,themes:st.themes.size}})())`));
   assert.deepEqual(r.bad, [], r.bad.join("\n"));
-  assert.equal(r.six, r.fc, "Full Contact: the 6-kick rule on one block of every unit");
+  assert.equal(r.six, 0, "Full Contact: no 6-kick rule in training any more (30.11.2026)");
   assert.ok(r.themes > 8, "the theme changes from unit to unit");
 });
 
@@ -7697,4 +7697,28 @@ test("30.11.2026: Light and Full Contact combinations have content – a change 
   assert.equal(r.kl, 0, "the double kick belongs to Light and Full Contact");
   assert.equal(r.kid, 0, "not for children");
   assert.equal(r.okFc, false, "a combination without a kick is boxing");
+});
+
+test("30.11.2026: Light Contact and Full Contact feel different – control and points (hit and out) against power and effect (power pairs, body shots); no 6-kick round, no 6-kick focus", () => {
+  const a = app();
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{
+    S.profile.lang='de';S.profile.sport='kickboxing';S.profile.limits=[];S.profile.birthYear=1992;S.log=[];S.profile.level=2;
+    const o={};
+    for(const disc of ['lc','fc','kl']){S.profile.disc=disc;let exit=0,body=0,n=0,tone=0,items=0,six=0;
+      for(let i=0;i<8;i++){const s=buildSession('2026-12-0'+(1+i%7),'T','gym',i%2?['partner']:['bag'],{sport:'kickboxing',disc,min:60});
+        for(const b of s.blocks)for(const it of b.items){if(it.k==='sixkick'||it.six)six++;if(!Array.isArray(it.combo))continue;items++;if(it.tone===disc)tone++;}}
+      buildDisc=disc;for(let i=0;i<300;i++){const c=flowCombo('pads',null);n++;if(['step','stepb'].includes(c[c.length-1]))exit++;body+=c.filter(x=>FT[x]&&FT[x].body).length/c.length;}buildDisc=null;
+      o[disc]={exit:exit/n,body:body/n,tone:items?tone/items:0,six};}
+    S.profile.disc='fc';const s=buildSession('2026-12-02','T','gym',['partner'],{sport:'kickboxing',disc:'fc',min:60});ui.sel='2026-12-02';S.sessions[ui.sel]=s;
+    const it=s.blocks.flatMap(b=>b.items).find(x=>x.tone);o.html=renderSession().includes(t('tone').fc);o.mode=it?roundInfo(it).desc.includes('Stärke und Wirkung'):false;
+    o.focus=TASKS?TASKS.some(x=>x.id==='sixkick'):false;
+    return o;})())`));
+  assert.ok(r.lc.exit > 0.2 && r.fc.exit < 0.1, "Light Contact: hit and out " + JSON.stringify(r));
+  assert.ok(r.fc.body > r.lc.body * 1.2, "Full Contact: more body shots " + JSON.stringify(r));
+  assert.equal(r.lc.tone, 1);
+  assert.equal(r.fc.tone, 1);
+  assert.equal(r.kl.tone, 0, "Kick Light unchanged");
+  assert.deepEqual([r.lc.six, r.fc.six], [0, 0]);
+  assert.ok(r.html && r.mode, "the tone is shown in the list and in the training mode");
+  assert.equal(r.focus, false);
 });

@@ -434,8 +434,8 @@
       d: ["lc", "kl"],
     },
     {
-      de: "Plane deine 6 Kicks früh in der Runde ein. Wer am Ende nachzählt, verliert den Rhythmus.",
-      en: "Get your 6 kicks in early in the round. Counting at the end breaks your rhythm.",
+      de: "Full Contact: Kraft kommt aus der Drehung – Hüfte und Schulter mitnehmen, durch das Ziel schlagen, nicht darauf.",
+      en: "Full contact: power comes from the rotation – turn hip and shoulder, hit through the target, not onto it.",
       d: ["fc"],
     },
     {

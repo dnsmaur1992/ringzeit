@@ -141,7 +141,7 @@
     if (run > (ctx.lvl >= 1 ? 2 : 1) && !ctx.kickOnly) return 0;
     // the rear hook (and rear body hook) is rare – the hook is the lead hand's punch
     const rare = (b === "hook" || b === "hookb") && sb === "R" ? 0.25 : 1;
-    return (FLOW_GOOD.has(a + ">" + b) ? 3 : 1) * kbFreq(b, ctx) * rare * compW(c, A, B, ctx) * (lcfc(ctx) && b === "round" ? 0.45 : 1) * (ctx.d === "fc" && lcfc(ctx) ? (POWER_PAIR.has(a + ">" + b) && a !== "jab" ? 1.8 : B.pow ? 1.2 : 1) : 1);
+    return (FLOW_GOOD.has(a + ">" + b) ? 3 : 1) * kbFreq(b, ctx) * rare * compW(c, A, B, ctx) * (lcfc(ctx) && b === "round" ? (ctx.d === "fc" ? 0.8 : 0.45) : 1) * (ctx.d === "fc" && lcfc(ctx) ? (POWER_PAIR.has(a + ">" + b) && a !== "jab" ? 1.8 : B.pow ? 1.2 : 1) * (B.body ? 1.4 : 1) : 1) * (ctx.d === "lc" && lcfc(ctx) ? (b === "jab" || b === "cross" || b === "roundh" ? 1.3 : B.body && B.h ? 0.7 : 1) : 1);
   }
   const lcfc = (ctx) => !ctx.box && !ctx.tkd && !ctx.kickOnly && (ctx.d === "lc" || ctx.d === "fc");
   /* the height of a technique: head, body, low (sweep) – the double kick goes body to head itself */
@@ -360,7 +360,8 @@
       if (kc) return kc;
     }
     const st0 = o.start || (fs.start && fs.start.every((x) => allowed.has(x)) ? fs.start : null),
-      spec0 = { ...base, start: st0, end: fs.end && [...fs.end].some((x) => allowed.has(x)) ? fs.end : null, must, exit: fs.exit && !o.noExit },
+      // Light Contact (30.11.2026): hit and out – about every third combo ends with the step out
+      spec0 = { ...base, start: st0, end: fs.end && [...fs.end].some((x) => allowed.has(x)) ? fs.end : null, must, exit: (fs.exit || (discOf() === "lc" && !isBox() && !isTkd() && !kickOnly && !handOnly && Math.random() < 0.35)) && !o.noExit },
       // a combination of the grading programme as the start – about every third combo
       seed = !o.start && !kickOnly && !handOnly && Math.random() < 0.35 ? examSeed(allowed, len, flowCtx(), st0) : null,
       first = () => (seed && flowGen({ ...spec0, start: seed })) || flowGen(spec0);

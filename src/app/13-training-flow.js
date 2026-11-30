@@ -637,7 +637,7 @@ ${setupFields(setup, ty)}
     // partner theme blocks (Teil 43): the theme of the unit above them
     if (b.pblk) h += `<div class="pbtheme"><span class="sub">${esc(t("pBlk").theme)}</span><b>${esc(pbTheme(sess))}</b></div>`;
     if (b.items.some((it) => it.combo))
-      h += `<div class="legend">${[sess.sport === "taekwondo" ? t("legendTkd") : t("legend"), b.items.some((it) => it.react) ? t("legendReact") : "", b.items.some((it) => PARTNER_K.has(it.k)) ? esc(t("partnerNote")) : "", (() => { const g = b.items.map(guardCue).find(Boolean); return g ? esc(g) : ""; })()].filter(Boolean).join("<br>")}</div>`;
+      h += `<div class="legend">${[sess.sport === "taekwondo" ? t("legendTkd") : t("legend"), b.items.some((it) => it.react) ? t("legendReact") : "", b.items.some((it) => PARTNER_K.has(it.k)) ? esc(pNote(b.items.find((it) => it.tone))) : "", esc(toneTxt(b.items.find((it) => it.tone))), (() => { const g = b.items.map(guardCue).find(Boolean); return g ? esc(g) : ""; })()].filter(Boolean).join("<br>")}</div>`;
     b.items.forEach((it, n) => {
       const checked = itemDone(sess, bi, n),
         itemAttr = `data-item="${bi}.${n}"`;

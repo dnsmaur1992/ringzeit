@@ -1255,6 +1255,7 @@
       legendTkd: "<i>V</i> vorderes Bein bzw. vordere Hand · <i>H</i> hinteres Bein bzw. hintere Hand – bezogen auf deine Kampfstellung.<br>Bei einer Folge von Tritten wechselt die Seite; stell dich nach jedem Tritt neu ein.",
       legendReact: '<span class="lg a">A</span> greift mit der Kombination an · <span class="lg b">B</span> Partner',
       partnerNote: "Kontrollierter Kontakt, nach 3–5 Wiederholungen Rollen tauschen.",
+      partnerSwap: "Nach 3–5 Wiederholungen Rollen tauschen.",
       pBlk: {
         theme: "Thema der Einheit",
         lbl: (b, n, m) => `Block ${b} von ${n} · ${m} Min. am Stück`,
@@ -1265,7 +1266,6 @@
         st: { clean: "langsam und sauber", tempo: "mit Tempo", react: "mit Gegenaktion des Partners", full: "Wettkampftempo, der Partner bewegt sich", cClean: "Rhythmus finden", cTempo: "hohes Tempo" },
         ease: "Einstieg: Stufe 1 mit 70 % und Kicks auf Körperhöhe, der Kopfkick erst ab Stufe 2.",
         easeBox: "Einstieg: Stufe 1 mit 70 %, locker und kontrolliert.",
-        six: "Full Contact: in der Tempo-Stufe mindestens 6 Kicks pro 2 Minuten – B zählt laut mit.",
         reactFrom: "Gegenaktion in der letzten Stufe:",
         titles: {
           any: "Eine Kombination aufbauen",
@@ -1309,7 +1309,10 @@
       },
       fcGuard: "Full Contact: nach jeder Aktion sofort zurück in die Deckung – Hände oben, Kinn unten.",
       lcControl: "Leichtkontakt: leicht treffen, sofort zurückziehen – Kontrolle vor Kraft.",
-      sixPartner: "6-Kick-Regel: mindestens 6 Kicks in der Runde – B zählt laut mit.",
+      tone: {
+        lc: "Light Contact – Kontrolle und Punkte: schnell und sauber treffen, nicht durchschlagen, sofort zurück in die Deckung oder raus. Jeder saubere Treffer ist ein Punkt.",
+        fc: "Full Contact – Stärke und Wirkung: jeder Schlag und Kick mit voller Drehung durch das Ziel, Kraftpaare voll ausschlagen, Körpertreffer mit Wirkung. B hält fest dagegen.",
+      },
       bagDisc: {
         fc: "Mit voller Wirkung: jede Technik durchziehen, Deckung oben, danach raus aus der Linie.",
         lc: "Schnell und locker: Tempo und saubere Technik statt Kraft, nach jeder Serie Beinarbeit.",
@@ -2850,6 +2853,7 @@
       legendTkd: "<i>L</i> lead leg or hand · <i>R</i> rear leg or hand – relative to your fighting stance.<br>In a series of kicks the side alternates; reset your stance after each kick.",
       legendReact: '<span class="lg a">A</span> attacks with the combo · <span class="lg b">B</span> partner',
       partnerNote: "Controlled contact, swap roles every 3–5 reps.",
+      partnerSwap: "Swap roles every 3–5 reps.",
       pBlk: {
         theme: "Theme of the session",
         lbl: (b, n, m) => `Block ${b} of ${n} · ${m} min in one go`,
@@ -2860,7 +2864,6 @@
         st: { clean: "slow and clean", tempo: "with pace", react: "with the partner's counter action", full: "competition pace, the partner moves", cClean: "find the rhythm", cTempo: "high pace" },
         ease: "Warm-in: stage 1 at 70 % with kicks to body height, the head kick from stage 2.",
         easeBox: "Warm-in: stage 1 at 70 %, loose and controlled.",
-        six: "Full contact: in the pace stage at least 6 kicks per 2 minutes – B counts out loud.",
         reactFrom: "Counter action in the last stage:",
         titles: {
           any: "Build up one combination",
@@ -2904,7 +2907,10 @@
       },
       fcGuard: "Full contact: straight back into your guard after every action – hands up, chin down.",
       lcControl: "Light contact: touch lightly, retract at once – control before power.",
-      sixPartner: "6-kick rule: at least 6 kicks this round – B counts out loud.",
+      tone: {
+        lc: "Light contact – control and points: hit fast and clean, do not punch through, straight back to the guard or out. Every clean hit is a point.",
+        fc: "Full contact – power and effect: every punch and kick with full rotation through the target, power pairs all the way, body shots that count. B holds firm.",
+      },
       bagDisc: {
         fc: "Full impact: drive every technique through, guard up, then step off the line.",
         lc: "Fast and loose: speed and clean technique instead of power, footwork after every set.",

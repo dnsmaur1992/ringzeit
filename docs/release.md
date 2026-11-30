@@ -233,3 +233,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 28.11. | Gruppe als dritte Wahl (Sandsack, Partner, Gruppe): gemischt mit/ohne Low Kicks, Ersatz Rundkick Körper bei Kombinationen mit Low Kick, Thema für beide | 339 |
 | 29.11. | Kondition: Grundausdauer/Intervall mit Intervallart (4×4, Schwelle, laktazid, alaktazid, Kampfrunden, automatisch) und Schutzregeln; Prüfungskombis als Kombi-Anfang, Wettkampfmuster gewichtet; Entlastungswoche manuell aussetzen | 342 |
 | 30.11. | Light/Full Contact: Kombinationen mit Höhenwechsel, Schlagpaket und Kick, Kick auf Kick nur mit Zweck, Doppelkick (alle Stufen); Full Contact mit Kraftpaar aus der Drehung | 343 |
+| 30.11. | 6-Kick-Runde raus; LC = Kontrolle und Punkte (treffen und raus), FC = Stärke und Wirkung (Kraftpaare, Körpertreffer), Ton in Liste und Trainingsmodus | 344 |
