@@ -98,8 +98,10 @@
       ctx = flowCtx(),
       fs = tkd ? {} : focusSpec(theme),
       kid = ageGroup() === "kids",
-      // (30.11.2026: kickboxing big 4–6, short 3–4 – shorter, but only fluent steps; boxing and taekwondo as before)
+      // (30.11.2026: kickboxing big 4–6, short 3–4 – shorter, but only fluent steps; boxing and taekwondo as before;
+      // step B moves this onto the technical difficulty, techSpec)
       fl = !tkd && !isBox(),
+      spec = { part: kid ? [2, 2] : [3, 5], len: kid ? [2, 3] : [4, 6], build: !kid },
       bigLen = kid ? [3, 3] : fl ? [4, 6] : [6, 8],
       shortLen = kid ? [2, 3] : fl ? [3, 4] : [3, 5],
       nBig = n >= 4 ? 2 : 1;
@@ -139,7 +141,7 @@
     // (and keeps the theme: a body shot / body–head pair / the opening of the theme inside it)
     const partOk = (F) => {
       const key = pbKey(F, theme, fs);
-      for (let l = kid ? 2 : 3; l <= Math.min(kid ? 2 : 5, F.length - 1); l++) {
+      for (let l = spec.part[0]; l <= Math.min(spec.part[1], F.length - 1); l++) {
         const p = F.slice(0, l);
         if (flowOkG(p, ctx) && (!fs.must || fs.must(p)) && Math.max(...key) < l) return true;
       }
@@ -163,8 +165,8 @@
     // the first block of a big combination: its first 3–5 actions (children 2), a clean ending, the theme kept
     const part = (F) => {
       const key = pbKey(F, theme, fs),
-        lo = kid ? 2 : 3,
-        hi = Math.min(kid ? 2 : 5, F.length - 1),
+        lo = spec.part[0],
+        hi = Math.min(spec.part[1], F.length - 1),
         ok = [];
       for (let l = lo; l <= hi; l++) {
         const p = F.slice(0, l);
@@ -179,7 +181,7 @@
     };
     const out = [];
     // children: no build-up (a combo of 3 has no clean beginning of 2) – every block its own short combination
-    if (!kid)
+    if (spec.build)
       for (const [b, x] of bigs.entries()) {
         if (n - out.length >= 2) {
           const p = x.m ? x.c.slice(0, Math.min(5, Math.max(2, x.c.length - 1))) : part(x.c);

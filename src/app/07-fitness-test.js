@@ -54,7 +54,7 @@
   function maxLevel(sport = mainSport(), style) { return techniqueLevel(sport, style); }
   function techniqueChoices(sport, style, p = S.profile, onboarding = false) {
     const L = t("ability"), key = trainingKey(sport, style, p), current = techniqueLevel(sport, style, p);
-    return `<div class="field"><span class="lab">${L.question}</span><div class="seg">${L.options.map((label, i) => `<button type="button" ${onboarding ? `data-otech="${i}"` : `data-techlevel="${i}" data-techkey="${key}"`} aria-pressed="${current === i}">${label}</button>`).join("")}</div><span class="sub">${L.details[sport][current]} ${L.hint}</span></div>`;
+    return `<div class="field"><span class="lab">${L.question}</span><div class="seg g1">${L.options.map((label, i) => `<button type="button" ${onboarding ? `data-otech="${i}"` : `data-techlevel="${i}" data-techkey="${key}"`} aria-pressed="${current === i}">${label}</button>`).join("")}</div><span class="sub">${L.details[sport][current]} ${L.hint}</span></div>`;
   }
   function fitnessSummaryHtml() {
     const f = fitnessFor(S.tests), L = t("ability");

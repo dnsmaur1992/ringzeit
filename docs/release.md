@@ -236,3 +236,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 30.11. | 6-Kick-Runde raus; LC = Kontrolle und Punkte (treffen und raus), FC = Stärke und Wirkung (Kraftpaare, Körpertreffer), Ton in Liste und Trainingsmodus | 344 |
 | 30.11. | Nach dem hinteren Kopfkick nur Cross, Drehkick aus der Drehung (neu: gesprungene Drehkicks) oder raus – mit Hinweisen | 346 |
 | 30.11. | Nur flüssige Übergänge (feste Liste, Switch-Frontkick), kürzere Kombis; Musik wird durch Öffnen/Tippen/freien Timer nicht mehr unterbrochen | 348 |
+| 30.11. | Schritt A: Technikstufen neu benannt und beschrieben (Werte unverändert), zentrale Schwierigkeitsvorgabe techSpec | 349 |

@@ -1450,25 +1450,25 @@
       ability: {
         "question": "Welche Techniken trainierst du bereits im Verein?",
         "options": [
-          "Grundlagen",
-          "Geübt",
-          "Erfahren"
+          "Grundlagen festigen",
+          "Kurze Kombinationen sicher",
+          "Längere Kombinationen sicher"
         ],
         "details": {
           "kickboxing": [
-            "Grundschläge, Grundtritte und kurze Kombinationen.",
-            "Mehrteilige Hand-Fuß-Kombinationen und bekannte Konter.",
-            "Komplexe Kombinationen, Richtungswechsel und bekannte Techniken unter Druck."
+            "Einzelne Techniken und kurze Kombinationen üben: 2–3 Aktionen aus Grundschlägen und Grundtritten.",
+            "Mehrere Techniken kontrolliert verbinden: Kombinationen aus 3–5 Aktionen mit Hand und Fuß, bekannte Konter.",
+            "Komplexere Abläufe und Partneraufgaben: längere Kombinationen, Gegenaktionen, Techniken unter Druck."
           ],
           "boxing": [
-            "Grundschläge, Deckung und einfache Beinarbeit.",
-            "Mehrteilige Schlagfolgen, Meidbewegungen und bekannte Konter.",
-            "Komplexe Schlagfolgen, Winkelarbeit und bekannte Techniken unter Druck."
+            "Einzelne Schläge und kurze Folgen üben: 2–3 Aktionen, Deckung und einfache Beinarbeit.",
+            "Mehrere Schläge kontrolliert verbinden: Folgen aus 3–5 Aktionen, Meidbewegungen und bekannte Konter.",
+            "Komplexere Abläufe und Partneraufgaben: längere Schlagfolgen, Winkelarbeit, Techniken unter Druck."
           ],
           "taekwondo": [
-            "Grundtritte, Stellungen und einfache Verbindungen dieses Styles.",
-            "Mehrteilige Trittfolgen und bekannte Hand-Fuß-Verbindungen dieses Styles.",
-            "Komplexe Verbindungen und bereits erlernte Dreh-/Sprungtechniken dieses Styles."
+            "Einzelne Tritte und kurze Verbindungen üben: 2–3 Aktionen und die Stellungen dieses Styles.",
+            "Mehrere Techniken kontrolliert verbinden: Trittfolgen aus 3–5 Aktionen und bekannte Hand-Fuß-Verbindungen dieses Styles.",
+            "Komplexere Abläufe und Partneraufgaben: längere Verbindungen und bereits erlernte Dreh-/Sprungtechniken dieses Styles."
           ]
         },
         "hint": "Wähle nur, was du bereits kontrolliert ausführen kannst; bei Unsicherheit die niedrigere Stufe. Gürtel-, Alters- und Einschränkungsregeln gelten zusätzlich.",
@@ -1482,7 +1482,7 @@
         "separate": "Der Fitnesstest steuert Belastung und Pausen. Er schaltet keine Techniken frei. Das Technikniveau wählst du je Sportart unter Über mich → Sport & Gürtel."
       },
       level: "Technikniveau",
-      levels: ["Grundlagen", "Geübt", "Erfahren"],
+      levels: ["Grundlagen festigen", "Kurze Kombinationen sicher", "Längere Kombinationen sicher"],
       levelLock: "Das Technikniveau wählst du nach deiner Erfahrung im Verein. Der Fitnesstest steuert nur die körperliche Dosierung.",
       age: "Altersklasse",
       ages: {
@@ -3050,25 +3050,25 @@
       ability: {
         "question": "Which techniques do you already practise at your club?",
         "options": [
-          "Basics",
-          "Practised",
-          "Experienced"
+          "Building the basics",
+          "Short combinations secure",
+          "Longer combinations secure"
         ],
         "details": {
           "kickboxing": [
-            "Basic punches, kicks and short combinations.",
-            "Multi-part hand-foot combinations and familiar counters.",
-            "Complex combinations, direction changes and familiar techniques under pressure."
+            "Practise single techniques and short combinations: 2–3 actions of basic punches and kicks.",
+            "Link several techniques with control: combinations of 3–5 actions with hands and feet, familiar counters.",
+            "More complex sequences and partner tasks: longer combinations, counter actions, techniques under pressure."
           ],
           "boxing": [
-            "Basic punches, guard and simple footwork.",
-            "Multi-punch sequences, head movement and familiar counters.",
-            "Complex sequences, angles and familiar techniques under pressure."
+            "Practise single punches and short sequences: 2–3 actions, guard and simple footwork.",
+            "Link several punches with control: sequences of 3–5 actions, head movement and familiar counters.",
+            "More complex sequences and partner tasks: longer punch sequences, angles, techniques under pressure."
           ],
           "taekwondo": [
-            "Basic kicks, stances and simple links in this style.",
-            "Multi-kick sequences and familiar hand-foot links in this style.",
-            "Complex links and spinning/jumping techniques already learned in this style."
+            "Practise single kicks and short links: 2–3 actions and the stances of this style.",
+            "Link several techniques with control: kick sequences of 3–5 actions and familiar hand-foot links of this style.",
+            "More complex sequences and partner tasks: longer links and spinning/jumping techniques already learned in this style."
           ]
         },
         "hint": "Choose only what you can already perform with control; choose the lower option if unsure. Grade, age and limitation rules still apply.",
@@ -3082,7 +3082,7 @@
         "separate": "The fitness test controls load and rests. It does not unlock techniques. Choose technical experience separately for each sport under About me → Sport & belt."
       },
       level: "Technical experience",
-      levels: ["Basics", "Practised", "Experienced"],
+      levels: ["Building the basics", "Short combinations secure", "Longer combinations secure"],
       levelLock: "Choose technical experience based on club practice. The fitness test controls physical dosing only.",
       age: "Age group",
       ages: {

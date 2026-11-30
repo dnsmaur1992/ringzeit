@@ -7795,3 +7795,43 @@ test("30.11.2026: kickboxing combinations only take fluent steps (the operator's
   assert.ok(r.sw > 0, "the switch front kick comes " + r.sw);
   assert.ok(r.jr < r.jc / 3, "jab → rear roundhouse rarer than jab → cross " + JSON.stringify(r));
 });
+
+test("Schritt A (30.11.2026): one technical difficulty per level – lengths count technique actions only; it follows the technique level of the sport or style, never fitness or effort; the three levels keep their values with new names (DE/EN)", () => {
+  const a = app();
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{
+    const o={};
+    S.profile.birthYear=1992;S.profile.sport='kickboxing';S.profile.level=0;S.profile.techLevels={};
+    for(const sp of ['kickboxing','boxing','taekwondo'])for(const lv of [0,1,2]){buildSport=sp;S.profile.sport=sp;S.profile.level=lv;if(sp==='taekwondo')S.profile.techLevels[trainingKey('taekwondo','wt')]=lv;o[sp+lv]=techSpec();}
+    buildSport=null;S.profile.sport='kickboxing';
+    // fitness high, technique low: the difficulty stays low
+    S.profile.level=0;S.profile.fitnessBase=2;o.fit=techSpec().lvl;
+    // effort "sehr locker" in the log does not raise anything
+    S.log=[{id:'e1',date:'2026-11-01',src:'own',type:'T',sport:'kickboxing',minutes:60,rpe:2,tHi:7},{id:'e2',date:'2026-10-30',src:'own',type:'T',sport:'kickboxing',minutes:60,rpe:2,tHi:7}];
+    o.effort=[techniqueLevel(),techSpec().lvl];
+    // WT and ITF stay separate
+    S.profile.techLevels={[trainingKey('taekwondo','wt')]:2,[trainingKey('taekwondo','itf')]:0};
+    o.tkd=[techniqueLevel('taekwondo','wt'),techniqueLevel('taekwondo','itf')];
+    S.profile.birthYear=2016;o.kid=techSpec();S.profile.birthYear=1992;
+    S.profile.lang='de';o.de=t('levels');o.deQ=t('ability').options;S.profile.lang='en';o.en=t('levels');S.profile.lang='de';
+    return o;})())`));
+  assert.deepEqual([r.kickboxing0.len, r.kickboxing0.big, r.kickboxing0.part], [[2, 3], [3, 3], [2, 2]]);
+  assert.deepEqual([r.kickboxing1.len, r.kickboxing1.big, r.kickboxing1.part, r.kickboxing1.short], [[3, 5], [4, 5], [3, 4], [3, 4]]);
+  assert.deepEqual([r.kickboxing2.len, r.kickboxing2.big, r.kickboxing2.short], [[4, 6], [4, 6], [3, 4]], "the highest level as before");
+  assert.deepEqual([r.boxing2.big, r.boxing2.short, r.taekwondo2.big, r.taekwondo2.len], [[6, 8], [3, 5], [6, 8], [4, 7]], "boxing and taekwondo keep their longer ones");
+  for (const sp of ["boxing", "taekwondo"]) assert.deepEqual(r[sp + "0"].len, [2, 3], sp);
+  assert.equal(r.fit, 0, "fitness does not raise the technical difficulty");
+  assert.deepEqual(r.effort, [0, 0], "easy effort does not unlock longer combinations");
+  assert.deepEqual(r.tkd, [2, 0], "WT and ITF separately");
+  assert.deepEqual([r.kid.len, r.kid.build], [[2, 3], false], "children keep their rule");
+  assert.deepEqual(r.de, ["Grundlagen festigen", "Kurze Kombinationen sicher", "Längere Kombinationen sicher"]);
+  assert.deepEqual(r.deQ, r.de);
+  assert.deepEqual(r.en, ["Building the basics", "Short combinations secure", "Longer combinations secure"]);
+});
+
+test("Schritt A (30.11.2026): an existing profile keeps its technique level and is not sent through the onboarding again", () => {
+  const a = app();
+  a.run("S = hydrate({profile:{...DEFAULT_PROFILE, level:2, techLevels:{}, onboarded:true, example:false, planStart:'2026-08-31'}});");
+  assert.equal(a.run("S.profile.level"), 2);
+  assert.equal(a.run("techniqueLevel()"), 2);
+  assert.equal(a.run("!!S.profile.onboarded"), true);
+});

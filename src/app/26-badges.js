@@ -142,8 +142,8 @@
       3,
       2,
       "level",
-      ["Technik erfahren", "Technikniveau Erfahren im Profil gewählt"],
-      ["Experienced technique", "Experienced technical level selected in your profile"],
+      ["Technik erfahren", "Technikniveau „Längere Kombinationen sicher“ im Profil gewählt"],
+      ["Experienced technique", "Technical level “Longer combinations secure” selected in your profile"],
     ],
     [
       "b1",

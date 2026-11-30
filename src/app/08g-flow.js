@@ -330,6 +330,25 @@
   // length (Betreiber 26.11.2026): 4–7 actions for everyone and everywhere (also Light Contact); children 2–3
   // (30.11.2026: 4–6 – shorter, but fluent)
   const COMBO_LEN = [4, 6];
+  /* The technical difficulty – one rule for bag and shadow work, partner and group blocks, the focus preparation and what
+     is shown and said (Betreiber 30.11.2026, "technisch unsichere Vereinsmitglieder"). It follows only the technique level
+     of the sport (or taekwondo style) – never the fitness and never the effort faces. Counted are technique actions only:
+     the step out at the end, a defence and the partner's counter action do not count.
+       Grundlagen festigen (0): 2–3 actions; partner blocks built up 2 → 3; one announced counter at the end.
+       Kurze Kombinationen sicher (1): 3–5 actions; partner big 4–5 (first block 3–4), short 3–4.
+       Längere Kombinationen sicher (2): as before – kickboxing 4–6 (partner big 4–6, short 3–4), boxing and taekwondo
+       their longer combinations (partner big 6–8, short 3–5).
+     Children keep their own rule (2–3 actions, no build-up). */
+  function techSpec(lvl = techniqueLevel() || 0) {
+    if (ageGroup() === "kids") return { lvl: 0, kid: true, len: [2, 3], big: [3, 3], part: [2, 2], short: [2, 3], build: false };
+    const long = isBox() || isTkd();
+    return [
+      { lvl: 0, len: [2, 3], big: [3, 3], part: [2, 2], short: [2, 3], build: true },
+      { lvl: 1, len: [3, 5], big: [4, 5], part: [3, 4], short: [3, 4], build: true },
+      { lvl: 2, len: long && isTkd() ? [4, 7] : COMBO_LEN.slice(), big: long ? [6, 8] : [4, 6], part: [3, 5], short: long ? [3, 5] : [3, 4], build: true },
+    ][Math.max(0, Math.min(2, lvl))];
+  }
+  // (step A: the rule is defined here; the generators follow it from step B on – until then the lengths of 30.11.2026)
   const kbLen = () => (ageGroup() === "kids" ? [2, 3] : COMBO_LEN.slice());
   const BODY_HEAD = new Set(["jabb>jab", "hookb>hook", "crossb>hook", "hookb>roundh", "round>roundh", "crossb>roundh", "jabb>roundh", "hookb>upper", "crossb>upper"]);
   const hasPair = (c, set) => c.some((x, i) => i > 0 && set.has(c[i - 1] + ">" + x));
