@@ -1,15 +1,9 @@
 <title>Ringzeit</title>
 <meta name="claude:viewport-fit-sides" content="cover" />
 <style>
-  /* Schriften eingebettet (Teil 59): Saira Condensed, Manrope, DM Mono – alle SIL Open Font License, siehe src/fonts/OFL.txt.
-     tools/build_pwa.py ersetzt die FONT-Platzhalter durch die Datei als data:-URL, damit die App auch offline und ohne fremden Server gleich aussieht. */
-  @font-face { font-family: "Saira Condensed"; font-style: normal; font-weight: 300; font-display: swap; src: url(@@FONT:saira-condensed-latin-300-normal.woff2@@) format("woff2"); }
-  @font-face { font-family: "Saira Condensed"; font-style: normal; font-weight: 400; font-display: swap; src: url(@@FONT:saira-condensed-latin-400-normal.woff2@@) format("woff2"); }
-  @font-face { font-family: "Saira Condensed"; font-style: normal; font-weight: 500; font-display: swap; src: url(@@FONT:saira-condensed-latin-500-normal.woff2@@) format("woff2"); }
-  @font-face { font-family: "Saira Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url(@@FONT:saira-condensed-latin-600-normal.woff2@@) format("woff2"); }
-  @font-face { font-family: "Saira Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url(@@FONT:saira-condensed-latin-700-normal.woff2@@) format("woff2"); }
-  @font-face { font-family: "Saira Condensed"; font-style: normal; font-weight: 800; font-display: swap; src: url(@@FONT:saira-condensed-latin-800-normal.woff2@@) format("woff2"); }
-  @font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(@@FONT:manrope-latin-wght-normal.woff2@@) format("woff2"); }
+  /* Schrift eingebettet (Teil 59, verkleinert in Teil 61): nur DM Mono für die Beschriftung der Diagramme (SIL Open Font License,
+     siehe src/fonts/OFL.txt). Überschriften und Text nutzen die Systemschrift (SF Pro), darum sind Saira Condensed und Manrope
+     seit Teil 61 nicht mehr dabei. tools/build_pwa.py ersetzt die FONT-Platzhalter durch die Datei als data:-URL. */
   @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(@@FONT:dm-mono-latin-400-normal.woff2@@) format("woff2"); }
   @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(@@FONT:dm-mono-latin-500-normal.woff2@@) format("woff2"); }
   /* hidden really hides – also in build/ringzeit.html, which the browser tests use (the PWA shell has the same rule) */

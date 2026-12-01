@@ -1002,3 +1002,14 @@ Auf Basis Teil 59 (Stand `968cf9b`, eingebettete Schriften). Betreiberwunsch: Ob
 - **Ringwaage:** „Ringwaage öffnen ↗“ unter „Abgleichen“ (öffnet `dnsmaur1992.github.io/ringwaage/` im Browser).
 - Tests: 352 (3 neu, 2 angepasst: „Warum“-Aufklapper mit Klasse `why`; Start-Knopf nur noch einmal in der festen Leiste).
   Baseline unverändert (die Planung ist nicht berührt).
+
+## Teil 61: Unbenutzte Schriften entfernt (01.12.2026)
+
+Auf Basis Teil 60 (Stand `6693be6`). Seit der ruhigeren Oberfläche nutzen Überschriften und Text die Systemschrift
+(`--display`/`--body` zeigen auf SF Pro, Zahlen auf SF Pro Rounded). Saira Condensed und Manrope aus Teil 59 wurden darum
+nirgends mehr angezeigt und sind entfernt (`src/fonts/` und die `@font-face`-Regeln in `src/index.html`). DM Mono bleibt:
+die Diagramme (Radar, Einheiten pro Woche, Verlauf) beschriften damit ausdrücklich (`font-family="DM Mono,monospace"`).
+`src/fonts/OFL.txt` enthält jetzt die Lizenz von DM Mono. Die App wird dadurch etwa 175 KB kleiner (1,33 MB → 1,15 MB).
+Geprüft: DM Mono lädt unter der CSP, keine Anfrage an fremde Server, 352 Tests und Baseline grün.
+Geändert: `src/index.html`, `src/fonts/OFL.txt`, `docs/implementation-status.md`, `index.html`, `sw.js`;
+gelöscht: `src/fonts/saira-condensed-latin-{300,400,500,600,700,800}-normal.woff2`, `src/fonts/manrope-latin-wght-normal.woff2`.
