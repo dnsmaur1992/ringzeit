@@ -586,11 +586,22 @@ ${setupFields(setup, ty)}
       const dn = S.log.find((e) => e.date === ds && own(e));
       return dn ? h + `<div class="note ok">✓ ${t("already")} ${effortTxt(dn.rpe)} · ${dn.minutes} ${t("min")}${runInfo(dn)}</div>` : h;
     }
-    {
-      const doneTop = S.log.find((e) => e.date === ds && own(e));
-      h += doneTop
-        ? `<div class="note">${workoutText().preview}</div>`
-        : `<div class="panel training-start top"><p class="sub">${workoutText().preview}</p>${isIOS() ? `<p class="sub">🔔 ${S.profile.lang === "de" ? "iPhone: Schalter an der Seite auf Ton stellen, sonst bleiben Gong und Ansagen stumm." : "iPhone: set the side switch to ring, otherwise gong and calls stay silent."}</p>` : isAndroid() ? `<p class="sub">🔔 ${S.profile.lang === "de" ? "Android: Medienlautstärke hochdrehen (Lautstärketaste → Musiknote), sonst sind Gong und Ansagen leise." : "Android: turn up the media volume (volume key → music note), otherwise gong and calls are quiet."}</p>` : ""}<button type="button" class="btn" data-workout="start">${PLAY}<span>${sess.flow ? workoutText().resume : workoutText().start}</span></button></div>`;
+    // Vorbereitung als eine ruhige Zeile; der Start-Knopf steht fest unten über der Leiste (01.12.2026)
+    const doneTop = S.log.find((e) => e.date === ds && own(e)),
+      de = S.profile.lang === "de";
+    if (doneTop) h += `<div class="note ok">✓ ${t("already")} ${effortTxt(doneTop.rpe)} · ${doneTop.minutes} ${t("min")}${runInfo(doneTop)}</div>`;
+    else {
+      const gear = sess.eq.filter((k) => k !== "group").map((k) => t("equip")[k] || t("pb")?.[k] || k).join(", "),
+        snd = isIOS()
+          ? de
+            ? "iPhone: Schalter an der Seite auf Ton stellen, sonst bleiben Gong und Ansagen stumm."
+            : "iPhone: set the side switch to ring, otherwise gong and calls stay silent."
+          : isAndroid()
+            ? de
+              ? "Android: Medienlautstärke hochdrehen (Lautstärketaste → Musiknote), sonst sind Gong und Ansagen leise."
+              : "Android: turn up the media volume (volume key → music note), otherwise gong and calls are quiet."
+            : "";
+      h += `<div class="prep"><span>🎒 ${de ? "Bereitlegen" : "Prepare"}: ${esc(gear || (de ? "keine zusätzliche Ausrüstung" : "no extra equipment"))}</span>${snd ? `<span>🔔 ${snd}</span>` : ""}</div>`;
     }
     if (!simpleView()) h += progressionInfoHtml(true);
     const rbS = roundBlock(sess);
@@ -620,7 +631,7 @@ ${setupFields(setup, ty)}
         .filter((x) => typeof x === "string");
       const critical = notes.filter((n) => safety.includes(n));
       if (critical.length) h += `<div class="note warn">${critical.map(esc).join("<br>")}</div>`;
-      if (!simpleView()) h += `<details class="note"><summary>${flowText().why}</summary><div>${[...notes, dataLine].filter(Boolean).map(esc).join("<br>")}</div></details>`;
+      if (!simpleView() && hintOn("why")) h += `<details class="note why"><summary><span>${flowText().why}</span>${hintX("why")}</summary><div>${[...notes, dataLine].filter(Boolean).map(esc).join("<br>")}</div></details>`;
     }
     sess.blocks.forEach((b, bi) => {
       h += sessionBlockHtml(sess, bi, true);
@@ -628,10 +639,8 @@ ${setupFields(setup, ty)}
     // Federn & Antritt: one small line with the counters of the unit (E28, 17.11.2026)
     const pl = plyoLine(sess);
     if (pl) h += `<p class="sub plyobal">${esc(pl)}</p>`;
-    const done = S.log.find((e) => e.date === ds && own(e));
-    if (done) h += `<div class="note ok">✓ ${t("already")} ${effortTxt(done.rpe)} · ${done.minutes} ${t("min")}${runInfo(done)}</div>`;
-    else
-      h += `<div class="panel training-start"><p class="sub">${workoutText().preview}</p><p class="sub">${S.profile.lang === "de" ? "Bereitlegen" : "Prepare"}: ${esc(sess.eq.filter((k) => k !== "group").map((k) => t("equip")[k] || t("pb")?.[k] || k).join(", ") || (S.profile.lang === "de" ? "keine zusätzliche Ausrüstung" : "no extra equipment"))}</p><button type="button" class="btn" data-workout="start">${PLAY}<span>${sess.flow ? workoutText().resume : workoutText().start}</span></button></div>`;
+    if (!doneTop)
+      h += `<div class="startbar"><button type="button" class="btn" data-workout="start">${PLAY}<span>${sess.flow ? workoutText().resume : workoutText().start}</span></button></div>`;
     return h;
   }
   function sessionBlockHtml(sess, bi, preview = false) {

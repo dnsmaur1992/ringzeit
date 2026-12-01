@@ -5687,6 +5687,213 @@
   .workout-nav {
     justify-content: space-between;
   }
+  /* Teil 57 (01.12.2026): ruhigeres Heute, Hinweise mit ×, fester Start-Knopf */
+  .note.hint {
+    position: relative;
+    padding-right: 44px;
+  }
+  .hx {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--mist);
+    font: 400 22px/1 var(--body);
+    letter-spacing: 0;
+  }
+  .hx:active {
+    background: var(--line);
+  }
+  details.why > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    list-style: none;
+    cursor: pointer;
+  }
+  details.why > summary::-webkit-details-marker {
+    display: none;
+  }
+  details.why > summary > span::after {
+    content: " ›";
+    color: var(--mist);
+  }
+  details.why[open] > summary > span::after {
+    content: " ⌄";
+  }
+  details.why .hx {
+    position: static;
+    width: 32px;
+    height: 32px;
+    margin: -6px -6px -6px 0;
+  }
+  details.more {
+    border-radius: 16px;
+    background: transparent;
+  }
+  details.more > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border: 1px dashed var(--line);
+    border-radius: 14px;
+    font-size: 13.5px;
+    color: var(--mist);
+  }
+  details.more > summary::-webkit-details-marker {
+    display: none;
+  }
+  details.more > summary::after {
+    content: "›";
+    font-size: 18px;
+    line-height: 1;
+    transition: transform 0.2s;
+  }
+  details.more[open] > summary::after {
+    transform: rotate(90deg);
+  }
+  details.more .morein {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .note.missn {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .note.missn .minirow {
+    gap: 18px;
+  }
+  .note.missn .mrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+    padding-top: 6px;
+  }
+  .prep {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--mist);
+    padding: 0 2px;
+  }
+  .startbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    /* sits right on the tab bar (61.5px + safe area) – one docked unit */
+    bottom: calc(61px + env(safe-area-inset-bottom, 0px));
+    z-index: 19;
+    padding: 10px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+    background: rgba(10, 11, 13, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--line);
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
+  }
+  .startbar .btn {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 52px;
+  }
+  .startbar .btn svg {
+    width: 22px;
+    height: 22px;
+  }
+  body:has(.startbar) {
+    padding-bottom: calc(160px + env(safe-area-inset-bottom, 0px));
+  }
+  body.training-open .startbar,
+  body.rxon .startbar {
+    display: none;
+  }
+  .hlist {
+    display: flex;
+    flex-direction: column;
+  }
+  .hrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: none;
+    padding: 12px 0;
+    font-family: var(--body);
+    font-size: 14px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--frost);
+  }
+  .hrow:first-child {
+    border-top: 0;
+  }
+  .hrow b {
+    display: block;
+    font-weight: 600;
+  }
+  .hrow small {
+    display: block;
+    color: var(--mist);
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .hrow .sw {
+    flex: none;
+    position: relative;
+    width: 46px;
+    height: 28px;
+    border-radius: 14px;
+    background: var(--line);
+    transition: background 0.2s;
+  }
+  .hrow .sw::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--mist);
+    transition: transform 0.2s, background 0.2s;
+  }
+  .hrow[aria-checked="true"] .sw {
+    background: var(--ice-dim);
+  }
+  .hrow[aria-checked="true"] .sw::after {
+    transform: translateX(18px);
+    background: var(--ice);
+  }
+  .rwopen {
+    text-decoration: none;
+    text-align: center;
+  }
 </style>
 
 <div class="wrap" id="app"></div>

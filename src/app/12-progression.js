@@ -297,7 +297,7 @@
     };
   }
   function progressionInfoHtml(dismissible = false) {
-    if (dismissible && S.profile.progressInfoSeen) return "";
+    if (dismissible && !hintOn("learn")) return ""; // also hidden for good via profile › Hinweise (01.12.2026)
     const txt = trainingText();
     return `<div class="note" data-progress-info="1"><b>${txt.learningTitle}</b><div>${txt.learning}</div>${dismissible ? `<button type="button" class="btn ghost" data-progress-info-close="1">${txt.understood}</button>` : ""}</div>`;
   }

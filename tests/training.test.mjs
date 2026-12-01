@@ -1074,7 +1074,7 @@ test("settings are collapsed for an existing session; warm-up, progress and exer
   assert.match(rendered, /data-workout="start"/);
   assert.doesNotMatch(rendered, /data-check=|id="fSave"|class="si|data-fx=/);
   assert.match(rendered, /Bereitlegen/);
-  assert.match(rendered, /<details class="note"><summary>Warum diese Einheit/);
+  assert.match(rendered, /<details class="note why"><summary><span>Warum diese Einheit/);
   await a.click({ dataset: { go: "2026-11-02" } });
   assert.equal(a.run("ui.focus"), false);
 });
@@ -1174,11 +1174,10 @@ test("the day plan is a read-only preview; starting opens the saved section with
   );
   const html = a.run("renderSession()");
   assert.match(html, /data-workout="start"/);
-  assert.ok(
-    html.lastIndexOf('data-workout="start"') > html.lastIndexOf("data-block="),
-  );
-  // also available above the plan, so nobody has to scroll through the whole plan first
-  assert.ok(html.indexOf('data-workout="start"') < html.indexOf("data-block="));
+  // one start button only, in the bar fixed above the tab bar (Teil 57, 01.12.2026) – reachable without scrolling
+  assert.equal(html.split('data-workout="start"').length, 2);
+  assert.match(html, /<div class="startbar"><button type="button" class="btn" data-workout="start">/);
+  assert.doesNotMatch(html, /training-start|Sieh dir den Plan an/);
   assert.doesNotMatch(
     html,
     /data-check=|class="si|data-addset=|data-rmset=|id="fSave"|data-rd=|id="tgo"|data-exercise-timer=/,
@@ -7834,4 +7833,74 @@ test("Schritt A (30.11.2026): an existing profile keeps its technique level and 
   assert.equal(a.run("S.profile.level"), 2);
   assert.equal(a.run("techniqueLevel()"), 2);
   assert.equal(a.run("!!S.profile.onboarded"), true);
+});
+
+test("Teil 57 (01.12.2026): Today shows at most two hints, the rest folded; missed sessions come as one card", async () => {
+  const a = app();
+  a.run("S.profile.planStart='2026-10-01';S.profile.example=false;");
+  a.setDate("2026-11-09");
+  const h = a.run("renderWeek()");
+  const top = h.slice(0, h.indexOf('<details class="more"'));
+  assert.match(h, /<details class="more"><summary>Weitere Hinweise \(\d+\)<\/summary>/);
+  assert.equal((h.match(/class="note missn"/g) || []).length, 1, "one card for all missed sessions");
+  assert.match(h, /3 Einheiten verpasst/);
+  assert.equal((h.match(/data-skip=/g) || []).length, 3);
+  assert.ok((top.match(/class="(note|blks|starter)[ "]/g) || []).length <= 2, "two hints above the fold");
+  assert.doesNotMatch(h, /Kein Ersatz|class="tags"/, "rules and disclaimer moved to the profile");
+  // the folded part keeps its state across re-renders
+  a.run("ui.moreHints=true");
+  assert.match(a.run("renderWeek()"), /<details class="more" open>/);
+  // one missed session: the familiar single card
+  a.run("S.ov['2026-11-06']={off:'skip'};S.ov['2026-11-04']={off:'skip'};");
+  assert.doesNotMatch(a.run("renderWeek()"), /note missn/);
+  assert.match(a.run("promptsHtml()"), /verpasst/);
+});
+
+test("Teil 57: hints hidden with × stay hidden and come back in Profile › App & data › Hints", async () => {
+  const a = app();
+  // breathing card on a rest day
+  a.run("S.profile.days=[];S.profile.club=null;S.sessions={};draft=null;");
+  assert.match(a.run("renderWeek()"), /data-hidehint="relax"/);
+  await a.click({ dataset: { hidehint: "relax" } });
+  assert.doesNotMatch(a.run("renderWeek()"), /data-rx="quick"/);
+  a.run(`S=hydrate(JSON.parse(localStorage.getItem(LS)));`);
+  assert.equal(a.run("S.profile.hide.relax"), true, "kept after a reload");
+  // the profile lists every hint with a switch; switching on brings it back
+  const prof = a.run("draft=null;ui.tab='profile';ui.profSec='app';renderProfile()");
+  for (const k of ["deload", "relax", "why", "learn", "starter"]) assert.match(prof, new RegExp(`data-hinton="${k}"`));
+  assert.match(prof, /aria-checked="false" data-hinton="relax"/);
+  await a.click({ dataset: { hinton: "relax" } });
+  assert.equal(a.run("hintOn('relax')"), true);
+  assert.match(a.run("ui.tab='week';renderWeek()"), /data-rx="quick"/);
+  // learn = the old „Verstanden“, starter = the old „Ausblenden“ – both switch back on
+  await a.click({ dataset: { progressInfoClose: "1" } });
+  assert.equal(a.run("hintOn('learn')"), false);
+  await a.click({ dataset: { hinton: "learn" } });
+  assert.equal(a.run("S.profile.progressInfoSeen"), false);
+  assert.match(a.run("progressionInfoHtml(true)"), /data-progress-info-close/);
+  a.run("setHint('starter',false)");
+  assert.equal(a.run("S.profile.starterHide"), true);
+  assert.equal(a.run("starterHtml()"), "");
+  // "Why this session?" in the session
+  a.run(`ui.sel='2026-11-02';ui.tab='session';S.ov[ui.sel]={t:'T'};S.sessions[ui.sel]=buildSession(ui.sel,'T','gym',['bag'],{min:60});`);
+  assert.match(a.run("renderSession()"), /data-hidehint="why"/);
+  await a.click({ dataset: { hidehint: "why" } });
+  assert.doesNotMatch(a.run("renderSession()"), /Warum diese Einheit/);
+  // backups: only known keys with true survive
+  const c = JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1],hide:{deload:true,relax:'ja',x:true,why:true}},log:[],weights:[],tests:[]}))`));
+  assert.deepEqual(c.data.profile.hide, { deload: true, why: true });
+});
+
+test("Teil 57: the deload note can be hidden; rules, disclaimer and the Ringwaage link sit in the profile", async () => {
+  const a = app();
+  a.run("weekLoad=()=>({deload:true,why:'plan'});");
+  assert.match(a.run("renderWeek()"), /data-hidehint="deload"[\s\S]*data-dlskip="on"/);
+  a.run("setHint('deload',false)");
+  assert.doesNotMatch(a.run("renderWeek()"), /data-dlskip=|Geplante Entlastungswoche/);
+  const prof = a.run("draft=null;ui.tab='profile';ui.profSec='app';renderProfile()");
+  assert.match(prof, /data-rwsync="run"[\s\S]*href="https:\/\/dnsmaur1992\.github\.io\/ringwaage\/" target="_blank" rel="noopener">Ringwaage öffnen/);
+  assert.match(prof, /Regeln &amp; Haftung|Regeln & Haftung/);
+  assert.match(prof, new RegExp(a.run("t('disclaimer')").slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  a.run("S.profile.lang='en'");
+  assert.match(a.run("renderProfile()"), /Open Ringwaage[\s\S]*data-hinton="deload"/);
 });

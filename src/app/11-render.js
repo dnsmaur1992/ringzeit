@@ -23,6 +23,41 @@
     const r = t("rules")[p.disc];
     return `<div class="tags"><span class="tg ok">${r[0]}</span>${r[1].map((x) => `<span class="tg no">${x}</span>`).join("")}${r[2].map((x) => `<span class="tg">${x}</span>`).join("")}</div>`;
   }
+  /* Hinweise, die man mit × dauerhaft ausblendet (Betreiber 01.12.2026); zurück im Profil unter App & Daten › Hinweise.
+     "learn" nutzt dazu das alte progressInfoSeen, "starter" das alte starterHide – so bleibt ein früheres Ausblenden gültig. */
+  const HINT_KEYS = ["deload", "relax", "why", "learn", "starter"];
+  function hintOn(k) {
+    const p = S.profile;
+    if (k === "starter") return !p.starterHide;
+    if (k === "learn" && p.progressInfoSeen) return false;
+    return !(p.hide && p.hide[k]);
+  }
+  function setHint(k, on) {
+    if (!HINT_KEYS.includes(k)) return;
+    for (const p of [S.profile, draft]) {
+      if (!p) continue;
+      if (k === "starter") {
+        p.starterHide = !on;
+        continue;
+      }
+      if (k === "learn") p.progressInfoSeen = !on;
+      const h = { ...(p.hide || {}) };
+      if (on) delete h[k];
+      else h[k] = true;
+      p.hide = h;
+    }
+  }
+  const hintX = (k) => `<button type="button" class="hx" data-hidehint="${k}" aria-label="${t("hints").hide}" title="${t("hints").hide}">×</button>`;
+  function hintsPanelHtml() {
+    const H = t("hints");
+    return `<div class="panel"><div class="field"><span class="lab">${H.lbl}</span><span class="sub">${H.sub}</span><div class="hlist">${HINT_KEYS.map((k) => {
+      const on = hintOn(k);
+      return `<button type="button" class="hrow" role="switch" aria-checked="${on}" data-hinton="${k}"><span><b>${H.names[k][0]}</b><small>${H.names[k][1]}</small></span><i class="sw" aria-hidden="true"></i></button>`;
+    }).join("")}</div></div></div>`;
+  }
+  /* Regeln des Verbands und Haftungshinweis – seit 01.12.2026 im Profil statt unter dem Wochenplan */
+  const rulesPanelHtml = () =>
+    `<div class="panel"><div class="field"><span class="lab">${t("hints").rules}</span>${ruleTags()}<p class="foot">${t("disclaimer")}${rulesLink()}</p></div></div>`;
   /* simple view: a picture per session type instead of the short English codes (TEC, STR …) */
   const TYPE_ICO = { T: "🥊", C: "⚡", P: "🤼", S: "🏋️", K: "🏃", M: "🧘", V: "👥" };
   const codeOf = (ty) =>
@@ -164,53 +199,64 @@
   }
   /* Things that need an answer: break, KO suspension, club attendance, missed sessions, results, weight class */
   function promptsHtml() {
+    const r = promptsList();
+    return r.must.concat(r.list).join("");
+  }
+  /* must: break and KO stay on top always; list: everything else, by importance (Today shows two, the rest folded) */
+  function promptsList() {
     const td = iso(today()),
       start = S.profile.planStart || td,
       act = (txt, btns) => `<div class="note act"><span>${esc(txt)}</span><span class="minirow">${btns}</span></div>`,
       btn = (attr, v, label) => `<button type="button" class="btn ghost" data-${attr}="${v}">${label}</button>`;
-    let h = "";
+    const must = [],
+      list = [];
     const pz = pausedOn(td);
-    if (pz) h += act(t("pauseNow")(t("pauseWhy")[pz.why], fmtDate(pz.from)), btn("pend", pz.id, t("pauseEnd")));
+    if (pz) must.push(act(t("pauseNow")(t("pauseWhy")[pz.why], fmtDate(pz.from)), btn("pend", pz.id, t("pauseEnd"))));
     if (koLock(td)) {
       const until = addDays(parse(S.ko), 27);
-      h += `<div class="note warn">${esc(t("koActive")(fmtDate(iso(until)), daysBetween(today(), until) + 1))}</div>`;
+      must.push(`<div class="note warn">${esc(t("koActive")(fmtDate(iso(until)), daysBetween(today(), until) + 1))}</div>`);
     }
     const rp = rampOn(td);
-    if (rp && !pz) h += `<div class="note">${esc(t("rampNote")(rp.left))}</div>`;
+    const late = [];
+    if (rp && !pz) late.push(`<div class="note">${esc(t("rampNote")(rp.left))}</div>`);
     // installed on the phone, the data only lives on this device: remind of a backup every 30 days
     const lb = S.profile.lastBackup;
     if (isStandalone() && S.log.length >= 3 && (!lb || daysBetween(parse(lb), today()) > 30))
-      h += act(lb ? t("backupOld")(fmtDate(lb)) : t("backupNone"), btn("io", "exp", t("exp")));
+      late.push(act(lb ? t("backupOld")(fmtDate(lb)) : t("backupNone"), btn("io", "exp", t("exp"))));
     // club attendance of the last three days – asked once per training
     for (let i = 1; i <= 3; i++) {
       const ds = iso(addDays(today(), -i));
       if (ds < start) break;
       if (clubOn(ds) && !clubDone(ds)) {
-        h += act(t("clubAsk")(t("weekday")[wd(ds)]), btn("clubmiss", ds, t("no")) + btn("clublog", ds, t("yesLog")));
+        list.push(act(t("clubAsk")(t("weekday")[wd(ds)]), btn("clubmiss", ds, t("no")) + btn("clublog", ds, t("yesLog"))));
         break;
       }
     }
-    // own sessions of the last 7 days that were neither done nor moved
-    let shown = 0;
-    for (let i = 1; i <= 7 && shown < 2; i++) {
+    // own sessions of the last 7 days that were neither done nor moved – one card for all (01.12.2026)
+    const miss = [];
+    for (let i = 1; i <= 7 && miss.length < 3; i++) {
       const ds = iso(addDays(today(), -i));
       if (ds < start) break;
       const ty = typeOn(ds);
-      if (ty && !doneOn(ds)) {
-        shown++;
-        h += act(
-          t("missed")(t("weekday")[wd(ds)], t("types")[ty]),
-          btn("skip", ds, t("skipIt")) + btn("catch", ds, t("catchUp")),
-        );
-      }
+      if (ty && !doneOn(ds)) miss.push([ds, ty]);
     }
+    if (miss.length === 1)
+      list.push(act(t("missed")(t("weekday")[wd(miss[0][0])], t("types")[miss[0][1]]), btn("skip", miss[0][0], t("skipIt")) + btn("catch", miss[0][0], t("catchUp"))));
+    else if (miss.length)
+      list.push(
+        `<div class="note missn"><span>${esc(t("hints").missedN(miss.length))}</span>${miss
+          .map(
+            ([ds, ty]) =>
+              `<div class="mrow"><span class="sub">${esc(t("weekday")[wd(ds)])} · ${esc(t("types")[ty])}</span><span class="minirow">${btn("skip", ds, t("skipIt"))}${btn("catch", ds, t("catchUp"))}</span></div>`,
+          )
+          .join("")}</div>`,
+      );
     // results of tournaments and gradings in the last three weeks
     (S.profile.comps || []).forEach((c) => {
       const n = daysBetween(parse(c.date), today());
       if (n >= 1 && n <= 21 && !c.result && !(ui.later || {})[c.id])
-        h += act(
-          (c.kind === "grade" ? t("resAskG") : t("resAsk"))(fmtDate(c.date)),
-          btn("later", c.id, t("later")) + btn("res", c.id, t("clubLog")),
+        list.push(
+          act((c.kind === "grade" ? t("resAskG") : t("resAsk"))(fmtDate(c.date)), btn("later", c.id, t("later")) + btn("res", c.id, t("clubLog"))),
         );
     });
     // weight class of the next tournament: weekly weigh-in and factual notes only, never weight-cutting advice;
@@ -221,17 +267,17 @@
     if (nc && nc.wc && !under15()) {
       const lw = S.weights[S.weights.length - 1];
       if (!lw || daysBetween(parse(lw.date), today()) >= 7)
-        h += `<div class="note act wq"><span>${esc(t("wcWeekly")(fmtDate(nc.date)))}<br><small class="sub">${esc(t("wTip"))}</small></span><span class="minirow"><input id="wQuick" type="text" inputmode="decimal" placeholder="${t("weightPh")}" aria-label="${t("weightAdd")}"><button type="button" class="btn ghost" id="wQuickAdd">${t("add")}</button></span></div>`;
+        list.push(`<div class="note act wq"><span>${esc(t("wcWeekly")(fmtDate(nc.date)))}<br><small class="sub">${esc(t("wTip"))}</small></span><span class="minirow"><input id="wQuick" type="text" inputmode="decimal" placeholder="${t("weightPh")}" aria-label="${t("weightAdd")}"><button type="button" class="btn ghost" id="wQuickAdd">${t("add")}</button></span></div>`);
       else if (ncDays <= 56) {
         const ref = weightTrend() ?? lw.kg;
         if (ref > nc.wc) {
           const diff = Math.round((ref - nc.wc) * 10) / 10,
             big = ncDays <= 21 && diff > ref * 0.03;
-          h += `<div class="note warn">${esc(big ? t("wcBig")(numF(diff), numF(nc.wc), ncDays) : t("wcOver")(numF(diff.toFixed(1)), numF(nc.wc), fmtDate(nc.date)))}</div>`;
+          list.push(`<div class="note warn">${esc(big ? t("wcBig")(numF(diff), numF(nc.wc), ncDays) : t("wcOver")(numF(diff.toFixed(1)), numF(nc.wc), fmtDate(nc.date)))}</div>`);
         }
       }
     }
-    return h;
+    return { must, list: list.concat(late) };
   }
   function renderWeek() {
     const mon = weekMon(),
@@ -244,27 +290,24 @@
     h += installHtml();
     h += updNoteHtml(); // a new version is waiting (21.11.2026)
     h += todayCard(nd, nty, pose);
-    h += arcCardHtml(); // 7n Winter Arc
-    // prompts that need an answer: at most two at once, by importance; the rest follow once one is done
-    const asks = [];
+    // Heute ruhig (Betreiber 01.12.2026): oben nur die Einheit und höchstens zwei Hinweise nach Wichtigkeit,
+    // der Rest gefaltet unter „Weitere Hinweise (n)“. Pause und K.o.-Sperre stehen immer oben.
+    const arc = arcCardHtml(); // 7n Winter Arc: a running challenge stays a card of its own, the offer is a hint
+    if (arc && !arc.includes("arcoffer")) h += arc;
+    const cards = [];
     {
       const hj = hijri(today()),
         F = t("fast");
       if (hj && hj.m === 9 && !(S.profile.fast && S.profile.fast.y === hj.y))
-        asks.push(
+        cards.push(
           `<div class="blks" style="--bc:#E0A63A"><div class="bsrow"><span class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></span><div><b>${F.ask}</b><span class="sub">${F.askS}</span></div></div><div class="acts2"><button type="button" class="btn" data-fast="yes">${F.yes}</button><button type="button" class="btn sec" data-fast="no">${F.no}</button></div></div>`,
         );
     }
     const bh = blockHtml(),
-      blockAsk = bh.includes('data-blk="later');
-    asks.push(packCardHtml(), blockAsk ? bh : "", weekCheckHtml());
-    const simple = simpleView();
-    if (!blockAsk) h += bh;
-    h += asks.filter(Boolean).slice(0, simple ? 1 : 2).join("");
-    if (!simple) h += starterHtml();
-    h += promptsHtml();
-    if (!simple) h += pulseHtml();
-    if (S.profile.example) h += `<div class="note">${t("example")}</div>`;
+      blockAsk = bh.includes('data-blk="later'),
+      simple = simpleView(),
+      pr = promptsList();
+    cards.push(blockAsk ? bh : "", packCardHtml(), weekCheckHtml(), ...pr.list);
     if (ph.phase !== "base") {
       let extra = "";
       if (isPrep(ph)) {
@@ -279,27 +322,41 @@
         const les = lastLesson();
         if (les) extra += `<br>${esc(t("lastLesson")(les))}`;
       }
-      h += `<div class="note warn">${esc(prepText(ph, "P"))}${extra}</div>`;
+      cards.push(`<div class="note warn">${esc(prepText(ph, "P"))}${extra}</div>`);
     }
-    // a deload week can be set aside by hand (29.11.2026): planned ones directly, protective ones after a question
-    if (load.deload) {
+    // a deload week can be set aside by hand (29.11.2026): planned ones directly, protective ones after a question;
+    // the whole note can be hidden for good (01.12.2026)
+    if (load.deload && hintOn("deload")) {
       const D = t("dlSkip");
-      h += `<div class="note warn">${load.why === "rpe" ? t("deloadRpe") : load.why === "acwr" ? t("deloadAcwr") : load.why === "proj" ? t("deloadProj") : t("deloadPlan")}${
-        ui.dlAsk && load.why !== "plan"
-          ? `<br><b>${esc(D.ask)}</b><span class="minirow"><button type="button" class="btn ghost" data-dlskip="force">${esc(D.force)}</button><button type="button" class="btn ghost" data-dlskip="cancel">${esc(D.cancel)}</button></span>`
-          : `<span class="minirow"><button type="button" class="btn ghost" data-dlskip="on">${esc(D.btn)}</button></span>`
-      }</div>`;
+      cards.push(
+        `<div class="note warn hint">${hintX("deload")}<span>${load.why === "rpe" ? t("deloadRpe") : load.why === "acwr" ? t("deloadAcwr") : load.why === "proj" ? t("deloadProj") : t("deloadPlan")}</span>${
+          ui.dlAsk && load.why !== "plan"
+            ? `<br><b>${esc(D.ask)}</b><span class="minirow"><button type="button" class="btn ghost" data-dlskip="force">${esc(D.force)}</button><button type="button" class="btn ghost" data-dlskip="cancel">${esc(D.cancel)}</button></span>`
+            : `<span class="minirow"><button type="button" class="btn ghost" data-dlskip="on">${esc(D.btn)}</button></span>`
+        }</div>`,
+      );
     } else if (load.skipped)
-      h += `<div class="note">${esc(t("dlSkip").off)}<span class="minirow"><button type="button" class="btn ghost" data-dlskip="undo">${esc(t("dlSkip").undo)}</button></span></div>`;
+      cards.push(`<div class="note">${esc(t("dlSkip").off)}<span class="minirow"><button type="button" class="btn ghost" data-dlskip="undo">${esc(t("dlSkip").undo)}</button></span></div>`);
+    const ts = simple ? null : testStatus();
+    if (ts)
+      cards.push(
+        `<div class="note act"><span>${t({ due: "testDue", first: "testFirst", pre: "testPre", post: "testPost" }[ts])}</span><button type="button" class="btn ghost" data-tab="test">${t("toTest")}</button></div>`,
+      );
+    if (arc && arc.includes("arcoffer")) cards.push(arc);
+    if (!simple) cards.push(starterHtml());
+    if (!blockAsk) cards.push(bh);
     // 7k: on rest days (nothing left to do today, no break) and in deload weeks a small offer to wind down
     {
       const td = iso(today()),
         open = (typeOn(td) && !doneOn(td)) || (clubOn(td) && !clubDone(td));
-      if (!pausedOn(td) && (!open || load.deload)) h += relaxCardHtml(open && load.deload);
+      if (!pausedOn(td) && (!open || load.deload) && hintOn("relax")) cards.push(relaxCardHtml(open && load.deload));
     }
-    const ts = simple ? null : testStatus();
-    if (ts)
-      h += `<div class="note act"><span>${t({ due: "testDue", first: "testFirst", pre: "testPre", post: "testPost" }[ts])}</span><button type="button" class="btn ghost" data-tab="test">${t("toTest")}</button></div>`;
+    if (S.profile.example) cards.push(`<div class="note">${t("example")}</div>`);
+    const shown = cards.filter(Boolean),
+      top = simple ? 1 : 2;
+    h += pr.must.join("") + shown.slice(0, top).join("");
+    if (shown.length > top)
+      h += `<details class="more"${ui.moreHints ? " open" : ""}><summary>${esc(t("hints").more(shown.length - top))}</summary><div class="morein">${shown.slice(top).join("")}</div></details>`;
     h += weekNavHtml() + weekStrip(null, "data-open");
     h += `<div><div class="sub" style="margin:0 2px 8px">${t("phases")[ph.phase]}${ph.days != null ? ` · ${(ph.kind === "grade" ? t("daysToGrade") : t("daysToComp"))(ph.days)}` : ""}</div><div class="panel">`;
     const rows = [];
@@ -325,10 +382,8 @@
         );
     }
     h += rows.join("") || `<div class="row"><span class="sub">${t("noTraining")}</span></div>`;
-    h +=
-      `</div></div>` +
-      (simple ? "" : ruleTags()) +
-      `<p class="foot">${t("disclaimer")}${rulesLink()}</p>`;
+    h += `</div></div>`;
+    if (!simple) h += pulseHtml();
     return h;
   }
   /* rule book link of the main sport's federation (kickboxing WAKO Germany, boxing DBV, taekwondo DTU or ITF-D) */

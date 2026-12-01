@@ -982,3 +982,23 @@ die App beim Abgleich lange blockieren können). Sonst ohne Befund: Paket wird n
 und Absender `ringwaage` angenommen, Datum/Gewicht/Größe/Geschlecht werden geprüft, in die Oberfläche gelangen nur feste
 Texte und Zahlen, der Kopier-Fallback maskiert mit `esc()`. Die eingebetteten Schriften laden unter der bestehenden CSP
 ohne fremde Server.
+
+## Teil 60: Ruhigere Oberfläche, Hinweise abschaltbar, Verweis auf Ringwaage (01.12.2026)
+
+Auf Basis Teil 59 (Stand `968cf9b`, eingebettete Schriften). Betreiberwunsch: Oberfläche aufräumen, Hinweise dauerhaft entfernbar, Verweis auf Ringwaage.
+
+- **Hinweise mit ×:** Entlastungswoche (Erklärung + „Diese Woche normal trainieren“), Durchatmen-Karte an Ruhetagen,
+  „Warum diese Einheit?“ und der Kasten „So lernt Ringzeit…“ lassen sich dauerhaft ausblenden (`S.profile.hide`,
+  bereinigt in `06b-sanitize.js`: nur bekannte Schlüssel mit `true`). Profil → App & Daten → „Hinweise“ schaltet jeden einzeln
+  wieder ein; „Erste Schritte“ (altes `starterHide`) und „So lernt Ringzeit“ (altes `progressInfoSeen`) stehen in derselben Liste.
+  Helfer `hintOn/setHint/hintX/hintsPanelHtml` in `11-render.js`, Ereignisse `data-hidehint`/`data-hinton` in `38-events.js`.
+- **Heute ruhiger:** oben nur die Einheit und höchstens zwei Hinweise nach Wichtigkeit (Fragen, verpasste Einheiten, Ergebnisse,
+  Gewicht, Vorbereitung, Entlastung, Test, Winter-Arc-Angebot, Erste Schritte, Schwerpunktblock, Durchatmen, Beispiel); der Rest
+  gefaltet unter „Weitere Hinweise (n)“ (Zustand bleibt beim Neuzeichnen). Pause und K.o.-Sperre stehen immer oben. Verpasste
+  Einheiten der letzten 7 Tage (bis 3) in einer Karte mit Auslassen/Nachholen je Tag. Wochen-Kreis (Pulse) unter den Wochenplan;
+  Regel-Chips und Haftungshinweis ins Profil (App & Daten → „Regeln & Haftung“). Ein laufender Winter Arc bleibt eigene Karte.
+- **Einheit:** beide Kästen „Sieh dir den Plan an…“ entfernt. Eine Zeile „Bereitlegen: …“ (+ Ton-Hinweis iPhone/Android) und ein
+  fester Knopf „Training beginnen/fortsetzen“ direkt über der Leiste (`.startbar`, nur wenn die Einheit offen ist).
+- **Ringwaage:** „Ringwaage öffnen ↗“ unter „Abgleichen“ (öffnet `dnsmaur1992.github.io/ringwaage/` im Browser).
+- Tests: 352 (3 neu, 2 angepasst: „Warum“-Aufklapper mit Klasse `why`; Start-Knopf nur noch einmal in der festen Leiste).
+  Baseline unverändert (die Planung ist nicht berührt).

@@ -7,7 +7,8 @@
      Ringzeit gibt: absolvierte Einheiten (Ringwaage rechnet daraus den Trainings-Verbrauch), Turniere, Gewichte, Profil.
      Ringzeit nimmt: Gewichte (am selben Tag gilt der Wert aus Ringwaage) und Profil (die neuere Änderung gewinnt).
      Kalorien rechnet nur Ringwaage aus; Ringzeit zeigt keine an. Nichts geht an einen Server. Ohne Abgleich ändert sich an Ringzeit nichts. */
-  const RW_TAG = "ringwaage-sync",
+  const RW_URL = "https://dnsmaur1992.github.io/ringwaage/", // Verweis „Ringwaage öffnen“ im Profil (01.12.2026)
+    RW_TAG = "ringwaage-sync",
     RW_TXT = {
       de: {
         lbl: "Ringwaage",
@@ -145,7 +146,7 @@
     rwSheet(res, copied, txt == null);
   }
   const rwPanelHtml = () =>
-    `<div class="panel"><div class="field"><span class="lab">${rwT().lbl}</span><span class="sub">${rwT().hint}</span><button type="button" class="btn sec" data-rwsync="run">${rwT().btn}</button></div></div>`;
+    `<div class="panel"><div class="field"><span class="lab">${rwT().lbl}</span><span class="sub">${rwT().hint}</span><button type="button" class="btn sec" data-rwsync="run">${rwT().btn}</button><a class="btn ghost rwopen" href="${RW_URL}" target="_blank" rel="noopener">${t("hints").rwOpen} ↗</a><span class="sub">${t("hints").rwOpenHint}</span></div></div>`;
   /* Hinweis oben beim Öffnen und beim Zurückkehren – nur wer Ringwaage nutzt: in den letzten 30 Tagen kamen Daten von dort */
   const RW_ACTIVE_DAYS = 30;
   function rwBanner() {

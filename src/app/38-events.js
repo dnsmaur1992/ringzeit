@@ -58,6 +58,12 @@
       ev.preventDefault();
       return toast(t("fb").offline);
     }
+    // „Weitere Hinweise“ on Today: remember open/closed across re-renders (the browser toggles it itself)
+    const moreSum = ev.target.closest("details.more > summary");
+    if (moreSum) {
+      ui.moreHints = !moreSum.parentElement.open;
+      return;
+    }
     const b = ev.target.closest("button");
     // 7k relax: a tap on the dark screen (not on a button) gives a little light for a few seconds
     if (!b && ui.relax && ui.relax.run && ev.target.closest("#relax")) {
@@ -192,6 +198,19 @@
     if (ds.start != null) return starterGo(+ds.start);
     if (ds.act2 === "starterall") {
       ui.starterAll = !ui.starterAll;
+      return render();
+    }
+    // hints hidden for good with × and switched back on in the profile (01.12.2026)
+    if (ds.hidehint) {
+      ev.preventDefault?.(); // the × in a summary must not fold the details open
+      setHint(ds.hidehint, false);
+      store.save();
+      toast(t("hints").hidden);
+      return render();
+    }
+    if (ds.hinton) {
+      setHint(ds.hinton, !hintOn(ds.hinton));
+      store.save();
       return render();
     }
     if (ds.act2 === "starterhide") {

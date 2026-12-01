@@ -464,7 +464,7 @@
     // small card on Today: rest days and deload weeks (the evening offers the sleep variant inside the relax screen)
     const L = rxT(),
       p = rxPrefs();
-    return `<div class="note act rxcard"><span>${esc((deload ? L.cardDeload : L.card)(p.bmin))}</span><span class="minirow"><button type="button" class="btn ghost" data-rx="quick">${L.cardBtn}</button><button type="button" class="btn ghost" data-rx="open">${L.cardMore}</button></span></div>`;
+    return `<div class="note act rxcard hint">${hintX("relax")}<span>${esc((deload ? L.cardDeload : L.card)(p.bmin))}</span><span class="minirow"><button type="button" class="btn ghost" data-rx="quick">${L.cardBtn}</button><button type="button" class="btn ghost" data-rx="open">${L.cardMore}</button></span></div>`;
   }
   function renderRelax() {
     const el = document.getElementById("relax"),

@@ -94,6 +94,11 @@
     if (p.birth && !sanDate(p.birth)) p.birth = "";
     for (const k of ["planStart", "ackSafe", "autoLoadSince", "lastBackup"]) if (p[k] && !sanDate(String(p[k]).slice(0, 10))) delete p[k];
     p.limits = sanArr(p.limits).filter(sanKey);
+    if (p.hide != null) {
+      const h = {};
+      if (sanObj(p.hide)) for (const k of ["deload", "relax", "why", "learn"]) if (p.hide[k] === true) h[k] = true;
+      p.hide = h;
+    }
     if (p.dlSkip != null) p.dlSkip = sanArr(p.dlSkip).filter((x) => typeof x === "string" && sanDate(x)).slice(-12);
     p.comps = sanArr(p.comps).filter((c) => {
       if (!sanObj(c) || !sanDate(c.date)) return cnt.n++, false;

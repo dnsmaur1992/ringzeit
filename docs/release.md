@@ -237,3 +237,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 30.11. | Nach dem hinteren Kopfkick nur Cross, Drehkick aus der Drehung (neu: gesprungene Drehkicks) oder raus – mit Hinweisen | 346 |
 | 30.11. | Nur flüssige Übergänge (feste Liste, Switch-Frontkick), kürzere Kombis; Musik wird durch Öffnen/Tippen/freien Timer nicht mehr unterbrochen | 348 |
 | 30.11. | Schritt A: Technikstufen neu benannt und beschrieben (Werte unverändert), zentrale Schwierigkeitsvorgabe techSpec | 349 |
+| 01.12. | Ruhigeres Heute (2 Hinweise, Rest gefaltet), Hinweise mit × abschaltbar und im Profil wieder einschaltbar, fester Start-Knopf, Regeln/Haftung ins Profil, „Ringwaage öffnen“ | 352 |
