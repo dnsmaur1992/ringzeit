@@ -1,4 +1,4 @@
-import json, time, os, re, sys, glob, subprocess
+import json, time, os, re, sys, glob, subprocess, base64
 """Ringzeit build.
 1. Assembles the readable app: src/index.html (markup + CSS) with, in place of its /*@@APP@@*/ line, the core
    modules bundled by esbuild (src/modules.js: src/core, src/catalog, src/sports -> one global `RZ`) followed by
@@ -26,6 +26,8 @@ def assemble():
         core=esbuild(['src/modules.js','--bundle','--format=iife','--global-name=RZ','--target=safari15','--charset=utf8','--legal-comments=none'])
     app=''.join(open(f).read() for f in sorted(glob.glob('src/app/*.js')))
     out=shell.replace(MARK,core+app)
+    # embedded fonts (Teil 59): @@FONT:name@@ -> data URL of src/fonts/name, so the app looks the same offline and loads nothing from other servers
+    out=re.sub(r'@@FONT:([\w.-]+)@@',lambda m:'data:font/woff2;base64,'+base64.b64encode(open('src/fonts/'+m.group(1),'rb').read()).decode(),out)
     os.makedirs('build',exist_ok=True)
     open('build/ringzeit.html','w').write(out)
     return out

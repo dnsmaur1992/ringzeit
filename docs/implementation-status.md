@@ -964,3 +964,21 @@ beim Zurückkehren den Abgleich an. Geändert: `src/app/38c-ringwaage-sync.js` (
 Der Hinweis oben beim Öffnen erscheint nur noch, wenn Ringzeit in den letzten 30 Tagen tatsächlich Daten von Ringwaage
 bekommen hat (`S.profile.rwSync.got`). Ein Abgleich, bei dem nur kopiert wurde, schaltet ihn nicht mehr ein. Wer Ringwaage
 nicht nutzt, sieht nur das Feld unter Profil → App & Daten. Geändert: `src/app/38c-ringwaage-sync.js`.
+
+## Teil 59: Schriften eingebettet (01.12.2026)
+
+Saira Condensed (300–800), Manrope (variabel 200–800) und DM Mono (400, 500) liegen jetzt als woff2 in `src/fonts/`
+(SIL Open Font License, `src/fonts/OFL.txt`, Quelle: Fontsource 5.3.0, Zeichensatz Latin inkl. Umlaute).
+`src/index.html` beginnt mit `@font-face`-Regeln, deren Platzhalter `tools/build_pwa.py` beim Zusammenbauen durch
+data:-URLs ersetzt. Vorher fiel die App auf Systemschriften zurück, wenn die Schriften nicht installiert waren; jetzt
+sieht sie auf jedem Gerät und offline gleich aus und lädt nichts von fremden Servern. Die CSP erlaubt `font-src data:`
+schon (Security-Review 25.11.2026), sie bleibt unverändert. Die App wird dadurch etwa 220 KB größer.
+Geprüft: alle Schnitte laden im Browser unter der CSP, keine Anfrage an fremde Server, 349 Tests und Baseline grün.
+Geändert: `src/index.html`, `tools/build_pwa.py`, `src/app/38c-ringwaage-sync.js` (Security-Review, s. u.), neu: `src/fonts/` (9 woff2 + OFL.txt).
+
+**Security-Review 01.12.2026 (Abgleich mit Ringwaage, `src/app/38c-ringwaage-sync.js`):** Pakettext aus der Zwischenablage
+über 5 MB wird ignoriert, höchstens die letzten 3000 Gewichte eines Pakets werden gelesen (vorher hätte ein riesiges Paket
+die App beim Abgleich lange blockieren können). Sonst ohne Befund: Paket wird nur nach Kennung `ringwaage-sync`, Version 1
+und Absender `ringwaage` angenommen, Datum/Gewicht/Größe/Geschlecht werden geprüft, in die Oberfläche gelangen nur feste
+Texte und Zahlen, der Kopier-Fallback maskiert mit `esc()`. Die eingebetteten Schriften laden unter der bestehenden CSP
+ohne fremde Server.

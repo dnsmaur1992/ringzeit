@@ -65,6 +65,7 @@
     });
   }
   function rwParse(txt) {
+    if (String(txt || "").length > 5e6) return null; // Security-Review 01.12.2026: kein Riesen-Text aus der Zwischenablage
     try {
       const o = JSON.parse(String(txt || "").trim());
       return o && o.sync === RW_TAG && o.v === 1 ? o : null;
@@ -76,7 +77,7 @@
   function rwMerge(o) {
     if (!o || o.from !== "ringwaage") return null;
     let nw = 0;
-    for (const w of Array.isArray(o.weights) ? o.weights : []) {
+    for (const w of Array.isArray(o.weights) ? o.weights.slice(-3000) : []) {
       if (!w || !sanDate(w.date) || !(+w.kg >= 25 && +w.kg <= 200)) continue;
       const kg = Math.round(+w.kg * 10) / 10, old = S.weights.find((x) => x.date === w.date);
       if (old && old.kg === kg) continue;
