@@ -958,3 +958,9 @@ Profil (neuere Änderung gewinnt, leere Angaben überschreiben nie). Kalorien re
 Bedienung: Profil → App & Daten → „Ringwaage“ → „Abgleichen“; nach dem ersten Abgleich bietet ein Hinweis oben beim Öffnen und
 beim Zurückkehren den Abgleich an. Geändert: `src/app/38c-ringwaage-sync.js` (neu), `src/app/15-player.js` (Feld im Profil),
 `src/app/39-boot.js` (Hinweis nach dem Laden). Nichts geht an einen Server; ohne Abgleich bleibt Ringzeit unverändert.
+
+## Teil 58: Hinweis „Mit Ringwaage abgleichen?“ nur für Ringwaage-Nutzer (01.12.2026)
+
+Der Hinweis oben beim Öffnen erscheint nur noch, wenn Ringzeit in den letzten 30 Tagen tatsächlich Daten von Ringwaage
+bekommen hat (`S.profile.rwSync.got`). Ein Abgleich, bei dem nur kopiert wurde, schaltet ihn nicht mehr ein. Wer Ringwaage
+nicht nutzt, sieht nur das Feld unter Profil → App & Daten. Geändert: `src/app/38c-ringwaage-sync.js`.

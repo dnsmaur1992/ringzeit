@@ -108,7 +108,8 @@
       p.rwSync = { ...rwStamp(), at: +rp.at };
       prof = true;
     }
-    S.profile.rwSync = { ...S.profile.rwSync, on: true, last: Date.now() };
+    // got: wann zuletzt wirklich Daten von Ringwaage ankamen – nur dann fragt Ringzeit beim Öffnen nach (Betreiber 01.12.2026)
+    S.profile.rwSync = { ...S.profile.rwSync, on: true, last: Date.now(), got: Date.now() };
     if (draft) Object.assign(draft, { birth: S.profile.birth, birthYear: S.profile.birthYear, sex: S.profile.sex, height: S.profile.height });
     store.save();
     return { nw, prof };
@@ -135,7 +136,7 @@
     try {
       await navigator.clipboard.writeText(rwPacket());
       copied = true;
-      S.profile.rwSync = { ...rwStamp(), on: true, last: Date.now() };
+      S.profile.rwSync = { ...rwStamp(), last: Date.now() };
       store.save();
     } catch (e) {
       /* zweiter Tipp */
@@ -144,10 +145,11 @@
   }
   const rwPanelHtml = () =>
     `<div class="panel"><div class="field"><span class="lab">${rwT().lbl}</span><span class="sub">${rwT().hint}</span><button type="button" class="btn sec" data-rwsync="run">${rwT().btn}</button></div></div>`;
-  /* Hinweis oben beim Öffnen und beim Zurückkehren – nur wenn schon einmal abgeglichen wurde */
+  /* Hinweis oben beim Öffnen und beim Zurückkehren – nur wer Ringwaage nutzt: in den letzten 30 Tagen kamen Daten von dort */
+  const RW_ACTIVE_DAYS = 30;
   function rwBanner() {
     const rs = S.profile.rwSync;
-    if (!rs || !rs.on || ui.sheet || document.getElementById("rwBar") || (rs.last && Date.now() - rs.last < 5 * 60 * 1000)) return;
+    if (!rs || !rs.got || Date.now() - rs.got > RW_ACTIVE_DAYS * 864e5 || ui.sheet || document.getElementById("rwBar") || (rs.last && Date.now() - rs.last < 5 * 60 * 1000)) return;
     const el = document.createElement("div");
     el.id = "rwBar";
     el.style.cssText = "position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:60;max-width:536px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel2);border:1px solid var(--ice);border-radius:14px;padding:10px 12px;font-weight:600;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)";
