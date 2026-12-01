@@ -202,6 +202,9 @@
         if (it.id != null && (typeof it.id !== "string" || ((it.kind == null || it.kind === "ex") ? !EX[it.id] : !sanKey(it.id)))) return cnt.n++, false;
         for (const f of ["combo", "chain"]) if (it[f] != null) it[f] = sanArr(it[f]).filter((x) => typeof x === "string" && /^[a-z0-9_]{1,20}$/.test(x));
         if (it.k != null && !sanKey(it.k)) delete it.k;
+        // (01.12.2026: marks set by the planner – an own longer combination, a repeated partner block)
+        if (it.mineLong != null && it.mineLong !== 1) delete it.mineLong;
+        if (it.pb && sanObj(it.pb) && it.pb.rep != null && it.pb.rep !== 1) delete it.pb.rep;
         for (const f of ["sec", "w", "b", "sets", "reps"]) if (typeof it[f] !== "string") sanField(it, f, 0, 100000);
         if (it.target != null) {
           if (!sanObj(it.target)) delete it.target;

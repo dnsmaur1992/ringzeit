@@ -749,7 +749,61 @@
   ];
   /* one combo for a round – built by movement rules (08g-flow.js, Teil 43) instead of drawn from fixed lists */
   function combo(kind, theme) {
-    return flowCombo(kind, theme);
+    // (a need gets the full 3 actions: with 2 the head kick would mostly come straight off the jab – that one stays rarer)
+    const L3 = () => { const l = techSpec().len; return [l[1], l[1]]; };
+    return repCombo(kind, theme, (need) => flowCombo(kind, theme, need === "body" ? { mustFn: (c) => c.some((x) => FT[x] && FT[x].body), len: L3() } : need ? { must: need, len: L3() } : {}));
+  }
+  /* Grundlagen festigen (Betreiber 01.12.2026): familiar tasks before new ones – a unit has three combinations that
+     come back round after round (shadow, then the same on the bag), first those of this week's other units that still
+     fit, then new ones. The new ones carry first what every unit needs (head kick, Kick Light/K1 low kick, K1 knee, a
+     body shot) – 2–3 actions cannot hold all of it, the unit holds it. Kurze and Längere Kombinationen: as before. */
+  const REP_N = 3;
+  let repPool = null;
+  // (only while a unit is built – a combo drawn on its own, e.g. a swap, stays a fresh one)
+  const repOn = () => {
+    if (!repPool) return false;
+    const sp = techSpec();
+    return sp.lvl === 0 && !sp.kid;
+  };
+  function repNeeds() {
+    if (isTkd()) return [];
+    const ka = kneeAnk(),
+      d = discOf(),
+      out = [];
+    if (!isBox() && !lowTime()) out.push("roundh");
+    if (!isBox() && EXTRA[d] && !ka) out.push(...(d === "k1" ? ["lowk", "knee"] : ["lowk"]));
+    out.push("body");
+    return out;
+  }
+  function repCombo(kind, theme, gen, noHead) {
+    if (!repOn()) return gen();
+    if (!repPool.week) repPool.week = weekCombos();
+    const key = kind + (noHead ? "-" : ""),
+      M = isTkd() ? tkm() : null,
+      headOk = (c) => !noHead || !c.some((x) => (M ? M.HEAD.has(x) : HIGHK.has(x)));
+    let P = repPool.by[key];
+    if (!P) {
+      // what the other rounds of this unit already use comes first (shadow → bag: the same combinations), then the week
+      const seen = new Set(),
+        cand = [...Object.values(repPool.by).flatMap((q) => q.list), ...repPool.week].filter((c) => {
+          const k = c.join();
+          if (seen.has(k)) return false;
+          seen.add(k);
+          return comboFits(c, kind, theme) && headOk(c);
+        });
+      P = repPool.by[key] = { list: cand.slice(0, REP_N), i: 0 };
+    }
+    if (P.list.length < REP_N) {
+      const has = (c, x) => (x === "body" ? c.some((y) => FT[y] && FT[y].body) : c.includes(x)),
+        need = repNeeds().find((x) => !Object.values(repPool.by).some((q) => q.list.some((c) => has(c, x))));
+      let c = gen(need);
+      // (the theme stays the rule: at most one combination of the unit gives it up for a need – what is still missing
+      // comes from the cover of the unit)
+      if (c && need && repPool.off && !comboFits(c, kind, theme)) c = gen(null) || c;
+      if (c && !comboFits(c, kind, theme)) repPool.off = true;
+      if (c && (!P.list.length || !P.list.some((x) => x.join() === c.join()))) P.list.push(c);
+    }
+    return P.list[P.i++ % P.list.length].slice();
   }
   /* boxing: punches only; with a wrist or shoulder limit short light work instead of bag and pad load */
   function boxCombo(kind, theme) {
@@ -1350,6 +1404,7 @@
     if (it.lk && h) h += `<div class="last lkalt">${esc(t("grpLk"))}</div>`;
     if (it.spinOn && h) h += `<div class="last lkalt">${esc(t("spinOn"))}</div>`;
     if (it.crossOn && h) h += `<div class="last lkalt">${esc(t("crossOn"))}</div>`;
+    if (it.mineLong && h) h += `<div class="last lkalt">${esc(t("mineLong"))}</div>`;
     return h;
   }
   function reactHtml0(it) {
@@ -1394,7 +1449,7 @@
   /* active flexibility in the full range of motion (WT focus, 7b) */
   const ACTIVE_MOB = ["mob.kick_holds", "mob.slow_motion_kicks", "mob.controlled_leg_swings", "mob.active_leg_raises"];
   function tkdCombo(kind, noHead, theme) {
-    return tkdFlow(kind, noHead, theme);
+    return repCombo(kind, theme, () => tkdFlow(kind, noHead, theme), noHead);
   }
   /* taekwondo technique and conditioning rounds: shadow kicks, bag, pad drills, footwork and evade & counter rounds */
   function tkdRounds(type, n, loc, eq, easy, theme) {
@@ -1444,7 +1499,8 @@
     const seen = new Set();
     for (const r of out) {
       if (!r.combo || r.k === "evade") continue;
-      for (let t = 0; t < 6 && seen.has(r.combo.join()); t++) r.combo = tkdCombo(r.k === "partner" ? "pads" : r.k, out.indexOf(r) < warm, theme);
+      // (Grundlagen festigen: the repetition is wanted)
+      for (let t = 0; t < (repOn() ? 0 : 6) && seen.has(r.combo.join()); t++) r.combo = tkdCombo(r.k === "partner" ? "pads" : r.k, out.indexOf(r) < warm, theme);
       seen.add(r.combo.join());
     }
     // partner rounds build up from short to long
@@ -1491,7 +1547,7 @@
     const seen = new Set();
     for (const r of out) {
       if (!r.combo || r.k === "evade") continue;
-      for (let t = 0; t < 6 && seen.has(r.combo.join()); t++) r.combo = combo(r.k === "partner" ? "pads" : r.k, theme);
+      for (let t = 0; t < (repOn() ? 0 : 6) && seen.has(r.combo.join()); t++) r.combo = combo(r.k === "partner" ? "pads" : r.k, theme);
       seen.add(r.combo.join());
     }
     // every session has punches to the body
@@ -1592,7 +1648,7 @@
       }
       r.combo = lcShort(r.combo);
       if (PARTNER_K.has(r.k)) r.combo = partnerClean(r.combo);
-      for (let t = 0; t < 6 && seen.has(r.combo.join()); t++) {
+      for (let t = 0; t < (repOn() ? 0 : 6) && seen.has(r.combo.join()); t++) {
         const kk = r.k === "bag" || r.k === "shadow" ? r.k : r.k === "dist" ? "shadow" : "pads",
           c = combo(kk, theme);
         r.combo = lcShort(PARTNER_K.has(r.k) ? partnerClean(c) : c);
@@ -2201,10 +2257,18 @@
         const TKD_LOW = { dolh: "dol", nae: "ap", dhu: "dwi" };
         s.blocks.forEach((b) => b.items.forEach((it) => ["combo", "chain"].forEach((f) => Array.isArray(it[f]) && (it[f] = it[f].map((x) => LOWER[x] || TKD_LOW[x] || x)))));
       }
+      // an own club combination longer than the level stays as entered – it is marked (Betreiber 01.12.2026)
+      {
+        const sp = techSpec();
+        s.blocks.forEach((b) => b.items.forEach((it) => {
+          if (it.mine && Array.isArray(it.combo) && actN(it.combo) > (it.pb ? sp.big[1] : sp.len[1])) it.mineLong = 1;
+        }));
+      }
       s.techniqueLevel = techniqueLevel();
       s.fitnessLevel = fitnessLevel();
       s.blocks.forEach(b => { b.fitnessLevel = s.fitnessLevel; });
     } finally {
+      repPool = null;
       buildSport = null;
       buildDisc = null;
       unitStyle = null;
@@ -2225,6 +2289,7 @@
   }
   function buildSessionCore(dateStr, type, loc, eqIn, opts = {}) {
     loadCache = {};
+    repPool = { by: {} }; // Grundlagen festigen: every unit starts its own pool (filled from the week, 01.12.2026)
     // short on time (21.11.2026): body weight only – a bag or a pull-up bar if chosen, nothing else, no partner anywhere;
     // sparring needs a partner, so it becomes technique; the fitness gym brings no machines along
     const low = lowTime();

@@ -1013,3 +1013,26 @@ die Diagramme (Radar, Einheiten pro Woche, Verlauf) beschriften damit ausdrückl
 Geprüft: DM Mono lädt unter der CSP, keine Anfrage an fremde Server, 352 Tests und Baseline grün.
 Geändert: `src/index.html`, `src/fonts/OFL.txt`, `docs/implementation-status.md`, `index.html`, `sw.js`;
 gelöscht: `src/fonts/saira-condensed-latin-{300,400,500,600,700,800}-normal.woff2`, `src/fonts/manrope-latin-wght-normal.woff2`.
+
+## Teil 62: Leichterer Einstieg, Schritt A – Generatoren und Partneraufbau folgen der Technik-Einstufung (01.12.2026)
+
+Auf Basis Teil 61 (Stand `17aedad`). Auftrag „Technisch leichteren Einstieg fertigstellen“, Schritt A. Entscheidungen des Betreibers:
+Wiederholung in Einheit und Woche, eigene Kombinationen unverändert mit Hinweis, beide offenen Übergänge rein, Gegenaktion bei
+„Kurze Kombinationen sicher“ erst nach dem Aufbau.
+
+- **Vorher (gemessen, 6 Wochen je Fall):** Die Stufe änderte keine Länge – Schatten/Sack 4–6, Partner Kickboxen 3–6, Boxen/TKD 3–8,
+  auch bei „Grundlagen festigen“. techSpec war nur definiert (TKD-Wert 4–7 wich vom Verhalten 4–6 ab).
+- **Jetzt:** `kbLen`, `flowCombo`, `tkdFlow` (inkl. Aktionen-Obergrenze für Serien), `pbCombos`/`pbUnit` lesen `techSpec`; neu
+  `actN` (Aktionen zählen), `kindLimits`, `weekCombos`, `comboFits` (08g-flow.js), `repCombo`/`repNeeds` (08-plan.js),
+  `mineLong` (Hinweis an eigener, längerer Kombination). Gemessen danach: Stufe 0 überall 2–3, Stufe 1 3–5, Stufe 2 wie vorher.
+  Einzelheiten siehe `docs/trainingslogik.md`, Nachtrag 01.12.2026.
+- **Daten:** `PLAN_LOGIC` 5 – nicht begonnene Einheiten werden einmal neu erstellt; begonnene/erledigte bleiben samt Eingaben.
+  Neue Markierungen `mineLong` und `pb.rep` an Einheiten; Sicherung/Import lassen nur den Wert 1 durch (`06b-sanitize.js`).
+- **Tests:** 359 (7 neu: Längen-Matrix aller Sportarten/WT/ITF/Solo/Partner/Gruppe, hohe Fitness bei niedriger Technik,
+  Wiederholung + Abdeckung, Partneraufbau und Gegenaktionen, eigene Kombinationen + keine langen Suchschleifen, Planungslogik 5, Sicherung/Import der Markierungen;
+  11 angepasst, wo die alte Regel „4–7 für alle“ bzw. erzwungene Dreh-/Sprungtritte ab Stufe 1 festgeschrieben war). Zufallsabhängige
+  neue Tests mit festem Startwert. Seeds 7/99/2026 grün.
+- **Baseline neu geschrieben, begründet:** Alle Stufe-0/1-Profile ändern sich (gewollt: Längen, Wiederholung, Gegenaktionen).
+  Stufe-2- und Kinderprofile ändern sich nur durch die zwei neuen flüssigen Übergänge – mit ihnen entfernt sind sie identisch
+  zur alten Baseline (geprüft).
+

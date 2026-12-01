@@ -69,6 +69,9 @@
     "crossR>roundL": 2, "crossR>roundhL": 1.5, "crossR>swfrontL": 1.2, "crossR>dblkL": 1, "crossR>sweepL": 0.6,
     "hookL>lowkR": 3, "hookL>roundR": 2, "hookL>roundhR": 1.5, "hookL>dblkR": 1, "hookL>kneeR": 2, "hookbL>roundhR": 1.5,
     "frontL>crossR": 2, "sideL>crossR": 2,
+    // (Betreiber 01.12.2026: also fluent – the lead head kick lands and the cross follows; the lead side kick sets the rear
+    // roundhouse kick to the head up)
+    "roundhL>crossR": 1.5, "sideL>roundhR": 1,
     "lowkR>hookL": 2.5, "roundR>hookL": 2, "roundL>crossR": 2, "kneeR>hookL": 2,
     "roundhR>crossR": 2, "roundhR>backR": 1, "roundhR>shookR": 1, "roundhR>tornadoR": 0.5, "roundhR>jbackR": 0.6, "roundhR>jshookR": 0.5,
     "brazilR>crossR": 2, "brazilR>backR": 1, "brazilR>shookR": 1,
@@ -166,7 +169,9 @@
       sb = sd[sd.length - 1];
     const rearHigh = REAR_HIGH.has(a) && sa === "R";
     // the fluent list decides (kickboxing): no entry, no step
-    const fw = fluentOn(ctx) ? fluentW(a, sa, b, sb) : 1;
+    // (jab → rear roundhouse "darf kommen, aber seltener": short combinations reach it more easily – there it weighs less,
+    // 01.12.2026)
+    const fw = fluentOn(ctx) ? fluentW(a, sa, b, sb) * ((a === "jab" || a === "jabb") && (b === "round" || b === "roundh") && sb === "R" && ctx.lvl < 2 && !ctx.kid ? (ctx.lvl === 0 ? 0.25 : 0.4) : 1) : 1;
     if (!fw) return 0;
     if (rearHigh && !AFTER_REAR_HIGH.has(b)) return 0;
     if (ONLY_AFTER_REAR_HIGH.has(b) && !rearHigh) return 0;
@@ -214,7 +219,9 @@
      (cross → hook, hook → cross, hook → high kick …); Light Contact keeps the punches in front and has a kick */
   const POWER_PAIR = new Set(["cross>hook", "hook>cross", "cross>hookb", "hookb>cross", "crossb>hook", "hook>upper", "upper>hook", "cross>upper", "hook>roundh", "hook>round", "hookb>roundh", "cross>round", "cross>dblk", "hook>dblk", "jab>cross"]);
   function lcfcOk(c, ctx) {
-    if (!lcfc(ctx) || c.length < 3) return true;
+    // (Grundlagen festigen, 01.12.2026: 2–3 actions cannot carry a change of height and a kick each – the unit carries them,
+    // see the cover of the unit in fightRounds)
+    if (!lcfc(ctx) || c.length < 3 || ctx.simple) return true;
     const lv = c.filter((x) => FT[x]).map(lvOf),
       kicks = c.filter((x) => FT[x] && FT[x].k).length,
       punches = c.filter((x) => FT[x] && FT[x].h).length;
@@ -262,7 +269,7 @@
   const flowOkG = (c, ctx) => flowOk(c, ctx) && (!grpLk() || !c.includes("lowk") || flowOk(lkSub(c), ctx));
   function flowCtx(extra = {}) {
     const lvl = techniqueLevel() || 0;
-    return { lvl, d: discOf(), tkd: isTkd(), box: isBox(), itf: isTkd() && tkm() === ITFT, focus: lvl === 0 || isBox() || isTkd() ? "bal" : S.profile.focus, ...extra };
+    return { lvl, kid: ageGroup() === "kids", d: discOf(), tkd: isTkd(), box: isBox(), itf: isTkd() && tkm() === ITFT, focus: lvl === 0 || isBox() || isTkd() ? "bal" : S.profile.focus, ...extra };
   }
   const wPick = (list) => {
     let r = Math.random() * list.reduce((s, x) => s + x.w, 0);
@@ -296,6 +303,7 @@
       const kc = ctx.tkd ? c.reduce((n, x) => n + (isSerId(x) ? tkm().SERIES[x].p.filter(([y]) => tkm().KICKS.has(y)).length : info(x).k ? 1 : 0), 0) : 0;
       if (spec.kicks && kc < spec.kicks) continue;
       if (spec.maxKicks && kc > spec.maxKicks) continue;
+      if (spec.maxAct && actN(c) > spec.maxAct) continue;
       if (spec.must && !spec.must(c)) continue;
       if (spec.avoid && spec.avoid.has(c.join()) && t < 120) continue;
       return spec.exit ? [...c, "step"] : c;
@@ -345,11 +353,19 @@
     return [
       { lvl: 0, len: [2, 3], big: [3, 3], part: [2, 2], short: [2, 3], build: true },
       { lvl: 1, len: [3, 5], big: [4, 5], part: [3, 4], short: [3, 4], build: true },
-      { lvl: 2, len: long && isTkd() ? [4, 7] : COMBO_LEN.slice(), big: long ? [6, 8] : [4, 6], part: [3, 5], short: long ? [3, 5] : [3, 4], build: true },
+      { lvl: 2, len: COMBO_LEN.slice(), big: long ? [6, 8] : [4, 6], part: [3, 5], short: long ? [3, 5] : [3, 4], build: true },
     ][Math.max(0, Math.min(2, lvl))];
   }
-  // (step A: the rule is defined here; the generators follow it from step B on – until then the lengths of 30.11.2026)
-  const kbLen = () => (ageGroup() === "kids" ? [2, 3] : COMBO_LEN.slice());
+  // (01.12.2026: the generators follow it – Längere Kombinationen sicher stays exactly as before)
+  const kbLen = () => techSpec().len.slice();
+  /* the actions of a combination as the level counts them: the step out at the end does not count, a taekwondo series
+     counts with each of its parts */
+  function actN(c) {
+    if (!Array.isArray(c)) return 0;
+    const core = c.length && ["step", "stepb"].includes(c[c.length - 1]) ? c.slice(0, -1) : c,
+      M = isTkd() ? tkm() : null;
+    return core.reduce((n, x) => n + (M && M.SERIES && M.SERIES[x] ? M.SERIES[x].p.length : 1), 0);
+  }
   const BODY_HEAD = new Set(["jabb>jab", "hookb>hook", "crossb>hook", "hookb>roundh", "round>roundh", "crossb>roundh", "jabb>roundh", "hookb>upper", "crossb>upper"]);
   const hasPair = (c, set) => c.some((x, i) => i > 0 && set.has(c[i - 1] + ">" + x));
   /* the focus of the unit as a rule for the builder (instead of changing finished combos) */
@@ -419,6 +435,68 @@
       });
     return ok.length ? ok[Math.floor(Math.random() * ok.length)].c : null;
   }
+  /* which hands and feet a kind of round allows (a wrist or shoulder limit on the bag: kicks only; a knee or ankle
+     limit on the bag: punches only) */
+  function kindLimits(kind) {
+    const lim = S.profile.limits,
+      ka = kneeAnk(),
+      kickOnly = !isBox() && ((kind === "bag" && lim.includes("wrist")) || (lim.includes("shoulder") && (kind === "bag" || kind === "pads"))),
+      handOnly = !isBox() && !kickOnly && ka && kind === "bag";
+    return { kickOnly, handOnly };
+  }
+  /* Grundlagen festigen (Betreiber 01.12.2026): familiar tasks come back – the combinations of this week's other units of
+     the same sport (and discipline or style) at the same level, most frequent first. Own club combos, defence and range
+     rounds are not taken. */
+  function weekCombos() {
+    if (!buildDate || !S.sessions) return [];
+    const mon = monday(parse(buildDate)),
+      from = iso(mon),
+      to = iso(addDays(mon, 6)),
+      sp = buildSport || mainSport(),
+      cnt = new Map();
+    for (const [ds, s] of Object.entries(S.sessions)) {
+      if (ds < from || ds > to || ds === buildDate || !s || !Array.isArray(s.blocks) || s.techniqueLevel !== 0) continue;
+      if ((s.sport || mainSport()) !== sp) continue;
+      if (sp === "taekwondo" && (s.tstyle || tkdStyle()) !== tkdUnitStyle()) continue;
+      if (sp === "kickboxing" && (s.disc || S.profile.disc) !== discOf()) continue;
+      for (const b of s.blocks)
+        for (const it of b.items || []) {
+          if (it.kind !== "round" || !Array.isArray(it.combo) || it.mine || it.evade || it.dist) continue;
+          const c = ["step", "stepb"].includes(it.combo[it.combo.length - 1]) ? it.combo.slice(0, -1) : it.combo.slice(),
+            k = c.join();
+          if (c.length) cnt.set(k, { c, n: ((cnt.get(k) || {}).n || 0) + 1 });
+        }
+    }
+    return [...cnt.values()].sort((x, y) => y.n - x.n).map((x) => x.c);
+  }
+  /* does a combination (from another unit) still fit this round: the techniques of the kind, the movement rules, the
+     theme, short on time, the mixed group; length as the level says (len = other range) */
+  function comboFits(c0, kind, theme, len = techSpec().len) {
+    if (!Array.isArray(c0) || !c0.length) return false;
+    const c = ["step", "stepb"].includes(c0[c0.length - 1]) ? c0.slice(0, -1) : c0;
+    if (!c.length) return false;
+    const n = actN(c);
+    if (n < len[0] || n > len[1]) return false;
+    if (isTkd()) {
+      const M = tkm(),
+        ctx = tkdCtx();
+      if (!c.every((x) => M.allowed(x, ctx)) || ((lowTime() || S.profile.limits.includes("shoulder") || S.profile.limits.includes("wrist")) && c.some((x) => M.HEAD.has(x) || (M.HANDS && M.HANDS.has(x)))))
+        return false;
+      return flowOk(c) && (!theme || !theme.kick || hasKick(c, theme.kick, M));
+    }
+    const { kickOnly, handOnly } = kindLimits(kind),
+      allowed = kbAllowed({ kickOnly, handOnly, noHead: lowTime() }),
+      ctx = flowCtx(kickOnly ? { kickOnly } : {});
+    if (!c.every((x) => allowed.has(x)) || !flowOk(c, ctx)) return false;
+    if (grpLk() && c.includes("lowk") && !flowOk(c.map((x) => (x === "lowk" ? "round" : x)), ctx)) return false;
+    if (kickOnly || handOnly) return true;
+    const fs = focusSpec(theme),
+      sp = techSpec();
+    if (fs.start && fs.start.some((x, i) => c[i] !== x)) return false;
+    if (fs.end && !fs.end.has(c[c.length - 1])) return false;
+    if (fs.must && !fs.must(c)) return false;
+    return !allowed.size || ![...allowed].some((x) => KICKS.has(x)) || lcfcOk(c.filter((x) => FT[x]), flowCtx({ simple: sp.lvl === 0 && !sp.kid }));
+  }
   /* one combo for a kickboxing or boxing round: kind (shadow, bag, pads) and the focus of the unit; o.must = a
      technique that has to be in it, o.len = other length, o.avoid = combos the unit has already */
   function flowCombo(kind, theme, o = {}) {
@@ -426,25 +504,25 @@
     const p = S.profile,
       lim = p.limits,
       ka = kneeAnk(),
-      kickOnly = !isBox() && ((kind === "bag" && lim.includes("wrist")) || (lim.includes("shoulder") && (kind === "bag" || kind === "pads"))),
-      handOnly = !isBox() && !kickOnly && ka && kind === "bag",
+      { kickOnly, handOnly } = kindLimits(kind),
       allowed = kbAllowed({ kickOnly, handOnly, noHead: o.noHead || lowTime(), must: o.must });
     const fs = kickOnly || handOnly ? {} : focusSpec(theme),
       // a mixed group: a combination with a low kick also runs with the roundhouse kick to the body instead
       gOk = grpLk() ? (c) => !c.includes("lowk") || flowOk(c.map((x) => (x === "lowk" ? "round" : x)), flowCtx(kickOnly ? { kickOnly } : {})) : null,
       must1 = o.must ? (c) => c.includes(o.must) && (!fs.must || fs.must(c)) : fs.must,
-      lOk = (c) => kickOnly || handOnly || ![...allowed].some((x) => KICKS.has(x)) || lcfcOk(c.filter((x) => FT[x]), flowCtx()),
+      sp = techSpec(),
+      lOk = (c) => kickOnly || handOnly || ![...allowed].some((x) => KICKS.has(x)) || lcfcOk(c.filter((x) => FT[x]), flowCtx({ simple: sp.lvl === 0 && !sp.kid })),
       must0 = (c) => (!gOk || gOk(c)) && lOk(c) && (!must1 || must1(c)),
       must = o.mustFn ? (c) => o.mustFn(c) && (!must0 || must0(c)) : must0,
-      // boxing with a wrist or shoulder limit: light work – the short end (4 actions)
-      len = o.len || (isBox() && (lim.includes("wrist") || lim.includes("shoulder")) && ageGroup() !== "kids" ? [4, 4] : kbLen()),
+      // boxing with a wrist or shoulder limit: light work – the short end (4 actions; never above the level, 01.12.2026)
+      len = o.len || (isBox() && (lim.includes("wrist") || lim.includes("shoulder")) && ageGroup() !== "kids" ? [Math.min(4, sp.len[1]), Math.min(4, sp.len[1])] : sp.len.slice()),
       base = { allowed, len, ctx: { kickOnly }, avoid: o.avoid };
     // kick chains (7f): from level 1 about every fifth combo only kicks – not for children, not with a knee/ankle limit;
     // "more boxing" fewer, "more kicks" more; not in Light and Full Contact – there kick on kick needs a purpose (30.11.2026);
     // (30.11.2026, later: no kick chains in kickboxing at all – kick on kick is not on the fluent list)
     const chainP = p.focus === "box" ? 0.08 : p.focus === "kick" ? 0.3 : 0.22;
     if (!kickOnly && !handOnly && !isBox() && !o.must && !o.len && !fs.start && !fs.end && !fs.must && techniqueLevel() >= 1 && ageGroup() !== "kids" && !ka && !["lc", "fc"].includes(discOf()) && !fluentOn(flowCtx()) && Math.random() < chainP) {
-      const kc = flowGen({ allowed: new Set([...allowed].filter((x) => KICKS.has(x))), len: [4, 5], ctx: { kickOnly: true }, avoid: o.avoid, must: gOk });
+      const kc = flowGen({ allowed: new Set([...allowed].filter((x) => KICKS.has(x))), len: [Math.min(4, sp.len[1]), Math.min(5, sp.len[1])], ctx: { kickOnly: true }, avoid: o.avoid, must: gOk });
       if (kc) return kc;
     }
     const st0 = o.start || (fs.start && fs.start.every((x) => allowed.has(x)) ? fs.start : null),
@@ -476,20 +554,23 @@
     const M = tkm(),
       ctx = tkdCtx(),
       lim = S.profile.limits,
-      lvl = techniqueLevel() || 0;
+      lvl = techniqueLevel() || 0,
+      sp = techSpec();
     let allowed = Object.keys(M.TECH).filter((x) => M.allowed(x, ctx) && fkOf(x) && !["stepb", "steps"].includes(x));
     if (lim.includes("wrist") || lim.includes("shoulder")) allowed = allowed.filter((x) => !TKDT.HANDS.has(x) && !(M.HANDS && M.HANDS.has(x)) && x !== "dung" && x !== "jir");
     if (noHead || lowTime()) allowed = allowed.filter((x) => !M.HEAD.has(x));
     // spinning hook and jumping kicks (7h): about every fifth combo – with 4–7 actions they would come in most of them
+    // (01.12.2026: simple tasks never force them – Grundlagen festigen without them, Kurze Kombinationen sicher only
+    // when the builder picks one by itself)
     const SJ = ["dhu", "ttdol", "ttyeop"],
       sj = allowed.filter((x) => SJ.includes(x)),
-      wantSJ = sj.length && Math.random() < 0.2;
-    if (!wantSJ) allowed = allowed.filter((x) => !SJ.includes(x));
+      wantSJ = sp.lvl >= 2 && sj.length && Math.random() < 0.2;
+    if (!wantSJ && sp.lvl !== 1) allowed = allowed.filter((x) => !SJ.includes(x));
     const need = (noHead || M === ITFT ? 1 : 2) + lvl,
       kicks = lvl >= 1 && Math.random() < 0.75 ? need : Math.max(2, need - 1),
-      hi = ctx.kid ? 3 : o.len ? o.len[1] : COMBO_LEN[1];
+      hi = o.len ? o.len[1] : sp.len[1];
     const allowSet = new Set(allowed),
-      spect = M === ITFT && lvl >= 1 && Math.random() < 0.45 ? allowed.filter((x) => ITF_SPECT.has(x)) : [],
+      spect = M === ITFT && lvl >= 2 && Math.random() < 0.45 ? allowed.filter((x) => ITF_SPECT.has(x)) : [],
       pref = theme && theme.prefer && Math.random() < 0.75 ? theme.prefer.filter((x) => allowSet.has(x)) : [],
       kf = theme && theme.kick && Math.random() < 0.75 && allowSet.has(theme.kick) ? theme.kick : null,
       mustK = o.must || kf;
@@ -498,7 +579,7 @@
       (!pref.length || c.some((x) => pref.includes(x))) &&
       (!mustK || hasKick(c, mustK, M)) &&
       (!wantSJ || c.some((x) => sj.includes(x)));
-    const base = { allowed: allowSet, len: o.len || (ctx.kid ? [2, 3] : COMBO_LEN.slice()), kicks: ctx.kid ? 2 : Math.min(kicks, hi), maxKicks: ctx.kid ? 3 : hi, ctx: {}, avoid: o.avoid };
+    const base = { allowed: allowSet, len: o.len || sp.len.slice(), kicks: ctx.kid ? 2 : Math.min(kicks, hi), maxKicks: ctx.kid ? 3 : hi, maxAct: sp.lvl < 2 ? hi : 0, ctx: {}, avoid: o.avoid };
     return (
       (o.start && flowGen({ ...base, start: o.start, must })) ||
       flowGen({ ...base, must }) ||

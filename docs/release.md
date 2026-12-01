@@ -238,3 +238,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 30.11. | Nur flüssige Übergänge (feste Liste, Switch-Frontkick), kürzere Kombis; Musik wird durch Öffnen/Tippen/freien Timer nicht mehr unterbrochen | 348 |
 | 30.11. | Schritt A: Technikstufen neu benannt und beschrieben (Werte unverändert), zentrale Schwierigkeitsvorgabe techSpec | 349 |
 | 01.12. | Ruhigeres Heute (2 Hinweise, Rest gefaltet), Hinweise mit × abschaltbar und im Profil wieder einschaltbar, fester Start-Knopf, Regeln/Haftung ins Profil, „Ringwaage öffnen“ | 352 |
+| 01.12. | Leichterer Einstieg Schritt A: Kombinationslängen folgen der Technik-Einstufung (2–3 / 3–5 / wie bisher), Wiederholung bei Grundlagen festigen, Partneraufbau 2 → 3, keine erzwungenen Dreh-/Sprungtritte; Planungslogik 5 | 359 |

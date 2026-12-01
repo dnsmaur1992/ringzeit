@@ -3079,7 +3079,9 @@ test("17.11.2026 range & exit rounds fit the discipline: low-kick range only KL/
       for (const r of rs) {
         if (r.dist.i === "low") assert.ok(r.combo.includes("lowk"));
         if (r.dist.i === "knee") assert.ok(r.combo.includes("knee"));
-        assert.ok(r.combo.length >= 4 && r.combo.length <= 7, r.combo.join()); // 26.11.2026: 4–7 actions everywhere
+        // 01.12.2026: the technical difficulty – Grundlagen festigen 2–3, Kurze Kombinationen sicher 3–5, Längere 4–6
+        const [lo, hi] = [[2, 3], [3, 5], [4, 6]][lv];
+        assert.ok(r.combo.length >= lo && r.combo.length <= hi, `L${lv} ` + r.combo.join());
       }
       assert.equal(rs.some((r) => !r.dist.o), lv >= 1, `${disc} L${lv} exit first`);
       assert.ok(rs.filter((r) => r.dist.o).every((r) => ["back", "side", "pivot"].includes(r.dist.o)));
@@ -3775,7 +3777,8 @@ test("every session has body punches, every kick and knee names its target", () 
 test("no combo twice in one session – except within a partner block (25.11.2026: one combination over its rounds)", () => {
   const a = app();
   const r = a.run(`(() => { let dup = 0, all = 0;
-    for (const disc of ["lc", "kl", "fc", "k1"]) for (const lvl of [0, 1, 2]) { S.profile.disc = disc; S.profile.level = lvl;
+    // (01.12.2026: Grundlagen festigen repeats familiar combinations on purpose – see the Schritt-A tests of 01.12.)
+    for (const disc of ["lc", "kl", "fc", "k1"]) for (const lvl of [1, 2]) { S.profile.disc = disc; S.profile.level = lvl;
       for (let i = 0; i < 50; i++) { const rs = fightRounds("T", 6, "gym", ["partner"], null).filter((x) => x.combo && x.k !== "sixkick");
         const seenBlock = new Set(), cs = [];
         let prevBlock = null;
@@ -5149,9 +5152,10 @@ test("6b: kick chains are 4–7 actions on every level (26.11.2026, before longe
     l1 = maxKicks(1),
     l2 = maxKicks(2);
   // 26.11.2026: 4–7 actions for every level (28.11.2026: the big partner combinations 6–8) – the chains reach 5+ kicks
-  assert.ok(l0.m <= 8 && l1.m <= 8 && l2.m <= 8, "no chain beyond 8: " + l0.m + " " + l1.m + " " + l2.m);
+  // (01.12.2026: by the technical difficulty – Grundlagen festigen at most 3 actions, Kurze Kombinationen sicher at most 5)
+  assert.ok(l0.m <= 3 && l1.m <= 5 && l2.m <= 8, "no chain beyond the level: " + l0.m + " " + l1.m + " " + l2.m);
   assert.ok(l2.m >= 5, "competition level reaches 5+ kicks: " + l2.m);
-  assert.ok(l0.avg >= 3 && l1.avg >= 3 && l2.avg >= 3, `long chains on every level: ${l0.avg} ${l1.avg} ${l2.avg}`);
+  assert.ok(l0.avg >= 2 && l1.avg >= 3 && l2.avg >= 3, `chains by the level: ${l0.avg} ${l1.avg} ${l2.avg}`);
 });
 /* ---------- 6c: ITF-D plans ---------- */
 const itfSess = (a, type, o = {}) =>
@@ -5611,7 +5615,7 @@ test("7b B7: boxing toughness – wrist 3 + body 3 from level 1, 16 years, no li
 test("7b B8: ITF from level 1 – at least 40 % of the combos carry a jumping or spinning kick (as far as allowed); WT less; locks stay", () => {
   const a = app();
   const share = (st, o = {}) => {
-    a.run(`S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${st}',wt:'${o.grade || "k1"}',itf:'${o.grade || "k1"}'});S.profile.birthYear=${o.by ?? 1995};S.profile.level=${o.lvl ?? 1};S.profile.limits=${JSON.stringify(o.lim || [])};`);
+    a.run(`S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${st}',wt:'${o.grade || "k1"}',itf:'${o.grade || "k1"}'});S.profile.birthYear=${o.by ?? 1995};S.profile.level=${o.lvl ?? 2};S.profile.limits=${JSON.stringify(o.lim || [])};`);
     let n = 0, sp = 0;
     for (let i = 0; i < 400; i++) {
       const c = JSON.parse(a.run(`(()=>{buildSport='taekwondo';unitStyle='${st}';const c=tkdCombo('shadow');buildSport=null;unitStyle=null;return JSON.stringify(c)})()`));
@@ -5620,11 +5624,20 @@ test("7b B8: ITF from level 1 – at least 40 % of the combos carry a jumping or
     }
     return sp / n;
   };
+  const shareSJ = (st, o = {}) => {
+    a.run(`S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${st}',wt:'${o.grade || "k1"}',itf:'${o.grade || "k1"}'});S.profile.birthYear=1995;S.profile.level=${o.lvl ?? 2};S.profile.limits=[];`);
+    let n = 0;
+    for (let i = 0; i < 400; i++) if (JSON.parse(a.run(`(()=>{buildSport='taekwondo';unitStyle='${st}';const c=tkdCombo('shadow');buildSport=null;unitStyle=null;return JSON.stringify(c)})()`)).some((x) => ["ttdol", "ttyeop", "dhu"].includes(x))) n++;
+    return n / 400;
+  };
   const itf = share("itf"), wt = share("wt");
   assert.ok(itf >= 0.4, "ITF " + itf);
   assert.ok(itf > wt, `ITF ${itf} vs WT ${wt}`);
   assert.equal(share("itf", { lvl: 0, grade: "k9" }), 0, "beginners with a low grade: none");
-  assert.ok(share("itf", { lvl: 0, grade: "k2" }) > 0, "7g: beginners with the 2nd Kup get them through the grade");
+  // (01.12.2026: simple tasks never force a spinning or jumping kick – Grundlagen festigen none at all, Kurze Kombinationen
+  // sicher only when the builder picks one by itself; the 40 % hold for Längere Kombinationen sicher)
+  assert.equal(shareSJ("itf", { lvl: 0, grade: "k2" }), 0, "Grundlagen festigen: no spinning hook or jumping kick, whatever the grade");
+  assert.ok(share("itf", { lvl: 1 }) < share("itf", { lvl: 2 }), "Kurze Kombinationen sicher: not forced");
   assert.equal(share("itf", { by: 2017 }), 0, "children: none");
   assert.equal(share("itf", { lim: ["knee"] }), 0, "knee limit: none");
 });
@@ -5890,15 +5903,19 @@ test("7g: taekwondo release by level OR grade – a beginner with a high grade g
     for (let i = 0; i < 400; i++) for (const x of JSON.parse(a.run(`(()=>{buildSport='taekwondo';unitStyle='${st}';const c=tkdCombo('shadow');buildSport=null;unitStyle=null;return JSON.stringify(c)})()`))) seen.add(x);
     return seen;
   };
-  const wt4 = kicks("wt", { grade: "k4" });
+  // (01.12.2026: the release by grade counts from Kurze Kombinationen sicher – Grundlagen festigen keeps it simple)
+  for (const x of ["dhu", "ttdol", "ttyeop"]) assert.ok(!kicks("wt", { grade: "k1", lvl: 0 }).has(x), "Grundlagen festigen: " + x);
+  const wt4 = kicks("wt", { grade: "k4", lvl: 1 });
   assert.ok(wt4.has("ttdol") || wt4.has("ttyeop"), "WT beginner 4th Kup: jump kicks " + [...wt4]);
   assert.ok(wt4.has("dhu"), "WT beginner 4th Kup: hooking kick");
-  assert.ok(!wt4.has("dolh") && !wt4.has("nae"), "head kicks stay level-bound");
-  const wt6 = kicks("wt", { grade: "k6" });
-  assert.ok(wt6.has("dhu") && !wt6.has("ttdol") && !wt6.has("ttyeop"), "WT 6th Kup: hooking kick, no jumps");
+  const wt4b = kicks("wt", { grade: "k4", lvl: 0 });
+  assert.ok(!wt4b.has("dolh") && !wt4b.has("nae"), "head kicks stay level-bound");
+  // (01.12.2026: Grundlagen festigen keeps it simple whatever the grade – no spinning hook, no jump)
+  const wt6 = kicks("wt", { grade: "k6", lvl: 0 });
+  assert.ok(!wt6.has("dhu") && !wt6.has("ttdol") && !wt6.has("ttyeop"), "WT 6th Kup at Grundlagen festigen: none");
   for (const o of [{ grade: "k8" }, {}, { grade: "k1", by: 2010 }, { grade: "k1", lim: ["knee"] }, { grade: "k1", by: 2017 }])
     for (const x of ["dhu", "dwi", "ttdol", "ttyeop"]) assert.ok(!kicks("wt", o).has(x), "WT " + JSON.stringify(o) + ": " + x);
-  const itf2 = kicks("itf", { grade: "k2" });
+  const itf2 = kicks("itf", { grade: "k2", lvl: 1 });
   assert.ok(itf2.has("ttdol") || itf2.has("ttyeop"), "ITF beginner 2nd Kup: jump kicks");
   for (const x of ["dwi", "dhu", "ttdol", "ttyeop"]) assert.ok(!kicks("itf", { grade: "k5" }).has(x), "ITF beginner 5th Kup: " + x);
 });
@@ -5911,11 +5928,13 @@ test("7h: WT from level 1 – about every fifth combo carries a spinning hook or
     for (let i = 0; i < 500; i++) if (JSON.parse(a.run(`(()=>{buildSport='taekwondo';unitStyle='wt';const c=tkdCombo('shadow');buildSport=null;unitStyle=null;return JSON.stringify(c)})()`)).some((x) => ["dhu", "ttdol", "ttyeop"].includes(x))) sp++;
     return sp / 500;
   };
-  for (const o of [{ lvl: 1 }, { lvl: 2 }, { lvl: 2, grade: "k10" }, { lvl: 0, grade: "k4" }]) {
+  // (01.12.2026: forced only at Längere Kombinationen sicher; Kurze Kombinationen sicher less, Grundlagen festigen none)
+  for (const o of [{ lvl: 2 }, { lvl: 2, grade: "k10" }]) {
     const s = share(o);
     assert.ok(s >= 0.1 && s <= 0.3, JSON.stringify(o) + " " + s);
   }
-  for (const o of [{ lvl: 2, by: 2010 }, { lvl: 2, by: 2017 }, { lvl: 2, lim: ["knee"] }, { lvl: 0 }]) assert.equal(share(o), 0, JSON.stringify(o));
+  assert.ok(share({ lvl: 1 }) <= 0.3, "Kurze Kombinationen sicher: not forced");
+  for (const o of [{ lvl: 2, by: 2010 }, { lvl: 2, by: 2017 }, { lvl: 2, lim: ["knee"] }, { lvl: 0 }, { lvl: 0, grade: "k4" }]) assert.equal(share(o), 0, JSON.stringify(o));
 });
 
 test("7i: profile – six sections; about me asks only the chosen sport's questions; one list of dates; exams prepare the plan", async () => {
@@ -7387,7 +7406,8 @@ test("Teil 43: every combination is built by movement – sides alternate (real 
           if(['jab','jabb'].includes(core[core.length-1]))bad.push('ends on a jab '+c.join('-'));
           if(lvl===0&&['roundh','axe','hookk','brazil'].includes(core[0]))bad.push('Grundlage opens with a head kick '+c.join('-'));
           // 26.11.2026: 4–7 actions everywhere (Light Contact too, kick chains 4–5), children 2–3
-          if(by!==2016&&(core.length<4||core.length>7))bad.push('length '+c.join('-'));
+          // (01.12.2026: by the technical difficulty – 2–3, 3–5, 4–6)
+          if(by!==2016&&(core.length<[2,3,4][lvl]||core.length>[3,5,6][lvl]))bad.push('length '+lvl+' '+c.join('-'));
           if(by===2016&&core.length>3)bad.push('kids > 3 '+c.join('-'));
           if(lim.includes('knee')&&core.some(x=>RISKY.has(x)))bad.push('knee limit '+c.join('-'));
           if(lim.includes('wrist')&&kind==='bag'&&sp==='kickboxing'&&core.some(x=>!KICKS.has(x)))bad.push('wrist bag '+c.join('-'));
@@ -7408,6 +7428,8 @@ test("Teil 43: partner units (technique and conditioning, all sports, children, 
     for(const [sp,disc,tstyle,by] of [['kickboxing','lc',null,1995],['kickboxing','kl',null,1995],['kickboxing','fc',null,1995],['kickboxing','k1',null,1995],['boxing',null,null,1995],['taekwondo',null,'wt',1995],['taekwondo',null,'itf',1995],['kickboxing','kl',null,2016]])
     for(const lvl of [0,1,2])for(const ty of ['T','C'])for(const min of (by===2016?[30,45,60]:[30,60,90])){ // children: units of 45–60 minutes at most
       S.profile.sport=sp;S.profile.disc=disc;S.profile.level=lvl;S.profile.birthYear=by;S.profile.birth=by+'-05-01';
+      // (01.12.2026: WT and ITF keep their own technique level – the style of the profile carries the level under test)
+      if(tstyle)S.profile.tkd=Object.assign(S.profile.tkd||{},{style:tstyle});
       const s=buildSession('2026-11-26',ty,'gym',['partner','pads'],{sport:sp,disc,tstyle,min});const rb=s.blocks.find(b=>b.rounds);const tag=sp+(disc||tstyle||'')+' L'+lvl+' '+ty+min+' by'+by;
       st.units++;if(!rb.pblk||!rb.items.every(x=>x.pb&&x.k==='partner'))bad.push('not blocks '+tag);
       const kid=by===2016,n=rb.items.length,w=rb.w,tot=n*w+(n-1)*rb.b;
@@ -7424,7 +7446,12 @@ test("Teil 43: partner units (technique and conditioning, all sports, children, 
         // 28.11.2026: counter actions in the second block of each big combination (Grundlage and children: only the last big
         // one; defence focus: also the short blocks); in the middle of the combo when it is long enough – punch or kick
         const defF=s.theme==='def'||!!(focusOf(s.theme)||{}).counters,lastBig=Math.max(...rb.items.map((x,j)=>x.pb.r==='full'?j:-1)),
-          wantR=sp!=='taekwondo'&&(kid?k===n-1:((it.pb.r==='full'&&(lvl>=1||k===lastBig))||(it.pb.r==='short'&&defF&&lvl>=1)));
+          // (01.12.2026: Kurze Kombinationen sicher – no counter while the first combination is built up; Grundlagen festigen
+          // with repeated blocks – the one announced counter in the very last block)
+          firstFull=rb.items.findIndex(x=>x.pb.r==='full'),repU=rb.items.some(x=>x.pb.rep),
+          oneFull=rb.items.filter(x=>x.pb.r==='full').length===1,
+          l1=(x,j)=>(x.pb.r==='full'&&j!==firstFull)||(x.pb.r==='short'&&(defF||(oneFull&&j===n-1))),
+          wantR=sp!=='taekwondo'&&(kid||lvl===0?k===n-1:lvl===1?l1(it,k)||(k===n-1&&!rb.items.some((x,j)=>l1(x,j))):((it.pb.r==='full')||(it.pb.r==='short'&&defF)));
         if(!!it.react!==wantR)bad.push('counter blocks '+tag+' '+k+'/'+n+' '+it.pb.r);
         if(it.react&&!kid){const core=it.combo.filter(y=>y!=='step');const canMid=core.some((y,i)=>i>=1&&i<=core.length-2&&STRIKE.has(core[i-1]));
           // (in the middle where a counter fits the defence rules, otherwise at the end – 28.11.2026)
@@ -7442,9 +7469,11 @@ test("Teil 43: partner units (technique and conditioning, all sports, children, 
         {const fs=focusSpec(focusOf(s.theme));if(sp!=='taekwondo'&&!it.mine&&((fs.must&&!fs.must(it.combo))||(fs.start&&fs.start.some((x,i)=>it.combo[i]!==x))))bad.push('theme '+s.theme+' '+tag+' '+it.combo.join('-'));}
         if(kid&&S2.some(x=>x[0]==='full'))bad.push('children competition pace '+tag);
         if(sp!=='taekwondo'&&!it.dist)bad.push('entry/exit '+tag);
-        if(!it.mine&&!flowOk(it.combo))bad.push('flow '+tag+' '+it.combo.join('-'));
+        // (01.12.2026: Grundlagen festigen builds the double jab up from exactly its opening)
+        {const fs=focusSpec(focusOf(s.theme)),open=lvl===0&&it.pb.r==='part'&&fs.start&&it.combo.join()===fs.start.join();
+        if(!it.mine&&!open&&!flowOk(it.combo))bad.push('flow '+tag+' '+it.combo.join('-'));}
         // (30.11.2026: children may repeat a block when a narrow theme has no more fluent short combinations)
-        if(seen.has(it.combo.join())&&n<=4&&!kid)bad.push('same block twice '+tag);seen.add(it.combo.join());
+        if(seen.has(it.combo.join())&&n<=4&&!kid&&!it.pb.rep&&!(it.pb.r==='full'&&k>0&&rb.items[k-1].combo.join()===it.combo.join()))bad.push('same block twice '+tag);seen.add(it.combo.join());
         if(it.six)st.six++;});
       if(disc==='fc'&&sp==='kickboxing'&&n>=1)st.fc++;
       if(!rb.items[0].ease)bad.push('ease '+tag);
@@ -7452,12 +7481,16 @@ test("Teil 43: partner units (technique and conditioning, all sports, children, 
       // the whole); the blocks left over short ones (3–5, children 2–3); against taller/smaller every block ends with the step out
       // (boxing "against smaller: keep the range" has only jab and cross – its whole combination may be shorter)
       // (30.11.2026: big 4–6, short 3–4 – shorter, but only fluent steps; a theme that runs out of fluent combos may go shorter)
-      const LEN={part:kid?[2,2]:[3,5],full:kid?[3,3]:sp==='boxing'?(s.theme==='shortOpp'?[4,8]:[6,8]):sp==='taekwondo'?[6,8]:[4,6],short:kid?[2,3]:sp==='boxing'||sp==='taekwondo'?[3,5]:[2,4]};
+      // (01.12.2026: all by the technical difficulty, techSpec – the highest level as before; below it a theme that does not fit
+      // may go one action shorter; taekwondo series count with their parts below the highest level)
+      const T=techSpec(),LEN={part:T.part,full:kid?[3,3]:lvl<2?[Math.max(2,T.big[0]-1),T.big[1]]:sp==='boxing'&&s.theme==='shortOpp'?[4,8]:T.big,short:kid?[2,3]:sp==='boxing'||sp==='taekwondo'?T.short:[2,T.short[1]]};
       // (children: no build-up – every block its own short combination)
-      const roles=rb.items.map(x=>x.pb.r).join(),wantRoles=(kid?Array(n).fill('short'):n===1?['full']:n===2?['part','full']:n===3?['part','full','short']:['part','full','part','full',...Array(n-4).fill('short')]).join();
+      // (01.12.2026: Grundlagen festigen – a theme with only one combination of 2–3 actions has one big one, the rest repeat it)
+      const oneBig=lvl===0&&rb.items.filter(x=>x.pb.r==='full').length===1&&n>=4;
+      const roles=rb.items.map(x=>x.pb.r).join(),wantRoles=(kid?Array(n).fill('short'):n===1?['full']:n===2?['part','full']:n===3||oneBig?['part','full',...Array(n-2).fill('short')]:['part','full','part','full',...Array(n-4).fill('short')]).join();
       if(roles!==wantRoles)bad.push('structure '+tag+' '+roles);
       rb.items.forEach((it,k)=>{if(it.pb.r==='part'){const f=rb.items[k+1];if(!f||!(f.mine||(','+f.combo.filter(y=>y!=='step'&&y!=='stepb').join()+',').startsWith(','+it.combo.filter(y=>y!=='step'&&y!=='stepb').join()+',')))bad.push('first block is the beginning of the whole '+tag);}});
-      for(const it of rb.items){const core=it.combo.filter(y=>y!=='step'&&y!=='stepb'),[lo,hi]=LEN[it.pb.r];if(!it.mine&&!rb.items.some(x=>x.mine&&x.pb.r==='full')&&(core.length<lo||core.length>hi))bad.push('block length '+tag+' '+it.pb.r+' '+it.combo.join('-'));
+      for(const it of rb.items){const core=it.combo.filter(y=>y!=='step'&&y!=='stepb'),[lo,hi]=LEN[it.pb.r],L=lvl<2?actN(core):core.length,k2=rb.items.indexOf(it),same=it.pb.r==='part'&&rb.items[k2+1]&&rb.items[k2+1].combo.join()===it.combo.join();if(!it.mine&&!same&&!rb.items.some(x=>x.mine&&x.pb.r==='full')&&(L<lo||L>hi))bad.push('block length '+tag+' '+it.pb.r+' '+it.combo.join('-'));
         if(['tallOpp','shortOpp'].includes(s.theme)&&!it.mine&&it.combo[it.combo.length-1]!==(sp==='taekwondo'?'stepb':'step'))bad.push('exit step '+tag);}
       if(kid&&n>6)bad.push('children > 6 blocks '+tag);
       // the two big combinations are different ones
@@ -7701,7 +7734,8 @@ test("30.11.2026: Light and Full Contact combinations have content – a change 
     for(const disc of ['lc','fc'])for(const lv of [0,1,2]){S.profile.disc=disc;S.profile.level=lv;buildDisc=disc;
       for(let i=0;i<120;i++){const c=flowCombo('pads',null).filter(x=>FT[x]);n++;tot+=c.length;
         if(c.includes('dblk'))dbl++;round+=c.filter(x=>x==='round').length;
-        if(c.length>=3&&!lcfcOk(c,flowCtx()))bad.push(disc+lv+' rules '+c);
+        // (01.12.2026: Grundlagen festigen – 2–3 actions; the unit carries height change and kicks, not every combination)
+        if(c.length>=3&&lv>0&&!lcfcOk(c,flowCtx()))bad.push(disc+lv+' rules '+c);
         if(c.some((x,j)=>j>0&&KICKS.has(x)&&KICKS.has(c[j-1])&&!(c[j-1]==='side'&&(x==='round'||x==='roundh'))&&!(['roundh','brazil'].includes(c[j-1])&&['back','shook','jback','jshook','tornado'].includes(x))))bad.push('kick on kick '+c);
         if(c.some((x,j)=>KICKS.has(x)&&c.indexOf(x)!==j))bad.push('same kick '+c);}
       buildDisc=null;}
@@ -7783,7 +7817,9 @@ test("30.11.2026: kickboxing combinations only take fluent steps (the operator's
     const bad=[];let sw=0,n=0,jr=0,jc=0;
     for(const disc of ['lc','kl','fc','k1'])for(const lv of [0,1,2]){S.profile.disc=disc;S.profile.level=lv;
       for(let i=0;i<6;i++){const s=buildSession('2026-12-0'+(1+i%7),'T','gym',i%2?['partner']:['bag'],{sport:'kickboxing',disc,min:90});buildDisc=disc;
-        for(const b of s.blocks)for(const it of b.items){if(!Array.isArray(it.combo)||it.mine||it.evade)continue;const c=it.combo.filter(x=>FT[x]);if(c.length<2)continue;n++;const sd=rawSides(c);
+        // (01.12.2026: a combination counts once per unit – Grundlagen festigen repeats familiar ones on purpose)
+        const once=new Set();
+        for(const b of s.blocks)for(const it of b.items){if(!Array.isArray(it.combo)||it.mine||it.evade)continue;const c=it.combo.filter(x=>FT[x]);if(c.length<2||once.has(c.join()))continue;once.add(c.join());n++;const sd=rawSides(c);
           if(!['jab','jabb','front','side','lowk','cross'].includes(c[0]))bad.push('open '+c.join('-'));
           for(let j=1;j<c.length;j++){if(!fluentW(c[j-1],sd[j-1],c[j],sd[j]))bad.push(disc+lv+' step '+c[j-1]+sd[j-1]+'>'+c[j]+sd[j]+' in '+c.join('-'));
             if(c[j]==='swfront'){sw++;if(c[j-1]!=='cross'&&c[j-1]!=='crossb')bad.push('switch '+c.join('-'));}
@@ -7816,7 +7852,7 @@ test("Schritt A (30.11.2026): one technical difficulty per level – lengths cou
   assert.deepEqual([r.kickboxing0.len, r.kickboxing0.big, r.kickboxing0.part], [[2, 3], [3, 3], [2, 2]]);
   assert.deepEqual([r.kickboxing1.len, r.kickboxing1.big, r.kickboxing1.part, r.kickboxing1.short], [[3, 5], [4, 5], [3, 4], [3, 4]]);
   assert.deepEqual([r.kickboxing2.len, r.kickboxing2.big, r.kickboxing2.short], [[4, 6], [4, 6], [3, 4]], "the highest level as before");
-  assert.deepEqual([r.boxing2.big, r.boxing2.short, r.taekwondo2.big, r.taekwondo2.len], [[6, 8], [3, 5], [6, 8], [4, 7]], "boxing and taekwondo keep their longer ones");
+  assert.deepEqual([r.boxing2.big, r.boxing2.short, r.taekwondo2.big, r.taekwondo2.len], [[6, 8], [3, 5], [6, 8], [4, 6]], "boxing and taekwondo keep their longer ones (01.12.2026: taekwondo 4–6 as the builder always made them)");
   for (const sp of ["boxing", "taekwondo"]) assert.deepEqual(r[sp + "0"].len, [2, 3], sp);
   assert.equal(r.fit, 0, "fitness does not raise the technical difficulty");
   assert.deepEqual(r.effort, [0, 0], "easy effort does not unlock longer combinations");
@@ -7903,4 +7939,167 @@ test("Teil 57: the deload note can be hidden; rules, disclaimer and the Ringwaag
   assert.match(prof, new RegExp(a.run("t('disclaimer')").slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
   a.run("S.profile.lang='en'");
   assert.match(a.run("renderProfile()"), /Open Ringwaage[\s\S]*data-hinton="deload"/);
+});
+
+/* ---------- Leichterer Einstieg, Schritt A (01.12.2026): the generators follow the technical difficulty ---------- */
+const SA_CONF = [["kickboxing", "lc"], ["kickboxing", "kl"], ["kickboxing", "fc"], ["kickboxing", "k1"], ["boxing", null], ["taekwondo", "wt"], ["taekwondo", "itf"]];
+const saProfile = (sp, d, lv, extra = "") =>
+  `S.profile.sport='${sp}';S.profile.disc=${d && sp === "kickboxing" ? `'${d}'` : "null"};S.profile.level=${lv};S.profile.techLevels={};S.profile.limits=[];S.profile.birthYear=1992;S.profile.birth='1992-05-01';S.profile.myc=[];${sp === "taekwondo" ? `S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${d}',wt:'k1',itf:'k1'});` : ""}${extra}`;
+test("Schritt A (01.12.2026): the real length of every combination follows the technique level – all sports, WT and ITF, solo, partner and group, technique and conditioning; the focus preparation takes from them", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  seedRandom(a, 20261201);
+  const res = JSON.parse(
+    a.run(`JSON.stringify((()=>{const bad=[],mx={};
+    for(const [sp,d] of ${JSON.stringify(SA_CONF)})for(const lv of [0,1,2]){
+      ${"S.profile.sport=sp;"}S.profile.disc=sp==='kickboxing'?d:null;S.profile.level=lv;S.profile.techLevels={};S.profile.limits=[];S.profile.birthYear=1992;S.profile.birth='1992-05-01';S.profile.myc=[];
+      if(sp==='taekwondo')S.profile.tkd=Object.assign(S.profile.tkd||{},{style:d,wt:'k1',itf:'k1'});
+      for(const eq of [['bag'],[],['partner','pads'],['partner','pads','group']])for(const ty of ['T','C'])for(const day of ['2026-11-26','2026-11-28']){
+        const s=buildSession(day,ty,'gym',eq,{sport:sp,disc:sp==='kickboxing'?d:undefined,tstyle:sp==='taekwondo'?d:undefined,min:60});
+        buildSport=sp;buildDisc=sp==='kickboxing'?d:null;unitStyle=sp==='taekwondo'?d:null;const T=techSpec();buildSport=null;buildDisc=null;unitStyle=null;
+        const key=sp+(d||'')+lv;
+        for(const b of s.blocks)for(const it of b.items){
+          if(it.kind!=='round'||!Array.isArray(it.combo)||it.mine)continue;
+          buildSport=sp;unitStyle=sp==='taekwondo'?d:null;const n=lv<2?actN(it.combo):it.combo.filter(x=>x!=='step'&&x!=='stepb').length;buildSport=null;unitStyle=null;
+          // (a build-up without a clean beginning takes the whole combination – the next block is the same)
+          const k2=b.items.indexOf(it),whole=it.pb&&it.pb.r==='part'&&b.items[k2+1]&&b.items[k2+1].combo.join()===it.combo.join();
+          const hi=it.evade?T.len[1]+(lv>=1&&sp==='taekwondo'?2:0):it.pb?(it.pb.r==='full'||it.pb.rep||whole?T.big[1]:it.pb.r==='part'?T.part[1]:Math.max(T.short[1],T.big[1])):T.len[1];
+          mx[key]=Math.max(mx[key]||0,it.evade?0:n);
+          if(n>hi)bad.push(key+' '+(it.pb?'pb '+it.pb.r:it.k)+' '+n+'>'+hi+' '+it.combo.join('-'));}
+        const pr=s.blocks.find(b=>b.key==='prep');
+        if(pr&&lv===0){const txt=pr.items[0].steps.map(x=>x.de).join(' ');if(/Kombination:/.test(txt)&&(txt.match(/,/g)||[]).length>6)bad.push('prep '+key+' '+txt);}
+      }}
+    return {bad:[...new Set(bad)].slice(0,10),mx};})())`),
+  );
+  assert.deepEqual(res.bad, [], res.bad.join("\n"));
+  for (const [sp, d] of SA_CONF) {
+    assert.ok(res.mx[sp + (d || "") + 0] <= 3, sp + d + " Grundlagen festigen " + res.mx[sp + (d || "") + 0]);
+    assert.ok(res.mx[sp + (d || "") + 1] <= 5 && res.mx[sp + (d || "") + 1] >= 4, sp + d + " Kurze Kombinationen sicher " + res.mx[sp + (d || "") + 1]);
+    assert.ok(res.mx[sp + (d || "") + 2] >= 6, sp + d + " Längere Kombinationen sicher keep their long ones " + res.mx[sp + (d || "") + 2]);
+  }
+});
+
+test("Schritt A (01.12.2026): high fitness with low technical certainty – the combinations stay short, the dose stays the fitness's; effort faces raise nothing", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  const r = JSON.parse(
+    a.run(`JSON.stringify((()=>{const o={};${saProfile("kickboxing", "kl", 0)}S.profile.fitnessBase=2;
+      S.log=[1,2,3,4,5,6].map(i=>({id:'e'+i,date:iso(addDays(today(),-i*2)),src:'own',type:'T',sport:'kickboxing',minutes:60,rpe:1,tHi:7}));
+      const len=(s)=>Math.max(...s.blocks.flatMap(b=>b.items).filter(it=>it.kind==='round'&&Array.isArray(it.combo)&&!it.evade).map(it=>actN(it.combo)));
+      const dose=(s)=>{const rb=s.blocks.find(b=>b.rounds);return [rb.w,rb.b];};
+      const s0=buildSession('2026-11-26','T','gym',['bag'],{min:60});
+      S.profile.level=2;const s2=buildSession('2026-11-26','T','gym',['bag'],{min:60});
+      o.len=[len(s0),len(s2)];o.rounds=[dose(s0),dose(s2)];o.fit=[s0.fitnessLevel,s2.fitnessLevel];o.tech=[s0.techniqueLevel,s2.techniqueLevel];
+      S.profile.level=0;o.after=[techniqueLevel(),techSpec().lvl];return o;})())`),
+  );
+  assert.ok(r.len[0] <= 3 && r.len[1] >= 4, "length by the technique level " + r.len);
+  assert.deepEqual(r.rounds[0], r.rounds[1], "round and break length do not depend on the technique level");
+  assert.deepEqual(r.fit, [2, 2]);
+  assert.deepEqual(r.tech, [0, 2]);
+  assert.deepEqual(r.after, [0, 0], "six very easy units do not raise the technique level");
+});
+
+test("Schritt A (01.12.2026): Grundlagen festigen – familiar combinations come back in the unit and in the week; the needs of the unit are carried by the unit; Kurze Kombinationen sicher stays varied", () => {
+  const a = app();
+  a.setDate("2026-11-23");
+  seedRandom(a, 7101);
+  const r = JSON.parse(
+    a.run(`JSON.stringify((()=>{const o={rep:0,units:0,distinct:[],week:0,cover:0,lv1dup:0};
+      const solo=(s)=>s.blocks.flatMap(b=>b.items).filter(it=>it.kind==='round'&&Array.isArray(it.combo)&&!it.mine&&!it.evade&&!it.dist&&['shadow','bag'].includes(it.k)).map(it=>it.combo.filter(x=>x!=='step').join('-'));
+      for(const d of ['kl','lc','fc','k1'])for(let w=0;w<4;w++){${saProfile("kickboxing", "kl", 0)}S.profile.disc=d;S.sessions={};
+        const d1=iso(addDays(parse('2026-11-23'),w*7)),d2=iso(addDays(parse(d1),2));
+        S.sessions[d1]=buildSession(d1,'T','gym',['bag'],{min:75,disc:d});const s2=buildSession(d2,'T','gym',['bag'],{min:75,disc:d});
+        const a1=solo(S.sessions[d1]),a2=solo(s2);o.units++;
+        if(new Set(a1).size<a1.length)o.rep++;o.distinct.push(new Set(a1).size);
+        if(a2.some(c=>a1.includes(c)))o.week++;
+        const all=S.sessions[d1].blocks.flatMap(b=>b.items).filter(it=>Array.isArray(it.combo));
+        if(all.some(it=>it.combo.includes('roundh'))&&all.some(it=>it.combo.some(x=>FT[x]&&FT[x].body))&&(!['kl','k1'].includes(d)||all.some(it=>it.combo.includes('lowk'))))o.cover++;}
+      for(let i=0;i<10;i++){${saProfile("kickboxing", "kl", 1)}const s=buildSession('2026-11-26','T','gym',['bag'],{min:75});const x=solo(s);if(new Set(x).size<x.length)o.lv1dup++;}
+      return o;})())`),
+  );
+  assert.ok(r.rep >= r.units * 0.9, "the units repeat combinations " + JSON.stringify(r));
+  // (three that come back; a cover round or an eased first round may add one or two)
+  assert.ok(Math.max(...r.distinct) <= 5 && r.distinct.reduce((x, y) => x + y, 0) / r.distinct.length <= 4, "a few combinations per unit " + r.distinct);
+  assert.ok(r.week >= r.units * 0.75, "the next unit of the week takes them up again " + r.week + "/" + r.units);
+  assert.equal(r.cover, r.units, "head kick, body shot (and the low kick in Kick Light/K1) in every unit");
+  assert.ok(r.lv1dup <= 1, "Kurze Kombinationen sicher: new combinations " + r.lv1dup);
+});
+
+test("Schritt A (01.12.2026): partner and group blocks – Grundlagen festigen builds 2 → 3 with one announced counter at the end; Kurze Kombinationen sicher has no counter while the first combination is built up", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  seedRandom(a, 4242);
+  const r = JSON.parse(
+    a.run(`JSON.stringify((()=>{const bad=[];
+      for(const [sp,d] of [['kickboxing','kl'],['kickboxing','lc'],['kickboxing','fc'],['boxing',null]])for(const lv of [0,1])for(const eq of [['partner','pads'],['partner','pads','group']])for(let i=0;i<6;i++){
+        ${"S.profile.sport=sp;"}S.profile.disc=d;S.profile.level=lv;S.profile.techLevels={};S.profile.limits=[];S.profile.birthYear=1992;S.profile.birth='1992-05-01';S.profile.myc=[];
+        const s=buildSession('2026-11-26','T','gym',eq,{sport:sp,disc:d||undefined,min:[45,60,90][i%3]});const rb=s.blocks.find(b=>b.pblk);if(!rb)continue;const it=rb.items,tag=sp+(d||'')+lv+eq.length+' '+it.length;
+        const re=it.map((x,k)=>x.react?k:-1).filter(k=>k>=0);
+        if(lv===0&&(re.length!==1||re[0]!==it.length-1))bad.push('L0 counter '+tag+' '+re);
+        // (a unit of only the first build-up keeps its one counter at the very end)
+        if(lv===1&&it.length>2&&(re.includes(0)||re.includes(1)))bad.push('L1 counter in the first build-up '+tag+' '+re);
+        if(lv===1&&!re.length)bad.push('L1 no counter at all '+tag);
+        if(lv===0&&it.length>=2&&it[0].pb.r==='part'){const p=it[0].combo.filter(x=>x!=='step'),f=it[1].combo.filter(x=>x!=='step');if(!(p.length===2&&f.length===3)&&p.join()!==f.join())bad.push('L0 build-up '+tag+' '+p+' / '+f);}
+        if(eq.includes('group')&&it.some(x=>x.combo.includes('lowk')&&!x.lk))bad.push('group stand-in '+tag);}
+      return bad.slice(0,10);})())`),
+  );
+  assert.deepEqual(r, [], r.join("\n"));
+});
+
+test("Schritt A (01.12.2026): own club combinations stay exactly as entered – a longer one is marked, not shortened; no long search when a narrow theme meets a short level", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  const mine = ["jab", "cross", "hook", "cross", "lowk", "hook"];
+  const r = JSON.parse(
+    a.run(`JSON.stringify((()=>{${saProfile("kickboxing", "kl", 0)}S.profile.myc=[{on:true,c:${JSON.stringify(mine)}}];const o={found:0,changed:0,marked:0};
+      for(let i=0;i<12;i++){const s=buildSession('2026-11-26','T','gym',i%2?['partner','pads']:['bag'],{min:75});
+        for(const it of s.blocks.flatMap(b=>b.items))if(it.mine&&(!it.pb||it.pb.r==='full')){o.found++;if(it.combo.join()!==${JSON.stringify(mine.join())})o.changed++;if(it.mineLong)o.marked++;}
+        if(!o.html&&s.blocks.some(b=>b.items.some(it=>it.mineLong))){ui.sel='2026-11-26';ui.tab='session';ui.setup=null;S.ov[ui.sel]={t:'T'};S.sessions[ui.sel]=s;o.html=renderSession();}}
+      return o;})())`),
+  );
+  assert.ok(r.found > 0, "the own combination is used");
+  assert.equal(r.changed, 0, "unchanged");
+  assert.equal(r.marked, r.found, "marked as longer than the level");
+  assert.match(r.html, /länger als deine Technikstufe vorsieht/);
+  // a narrow theme (K1, knee finish) on the shortest level: built quickly, never longer than 3
+  const t0 = performance.now();
+  const k1 = JSON.parse(
+    a.run(`JSON.stringify((()=>{${saProfile("kickboxing", "k1", 0)}let mx=0;
+      for(let i=0;i<30;i++){const s=buildSession('2026-11-26','T','gym',i%2?['partner','pads']:['bag'],{min:90});
+        for(const it of s.blocks.flatMap(b=>b.items))if(it.kind==='round'&&Array.isArray(it.combo)&&!it.evade)mx=Math.max(mx,actN(it.combo));}
+      return mx;})())`),
+  );
+  assert.ok(k1 <= 3, "never longer: " + k1);
+  assert.ok(performance.now() - t0 < 8000, "no long search: " + Math.round(performance.now() - t0) + " ms for 30 units");
+});
+
+test("Schritt A (01.12.2026): planning logic 5 – planned units not begun are rebuilt once with the new lengths; begun and done ones keep everything", () => {
+  const a = app();
+  a.setDate("2026-11-23");
+  a.run(`${saProfile("kickboxing", "kl", 0)}S.profile.days=[0,2,4];S.profile.planLogic=4;S.sessions={};S.log=[];`);
+  // as they were built before: 4–6 actions
+  a.run(`S.sessions['2026-11-25']=buildSession('2026-11-25','T','gym',['bag'],{});S.sessions['2026-11-27']=buildSession('2026-11-27','T','gym',['bag'],{});
+    for(const ds of ['2026-11-25','2026-11-27'])S.sessions[ds].blocks.forEach(b=>b.items.forEach(it=>{if(Array.isArray(it.combo)&&!it.evade)it.combo=['jab','cross','hook','cross','lowk','hook'];}));
+    S.sessions['2026-11-27'].flow={step:1};S.sessions['2026-11-27'].checked={'1-0':1};`);
+  assert.equal(a.run("refreshLegacyPlans()"), true);
+  const mx = (ds) => +a.run(`Math.max(...S.sessions['${ds}'].blocks.flatMap(b=>b.items).filter(it=>Array.isArray(it.combo)&&!it.evade).map(it=>actN(it.combo)))`);
+  assert.ok(mx("2026-11-25") <= 3, "not begun: rebuilt with 2–3 actions");
+  assert.equal(mx("2026-11-27"), 6, "begun: kept as it was");
+  assert.equal(a.run("JSON.stringify(S.sessions['2026-11-27'].checked)"), '{"1-0":1}', "entries kept");
+  assert.equal(a.run("S.profile.planLogic"), 5);
+});
+
+test("Schritt A (01.12.2026): backup and import keep the planner's marks and drop forged ones", () => {
+  const a = app();
+  const c = JSON.parse(
+    a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1]},log:[],weights:[],tests:[],sessions:{'2026-11-26':{type:'T',blocks:[{key:'main',rounds:1,items:[
+      {kind:'round',k:'shadow',combo:['jab','cross','hook','cross','lowk','hook'],mine:1,mineLong:1},
+      {kind:'round',k:'partner',combo:['jab','cross'],pb:{b:1,n:2,r:'short',rep:1,st:[['clean',60]]}},
+      {kind:'round',k:'shadow',combo:['jab','cross'],mineLong:'<img>',pb:{b:2,n:2,r:'short',rep:'x',st:[]}}]}]}}}))`),
+  );
+  const it = c.data.sessions["2026-11-26"].blocks[0].items;
+  assert.equal(it[0].mineLong, 1);
+  assert.equal(it[1].pb.rep, 1);
+  assert.equal(it[2].mineLong, undefined);
+  assert.equal(it[2].pb.rep, undefined);
 });

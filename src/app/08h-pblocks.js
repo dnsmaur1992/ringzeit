@@ -98,12 +98,15 @@
       ctx = flowCtx(),
       fs = tkd ? {} : focusSpec(theme),
       kid = ageGroup() === "kids",
-      // (30.11.2026: kickboxing big 4–6, short 3–4 – shorter, but only fluent steps; boxing and taekwondo as before;
-      // step B moves this onto the technical difficulty, techSpec)
-      fl = !tkd && !isBox(),
-      spec = { part: kid ? [2, 2] : [3, 5], len: kid ? [2, 3] : [4, 6], build: !kid },
-      bigLen = kid ? [3, 3] : fl ? [4, 6] : [6, 8],
-      shortLen = kid ? [2, 3] : fl ? [3, 4] : [3, 5],
+      // (30.11.2026: kickboxing big 4–6, short 3–4 – shorter, but only fluent steps; boxing and taekwondo 6–8 / 3–5;
+      // 01.12.2026: all by the technical difficulty, techSpec – Grundlagen festigen 2 → 3, Kurze Kombinationen sicher
+      // 3–4 → 4–5, Längere Kombinationen sicher as before)
+      spec = techSpec(),
+      bigLen = spec.big,
+      shortLen = spec.short,
+      simple = spec.lvl === 0 && !kid,
+      // (both shorter levels: a build-up keeps the theme and is the beginning of the whole – or the whole is repeated)
+      shortLv = spec.lvl < 2 && !kid,
       nBig = n >= 4 ? 2 : 1;
     // what every unit of the sport carries (17.11.2026): a head kick, Kick Light/K1 low kick, a body shot
     const need = [];
@@ -114,8 +117,19 @@
     if (!tkd) need.push("body");
     const has = (c, x) => (x === "body" ? c.some((y) => FT[y] && FT[y].body) : c.includes(x));
     const gen = (len, o = {}) => (tkd ? tkdFlow("pads", false, theme, { must: theme && theme.kick ? theme.kick : undefined, len, avoid: o.avoid }) : flowCombo("pads", theme, { len, noExit: true, strict: true, ...o }));
+    // Grundlagen festigen: the big combinations of this week's other partner units come back when they still fit
+    // (the same theme rules, the level's length) – familiar tasks before new ones (Betreiber 01.12.2026)
+    const weekBig = simple ? weekCombos().filter((c) => comboFits(c, "pads", theme, bigLen)) : [];
     // a big combination: as many of the needs as possible, the theme always (only at the very end without it)
-    const big = (nd0, avoid) => {
+    const big = (nd0, avoid, ok2) => {
+      // (Grundlagen festigen, 01.12.2026: 3 actions leave little room – the beginning of 2 that keeps the theme is asked for
+      // right away instead of hoping for it)
+      if (ok2)
+        for (let k = nd0.length; k >= 0; k--) {
+          const nd = nd0.slice(0, k),
+            c = gen(bigLen, { avoid, mustFn: (c) => nd.every((x) => has(c, x)) && ok2(strip(c)) });
+          if (c && ok2(strip(c)) && (!avoid || !avoid.has(c.join()))) return c;
+        }
       for (let k = nd0.length; k >= 0; k--) {
         const nd = nd0.slice(0, k);
         for (let t = 0; t < (k ? 1 : 4); t++) {
@@ -123,9 +137,10 @@
           if (c && nd.every((x) => has(c, x)) && (!avoid || !avoid.has(c.join()))) return c;
         }
       }
-      // (a theme that does not fit 6–8 actions – e.g. boxing at range: a little shorter, but with the theme)
+      // (a theme that does not fit 6–8 actions – e.g. boxing at range: a little shorter, but with the theme; never longer
+      // than the level, 01.12.2026)
       for (let t = 0; t < 4; t++) {
-        const c = gen(kid ? bigLen : [4, bigLen[1]], { avoid });
+        const c = gen(kid ? bigLen : [spec.lvl >= 2 ? 4 : Math.max(2, bigLen[0] - 1), bigLen[1]], { avoid });
         if (c && (!avoid || !avoid.has(c.join()))) return c;
       }
       return gen(bigLen, { avoid }) || (tkd ? tkdFlow("pads", false, theme, { len: bigLen }) : flowCombo("pads", theme, { len: bigLen, noExit: true }));
@@ -139,11 +154,16 @@
       bigs = [];
     // (the first block needs a clean ending among the first 3–5 actions – children: the first 2)
     // (and keeps the theme: a body shot / body–head pair / the opening of the theme inside it)
+    // (both shorter levels, 01.12.2026: the beginning keeps the rule and the opening of the theme; a finish theme gets its
+    // finish in the whole combination – as the build-up always did)
+    const keeps = (p, key) => (!tkd && shortLv ? (!fs.must || fs.must(p)) && (!fs.start || fs.start.every((x, i) => p[i] === x)) : Math.max(...key) < p.length && (!fs.must || fs.must(p)));
     const partOk = (F) => {
       const key = pbKey(F, theme, fs);
-      for (let l = spec.part[0]; l <= Math.min(spec.part[1], F.length - 1); l++) {
-        const p = F.slice(0, l);
-        if (flowOkG(p, ctx) && (!fs.must || fs.must(p)) && Math.max(...key) < l) return true;
+      for (let l = 1; l <= F.length - 1; l++) {
+        const p = F.slice(0, l),
+          a = spec.lvl < 2 ? actN(p) : l;
+        if (a < spec.part[0] || a > spec.part[1]) continue;
+        if (flowOkG(p, ctx) && keeps(p, key)) return true;
       }
       return false;
     };
@@ -153,11 +173,18 @@
       if (b === 0 && mine.length && Math.random() < 0.5) {
         c = rnd(mine).slice();
         m = true;
+      } else if (weekBig.length > b && !seen.has(weekBig[b].join()) && (n < 2 || partOk(weekBig[b]))) {
+        c = weekBig[b].slice();
       } else {
         // the second one carries what the first did not
         const nd = b === 0 ? need : need.filter((x) => !has(bigs[0].c, x)).concat(need.filter((x) => has(bigs[0].c, x)));
         // (30.11.2026: the second big one is never the first again)
-        for (let t = 0; t < 14 && (!c || (n >= 2 && !partOk(c)) || seen.has(c.join())); t++) c = strip(big(nd, seen));
+        // (Grundlagen festigen: a few tries only – a theme without a clean short beginning is built up by repetition)
+        for (let t = 0; t < (shortLv ? 3 : 14) && (!c || (n >= 2 && !partOk(c)) || seen.has(c.join())); t++) c = strip(big(nd, seen, shortLv && n >= 2 ? partOk : null));
+        // (and the second one is never the first again – then without the clean short beginning; Grundlagen festigen: a
+        // theme that leaves only one combination of 2–3 actions has one big combination, the other blocks repeat it)
+        for (let t = 0; shortLv && t < 8 && (!c || seen.has(c.join())); t++) c = strip(big(nd, seen));
+        if (simple && b > 0 && (!c || seen.has(c.join()))) break;
       }
       seen.add(c.join());
       bigs.push({ c, m });
@@ -168,28 +195,65 @@
         lo = spec.part[0],
         hi = Math.min(spec.part[1], F.length - 1),
         ok = [];
-      for (let l = lo; l <= hi; l++) {
+      // (01.12.2026: below the highest level the actions count – a taekwondo series with its parts)
+      for (let l = spec.lvl < 2 ? 1 : lo; l <= (spec.lvl < 2 ? F.length - 1 : hi); l++) {
         const p = F.slice(0, l);
+        if (spec.lvl < 2 && (actN(p) < lo || actN(p) > spec.part[1])) continue;
         if (!flowOkG(p, ctx)) continue;
-        ok.push({ p, w: (Math.max(...key) < l ? 3 : 0.05) * (fs.must && !fs.must(p) ? 0.02 : 1) });
+        ok.push({ p, w: (Math.max(...key) < l ? 3 : 0.05) * (fs.must && !fs.must(p) ? 0.02 : 1), k: keeps(p, key) });
       }
+      // (Grundlagen festigen, 01.12.2026: a theme that is its opening – the double jab – is built up from exactly that
+      // opening, even without a finishing technique; the next block finishes it)
+      if (!ok.length && simple && fs.start && fs.start.length >= lo && fs.start.length <= hi && F.length > fs.start.length) return F.slice(0, fs.start.length);
       // (no clean ending in the first actions: a short combination with the same opening instead)
-      if (!ok.length) return (tkd ? null : flowCombo("pads", theme, { len: [lo, Math.max(lo, hi)], noExit: true, start: [F[0]] })) || F.slice(0, Math.max(lo, Math.min(hi, 3)));
-      let r = Math.random() * ok.reduce((s, x) => s + x.w, 0);
-      for (const x of ok) if ((r -= x.w) <= 0) return x.p;
-      return ok[ok.length - 1].p;
+      if (!ok.length && spec.lvl >= 2) return (tkd ? null : flowCombo("pads", theme, { len: [lo, Math.max(lo, hi)], noExit: true, start: [F[0]] })) || F.slice(0, Math.max(lo, Math.min(hi, 3)));
+      // (Grundlagen festigen: no beginning ends cleanly and keeps the theme – the block takes the whole combination slowly,
+      // it is built up by repetition instead of a new combination)
+      if (shortLv && !ok.some((x) => x.k)) return F.slice();
+      if (!ok.length) {
+        const st = fs.start && fs.start.length < hi ? fs.start : [F[0]];
+        if (!tkd) {
+          const c = flowCombo("pads", theme, { len: [lo, Math.max(lo, hi)], noExit: true, strict: true, start: st }) || flowCombo("pads", theme, { len: [lo, Math.max(lo, hi)], noExit: true, start: [F[0]] });
+          if (c) return c;
+        }
+        // (taekwondo: the longest beginning that stays inside the level)
+        let l = Math.max(1, Math.min(F.length - 1, Math.max(lo, Math.min(hi, 3))));
+        while (spec.lvl < 2 && l > 1 && actN(F.slice(0, l)) > spec.part[1]) l--;
+        return F.slice(0, l);
+      }
+      const pool = shortLv ? ok.filter((x) => x.k) : ok;
+      let r = Math.random() * pool.reduce((s, x) => s + x.w, 0);
+      for (const x of pool) if ((r -= x.w) <= 0) return x.p;
+      return pool[pool.length - 1].p;
     };
     const out = [];
     // children: no build-up (a combo of 3 has no clean beginning of 2) – every block its own short combination
     if (spec.build)
       for (const [b, x] of bigs.entries()) {
         if (n - out.length >= 2) {
-          const p = x.m ? x.c.slice(0, Math.min(5, Math.max(2, x.c.length - 1))) : part(x.c);
+          const p = x.m ? x.c.slice(0, Math.min(spec.part[1], Math.max(2, x.c.length - 1))) : part(x.c);
           seen.add(p.join());
           out.push({ c: p, role: "part", big: b, mine: false });
         }
         out.push({ c: x.c, role: "full", big: b, mine: x.m });
       }
+    // Grundlagen festigen (01.12.2026): the blocks left over repeat the big combinations (familiar before new) – only a
+    // need of the unit that none of them carries (head kick, low kick, body shot) still gets its own short combination
+    if (simple && bigs.length) {
+      const miss = need.filter((x) => !out.some((o) => has(o.c, x)));
+      for (const x of miss) {
+        if (out.length >= n) break;
+        for (let t = 0; t < 6; t++) {
+          const c = gen(shortLen, { avoid: seen, mustFn: (c) => has(c, x) });
+          if (c && has(c, x) && !seen.has(strip(c).join())) {
+            seen.add(strip(c).join());
+            out.push({ c: strip(c), role: "short", big: -1, mine: false });
+            break;
+          }
+        }
+      }
+      for (let k = 0; out.length < n; k++) out.push({ c: bigs[k % bigs.length].c.slice(), role: "short", big: -1, mine: bigs[k % bigs.length].m, rep: 1 });
+    }
     // the blocks left over: short combinations of the theme, never the same twice
     for (let t = 0; out.length < n && t < 40; t++) {
       const c = gen(shortLen, { avoid: seen });
@@ -228,7 +292,10 @@
     const e = rnd(inn);
     return { i: e.id, o: first ? null : rnd(outs).id };
   }
-  /* the main part of a partner unit: n blocks of w seconds
+  /* (01.12.2026, technical difficulty: Grundlagen festigen – one announced counter, in the last block; Kurze Kombinationen
+     sicher – none while the first combination is built up, then in the second block of the next big one, with only one big
+     combination in the short block after it)
+     the main part of a partner unit: n blocks of w seconds
      Counter actions (Betreiber 28.11.2026): in the second block of each big combination – when the whole combination
      sits, the partner counters in the middle of it (a punch or a kick) and A answers before going on; Grundlage and
      children only in the last big combination; with a defence focus also in the short blocks; Taekwondo none. The
@@ -242,9 +309,20 @@
     const cs = pbCombos(L.n, theme),
       lastBig = Math.max(...cs.map((x) => x.big));
     const items = cs.map((x, k) => {
-      const react = canReact && (kid ? k === cs.length - 1 : (x.role === "full" && (lvl >= 1 || x.big === lastBig)) || (x.role === "short" && defF && lvl >= 1)),
+      // (01.12.2026: Kurze Kombinationen sicher – nothing unexpected while the first combination is built up; Grundlagen
+      // festigen – one announced counter at the end; every unit keeps one counter for its defence work: a short unit with
+      // only the first combination has it in its last block)
+      const lvl1 = (y, j) => (y.role === "full" && y.big > 0) || (y.role === "short" && (defF || (lastBig === 0 && j === cs.length - 1))),
+        react =
+        canReact &&
+        (kid || lvl === 0
+          ? k === cs.length - 1
+          : lvl === 1
+            ? lvl1(x, k) || (k === cs.length - 1 && !cs.some(lvl1))
+            : (x.role === "full" && (lvl >= 2 || x.big === lastBig)) || (x.role === "short" && defF)),
         it = { kind: "round", k: "partner", combo: x.c.slice(), pb: { b: k + 1, n: L.n, c: type === "C" ? 1 : 0, r: x.role, st: pbStages(L.w, react ? "react" : kid ? null : "full") } };
       if (x.mine) it.mine = 1;
+      if (x.rep) it.pb.rep = 1; // Grundlagen festigen: a big combination once more (01.12.2026)
       if (react) it.react = partnerReact(it.combo.filter((y) => y !== "step" && y !== "stepb"), theme, { mid: !kid });
       const d = pbDist(it.combo, theme);
       if (d) it.dist = d;
