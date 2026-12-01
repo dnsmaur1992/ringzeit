@@ -59,6 +59,8 @@
     const cut = iso(addDays(today(), -120)), st = rwStamp();
     return JSON.stringify({
       sync: RW_TAG, v: 1, from: "ringzeit", at: new Date().toISOString(),
+      // Teil 62: Zeitraum, den „log“ vollständig abdeckt – Ringwaage ersetzt genau diesen Zeitraum (nichts doppelt, Älteres bleibt)
+      range: { from: cut, to: iso(today()) },
       profile: { birth: st.birth, sex: st.sex, height: st.height, at: st.at },
       weights: S.weights.slice(-400),
       log: S.log.filter((e) => e && e.date >= cut && e.date <= iso(today())).map((e) => ({ date: e.date, minutes: +e.minutes || 0, rpe: e.rpe ?? null, type: e.type || "", src: e.src === "club" ? "club" : "own", sport: e.sport || mainSport() })),

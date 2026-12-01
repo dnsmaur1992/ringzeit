@@ -1036,3 +1036,15 @@ Wiederholung in Einheit und Woche, eigene Kombinationen unverändert mit Hinweis
   Stufe-2- und Kinderprofile ändern sich nur durch die zwei neuen flüssigen Übergänge – mit ihnen entfernt sind sie identisch
   zur alten Baseline (geprüft).
 
+
+## Teil 63: Abgleich mit Ringwaage nennt seinen Zeitraum (01.12.2026)
+
+Auf Basis Teil 62 (Stand `b6ef7e7`). Das Paket für Ringwaage (`src/app/38c-ringwaage-sync.js`, `rwPacket`) enthält jetzt
+`range: { from, to }` – den Zeitraum, den die mitgeschickten Einheiten vollständig abdecken (die letzten 120 Tage bis heute).
+Ringwaage ersetzt beim Übernehmen genau diesen Zeitraum: wiederholtes Abgleichen zählt nichts doppelt, in Ringzeit geänderte
+oder gelöschte Einheiten kommen an, ältere Einheiten bleiben in Ringwaage erhalten, und Tage nach `to` gelten dort als
+„noch nicht abgeglichen“ statt als Ruhetage. Ältere Ringwaage-Stände ignorieren das neue Feld; Ringwaage ohne `range`
+rechnet weiter mit 120 Tagen bis zum Paketdatum. Sonst keine Änderung, in Ringzeit wird nichts angezeigt.
+Geändert: `src/app/38c-ringwaage-sync.js`, `docs/implementation-status.md`, `index.html`, `sw.js`.
+Hinweis: Die in Teil 61 entfernten Schriftdateien (`src/fonts/saira-condensed-*.woff2`, `src/fonts/manrope-latin-wght-normal.woff2`)
+liegen im Repo noch vor und können gelöscht werden – die App braucht sie nicht mehr.
