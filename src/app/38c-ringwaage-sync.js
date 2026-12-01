@@ -1,0 +1,182 @@
+  /* ============ Abgleich mit Ringwaage (Zwischenablage) – Betreiber 01.12.2026 ============
+     Ringwaage ist eine eigene App (dnsmaur1992.github.io/ringwaage/). Auf dem iPhone hat jede Home-Bildschirm-App ihren
+     eigenen Speicher; ausgetauscht wird deshalb per Zwischenablage. Ein Tipp auf „Abgleichen“ liest ein Paket von Ringwaage
+     (falls vorhanden) und legt das eigene hinein. Paketformat – in Ringwaage gleich (src/app/19-abgleich.js im Repo ringwaage):
+     { sync: "ringwaage-sync", v: 1, from: "ringzeit"|"ringwaage", at, profile: { birth, sex, height, at }, weights: [{date,kg}],
+       log: [{date, minutes, rpe, type, src, sport}], comps: [{date, name, wc, kind}] }  – log und comps schickt nur Ringzeit.
+     Ringzeit gibt: absolvierte Einheiten (Ringwaage rechnet daraus den Trainings-Verbrauch), Turniere, Gewichte, Profil.
+     Ringzeit nimmt: Gewichte (am selben Tag gilt der Wert aus Ringwaage) und Profil (die neuere Änderung gewinnt).
+     Kalorien rechnet nur Ringwaage aus; Ringzeit zeigt keine an. Nichts geht an einen Server. Ohne Abgleich ändert sich an Ringzeit nichts. */
+  const RW_TAG = "ringwaage-sync",
+    RW_TXT = {
+      de: {
+        lbl: "Ringwaage",
+        hint: "Gleicht mit der App Ringwaage ab: Ringwaage bekommt deine Einheiten (für den Kalorienverbrauch), Ringzeit bekommt dein Gewicht. Geburtsdatum, Geschlecht und Größe bleiben in beiden gleich. Alles über die Zwischenablage, nichts geht ins Internet.",
+        btn: "Abgleichen",
+        title: "Abgleich mit Ringwaage",
+        got: (w, p) => `Von Ringwaage übernommen: ${w} neue oder geänderte Gewichte${p ? ", Profil (Geburtsdatum/Größe)" : ""}.`,
+        none: "In der Zwischenablage lagen keine Daten von Ringwaage – das ist beim ersten Mal normal.",
+        noRead: "Die Zwischenablage ließ sich nicht lesen.",
+        copied: "Deine Einheiten, Turniere und dein Profil liegen jetzt in der Zwischenablage. Öffne Ringwaage und tippe dort auf „Abgleichen“. Danach hier noch einmal, damit dein Gewicht ankommt.",
+        copy: "Für Ringwaage kopieren",
+        copyDone: "Kopiert – jetzt in Ringwaage abgleichen",
+        paste: "Klappt nicht? Text einfügen",
+        pasteGo: "Übernehmen",
+        pasteBad: "Das ist kein Abgleich-Text aus Ringwaage.",
+        bar: "Mit Ringwaage abgleichen?",
+        later: "Später",
+      },
+      en: {
+        lbl: "Ringwaage",
+        hint: "Syncs with the Ringwaage app: Ringwaage gets your sessions (for the calories burned), Ringzeit gets your weight. Date of birth, sex and height stay the same in both. Everything goes through the clipboard, nothing goes online.",
+        btn: "Sync",
+        title: "Sync with Ringwaage",
+        got: (w, p) => `Taken from Ringwaage: ${w} new or changed weights${p ? ", profile (date of birth/height)" : ""}.`,
+        none: "There was no data from Ringwaage on the clipboard – that's normal the first time.",
+        noRead: "The clipboard could not be read.",
+        copied: "Your sessions, tournaments and profile are now on the clipboard. Open Ringwaage and tap “Sync” there. Then once more here so your weight arrives.",
+        copy: "Copy for Ringwaage",
+        copyDone: "Copied – now sync in Ringwaage",
+        paste: "Not working? Paste text",
+        pasteGo: "Apply",
+        pasteBad: "This is not sync text from Ringwaage.",
+        bar: "Sync with Ringwaage?",
+        later: "Later",
+      },
+    };
+  const rwT = () => RW_TXT[S.profile.lang === "de" ? "de" : "en"];
+  /* merkt sich, wann Geburtsdatum/Geschlecht/Größe hier zuletzt geändert wurden */
+  function rwStamp() {
+    const p = S.profile,
+      cur = { birth: p.birth || "", sex: p.sex === "m" || p.sex === "f" ? p.sex : "x", height: +p.height >= 120 && +p.height <= 230 ? String(+p.height) : "" },
+      l = p.rwSync || {};
+    // leere Angaben zählen nicht als Änderung (at 0), damit sie nie Werte der anderen App überschreiben
+    if (l.birth !== cur.birth || l.sex !== cur.sex || String(l.height || "") !== cur.height) p.rwSync = { ...l, ...cur, at: cur.birth || cur.height ? Date.now() : 0 };
+    return p.rwSync;
+  }
+  function rwPacket() {
+    const cut = iso(addDays(today(), -120)), st = rwStamp();
+    return JSON.stringify({
+      sync: RW_TAG, v: 1, from: "ringzeit", at: new Date().toISOString(),
+      profile: { birth: st.birth, sex: st.sex, height: st.height, at: st.at },
+      weights: S.weights.slice(-400),
+      log: S.log.filter((e) => e && e.date >= cut && e.date <= iso(today())).map((e) => ({ date: e.date, minutes: +e.minutes || 0, rpe: e.rpe ?? null, type: e.type || "", src: e.src === "club" ? "club" : "own", sport: e.sport || mainSport() })),
+      comps: (S.profile.comps || []).map((c) => ({ date: c.date, name: c.name || "", wc: c.wc ?? null, kind: c.kind || "comp" })),
+    });
+  }
+  function rwParse(txt) {
+    try {
+      const o = JSON.parse(String(txt || "").trim());
+      return o && o.sync === RW_TAG && o.v === 1 ? o : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  /* Paket von Ringwaage übernehmen: Gewichte (Ringwaage gewinnt am selben Tag), Profil (neuere Änderung gewinnt) */
+  function rwMerge(o) {
+    if (!o || o.from !== "ringwaage") return null;
+    let nw = 0;
+    for (const w of Array.isArray(o.weights) ? o.weights : []) {
+      if (!w || !sanDate(w.date) || !(+w.kg >= 25 && +w.kg <= 200)) continue;
+      const kg = Math.round(+w.kg * 10) / 10, old = S.weights.find((x) => x.date === w.date);
+      if (old && old.kg === kg) continue;
+      S.weights = S.weights.filter((x) => x.date !== w.date);
+      S.weights.push({ date: w.date, kg });
+      nw++;
+    }
+    S.weights.sort((a, b) => a.date.localeCompare(b.date));
+    let prof = false;
+    const mine = rwStamp(),
+      rp = o.profile;
+    const p = S.profile,
+      newer = rp && +rp.at > (+mine.at || 0);
+    // fehlende Angaben hier immer auffüllen, vorhandene nur durch eine neuere Änderung ersetzen
+    if (rp && !newer) {
+      if (!p.birth && typeof rp.birth === "string" && validBirth(rp.birth)) (p.birth = rp.birth), (p.birthYear = +rp.birth.slice(0, 4)), (prof = true);
+      if (!(+p.height >= 120) && +rp.height >= 120 && +rp.height <= 230) (p.height = +rp.height), (prof = true);
+      if (!p.sex && (rp.sex === "m" || rp.sex === "f")) (p.sex = rp.sex), (prof = true);
+      if (prof) p.rwSync = { ...rwStamp(), at: +mine.at || 0 };
+    }
+    if (newer) {
+      if (typeof rp.birth === "string" && validBirth(rp.birth)) {
+        p.birth = rp.birth;
+        p.birthYear = +rp.birth.slice(0, 4);
+      }
+      if (rp.sex === "m" || rp.sex === "f") p.sex = rp.sex;
+      else if (p.sex === "m" || p.sex === "f") p.sex = ""; // „keine Angabe“ in Ringwaage; „Divers“ bleibt
+      if (+rp.height >= 120 && +rp.height <= 230) p.height = +rp.height;
+      p.rwSync = { ...rwStamp(), at: +rp.at };
+      prof = true;
+    }
+    S.profile.rwSync = { ...S.profile.rwSync, on: true, last: Date.now() };
+    if (draft) Object.assign(draft, { birth: S.profile.birth, birthYear: S.profile.birthYear, sex: S.profile.sex, height: S.profile.height });
+    store.save();
+    return { nw, prof };
+  }
+  function rwSheet(res, copied, noRead) {
+    const T = rwT();
+    openSheet({
+      kind: "show",
+      title: T.title,
+      html: `<span class="sub">${res ? T.got(res.nw, res.prof) : noRead ? T.noRead : T.none}</span>${copied ? `<span class="sub">${T.copied}</span>` : `<button type="button" class="btn" data-rwsync="copy">${T.copy}</button>`}<details><summary class="sub">${T.paste}</summary><textarea id="rwTxt" style="min-height:110px"></textarea><button type="button" class="btn sec" data-rwsync="paste">${T.pasteGo}</button></details>`,
+    });
+    render();
+  }
+  /* ein Tipp: lesen → übernehmen → eigenes Paket kopieren; verweigert iOS das Schreiben nach dem Lesen, kommt ein zweiter Knopf */
+  async function rwRun() {
+    let txt = null;
+    try {
+      txt = await navigator.clipboard.readText();
+    } catch (e) {
+      /* kein Zugriff */
+    }
+    const res = rwMerge(rwParse(txt));
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(rwPacket());
+      copied = true;
+      S.profile.rwSync = { ...rwStamp(), on: true, last: Date.now() };
+      store.save();
+    } catch (e) {
+      /* zweiter Tipp */
+    }
+    rwSheet(res, copied, txt == null);
+  }
+  const rwPanelHtml = () =>
+    `<div class="panel"><div class="field"><span class="lab">${rwT().lbl}</span><span class="sub">${rwT().hint}</span><button type="button" class="btn sec" data-rwsync="run">${rwT().btn}</button></div></div>`;
+  /* Hinweis oben beim Öffnen und beim Zurückkehren – nur wenn schon einmal abgeglichen wurde */
+  function rwBanner() {
+    const rs = S.profile.rwSync;
+    if (!rs || !rs.on || ui.sheet || document.getElementById("rwBar") || (rs.last && Date.now() - rs.last < 5 * 60 * 1000)) return;
+    const el = document.createElement("div");
+    el.id = "rwBar";
+    el.style.cssText = "position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:60;max-width:536px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel2);border:1px solid var(--ice);border-radius:14px;padding:10px 12px;font-weight:600;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)";
+    el.innerHTML = `<span>${rwT().bar}</span><span style="display:flex;gap:6px"><button type="button" class="btn" style="min-height:36px;padding:6px 12px" data-rwsync="bar">${rwT().btn}</button><button type="button" class="btn ghost" style="min-height:36px;padding:6px 10px" data-rwsync="barx" aria-label="${rwT().later}">×</button></span>`;
+    document.body.appendChild(el);
+  }
+  document.addEventListener("click", async (ev) => {
+    const b = ev.target.closest && ev.target.closest("[data-rwsync]");
+    if (!b) return;
+    const k = b.dataset.rwsync,
+      bar = document.getElementById("rwBar");
+    if (k === "barx" || k === "bar") bar && bar.remove();
+    if (k === "run" || k === "bar") return rwRun();
+    if (k === "copy") {
+      try {
+        await navigator.clipboard.writeText(rwPacket());
+        toast(rwT().copyDone);
+        closeSheet();
+        render();
+      } catch (e) {
+        openSheet({ kind: "show", title: rwT().copy, html: `<textarea readonly style="min-height:160px">${esc(rwPacket())}</textarea>` });
+      }
+    }
+    if (k === "paste") {
+      const o = rwParse((document.getElementById("rwTxt") || {}).value);
+      if (!o || o.from !== "ringwaage") return toast(rwT().pasteBad);
+      rwSheet(rwMerge(o), false, false);
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") rwBanner();
+  });

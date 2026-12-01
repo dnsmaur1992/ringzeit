@@ -947,3 +947,14 @@ Ersetzt die Partnerdrills in 3er-Runden aus Teil 42 (Blöcke, Stufen und roter F
 - **Länge (Nachtrag 26.11.2026):** Kombinationen haben überall 4–7 Aktionen (alle Stufen, auch Leichtkontakt – vorher höchstens 4 –, Sandsack, Schatten, Pratzen, Distanzrunden, Taekwondo); reine Trittketten 4–5; Kinder bleiben bei 2–3. Damit eine lange Kombination sauber bleibt: höchstens eine Spezialtechnik (Dreh-, Sprung-, Axt-, Hakentritt, Feger, Brazilian Kick), in Taekwondo höchstens ein Dreh- und ein Sprungtritt, Drehhaken-/Sprungtritte in etwa jeder fünften Kette. In Partnerblöcken hat die ganze Kombination (letzter Block) mindestens so viele Aktionen, dass jeder Block eine dazunehmen kann.
 - **Gegenaktionen (Nachtrag 25.11.2026):** weniger – etwa 2 von 5 Blöcken (40 %, mindestens 1; Abwehr-Schwerpunkt 3 von 5), die späteren Blöcke. Der Partner kontert mitten in der Kombination (Schlag oder Kick), A reagiert und macht dann weiter; zu kurze Kombination: am Ende. Grundlage und Kinder: eine, im letzten Block. Blöcke ohne Gegenaktion enden im Wettkampftempo (Kinder: mit Tempo).
 - Baseline: neu aufgenommen – alle Kombinationen kommen aus dem Baukasten, Partner-Einheiten bestehen aus Blöcken.
+
+## Teil 57: Abgleich mit Ringwaage (01.12.2026)
+
+Auf Basis App-Version 202611301344 (Teil 56). Ringwaage (eigene App, `dnsmaur1992.github.io/ringwaage/`) und Ringzeit tauschen
+über die Zwischenablage ein kleines Paket aus (`src/app/38c-ringwaage-sync.js`, Format oben in der Datei; Gegenstück
+`src/app/19-abgleich.js` im Repo ringwaage). Ringzeit gibt absolvierte Einheiten (Datum, Minuten, Anstrengung, Typ, Sportart),
+Turniere, Gewichte und Profil (Geburtsdatum, Geschlecht, Größe); Ringzeit nimmt Gewichte (am selben Tag gilt Ringwaage) und
+Profil (neuere Änderung gewinnt, leere Angaben überschreiben nie). Kalorien rechnet nur Ringwaage, Ringzeit zeigt keine an.
+Bedienung: Profil → App & Daten → „Ringwaage“ → „Abgleichen“; nach dem ersten Abgleich bietet ein Hinweis oben beim Öffnen und
+beim Zurückkehren den Abgleich an. Geändert: `src/app/38c-ringwaage-sync.js` (neu), `src/app/15-player.js` (Feld im Profil),
+`src/app/39-boot.js` (Hinweis nach dem Laden). Nichts geht an einen Server; ohne Abgleich bleibt Ringzeit unverändert.

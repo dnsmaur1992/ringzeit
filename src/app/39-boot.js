@@ -88,6 +88,7 @@
         if (!ui.onb && !S.profile.toured) startTour();
       };
       if (!resumeOffer(next)) next();
+      rwBanner(); // Abgleich mit Ringwaage anbieten (01.12.2026)
     });
     // keep the tab bar at the bottom (iOS): after scrolling stops, on resize and when the app comes back
     {
