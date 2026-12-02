@@ -59,6 +59,13 @@
     render(true);
     window.scrollTo(0, 0);
   }
+  function tourProfRw(txt) {
+    if (!rwAdult()) return txt;
+    const de = S.profile.lang === "de",
+      a = de ? "dazu Ratgeber, Sicherung und diese Tour." : "plus guide, backup and this tour.",
+      b = de ? "dazu Ratgeber, Sicherung, der Abgleich mit Ringwaage und diese Tour." : "plus guide, backup, the Ringwaage sync and this tour.";
+    return txt.includes(a) ? txt.replace(a, b) : txt + (de ? " Unter „App & Daten“ gleichst du auf Wunsch mit Ringwaage ab." : " Under “App & data” you can sync with Ringwaage if you like.");
+  }
   function showTour() {
     const st = TOUR[ui.tour],
       tx0 =
@@ -82,6 +89,8 @@
             ]
           : tx0,
       el = document.getElementById("tour");
+    // Ringwaage im Profil-Schritt erwähnen – ab 18 (Betreiber 02.12.2026)
+    const body = st.k === "prof" ? tourProfRw(tx[1]) : tx[1]; // (never change the text table itself)
     ui.focus = false;
     if (st.tab && (ui.tab !== st.tab || (st.tab === "profile" && (ui.profSec || null) !== (st.sec || null)))) {
       ui.tab = st.tab;
@@ -94,7 +103,7 @@
     const last = ui.tour === TOUR.length - 1,
       basics =
         st.k === "intro" ? `<div class="tbasic"><b>${t("tourBasicsT")}</b><span>${t(isTkdMain() ? "tourBasicsTkd" : isBoxMain() ? "tourBasicsBox" : "tourBasics")}</span></div>` : "";
-    el.innerHTML = `<div class="tspot"></div><div class="tcard" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="tstep">${ui.tour + 1} / ${TOUR.length}</div><h3 id="tourT">${tx[0]}</h3><p>${tx[1]}</p>${basics}<div class="tacts">${last ? "" : `<button type="button" class="btn ghost" data-tour="skip">${t("tourSkip")}</button>`}<span></span>${ui.tour ? `<button type="button" class="btn sec" data-tour="back">${t("onbBack")}</button>` : ""}<button type="button" class="btn" data-tour="${last ? "done" : "next"}">${last ? t("onbGo") : t("onbNext")}</button></div></div>`;
+    el.innerHTML = `<div class="tspot"></div><div class="tcard" role="dialog" aria-modal="true" aria-labelledby="tourT"><div class="tstep">${ui.tour + 1} / ${TOUR.length}</div><h3 id="tourT">${tx[0]}</h3><p>${body}</p>${basics}<div class="tacts">${last ? "" : `<button type="button" class="btn ghost" data-tour="skip">${t("tourSkip")}</button>`}<span></span>${ui.tour ? `<button type="button" class="btn sec" data-tour="back">${t("onbBack")}</button>` : ""}<button type="button" class="btn" data-tour="${last ? "done" : "next"}">${last ? t("onbGo") : t("onbNext")}</button></div></div>`;
     el.hidden = false;
     el.classList.toggle("dim", !target);
     if (target) target.scrollIntoView({ block: "center", behavior: "auto" });

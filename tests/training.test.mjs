@@ -8172,3 +8172,18 @@ test("Ringwaage (02.12.2026): a special „Was ist neu“ advertises Ringwaage o
   const c = JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1],rwPromo:'<x>'},log:[],weights:[],tests:[]}))`));
   assert.equal(c.data.profile.rwPromo, undefined);
 });
+
+test("Ringwaage (02.12.2026): the tour names the sync in its profile step – adults only, the text table stays unchanged", () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.birth='1990-05-01';S.profile.birthYear=1990");
+  const base = a.run("t('tour').prof[1]");
+  const once = a.run("tourProfRw(t('tour').prof[1])");
+  assert.match(once, /Ratgeber, Sicherung, der Abgleich mit Ringwaage und diese Tour\./);
+  assert.equal(a.run("t('tour').prof[1]"), base, "the text table is not changed");
+  assert.equal(a.run("tourProfRw(t('tour').prof[1])"), once, "the same each time");
+  assert.match(a.run("tourProfRw(t('tourProfTkd'))"), /Unter „App & Daten“ gleichst du auf Wunsch mit Ringwaage ab\.$/);
+  a.run("S.profile.lang='en'");
+  assert.match(a.run("tourProfRw(t('tour').prof[1])"), /guide, backup, the Ringwaage sync and this tour\./);
+  a.run("S.profile.lang='de';S.profile.birth='2011-05-01';S.profile.birthYear=2011");
+  assert.equal(a.run("tourProfRw(t('tour').prof[1])"), base, "under 18: not mentioned");
+});

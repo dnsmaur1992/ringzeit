@@ -1092,3 +1092,10 @@ Auf Basis Teil 66 (Stand `02700fa`). Betreiber: ein eigenes „Was ist neu“ mi
   zurück, sonst nicht).
 - Tests 361 (1 neu), Baseline unverändert.
 
+## Teil 68: Tour nennt den Abgleich mit Ringwaage (02.12.2026)
+
+Auf Basis Teil 67 (Stand `504c30e`). Betreiber: Ringwaage in der Tour erwähnen. Kein neuer Schritt und keine Frage in der
+Einrichtung; der bestehende Profil-Schritt sagt ab 18: „… dazu Ratgeber, Sicherung, der Abgleich mit Ringwaage und diese Tour.“
+(Taekwondo-Profiltext: Satz „Unter „App & Daten“ gleichst du auf Wunsch mit Ringwaage ab.“; EN entsprechend). Unter 18 unverändert.
+`tourProfRw` in `18-tour.js`, die Texttabelle bleibt unangetastet. Tests 362 (1 neu), Baseline unverändert.
+
