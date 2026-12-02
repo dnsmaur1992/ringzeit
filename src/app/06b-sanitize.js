@@ -94,6 +94,7 @@
     if (p.birth && !sanDate(p.birth)) p.birth = "";
     for (const k of ["planStart", "ackSafe", "autoLoadSince", "lastBackup"]) if (p[k] && !sanDate(String(p[k]).slice(0, 10))) delete p[k];
     p.limits = sanArr(p.limits).filter(sanKey);
+    if (p.rwPromo != null && p.rwPromo !== 1) delete p.rwPromo;
     // Abgleich mit Ringwaage: Schalter und Zeitstempel (02.12.2026)
     if (p.rwSync != null) {
       const r = sanObj(p.rwSync) ? p.rwSync : {},

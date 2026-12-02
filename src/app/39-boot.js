@@ -86,7 +86,8 @@
       }
       const next = () => {
         if (!ui.onb && needNews()) return showNews();
-        if (!ui.onb && !S.profile.toured) startTour();
+        if (!ui.onb && !S.profile.toured) return startTour();
+        if (!ui.onb && !ui.sheet && needRwPromo()) showRwPromo(); // Sonder-„Was ist neu“: Ringwaage (02.12.2026)
       };
       if (!resumeOffer(next)) next();
       rwBanner(); // Abgleich mit Ringwaage anbieten (01.12.2026)

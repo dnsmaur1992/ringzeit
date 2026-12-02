@@ -8143,3 +8143,32 @@ test("Ringwaage (02.12.2026): the sync is offered only to those who use Ringwaag
   assert.deepEqual(c.data.profile.rwSync, { on: true, auto: 1, got: 123, sex: "f", height: "180" });
 });
 
+
+test("Ringwaage (02.12.2026): a special „Was ist neu“ advertises Ringwaage once – adults only, not on the start with „Was ist neu“, not for Ringwaage users", async () => {
+  const a = app();
+  const base = "S.profile.example=false;S.profile.toured=true;S.profile.newsSeen=NEWS_V;delete S.profile.rwPromo;delete S.profile.rwSync;S.profile.birth='1990-05-01';S.profile.birthYear=1990;try{localStorage.removeItem('ringwaage.v1')}catch(e){}";
+  a.run(base);
+  assert.equal(a.run("needRwPromo()"), true);
+  const h = a.run("rwPromoHtml()");
+  assert.match(h, /Neu im Ring: Ringwaage[\s\S]*Dein Training zählt mit[\s\S]*Gewichtsklasse[\s\S]*href="https:\/\/dnsmaur1992\.github\.io\/ringwaage\/"[\s\S]*data-rwpromo="have"[\s\S]*data-rwpromo="later"/);
+  assert.doesNotMatch(h, /abnehmen|Diät|verdient/i, "no diet talk");
+  // not with „Was ist neu“ pending, not for minors or an unknown age, not in the example, not for users of Ringwaage
+  for (const x of ["S.profile.newsSeen=NEWS_V-1", "S.profile.birth='2010-05-01';S.profile.birthYear=2010", "S.profile.birth='';S.profile.birthYear=2008", "S.profile.birth='';delete S.profile.birthYear", "S.profile.example=true", "S.profile.toured=false", "S.profile.rwSync={on:true}", "localStorage.setItem('ringwaage.v1','{}')"]) {
+    a.run(base + ";" + x);
+    assert.equal(a.run("needRwPromo()"), false, x);
+  }
+  // shown once: marked when shown
+  a.run(base + ";showRwPromo()");
+  assert.equal(a.run("S.profile.rwPromo"), 1);
+  assert.equal(a.run("needRwPromo()"), false);
+  // „Nutze ich schon“ switches the sync on
+  a.run(base);
+  a.run("S.profile.rwPromo=1;rwSetOn(true)");
+  assert.equal(a.run("rwOn()"), true);
+  // English
+  a.run(base + ";S.profile.lang='en'");
+  assert.match(a.run("rwPromoHtml()"), /New in the ring: Ringwaage[\s\S]*I already use it/);
+  // backups
+  const c = JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1],rwPromo:'<x>'},log:[],weights:[],tests:[]}))`));
+  assert.equal(c.data.profile.rwPromo, undefined);
+});

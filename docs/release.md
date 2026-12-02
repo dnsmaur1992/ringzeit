@@ -242,3 +242,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 02.12. | Korrektur Schritt A: Taekwondo-Dreh- und Sprungtritte wieder ab „Kurze Kombinationen sicher“ eingeplant | 359 |
 | 02.12. | Abgleich mit Ringwaage nur nach Schalter „Ringwaage nutzen“ (anfangs aus, geht bei Ringwaage-Nutzern von selbst an) | 360 |
 | 02.12. | „Was ist neu“ 12: die Neuerungen vom 25.11. bis 02.12. | 360 |
+| 02.12. | Sonder-„Was ist neu“: Ringwaage vorgestellt (einmal, ab 18, nicht für Ringwaage-Nutzer) | 361 |

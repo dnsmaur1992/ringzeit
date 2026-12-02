@@ -1079,3 +1079,16 @@ Auf Basis Teil 65 (Stand `fcffd6c`). Betreiber: die Änderungen der letzten Tage
 aussetzen, ruhigeres „Heute“ und Hinweise, fester Start-Knopf, Musik läuft weiter, Ringwaage-Schalter. Test „release 4“ auf die
 neuen Punkte angepasst. Tests 360, Baseline unverändert.
 
+## Teil 67: Sonder-„Was ist neu“ – Werbung für Ringwaage (02.12.2026)
+
+Auf Basis Teil 66 (Stand `02700fa`). Betreiber: ein eigenes „Was ist neu“ mit Werbung für Ringwaage, gern etwas übertrieben.
+- Fenster „Neu im Ring: Ringwaage ⚖️🥊“ (DE/EN, `38c-ringwaage-sync.js`): kurzer Aufmacher, sechs Punkte (Training zählt mit,
+  Gewicht mit Plan statt Panik inkl. Gewichtsklasse und Warnung bei zu schnellem Tempo, ca. 490 Lebensmittel, Trinken/Schlaf/Maße,
+  gleicher Look, kostenlos/ohne Konto/offline, Gewicht kommt zurück). Knöpfe: „Ringwaage ansehen ↗“, „Nutze ich schon“ (schaltet
+  „Ringwaage nutzen“ ein), „Nicht jetzt“. Keine Diät- oder Abnehm-Versprechen.
+- Genau einmal (`S.profile.rwPromo`, schon beim Anzeigen gesetzt; Sicherung lässt nur 1 durch), beim Öffnen – nie im selben Start
+  wie „Was ist neu“, nicht vor der Tour, nicht im Beispielprofil, nicht für wer Ringwaage schon nutzt (Schalter an oder Ringwaage im
+  selben Browser-Speicher), nur ab 18 (Ringwaage zählt unter 18 keine Kalorien; ohne Geburtsdatum nur mit Geburtsjahr ≥ 19 Jahre
+  zurück, sonst nicht).
+- Tests 361 (1 neu), Baseline unverändert.
+

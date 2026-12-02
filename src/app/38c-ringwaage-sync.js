@@ -26,6 +26,22 @@
         pasteBad: "Das ist kein Abgleich-Text aus Ringwaage.",
         bar: "Mit Ringwaage abgleichen?",
         later: "Später",
+        promo: {
+          h: "Neu im Ring: Ringwaage ⚖️🥊",
+          lead: "Ringzeit bekommt Verstärkung in deiner Ecke. Ringwaage ist die Schwester-App für alles auf deinem Teller – und sie weiß, was du trainiert hast. Zwei Apps, ein Team: Ringzeit für die Runden, Ringwaage für den Rest des Tages.",
+          pts: [
+            "<b>Dein Training zählt mit:</b> Ein Tipp auf „Abgleichen“ – und der geschätzte Verbrauch deiner echten Einheiten landet tagesgenau in deinem Tagesziel. Harte Pratzenrunde? Dein Ziel wächst mit.",
+            "<b>Gewicht mit Plan statt Panik:</b> 7-Tage-Schnitt statt Tagesschwankung, Trend pro Woche und die Gewichtsklasse fürs nächste Turnier mit Abstand und Tempo. Geht es zu schnell, sagt Ringwaage Bescheid.",
+            "<b>Rund 490 Lebensmittel</b> vom Frühstück bis zum Imbiss, eigene Gerichte mit einem Tipp, auf Wunsch Barcode-Scan.",
+            "<b>Trinken, Schlaf und Maße</b> im selben Verlauf wie dein Training – endlich alles in einem Bild.",
+            "<b>Sieht aus wie Ringzeit</b> – gleiche Wochenleiste, gleiche Figuren. Kostenlos, ohne Konto, offline, deine Daten bleiben auf dem Handy.",
+            "<b>Dein Gewicht kommt zurück:</b> Beim Abgleich landet es automatisch hier in Ringzeit.",
+          ],
+          open: "Ringwaage ansehen ↗",
+          have: "Nutze ich schon",
+          later: "Nicht jetzt",
+          haveDone: "Schalter an – abgleichen unter Profil › App & Daten.",
+        },
         use: "Ringwaage nutzen",
         useSub: "Nur wenn du auch die App Ringwaage nutzt: dann kannst du hier Gewicht und Einheiten abgleichen. Aus – Ringzeit zeigt nichts davon.",
       },
@@ -45,6 +61,22 @@
         pasteBad: "This is not sync text from Ringwaage.",
         bar: "Sync with Ringwaage?",
         later: "Later",
+        promo: {
+          h: "New in the ring: Ringwaage ⚖️🥊",
+          lead: "Ringzeit gets backup in your corner. Ringwaage is the sister app for everything on your plate – and it knows what you trained. Two apps, one team: Ringzeit for the rounds, Ringwaage for the rest of the day.",
+          pts: [
+            "<b>Your training counts:</b> one tap on “Sync” – and the estimated burn of your real sessions goes into that day's target. Tough pad round? Your target grows with it.",
+            "<b>Weight with a plan, not panic:</b> 7-day average instead of daily ups and downs, a weekly trend and the weight class for your next tournament with distance and pace. Too fast? Ringwaage tells you.",
+            "<b>About 490 foods</b> from breakfast to takeaway, your own dishes in one tap, barcode scanning if you like.",
+            "<b>Drinks, sleep and measurements</b> in the same history as your training – finally the whole picture.",
+            "<b>Looks like Ringzeit</b> – same week bar, same figures. Free, no account, offline, your data stay on your phone.",
+            "<b>Your weight comes back:</b> syncing brings it into Ringzeit automatically.",
+          ],
+          open: "Have a look at Ringwaage ↗",
+          have: "I already use it",
+          later: "Not now",
+          haveDone: "Switched on – sync in Profile › App & data.",
+        },
         use: "Use Ringwaage",
         useSub: "Only if you also use the Ringwaage app: then you can sync weight and sessions here. Off – Ringzeit shows nothing of it.",
       },
@@ -181,6 +213,31 @@
     if (bar && bar.remove) bar.remove();
     store.save();
   }
+  /* Sonder-„Was ist neu“: Werbung für Ringwaage (Betreiber 02.12.2026) – einmal, beim Öffnen nach „Was ist neu“ (nie im
+     selben Start), nur für Erwachsene (Ringwaage zählt unter 18 keine Kalorien), nicht für wer Ringwaage schon nutzt, nicht
+     im Beispielprofil und nicht vor der Tour. */
+  function rwAdult() {
+    const p = S.profile,
+      td = today();
+    if (typeof p.birth === "string" && validBirth(p.birth)) {
+      const b = parse(p.birth);
+      let a = td.getFullYear() - b.getFullYear();
+      if (td.getMonth() < b.getMonth() || (td.getMonth() === b.getMonth() && td.getDate() < b.getDate())) a--;
+      return a >= 18;
+    }
+    return !!p.birthYear && td.getFullYear() - +p.birthYear >= 19;
+  }
+  const needRwPromo = () => !S.profile.example && !!S.profile.toured && (S.profile.newsSeen || 0) >= NEWS_V && !S.profile.rwPromo && !rwOn() && !rwDetect() && rwAdult();
+  function rwPromoHtml() {
+    const P = rwT().promo;
+    return `<h3>${P.h}</h3><p class="sub">${P.lead}</p><ul class="ackl">${P.pts.map((x) => `<li>${x}</li>`).join("")}</ul><div class="acts2" style="flex-direction:column"><a class="btn rwopen" href="${RW_URL}" target="_blank" rel="noopener" data-rwpromo="open">${P.open}</a><button type="button" class="btn sec" data-rwpromo="have">${P.have}</button><button type="button" class="btn ghost" data-rwpromo="later">${P.later}</button></div>`;
+  }
+  // (shown once – also when it is closed by swiping or tapping beside it)
+  function showRwPromo() {
+    S.profile.rwPromo = 1;
+    store.save();
+    openSheet({ kind: "raw", title: "", html: rwPromoHtml() });
+  }
   const rwPanelHtml = () => {
     const on = rwOn() || rwDetect(),
       sw = `<button type="button" class="hrow" role="switch" aria-checked="${on}" data-rwon="${on ? 0 : 1}"><span><b>${rwT().use}</b><small>${rwT().useSub}</small></span><i class="sw" aria-hidden="true"></i></button>`;
@@ -202,6 +259,17 @@
     document.body.appendChild(el);
   }
   document.addEventListener("click", async (ev) => {
+    const pr = ev.target.closest && ev.target.closest("[data-rwpromo]");
+    if (pr) {
+      S.profile.rwPromo = 1;
+      if (draft) draft.rwPromo = 1;
+      if (pr.dataset.rwpromo === "have") rwSetOn(true);
+      store.save();
+      closeSheet();
+      render();
+      if (pr.dataset.rwpromo === "have") toast(rwT().promo.haveDone);
+      return;
+    }
     const sw = ev.target.closest && ev.target.closest("[data-rwon]");
     if (sw) {
       rwSetOn(sw.dataset.rwon === "1");

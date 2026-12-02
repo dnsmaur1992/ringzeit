@@ -108,7 +108,7 @@
     } else if (o.kind === "badges") {
       h += allBadgesHtml();
     } else if (o.kind === "raw") {
-      h += `<h3>${esc(o.title)}</h3>${o.html}`;
+      h += `${o.title ? `<h3>${esc(o.title)}</h3>` : ""}${o.html}`;
     } else if (o.kind === "help") {
       h += helpHtml();
     } else if (o.kind === "news") {
