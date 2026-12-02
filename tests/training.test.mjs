@@ -6594,8 +6594,9 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    assert.equal(a.run('t("news").pts.length'),2);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Laternenzug[\s\S]*3 Tage davor/:/lantern procession[\s\S]*3 days before/);
+    // („Was ist neu“ 12, 02.12.2026: die Neuerungen vom 25.11. bis 02.12.)
+    assert.equal(a.run('t("news").pts.length'),9);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Grundlagen festigen[\s\S]*Gruppe[\s\S]*Ringwaage nutzen/:/Building the basics[\s\S]*group[\s\S]*Use Ringwaage/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);

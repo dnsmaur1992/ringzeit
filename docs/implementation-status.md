@@ -1071,3 +1071,11 @@ Auf Basis Teil 64 (Stand `37fcafa`). Betreiber: Ringzeit bietet den Abgleich nur
   ‚Ringwaage nutzen‘ einschalten, dann ‚Abgleichen‘“ lauten.
 - Tests 360 (1 neu, 1 angepasst), Baseline unverändert.
 
+## Teil 66: „Was ist neu“ 12 (02.12.2026)
+
+Auf Basis Teil 65 (Stand `fcffd6c`). Betreiber: die Änderungen der letzten Tage an die Nutzenden geben, ohne Neukonzept.
+`NEWS_V` 12 – bestehende Profile sehen das vorhandene „Was ist neu“-Fenster einmal; neue Nutzer nicht (wie bisher). Neun Punkte
+(DE/EN): Technikstufe und Kombinationslängen, flüssigere Kombinationen und LC/FC, Gruppe, Kondition nach Wahl, Entlastungswoche
+aussetzen, ruhigeres „Heute“ und Hinweise, fester Start-Knopf, Musik läuft weiter, Ringwaage-Schalter. Test „release 4“ auf die
+neuen Punkte angepasst. Tests 360, Baseline unverändert.
+
