@@ -5615,7 +5615,7 @@ test("7b B7: boxing toughness – wrist 3 + body 3 from level 1, 16 years, no li
 test("7b B8: ITF from level 1 – at least 40 % of the combos carry a jumping or spinning kick (as far as allowed); WT less; locks stay", () => {
   const a = app();
   const share = (st, o = {}) => {
-    a.run(`S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${st}',wt:'${o.grade || "k1"}',itf:'${o.grade || "k1"}'});S.profile.birthYear=${o.by ?? 1995};S.profile.level=${o.lvl ?? 2};S.profile.limits=${JSON.stringify(o.lim || [])};`);
+    a.run(`S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${st}',wt:'${o.grade || "k1"}',itf:'${o.grade || "k1"}'});S.profile.birthYear=${o.by ?? 1995};S.profile.level=${o.lvl ?? 1};S.profile.limits=${JSON.stringify(o.lim || [])};`);
     let n = 0, sp = 0;
     for (let i = 0; i < 400; i++) {
       const c = JSON.parse(a.run(`(()=>{buildSport='taekwondo';unitStyle='${st}';const c=tkdCombo('shadow');buildSport=null;unitStyle=null;return JSON.stringify(c)})()`));
@@ -5634,10 +5634,10 @@ test("7b B8: ITF from level 1 – at least 40 % of the combos carry a jumping or
   assert.ok(itf >= 0.4, "ITF " + itf);
   assert.ok(itf > wt, `ITF ${itf} vs WT ${wt}`);
   assert.equal(share("itf", { lvl: 0, grade: "k9" }), 0, "beginners with a low grade: none");
-  // (01.12.2026: simple tasks never force a spinning or jumping kick – Grundlagen festigen none at all, Kurze Kombinationen
-  // sicher only when the builder picks one by itself; the 40 % hold for Längere Kombinationen sicher)
+  // (01.12.2026: Grundlagen festigen – no spinning hook or jumping kick, whatever the grade; Betreiber 02.12.2026: from
+  // Kurze Kombinationen sicher on planned as before)
   assert.equal(shareSJ("itf", { lvl: 0, grade: "k2" }), 0, "Grundlagen festigen: no spinning hook or jumping kick, whatever the grade");
-  assert.ok(share("itf", { lvl: 1 }) < share("itf", { lvl: 2 }), "Kurze Kombinationen sicher: not forced");
+  assert.ok(share("itf", { lvl: 2 }) >= 0.4, "Längere Kombinationen sicher: as before");
   assert.equal(share("itf", { by: 2017 }), 0, "children: none");
   assert.equal(share("itf", { lim: ["knee"] }), 0, "knee limit: none");
 });
@@ -5928,12 +5928,11 @@ test("7h: WT from level 1 – about every fifth combo carries a spinning hook or
     for (let i = 0; i < 500; i++) if (JSON.parse(a.run(`(()=>{buildSport='taekwondo';unitStyle='wt';const c=tkdCombo('shadow');buildSport=null;unitStyle=null;return JSON.stringify(c)})()`)).some((x) => ["dhu", "ttdol", "ttyeop"].includes(x))) sp++;
     return sp / 500;
   };
-  // (01.12.2026: forced only at Längere Kombinationen sicher; Kurze Kombinationen sicher less, Grundlagen festigen none)
-  for (const o of [{ lvl: 2 }, { lvl: 2, grade: "k10" }]) {
+  // (Betreiber 02.12.2026: from Kurze Kombinationen sicher on as before; Grundlagen festigen none)
+  for (const o of [{ lvl: 1 }, { lvl: 2 }, { lvl: 2, grade: "k10" }]) {
     const s = share(o);
     assert.ok(s >= 0.1 && s <= 0.3, JSON.stringify(o) + " " + s);
   }
-  assert.ok(share({ lvl: 1 }) <= 0.3, "Kurze Kombinationen sicher: not forced");
   for (const o of [{ lvl: 2, by: 2010 }, { lvl: 2, by: 2017 }, { lvl: 2, lim: ["knee"] }, { lvl: 0 }, { lvl: 0, grade: "k4" }]) assert.equal(share(o), 0, JSON.stringify(o));
 });
 

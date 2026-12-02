@@ -1048,3 +1048,11 @@ rechnet weiter mit 120 Tagen bis zum Paketdatum. Sonst keine Änderung, in Ringz
 Geändert: `src/app/38c-ringwaage-sync.js`, `docs/implementation-status.md`, `index.html`, `sw.js`.
 Hinweis: Die in Teil 61 entfernten Schriftdateien (`src/fonts/saira-condensed-*.woff2`, `src/fonts/manrope-latin-wght-normal.woff2`)
 liegen im Repo noch vor und können gelöscht werden – die App braucht sie nicht mehr.
+
+## Teil 64: Korrektur zu Schritt A – Taekwondo-Dreh- und Sprungtritte ab „Kurze Kombinationen sicher“ (02.12.2026)
+
+Auf Basis Teil 63 (Stand `7f60bc7`). Betreiber: Dreh- und Sprungtritte wieder ab Stufe 1 fest einplanen. `tkdFlow` (08g-flow.js):
+„Grundlagen festigen“ (Erwachsene) keine Dreh-/Sprungtritte und keine ITF-Spezialtritte, ab „Kurze Kombinationen sicher“ wie vor
+Teil 62 (WT ca. 20 %, ITF ca. 40 %); Kinder unverändert. Die Aktionen-Obergrenze der Stufe (3–5) gilt weiter. Tests 7b B8 und 7h
+wieder mit Stufe 1. Tests 359, Baseline unverändert (nur Kickboxen).
+

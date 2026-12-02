@@ -93,7 +93,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - **Kickboxen** (WAKO): Light Contact, Kick Light, Full Contact, K1 Style – wie bisher
 - **Boxen** (DBV): Schläge ohne Kicks, Altersklassen und Rundenlängen nach den DBV-Wettkampfbestimmungen; Schwerpunkt **Ausdauer und Zähigkeit** – Kondition in 3-Minuten-Runden, längerer Kraftausdauer-Teil, „Handgelenk & Körperabhärtung“ ab Level 1 und 16 Jahren, Mobility mit lockerer Beinarbeit und Schatten
 - **Taekwondo WT / DTU**: Trittketten, die mit der Fitness länger werden, Serien mit schnellem Wechsel, Step- und Situations-Sparring; Schwerpunkt **Beweglichkeit, Spritzigkeit und Kontrolle in der vollen Bewegungsweite** – aktive Beweglichkeit in jeder Technikeinheit, Mobility als aktive Beweglichkeit, ab 4 Tagen eine Mobility-Einheit statt Kondition
-- **Taekwondo ITF-D**: Hand-Fuß-Verbindungen wie im Leichtkontakt, Sambo-/Ibo-/Ilbo-Matsogi als Drill-Prinzip; bei „Längere Kombinationen sicher“ etwa jede zweite Kombination mit Sprung- oder Drehtritt (soweit Grad, Alter und Einschränkungen es erlauben; bei kürzeren Kombinationen nie erzwungen)
+- **Taekwondo ITF-D**: Hand-Fuß-Verbindungen wie im Leichtkontakt, Sambo-/Ibo-/Ilbo-Matsogi als Drill-Prinzip; ab „Kurze Kombinationen sicher“ etwa jede zweite Kombination mit Sprung- oder Drehtritt (soweit Grad, Alter und Einschränkungen es erlauben; bei „Grundlagen festigen“ keine)
 - **Gürtelbereich Taekwondo:** Kup/Dan (WT auch Poom), Gürtelfarbe, Prüfungsteile und Formnamen (Taegeuk bzw. Tul) zum Abhaken, Mindestwartezeiten; der Gürtel wird nie automatisch vergeben
 - **Koreanische Technikbegriffe** (WT: Kukkiwon-Umschrift, ITF: Schreibweise der ITF-D-Prüfungsordnung) oder App-Namen; Ansagen immer in der App-Sprache
 

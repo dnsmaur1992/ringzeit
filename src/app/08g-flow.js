@@ -560,17 +560,18 @@
     if (lim.includes("wrist") || lim.includes("shoulder")) allowed = allowed.filter((x) => !TKDT.HANDS.has(x) && !(M.HANDS && M.HANDS.has(x)) && x !== "dung" && x !== "jir");
     if (noHead || lowTime()) allowed = allowed.filter((x) => !M.HEAD.has(x));
     // spinning hook and jumping kicks (7h): about every fifth combo – with 4–7 actions they would come in most of them
-    // (01.12.2026: simple tasks never force them – Grundlagen festigen without them, Kurze Kombinationen sicher only
-    // when the builder picks one by itself)
+    // (01.12.2026: Grundlagen festigen without them; Betreiber 02.12.2026: from Kurze Kombinationen sicher on planned as
+    // before)
     const SJ = ["dhu", "ttdol", "ttyeop"],
       sj = allowed.filter((x) => SJ.includes(x)),
-      wantSJ = sp.lvl >= 2 && sj.length && Math.random() < 0.2;
-    if (!wantSJ && sp.lvl !== 1) allowed = allowed.filter((x) => !SJ.includes(x));
+      basics = sp.lvl === 0 && !sp.kid,
+      wantSJ = !basics && sj.length && Math.random() < 0.2;
+    if (!wantSJ) allowed = allowed.filter((x) => !SJ.includes(x));
     const need = (noHead || M === ITFT ? 1 : 2) + lvl,
       kicks = lvl >= 1 && Math.random() < 0.75 ? need : Math.max(2, need - 1),
       hi = o.len ? o.len[1] : sp.len[1];
     const allowSet = new Set(allowed),
-      spect = M === ITFT && lvl >= 2 && Math.random() < 0.45 ? allowed.filter((x) => ITF_SPECT.has(x)) : [],
+      spect = M === ITFT && lvl >= 1 && !basics && Math.random() < 0.45 ? allowed.filter((x) => ITF_SPECT.has(x)) : [],
       pref = theme && theme.prefer && Math.random() < 0.75 ? theme.prefer.filter((x) => allowSet.has(x)) : [],
       kf = theme && theme.kick && Math.random() < 0.75 && allowSet.has(theme.kick) ? theme.kick : null,
       mustK = o.must || kf;
