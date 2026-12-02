@@ -7932,7 +7932,8 @@ test("Teil 57: the deload note can be hidden; rules, disclaimer and the Ringwaag
   assert.match(a.run("renderWeek()"), /data-hidehint="deload"[\s\S]*data-dlskip="on"/);
   a.run("setHint('deload',false)");
   assert.doesNotMatch(a.run("renderWeek()"), /data-dlskip=|Geplante Entlastungswoche/);
-  const prof = a.run("draft=null;ui.tab='profile';ui.profSec='app';renderProfile()");
+  // (02.12.2026: the sync part only for those who use Ringwaage)
+  const prof = a.run("draft=null;S.profile.rwSync={on:true};ui.tab='profile';ui.profSec='app';renderProfile()");
   assert.match(prof, /data-rwsync="run"[\s\S]*href="https:\/\/dnsmaur1992\.github\.io\/ringwaage\/" target="_blank" rel="noopener">Ringwaage öffnen/);
   assert.match(prof, /Regeln &amp; Haftung|Regeln & Haftung/);
   assert.match(prof, new RegExp(a.run("t('disclaimer')").slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
@@ -8102,3 +8103,42 @@ test("Schritt A (01.12.2026): backup and import keep the planner's marks and dro
   assert.equal(it[2].mineLong, undefined);
   assert.equal(it[2].pb.rep, undefined);
 });
+
+test("Ringwaage (02.12.2026): the sync is offered only to those who use Ringwaage – switch, automatic detection, manual off stays off", async () => {
+  const a = app();
+  const prof = () => a.run("draft=null;ui.tab='profile';ui.profSec='app';renderProfile()");
+  // a new user: only the switch, off – no sync button, no link, no banner
+  a.run("delete S.profile.rwSync;try{localStorage.removeItem('ringwaage.v1')}catch(e){}");
+  let h = prof();
+  assert.match(h, /aria-checked="false" data-rwon="1"><span><b>Ringwaage nutzen/);
+  assert.doesNotMatch(h, /data-rwsync=|Ringwaage öffnen/);
+  assert.equal(a.run("rwWantBar()"), false);
+  assert.equal(a.run("S.profile.rwSync===undefined"), true, "nothing stored just by looking");
+  // switched on by hand: the sync part comes, after a reload too
+  a.run("rwSetOn(true)");
+  h = prof();
+  assert.match(h, /aria-checked="true" data-rwon="0"[\s\S]*data-rwsync="run"[\s\S]*Ringwaage öffnen/);
+  a.run("S=hydrate(JSON.parse(localStorage.getItem(LS)))");
+  assert.equal(a.run("rwOn()"), true);
+  // switched off by hand: stays off even when Ringwaage data are found
+  a.run("rwSetOn(false);localStorage.setItem('ringwaage.v1','{}')");
+  assert.doesNotMatch(prof(), /data-rwsync=/);
+  assert.equal(a.run("rwOn()"), false);
+  // never decided + Ringwaage in the same browser storage: on by itself
+  a.run("delete S.profile.rwSync");
+  assert.match(prof(), /aria-checked="true"[\s\S]*data-rwsync="run"/);
+  assert.equal(a.run("S.profile.rwSync.auto"), 1);
+  // never decided + data came from Ringwaage before (users of 01.12.): on, and the banner may ask again
+  a.run("localStorage.removeItem('ringwaage.v1');S.profile.rwSync={got:Date.now()-864e5,birth:'',sex:'x',height:'',at:0}");
+  assert.equal(a.run("rwDetect()"), true);
+  assert.equal(a.run("rwWantBar()"), true);
+  a.run("rwSetOn(false)");
+  assert.equal(a.run("rwWantBar()"), false, "switched off: no question on opening");
+  // English
+  a.run("S.profile.lang='en';delete S.profile.rwSync");
+  assert.match(prof(), /Use Ringwaage/);
+  // backups: only known fields survive
+  const c = JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1],rwSync:{on:true,auto:1,got:123,last:'x',birth:'<b>',sex:'f',height:'180',evil:1}},log:[],weights:[],tests:[]}))`));
+  assert.deepEqual(c.data.profile.rwSync, { on: true, auto: 1, got: 123, sex: "f", height: "180" });
+});
+

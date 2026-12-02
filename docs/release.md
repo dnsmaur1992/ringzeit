@@ -240,3 +240,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 01.12. | Ruhigeres Heute (2 Hinweise, Rest gefaltet), Hinweise mit × abschaltbar und im Profil wieder einschaltbar, fester Start-Knopf, Regeln/Haftung ins Profil, „Ringwaage öffnen“ | 352 |
 | 01.12. | Leichterer Einstieg Schritt A: Kombinationslängen folgen der Technik-Einstufung (2–3 / 3–5 / wie bisher), Wiederholung bei Grundlagen festigen, Partneraufbau 2 → 3, keine erzwungenen Dreh-/Sprungtritte; Planungslogik 5 | 359 |
 | 02.12. | Korrektur Schritt A: Taekwondo-Dreh- und Sprungtritte wieder ab „Kurze Kombinationen sicher“ eingeplant | 359 |
+| 02.12. | Abgleich mit Ringwaage nur nach Schalter „Ringwaage nutzen“ (anfangs aus, geht bei Ringwaage-Nutzern von selbst an) | 360 |

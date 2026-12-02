@@ -26,6 +26,8 @@
         pasteBad: "Das ist kein Abgleich-Text aus Ringwaage.",
         bar: "Mit Ringwaage abgleichen?",
         later: "Später",
+        use: "Ringwaage nutzen",
+        useSub: "Nur wenn du auch die App Ringwaage nutzt: dann kannst du hier Gewicht und Einheiten abgleichen. Aus – Ringzeit zeigt nichts davon.",
       },
       en: {
         lbl: "Ringwaage",
@@ -43,6 +45,8 @@
         pasteBad: "This is not sync text from Ringwaage.",
         bar: "Sync with Ringwaage?",
         later: "Later",
+        use: "Use Ringwaage",
+        useSub: "Only if you also use the Ringwaage app: then you can sync weight and sessions here. Off – Ringzeit shows nothing of it.",
       },
     };
   const rwT = () => RW_TXT[S.profile.lang === "de" ? "de" : "en"];
@@ -147,13 +151,50 @@
     }
     rwSheet(res, copied, txt == null);
   }
-  const rwPanelHtml = () =>
-    `<div class="panel"><div class="field"><span class="lab">${rwT().lbl}</span><span class="sub">${rwT().hint}</span><button type="button" class="btn sec" data-rwsync="run">${rwT().btn}</button><a class="btn ghost rwopen" href="${RW_URL}" target="_blank" rel="noopener">${t("hints").rwOpen} ↗</a><span class="sub">${t("hints").rwOpenHint}</span></div></div>`;
+  /* Nur wer Ringwaage nutzt, bekommt den Abgleich angeboten (Betreiber 02.12.2026): Schalter „Ringwaage nutzen“, anfangs aus.
+     Er geht von selbst an, wenn schon einmal Daten von Ringwaage kamen oder Ringwaage im selben Browser-Speicher liegt
+     (gleiche Adresse dnsmaur1992.github.io – im Browser und auf Android; auf dem iPhone hat jede Home-Bildschirm-App ihren
+     eigenen Speicher, dort bleibt es beim Schalter). Von Hand ausgeschaltet bleibt aus. Gelesen wird nur, ob es den
+     Ringwaage-Speicher gibt – keine Inhalte. */
+  const RW_KEYS = ["ringwaage.v1", "ringwaage-dev.v1"];
+  const rwOn = () => !!(S.profile.rwSync && S.profile.rwSync.on === true);
+  function rwDetect() {
+    const rs = S.profile.rwSync || {};
+    if (rs.on === true || rs.on === false) return rwOn();
+    let found = !!rs.got;
+    if (!found)
+      try {
+        found = RW_KEYS.some((k) => !!localStorage.getItem(k));
+      } catch (e) {
+        /* kein Speicherzugriff */
+      }
+    if (found) {
+      S.profile.rwSync = { ...rs, on: true, auto: 1 };
+      if (draft) draft.rwSync = { ...S.profile.rwSync };
+      store.save();
+    }
+    return found;
+  }
+  function rwSetOn(on) {
+    for (const p of [S.profile, draft]) if (p) p.rwSync = { ...(p.rwSync || {}), on: !!on };
+    const bar = !on && document.getElementById("rwBar");
+    if (bar && bar.remove) bar.remove();
+    store.save();
+  }
+  const rwPanelHtml = () => {
+    const on = rwOn() || rwDetect(),
+      sw = `<button type="button" class="hrow" role="switch" aria-checked="${on}" data-rwon="${on ? 0 : 1}"><span><b>${rwT().use}</b><small>${rwT().useSub}</small></span><i class="sw" aria-hidden="true"></i></button>`;
+    if (!on) return `<div class="panel"><div class="field"><div class="hlist">${sw}</div></div></div>`;
+    return `<div class="panel"><div class="field"><div class="hlist">${sw}</div><span class="sub">${rwT().hint}</span><button type="button" class="btn sec" data-rwsync="run">${rwT().btn}</button><a class="btn ghost rwopen" href="${RW_URL}" target="_blank" rel="noopener">${t("hints").rwOpen} ↗</a><span class="sub">${t("hints").rwOpenHint}</span></div></div>`;
+  };
   /* Hinweis oben beim Öffnen und beim Zurückkehren – nur wer Ringwaage nutzt: in den letzten 30 Tagen kamen Daten von dort */
   const RW_ACTIVE_DAYS = 30;
-  function rwBanner() {
+  function rwWantBar() {
     const rs = S.profile.rwSync;
-    if (!rs || !rs.got || Date.now() - rs.got > RW_ACTIVE_DAYS * 864e5 || ui.sheet || document.getElementById("rwBar") || (rs.last && Date.now() - rs.last < 5 * 60 * 1000)) return;
+    return !!(rs && rs.got && (rwOn() || rwDetect()) && Date.now() - rs.got <= RW_ACTIVE_DAYS * 864e5 && !(rs.last && Date.now() - rs.last < 5 * 60 * 1000));
+  }
+  function rwBanner() {
+    if (!rwWantBar() || ui.sheet || document.getElementById("rwBar")) return;
     const el = document.createElement("div");
     el.id = "rwBar";
     el.style.cssText = "position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:60;max-width:536px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel2);border:1px solid var(--ice);border-radius:14px;padding:10px 12px;font-weight:600;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)";
@@ -161,6 +202,11 @@
     document.body.appendChild(el);
   }
   document.addEventListener("click", async (ev) => {
+    const sw = ev.target.closest && ev.target.closest("[data-rwon]");
+    if (sw) {
+      rwSetOn(sw.dataset.rwon === "1");
+      return render();
+    }
     const b = ev.target.closest && ev.target.closest("[data-rwsync]");
     if (!b) return;
     const k = b.dataset.rwsync,

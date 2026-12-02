@@ -94,6 +94,18 @@
     if (p.birth && !sanDate(p.birth)) p.birth = "";
     for (const k of ["planStart", "ackSafe", "autoLoadSince", "lastBackup"]) if (p[k] && !sanDate(String(p[k]).slice(0, 10))) delete p[k];
     p.limits = sanArr(p.limits).filter(sanKey);
+    // Abgleich mit Ringwaage: Schalter und Zeitstempel (02.12.2026)
+    if (p.rwSync != null) {
+      const r = sanObj(p.rwSync) ? p.rwSync : {},
+        o = {};
+      if (r.on === true || r.on === false) o.on = r.on;
+      if (r.auto === 1) o.auto = 1;
+      for (const k of ["at", "last", "got"]) if (Number.isFinite(+r[k]) && +r[k] >= 0 && +r[k] < 4e12) o[k] = +r[k];
+      if (typeof r.birth === "string" && (r.birth === "" || sanDate(r.birth))) o.birth = r.birth;
+      if (["m", "f", "x"].includes(r.sex)) o.sex = r.sex;
+      if (r.height === "" || (+r.height >= 120 && +r.height <= 230)) o.height = r.height === "" ? "" : String(+r.height);
+      p.rwSync = o;
+    }
     if (p.hide != null) {
       const h = {};
       if (sanObj(p.hide)) for (const k of ["deload", "relax", "why", "learn"]) if (p.hide[k] === true) h[k] = true;

@@ -1056,3 +1056,18 @@ Auf Basis Teil 63 (Stand `7f60bc7`). Betreiber: Dreh- und Sprungtritte wieder ab
 Teil 62 (WT ca. 20 %, ITF ca. 40 %); Kinder unverändert. Die Aktionen-Obergrenze der Stufe (3–5) gilt weiter. Tests 7b B8 und 7h
 wieder mit Stufe 1. Tests 359, Baseline unverändert (nur Kickboxen).
 
+## Teil 65: Abgleich mit Ringwaage nur für Ringwaage-Nutzer (02.12.2026)
+
+Auf Basis Teil 64 (Stand `37fcafa`). Betreiber: Ringzeit bietet den Abgleich nur an, wenn Ringwaage genutzt wird.
+- Profil → App & Daten: Schalter „Ringwaage nutzen“ (`S.profile.rwSync.on`), anfangs aus. Aus: kein Abgleich-Bereich, kein Link
+  „Ringwaage öffnen“, keine Frage beim Öffnen. An: der bisherige Bereich (Abgleichen, Link).
+- Automatisch an (nur wenn noch nie von Hand entschieden): wenn schon einmal Daten von Ringwaage kamen (`got`, Nutzer seit
+  01.12.) oder der Ringwaage-Speicher (`ringwaage.v1`/`ringwaage-dev.v1`) im selben Browser-Speicher liegt – gleiche Adresse
+  `dnsmaur1992.github.io`, also im Browser und auf Android; auf dem iPhone hat jede Home-Bildschirm-App ihren eigenen Speicher,
+  dort bleibt es beim Schalter. Gelesen wird nur, ob es den Schlüssel gibt. Von Hand aus bleibt aus.
+- Frage beim Öffnen (`rwWantBar`): nur mit Schalter an und Daten von Ringwaage in den letzten 30 Tagen.
+- `06b-sanitize.js`: `rwSync` nur mit bekannten Feldern (on, auto, at, last, got, birth, sex, height).
+- Hinweis für Ringwaage: Der Text „unter Profil → Ringwaage auf ‚Abgleichen‘“ sollte dort „unter Profil → App & Daten
+  ‚Ringwaage nutzen‘ einschalten, dann ‚Abgleichen‘“ lauten.
+- Tests 360 (1 neu, 1 angepasst), Baseline unverändert.
+
