@@ -8207,8 +8207,13 @@ test("Musik (03.12.2026): „Weiterspielen“ – the bell comes from Web Audio,
   a.run("S.profile.mixMusic=2;ui.timer={running:true}");
   assert.equal(a.run("quietCalls()"), true);
   assert.equal(a.run("voiceOn()"), false);
-  a.run("ui.timer={running:false}");
-  assert.equal(a.run("quietCalls()"), false);
+  // between two steps of the guided training no timer runs – still no calls (03.12.2026, 2nd test)
+  a.run("ui.timer={running:false};ui.workout={step:2}");
+  assert.equal(a.run("quietCalls()"), true);
+  a.run("ui.workout=null;ui.ft={phase:'prep'}");
+  assert.equal(a.run("quietCalls()"), true, "free timer open");
+  a.run("ui.ft=null");
+  assert.equal(a.run("quietCalls()"), false, "outside the training (breathing, voice test) the voice stays");
   // the profile offers three choices
   a.run("draft=null;S.profile.mixMusic=2;ui.tab='profile';ui.profSec='app'");
   const h = a.run("renderProfile()");

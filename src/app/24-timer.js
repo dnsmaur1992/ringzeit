@@ -504,7 +504,9 @@
      through the system voice, which iOS always ducks (WebKit bug 278598) – "Weiterspielen ohne Ansagen" keeps them out. */
   const mixing = () => audioSessionOk() && !!S.profile.mixMusic;
   const roundTimerRunning = () => !!ui.timer?.running || freeRunning() || !!ui.exerciseTimer?.running;
-  const quietCalls = () => audioSessionOk() && S.profile.mixMusic === 2 && roundTimerRunning();
+  // (03.12.2026, 2nd test: the music still stopped when a round began – the guided training speaks "Nächste Übung …"
+  // between the steps, while no timer runs; so the whole guided training and the open free timer count)
+  const quietCalls = () => audioSessionOk() && S.profile.mixMusic === 2 && (roundTimerRunning() || !!ui.workout || !!ui.ft);
   // idle (nothing running): "ambient" – the app never interrupts other audio; while a timer runs the chosen mode
   function applyAudioMode() {
     try {

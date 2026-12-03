@@ -1115,3 +1115,11 @@ und Übergänge zwischen Übungen).
 - Geprüft im echten Browser: „Unterbrechen“ spielt die `<audio>`-Glocke, beide „Weiterspielen“-Arten nur Web Audio.
 - Tests 363 (1 neu), Baseline unverändert.
 
+## Teil 70: „Weiterspielen, nur Glocke“ gilt im ganzen geführten Training (03.12.2026)
+
+Auf Basis Teil 69 (Stand `3189131`). Betreiber-Test: Mit „nur Glocke“ hielt die Musik weiter an, wenn im Techniktraining eine
+Runde losging. Ursache: Das geführte Training sagt zwischen den Schritten „Nächste Übung: …“ an – in dem Moment läuft kein
+Timer, die Ansage kam also durch und die iPhone-Stimme hielt die Musik an. `quietCalls` gilt jetzt, solange das geführte
+Training (`ui.workout`) offen ist oder der freie Timer offen ist, nicht nur während ein Timer läuft. Atem- und Mobility-
+Anleitungen und der Stimmen-Test sprechen weiter. Tests 363 (1 erweitert), Baseline unverändert.
+
