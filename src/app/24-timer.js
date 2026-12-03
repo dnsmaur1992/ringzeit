@@ -23,7 +23,7 @@
   }
   /* iOS only allows sound that was first started from a tap: unlock audio and speech on the first touch */
   function unlockAudio() {
-    unlockBells();
+    if (!mixing()) unlockBells();
     try {
       actx = actx || new (window.AudioContext || window.webkitAudioContext)();
       if (actx.state === "suspended") actx.resume();
@@ -42,7 +42,7 @@
     primeU = null;
   function primeSpeech() {
     try {
-      if (speechPrimed || !voiceOn() || Date.now() - primeAt < 1500) return;
+      if (speechPrimed || !voiceOn() || quietCalls() || Date.now() - primeAt < 1500) return;
       if (speechSynthesis.speaking || speechSynthesis.pending) return;
       primeAt = Date.now();
       const u = makeUtterance(".");
@@ -204,7 +204,7 @@
     } catch (e) {}
   }
   function bell(n = 1) {
-    const el = bellEls && bellEls[n > 1 ? 3 : 1];
+    const el = !mixing() && bellEls && bellEls[n > 1 ? 3 : 1];
     if (el && el._ok) {
       try {
         el.muted = false;
@@ -438,7 +438,7 @@
     audioIdle = null;
     applyAudioMode();
     audioKeep(needsAudioKeep());
-    unlockBells();
+    if (!mixing()) unlockBells();
     scheduleAudioSleep();
     if (wake || wakeRequest || !timerVisible()) return wakeRequest;
     const epoch = wakeEpoch;
@@ -496,8 +496,15 @@
     scheduleTimers();
   });
   /* Music while training (iPhone): "pause" = bell and voice interrupt the music (default, works on silent mode);
-       "mix" = music keeps playing and the bell sounds on top (needs the ring/silent switch on ring) */
+       "mix" = music keeps playing and the bell sounds on top (needs the ring/silent switch on ring);
+       mixMusic 2 (03.12.2026) = music keeps playing, bell only – no calls while a round timer runs */
   const audioSessionOk = () => typeof navigator !== "undefined" && "audioSession" in navigator;
+  /* (03.12.2026, Betreiber: the music stopped at the bell and the calls despite "Weiterspielen") – while mixing, the bell
+     is drawn by Web Audio only: an <audio> element claims the iPhone's playback and pauses the music. Spoken calls go
+     through the system voice, which iOS always ducks (WebKit bug 278598) – "Weiterspielen ohne Ansagen" keeps them out. */
+  const mixing = () => audioSessionOk() && !!S.profile.mixMusic;
+  const roundTimerRunning = () => !!ui.timer?.running || freeRunning() || !!ui.exerciseTimer?.running;
+  const quietCalls = () => audioSessionOk() && S.profile.mixMusic === 2 && roundTimerRunning();
   // idle (nothing running): "ambient" – the app never interrupts other audio; while a timer runs the chosen mode
   function applyAudioMode() {
     try {

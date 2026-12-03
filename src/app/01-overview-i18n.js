@@ -439,8 +439,8 @@
       },
       music: {
         lbl: "Musik bei den Rundentimern",
-        opts: ["Unterbrechen", "Weiterspielen"],
-        hint: "Weiterspielen: Deine Musik läuft weiter, Glocke und Ansagen kommen darüber. Dafür muss der Stummschalter am iPhone aus sein – sonst bleibt die Glocke stumm. Unterbrechen: Die Glocke klingt immer, die Musik startest du danach selbst wieder.",
+        opts: ["Unterbrechen", "Weiterspielen mit Ansagen", "Weiterspielen, nur Glocke"],
+        hint: "Weiterspielen: Deine Musik läuft weiter, die Glocke kommt darüber. Dafür muss der Stummschalter am iPhone aus sein – sonst bleibt die Glocke stumm. Ansagen spricht die iPhone-Stimme; sie macht die Musik dabei leiser, manche Musik-Apps halten dabei an – dann „nur Glocke“ wählen. Unterbrechen: Glocke und Ansagen klingen immer, die Musik startest du danach selbst wieder.",
       },
       seasonHint:
         "Heute-Seite, Ladebildschirm und Funken passen sich der Jahreszeit an – mit Mütze im Winter und Palme mit Liegestuhl im Sommer.",
@@ -2082,8 +2082,8 @@
       },
       music: {
         lbl: "Music during round timers",
-        opts: ["Interrupt", "Keep playing"],
-        hint: "Keep playing: your music continues, bell and voice play on top. The iPhone's silent switch must be off – otherwise the bell stays silent. Interrupt: the bell always sounds, you restart the music yourself afterwards.",
+        opts: ["Interrupt", "Keep playing with calls", "Keep playing, bell only"],
+        hint: "Keep playing: your music continues, the bell plays on top. The iPhone's silent switch must be off – otherwise the bell stays silent. Calls use the iPhone voice; it turns the music down while speaking, and some music apps pause – then choose “bell only”. Interrupt: bell and calls always sound, you restart the music yourself afterwards.",
       },
       seasonHint:
         "Today page, loading screen and sparks follow the season – with a hat in winter and a palm tree with a deckchair in summer.",

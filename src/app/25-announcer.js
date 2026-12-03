@@ -21,7 +21,8 @@
     typeof window !== "undefined" &&
     "speechSynthesis" in window &&
     typeof SpeechSynthesisUtterance !== "undefined";
-  const voiceOn = () => canSpeak() && S.profile.voice !== false;
+  // (03.12.2026: „Weiterspielen ohne Ansagen“ – while a round timer runs the calls stay off, the music keeps going)
+  const voiceOn = () => canSpeak() && S.profile.voice !== false && !quietCalls();
   function comboWords(c) {
     const lg = S.profile.lang,
       sd = sides(c),

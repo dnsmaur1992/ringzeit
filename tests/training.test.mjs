@@ -8187,3 +8187,35 @@ test("Ringwaage (02.12.2026): the tour names the sync in its profile step – ad
   a.run("S.profile.lang='de';S.profile.birth='2011-05-01';S.profile.birthYear=2011");
   assert.equal(a.run("tourProfRw(t('tour').prof[1])"), base, "under 18: not mentioned");
 });
+
+test("Musik (03.12.2026): „Weiterspielen“ – the bell comes from Web Audio, never from an <audio> element; „nur Glocke“ keeps the calls off while a round timer runs", () => {
+  const a = app();
+  a.run("navigator.audioSession={type:'auto'};S.profile.voice=true;");
+  assert.equal(a.run("audioSessionOk()"), true);
+  // interrupt: the <audio> bell as before
+  a.run("S.profile.mixMusic=false");
+  assert.equal(a.run("mixing()"), false);
+  // keep playing with calls: mixing, calls stay
+  a.run("S.profile.mixMusic=true;ui.timer={running:true}");
+  assert.equal(a.run("mixing()"), true);
+  assert.equal(a.run("quietCalls()"), false);
+  a.run("applyAudioMode()");
+  assert.equal(a.run("navigator.audioSession.type"), "ambient");
+  // (that the bell then comes from Web Audio, not from an <audio> element, is checked in a real browser – the test
+  // harness replaces bell())
+  // bell only: no calls while a round timer runs – breathing and mobility keep their voice
+  a.run("S.profile.mixMusic=2;ui.timer={running:true}");
+  assert.equal(a.run("quietCalls()"), true);
+  assert.equal(a.run("voiceOn()"), false);
+  a.run("ui.timer={running:false}");
+  assert.equal(a.run("quietCalls()"), false);
+  // the profile offers three choices
+  a.run("draft=null;S.profile.mixMusic=2;ui.tab='profile';ui.profSec='app'");
+  const h = a.run("renderProfile()");
+  assert.match(h, /data-mix="0" aria-pressed="false">Unterbrechen[\s\S]*data-mix="1" aria-pressed="false">Weiterspielen mit Ansagen[\s\S]*data-mix="2" aria-pressed="true">Weiterspielen, nur Glocke/);
+  // backups
+  for (const [v, w] of [[2, 2], [true, true], [false, false], ["x", undefined], [3, undefined]]) {
+    const c = JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1],mixMusic:${JSON.stringify(v)}},log:[],weights:[],tests:[]}))`));
+    assert.equal(c.data.profile.mixMusic, w, String(v));
+  }
+});

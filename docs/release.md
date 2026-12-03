@@ -244,3 +244,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 02.12. | „Was ist neu“ 12: die Neuerungen vom 25.11. bis 02.12. | 360 |
 | 02.12. | Sonder-„Was ist neu“: Ringwaage vorgestellt (einmal, ab 18, nicht für Ringwaage-Nutzer) | 361 |
 | 02.12. | Tour: Profil-Schritt nennt den Abgleich mit Ringwaage (ab 18) | 362 |
+| 03.12. | Musik: bei „Weiterspielen“ Glocke nur über Web Audio; neue Wahl „Weiterspielen, nur Glocke“ (ohne Ansagen) | 363 |

@@ -107,6 +107,8 @@
       if (r.height === "" || (+r.height >= 120 && +r.height <= 230)) o.height = r.height === "" ? "" : String(+r.height);
       p.rwSync = o;
     }
+    // music during round timers: false = interrupt, true = keep playing with calls, 2 = keep playing, bell only (03.12.2026)
+    if (p.mixMusic != null && p.mixMusic !== true && p.mixMusic !== false && p.mixMusic !== 2) delete p.mixMusic;
     if (p.hide != null) {
       const h = {};
       if (sanObj(p.hide)) for (const k of ["deload", "relax", "why", "learn"]) if (p.hide[k] === true) h[k] = true;

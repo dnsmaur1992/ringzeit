@@ -173,7 +173,7 @@
       return toast(on ? t("fast").on : t("fast").off);
     }
     if (ds.mix) {
-      S.profile.mixMusic = ds.mix === "1";
+      S.profile.mixMusic = ds.mix === "2" ? 2 : ds.mix === "1";
       applyAudioMode();
       store.save();
       return render();

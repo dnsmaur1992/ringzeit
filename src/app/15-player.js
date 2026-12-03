@@ -1406,12 +1406,12 @@
         .join("")}</div><span class="sub">${isIOS() ? V.ios : isAndroid() ? V.android : V.other}</span>${isIOS() ? `<span class="sub">${V.iosWeb}</span>` : ""}<button type="button" class="btn sec" data-vtest="1">${V.test}</button></div></div>`;
     }
     if (audioSessionOk())
-      app += `<div class="panel"><div class="field"><span class="lab">${t("music").lbl}</span><div class="seg">${t(
+      app += `<div class="panel"><div class="field"><span class="lab">${t("music").lbl}</span><div class="seg g1">${t(
         "music",
       )
         .opts.map(
           (x, i) =>
-            `<button type="button" data-mix="${i}" aria-pressed="${!!S.profile.mixMusic === !!i}">${x}</button>`,
+            `<button type="button" data-mix="${i}" aria-pressed="${(S.profile.mixMusic === 2 ? 2 : S.profile.mixMusic ? 1 : 0) === i}">${x}</button>`,
         )
         .join("")}</div><span class="sub">${t("music").hint}</span></div></div>`;
     app = mycHtml() + app;

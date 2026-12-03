@@ -1099,3 +1099,19 @@ Einrichtung; der bestehende Profil-Schritt sagt ab 18: „… dazu Ratgeber, Sic
 (Taekwondo-Profiltext: Satz „Unter „App & Daten“ gleichst du auf Wunsch mit Ringwaage ab.“; EN entsprechend). Unter 18 unverändert.
 `tourProfRw` in `18-tour.js`, die Texttabelle bleibt unangetastet. Tests 362 (1 neu), Baseline unverändert.
 
+## Teil 69: Musik läuft bei „Weiterspielen“ wirklich weiter (03.12.2026)
+
+Auf Basis Teil 68 (Stand `72a29c4`). Betreiber: Trotz „Weiterspielen“ hielt die Musik beim Gong und bei den Ansagen an (Training
+und Übergänge zwischen Übungen).
+- Ursache 1: Die Glocke wurde über ein `<audio>`-Element gespielt (und beim Start stumm „aufgeweckt“). Auf dem iPhone übernimmt
+  ein Medien-Element die Wiedergabe und hält andere Musik an. Beim Mischen kommt die Glocke jetzt nur aus Web Audio
+  (`bellNow`), das unter `navigator.audioSession.type = "ambient"` mitläuft; die `<audio>`-Glocken werden dann auch nicht
+  geweckt. „Unterbrechen“ unverändert (`<audio>`, klingt auch im Stummmodus).
+- Ursache 2: Ansagen spricht die Systemstimme (`speechSynthesis`). iOS duckt dabei andere Audioquellen immer, unabhängig von
+  `navigator.audioSession` (WebKit-Bug 278598); manche Musik-Apps halten dabei an. Das lässt sich aus einer Web-App nicht
+  ändern. Neue dritte Wahl „Weiterspielen, nur Glocke“ (`S.profile.mixMusic = 2`): solange ein Rundentimer, der freie Timer
+  oder der Übungstimer läuft, bleiben die Ansagen aus (auch das stumme Vorsprechen); Atem- und Mobility-Anleitungen sprechen
+  weiter. Hinweistext DE/EN erklärt das. `06b-sanitize.js`: mixMusic nur false/true/2.
+- Geprüft im echten Browser: „Unterbrechen“ spielt die `<audio>`-Glocke, beide „Weiterspielen“-Arten nur Web Audio.
+- Tests 363 (1 neu), Baseline unverändert.
+
