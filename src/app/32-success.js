@@ -14,9 +14,13 @@
     try {
       navigator.vibrate && navigator.vibrate(kind === "go" ? 80 : [50, 70, 50]);
     } catch (e) {}
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // with „Musik hat Vorrang“ the splash is the only signal – shown without motion then, never left out (Teil 73)
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (still && !silentNow()) return;
+    document.querySelectorAll(".tfx").forEach((x) => x.remove()); // 3 · 2 · 1 – one number at a time
     const el = document.createElement("div");
-    el.className = "tfx " + kind;
+    // the kind as „k-…“: a bare „go“ took the round start button's look (.go) – the splash sat small in the corner
+    el.className = "tfx k-" + kind + (still ? " still" : "");
     el.innerHTML = `<i></i><b>${esc(text)}</b>`;
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 1500);

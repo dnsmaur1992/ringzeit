@@ -439,8 +439,8 @@
       },
       music: {
         lbl: "Musik bei den Rundentimern",
-        opts: ["Unterbrechen", "Weiterspielen mit Ansagen", "Weiterspielen, nur Glocke"],
-        hint: "Weiterspielen: Deine Musik läuft weiter, die Glocke kommt darüber. Dafür muss der Stummschalter am iPhone aus sein – sonst bleibt die Glocke stumm. Ansagen spricht die iPhone-Stimme; sie macht die Musik dabei leiser, manche Musik-Apps halten dabei an – dann „nur Glocke“ wählen. Unterbrechen: Glocke und Ansagen klingen immer, die Musik startest du danach selbst wieder.",
+        opts: ["Unterbrechen", "Musik hat Vorrang"],
+        hint: "Auf dem iPhone hält jeder Ton aus Ringzeit deine Musik an – auch ein einzelner Gong – und Ringzeit kann sie danach nicht wieder starten. Unterbrechen: Gong, Countdown und Ansagen klingen, die Musik startest du danach selbst wieder. Musik hat Vorrang: Im Training bleibt Ringzeit ganz still und zeigt jeden Wechsel groß an – Los, Rundenende, Pause, die letzten 10 Sekunden und 3 · 2 · 1. Lass dafür den Bildschirm an. Atmen und Mobility sprechen weiter.",
       },
       seasonHint:
         "Heute-Seite, Ladebildschirm und Funken passen sich der Jahreszeit an – mit Mütze im Winter und Palme mit Liegestuhl im Sommer.",
@@ -465,6 +465,10 @@
         last: "Letzte Runde!",
         end: (n) => `Runde ${n} geschafft`,
         fin: "Geschafft!",
+        // „Musik hat Vorrang“ (Teil 73): the signals that replace beep and bell
+        ten: "Noch 10 s",
+        stage: "Nächste Stufe",
+        over: "Zeit!",
       },
       inst: {
         title: "Ringzeit als App installieren",
@@ -2082,8 +2086,8 @@
       },
       music: {
         lbl: "Music during round timers",
-        opts: ["Interrupt", "Keep playing with calls", "Keep playing, bell only"],
-        hint: "Keep playing: your music continues, the bell plays on top. The iPhone's silent switch must be off – otherwise the bell stays silent. Calls use the iPhone voice; it turns the music down while speaking, and some music apps pause – then choose “bell only”. Interrupt: bell and calls always sound, you restart the music yourself afterwards.",
+        opts: ["Interrupt", "Music first"],
+        hint: "On the iPhone every sound from Ringzeit stops your music – even a single bell – and Ringzeit can't restart it afterwards. Interrupt: bell, countdown and calls sound, you restart the music yourself afterwards. Music first: in the training Ringzeit stays completely silent and shows every change big – go, end of round, rest, the last 10 seconds and 3 · 2 · 1. Keep the screen on for it. Breathing and mobility keep their voice.",
       },
       seasonHint:
         "Today page, loading screen and sparks follow the season – with a hat in winter and a palm tree with a deckchair in summer.",
@@ -2107,6 +2111,9 @@
         last: "Last round!",
         end: (n) => `Round ${n} done`,
         fin: "Done!",
+        ten: "10 s left",
+        stage: "Next stage",
+        over: "Time!",
       },
       inst: {
         title: "Install Ringzeit as an app",

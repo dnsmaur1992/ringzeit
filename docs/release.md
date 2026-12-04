@@ -246,3 +246,6 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 02.12. | Tour: Profil-Schritt nennt den Abgleich mit Ringwaage (ab 18) | 362 |
 | 03.12. | Musik: bei „Weiterspielen“ Glocke nur über Web Audio; neue Wahl „Weiterspielen, nur Glocke“ (ohne Ansagen) | 363 |
 | 03.12. | „Weiterspielen, nur Glocke“: keine Ansagen im ganzen geführten Training (auch zwischen den Schritten) | 363 |
+| 03.12. | Ton-Test in Ringzeit Dev (Eingrenzung: Musik hält an) | 364 |
+| 03.12. | Audio-Baustein wird bei geänderter Kategorie neu erzeugt; Ton-Test (Dev) mit 11 Schritten | 364 |
+| 03.12. | Musik: zwei Wahlen – „Unterbrechen“ oder „Musik hat Vorrang“ (Training ganz still, Wechsel groß angezeigt) | 364 |

@@ -141,7 +141,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - Im Vollbild bleiben **Start, Zurück und Weiter immer sichtbar**, auch bei langen Übungstexten und kleinen Handys
 - Leuchtring mit Fortschritt, pulsierende letzte 10 Sekunden und ein Blitz zum Rundenende
 - **Automatischer Rundenwechsel im geführten Training:** Nach der Pause läuft die nächste Runde direkt weiter; die 10 Sekunden Vorlauf gibt es nur beim manuellen Start
-- **Musik bei den Rundentimern** im Profil wählen; der Bildschirm bleibt mit unterstütztem Wake Lock während des Timers an
+- **Musik bei den Rundentimern** im Profil wählen: „Unterbrechen“ (Gong und Ansagen, die Musik startest du danach selbst) oder „Musik hat Vorrang“ (Ringzeit bleibt im Training still und zeigt jeden Wechsel groß an – auf dem iPhone hält sonst jeder Ton der App die Musik an); der Bildschirm bleibt mit unterstütztem Wake Lock während des Timers an
 - **Coach-Modus:** ruft während der Runde Kombis aus deiner Sportart und deinem Level aus – wie der Trainer am Ring; bei Taekwondo mit den Techniknamen deiner Wahl
   - Im freien Rundentimer schaltet der Knopf oben rechts (🔊/🔈) die Ansagen an und aus; wer die Coach-Ansagen einschaltet, schaltet die Sprache automatisch mit ein
   - Auf dem iPhone wird die Sprachausgabe beim ersten Tipp nach jedem App-Start automatisch freigeschaltet – ohne Umschalten

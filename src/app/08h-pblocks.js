@@ -383,6 +383,7 @@
     if (!pbBounds(it).includes(el)) return false;
     const i = pbStageAt(it, el);
     bell(2);
+    silentFx("go", t("win").stage);
     if (voiceOn()) say(inUnit(sess, () => pbNow(it, i, S.profile.lang === "de" ? 0 : 1)), 0.95);
     return true;
   }

@@ -1123,3 +1123,46 @@ Timer, die Ansage kam also durch und die iPhone-Stimme hielt die Musik an. `quie
 Training (`ui.workout`) offen ist oder der freie Timer offen ist, nicht nur während ein Timer läuft. Atem- und Mobility-
 Anleitungen und der Stimmen-Test sprechen weiter. Tests 363 (1 erweitert), Baseline unverändert.
 
+## Teil 71: Ton-Test in Ringzeit Dev (03.12.2026)
+
+Auf Basis Teil 70 (Stand `b4ca756`). Betreiber-Test: Spotify hält auch mit „Weiterspielen, nur Glocke“ beim Rundenstart an.
+Ein Fortsetzen der fremden Musik ist aus einer Web-App nicht möglich (kein Zugriff auf andere Apps; die Media-Session steuert
+nur eigene Medien). Zur Eingrenzung auf dem echten iPhone: Profil → App & Daten → „Ton-Test (nur Dev)“ mit acht Knöpfen, die je
+genau einen Baustein auslösen (Audio wecken, Piepton, Gong Web Audio, Gong `<audio>`, unhörbarer Dauerton, Ansage, Ansage
+abbrechen, Wake Lock), dazu Version, Musik-Einstellung, Audio-Sitzung und AudioContext-Zustand. Nur sichtbar bei
+`APP_ID.endsWith("-dev")`; die stabile App bleibt unverändert. Tests 364 (1 neu), Baseline unverändert.
+
+## Teil 72: Audio-Baustein mit der richtigen Kategorie; feinerer Ton-Test (03.12.2026)
+
+Auf Basis Teil 71 (Stand `4599cc5`). Betreiber: Schon Knopf 1 („Audio wecken“) hielt Spotify an.
+- Vermutete Ursache: iOS behält für einen Audio-Baustein (AudioContext) die Kategorie, unter der er entstanden ist. Entstand er
+  einmal unter „auto“ (z. B. bei „Unterbrechen“ während eines Timers), stoppt er die Musik auch später. Und jedes Neuschreiben
+  von `navigator.audioSession.type` stellt die iPhone-Sitzung neu ein.
+- `applyAudioMode` schreibt den Typ nur noch, wenn er sich ändert; ändert er sich, wird der alte Audio-Baustein geschlossen und
+  beim nächsten Ton neu unter der neuen Kategorie erzeugt (`newCtx`, merkt sich Kategorie und Zeitpunkt).
+- Ton-Test (nur Dev) feiner: 1 Einstellung „ambient“, 2 neuer Audio-Baustein, 3 Baustein starten, 4 stiller Ton, dann wie bisher
+  Piepton … Wake Lock (11 Knöpfe); Kopfzeile zeigt, unter welcher Kategorie der Baustein entstand.
+- Tests 364, Baseline unverändert.
+
+## Teil 73: „Musik hat Vorrang“ – stilles Training mit großen Anzeigen (03.12.2026)
+
+Auf Basis Teil 72 (Stand `7f565a3`). Betreiber-Tests auf dem iPhone (Web-App vom Home-Bildschirm, Spotify): Schon das Erzeugen
+des Audio-Bausteins hält die Musik an, ebenso der Gong als Audiodatei und die iPhone-Stimme – unabhängig von
+`navigator.audioSession` („ambient“ wird übergangen). Die Musik danach wieder starten kann eine Web-App nicht. Folgerung: Neben
+Musik gibt es auf dem iPhone keinen Ton aus Ringzeit.
+- Profil → „Musik bei den Rundentimern“ hat nur noch zwei Wahlen: „Unterbrechen“ (wie bisher: Gong, Countdown, Ansagen; die
+  Musik startet man selbst wieder) und „Musik hat Vorrang“. Alte Werte `true` („mit Ansagen“) und `2` („nur Glocke“) werden zu
+  „Musik hat Vorrang“ (`mixMusic: true`, Sicherung bereinigt `2` → `true`).
+- „Musik hat Vorrang“: Solange trainiert wird (Runden-/Übungstimer, geführtes Training auch zwischen den Schritten, freier
+  Timer offen) erzeugt Ringzeit keinen Ton: kein Gong, kein Piepton, kein unhörbarer Dauerton, keine Freischaltung beim Tippen
+  (also auch kein Audio-Baustein), keine Ansage, kein Abbrechen der Sprachausgabe (`silentNow`). Der Sprach-Knopf im Timer
+  entfällt dann. Atmen und Mobility sprechen weiter.
+- Stattdessen große Anzeigen (`silentFx`, auch außerhalb der Vollbildansicht): Los / Letzte Runde, Runde geschafft, Geschafft,
+  „Noch 10 s“, 3 · 2 · 1 in Vorlauf und Pause, „Nächste Stufe“ im Partneraufbau, im geführten Training der nächste Abschnitt
+  (z. B. „Satz 2/3“, „Pause“) und „Zeit!“ am Ende eines Übungstimers. Bei „Bewegung reduzieren“ ohne Animation, aber nie
+  weggelassen. Neue Anzeige verdrängt die vorige.
+- Nebenbei behoben: Die „Los!“-Einblendung trug die Klasse `go` und bekam dadurch das Aussehen des runden Start-Knopfs (klein,
+  oben links abgeschnitten). Die Arten heißen jetzt `k-go`, `k-end`, `k-done`, `k-warn`, `k-count`.
+- Ton-Test (nur Dev) bleibt bis zur Bestätigung auf dem Gerät und wird danach entfernt.
+- Tests 364 (Musik-Test ersetzt und erweitert), Baseline unverändert; Browser-Prüfung: freier Timer mit „Musik hat Vorrang“ –
+  kein AudioContext, kein Medien-Element, keine Ansage, Einblendungen 3 · 2 · 1 und „Los!“ mittig.

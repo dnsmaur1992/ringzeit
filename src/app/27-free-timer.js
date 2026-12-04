@@ -59,7 +59,7 @@
         step = (k, v, lbl) =>
           `<div class="ftstep"><span>${lbl}</span><div><button type="button" data-fts="${k}:-1" aria-label="−">−</button><b>${v}</b><button type="button" data-fts="${k}:1" aria-label="+">+</button></div></div>`;
       el.className = "ftimer setup";
-      el.innerHTML = `<div class="fbar"><button type="button" class="x" data-ftx="close" aria-label="×">✕</button><span>${L.title}</span>${canSpeak() ? `<button type="button" class="x vo" data-voice="1" aria-pressed="${voiceOn()}" aria-label="${t("voice")}">${voiceOn() ? "🔊" : "🔈"}</button>` : `<span style="width:40px"></span>`}</div>
+      el.innerHTML = `<div class="fbar"><button type="button" class="x" data-ftx="close" aria-label="×">✕</button><span>${L.title}</span>${voiceBtnOk() ? `<button type="button" class="x vo" data-voice="1" aria-pressed="${voiceOn()}" aria-label="${t("voice")}">${voiceOn() ? "🔊" : "🔈"}</button>` : `<span style="width:40px"></span>`}</div>
           <div class="ftpre">${ftPresets().map((p) => `<button type="button" data-ftp="${p.id}" aria-pressed="${p.r === c.r && p.w === c.w && p.b === c.b}"><b>${L.pre[p.id]}</b><small>${p.r} × ${fmt(p.w)} · ${fmt(p.b)}</small></button>`).join("")}</div>
           <div class="ftcard">${step("r", c.r, L.rounds)}${step("w", fmt(c.w), L.work)}${step("b", fmt(c.b), L.rest)}
             <button type="button" class="setrow2" data-ftt="prep"><span>${L.prep}</span><span class="tog ${c.prep ? "on" : ""}"></span></button>
@@ -74,10 +74,10 @@
       frac = f.phase === "done" ? 1 : 1 - f.left / len;
     el.className = `ftimer run ${f.phase}${f.paused ? " paused" : ""}${f.phase === "work" && c.warn && f.left <= 10 ? " last" : ""}`;
     if (f.phase === "done") {
-      el.innerHTML = `<div class="fbar"><button type="button" class="x" data-ftx="close" aria-label="×">✕</button><span>${L.title}</span>${canSpeak() ? `<button type="button" class="x vo" data-voice="1" aria-pressed="${voiceOn()}" aria-label="${t("voice")}">${voiceOn() ? "🔊" : "🔈"}</button>` : `<span style="width:40px"></span>`}</div><div class="ftdone">${CHECK_SVG}<b>${L.done}</b><span>${L.doneT(f.completed || 0, Math.round(((f.completed || 0) * c.w) / 60))}</span><button type="button" class="btn" data-ftx="again">${L.again}</button><button type="button" class="btn sec" data-ftx="close">${t("close")}</button></div>`;
+      el.innerHTML = `<div class="fbar"><button type="button" class="x" data-ftx="close" aria-label="×">✕</button><span>${L.title}</span>${voiceBtnOk() ? `<button type="button" class="x vo" data-voice="1" aria-pressed="${voiceOn()}" aria-label="${t("voice")}">${voiceOn() ? "🔊" : "🔈"}</button>` : `<span style="width:40px"></span>`}</div><div class="ftdone">${CHECK_SVG}<b>${L.done}</b><span>${L.doneT(f.completed || 0, Math.round(((f.completed || 0) * c.w) / 60))}</span><button type="button" class="btn" data-ftx="again">${L.again}</button><button type="button" class="btn sec" data-ftx="close">${t("close")}</button></div>`;
       return;
     }
-    el.innerHTML = `<div class="fbar"><button type="button" class="x" data-ftx="close" aria-label="×">✕</button><span>${L.title}</span>${canSpeak() ? `<button type="button" class="x vo" data-voice="1" aria-pressed="${voiceOn()}" aria-label="${t("voice")}">${voiceOn() ? "🔊" : "🔈"}</button>` : `<span style="width:40px"></span>`}</div>
+    el.innerHTML = `<div class="fbar"><button type="button" class="x" data-ftx="close" aria-label="×">✕</button><span>${L.title}</span>${voiceBtnOk() ? `<button type="button" class="x vo" data-voice="1" aria-pressed="${voiceOn()}" aria-label="${t("voice")}">${voiceOn() ? "🔊" : "🔈"}</button>` : `<span style="width:40px"></span>`}</div>
         <div class="ftph">${f.phase === "prep" ? L.ready : f.phase === "rest" ? L.restL : f.round === c.r && c.r > 1 ? L.lastR : L.round(f.round, c.r)}</div>
         <div class="fring"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="130" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12"/><circle id="ftarc" cx="140" cy="140" r="130" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - frac)).toFixed(1)}"/><g class="fknob" id="ftknob" style="transform:rotate(${(frac * 360).toFixed(1)}deg)"><circle cx="270" cy="140" r="10" fill="#fff"/></g></svg><div class="mid"><span class="clk" id="ftclk">${fmt(f.left)}</span>${f.phase === "rest" && f.round < c.r ? `<span class="sub">${L.next(f.round + 1, c.r)}</span>` : ""}</div></div>
         ${c.coach && f.phase === "work" ? `<div class="ftcall" id="ftcall">${f.callTxt ? esc(f.callTxt) : ""}</div>` : ""}
@@ -175,7 +175,10 @@
     if (f.phase === "done") return;
     f.left = Math.max(0, Math.ceil((f.endAt - now) / 1000));
     if (!changed && old === f.left) return;
-    if (!changed && f.phase === "work" && f.cfg.warn && f.left === 10) beep(660, 0.1, 2);
+    if (!changed && f.phase === "work" && f.cfg.warn && f.left === 10) {
+      beep(660, 0.1, 2);
+      silentFx("warn", t("win").ten);
+    }
     if (f.phase === "work" && f.cfg.coach && f.left > 4 && f.cfg.w - f.left >= 3) {
       const gap = [8, 6, 5][techniqueLevel()] || 6;
       if (!f.lastCall || f.lastCall - f.left >= gap) {
@@ -185,7 +188,10 @@
         if (!changed) say(comboWords(c), 1.05);
       }
     }
-    if (!changed && ["prep", "rest"].includes(f.phase) && f.left <= 3 && f.left > 0) beep(740, 0.08, 1);
+    if (!changed && ["prep", "rest"].includes(f.phase) && f.left <= 3 && f.left > 0) {
+      beep(740, 0.08, 1);
+      silentFx("count", String(f.left));
+    }
     if (!timerVisible()) return;
     if (changed) return renderFt();
     const clk = document.getElementById("ftclk"),

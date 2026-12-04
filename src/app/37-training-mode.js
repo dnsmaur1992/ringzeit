@@ -84,7 +84,7 @@
       tm.phase === "rest" ? "var(--done)" : tm.phase === "prep" ? "var(--ice)" : `var(--c-${sess.type})`,
     );
     el.className = "focus" + (tm.phase === "rest" ? " rest" : "");
-    let h = `<div class="fbar"><button type="button" class="x" data-fx="close" aria-label="${flowText().overview}">✕</button><span>${t("types")[sess.type]}</span>${canSpeak() ? `<button type="button" class="x vo" data-voice="1" aria-pressed="${voiceOn()}" aria-label="${t("voice")}">${voiceOn() ? "🔊" : "🔈"}</button>` : `<span style="width:40px"></span>`}</div>`;
+    let h = `<div class="fbar"><button type="button" class="x" data-fx="close" aria-label="${flowText().overview}">✕</button><span>${t("types")[sess.type]}</span>${voiceBtnOk() ? `<button type="button" class="x vo" data-voice="1" aria-pressed="${voiceOn()}" aria-label="${t("voice")}">${voiceOn() ? "🔊" : "🔈"}</button>` : `<span style="width:40px"></span>`}</div>`;
     if (tm.phase === "done") {
       h += `<div class="fdone">${CHECK_SVG}<b>${t("finishedT")}</b><div class="sub">${t("roundOf")(tm.total, tm.total)}</div><button type="button" class="btn" data-fx="finish">${ui.workout ? workoutNextLabel() : t("finishNow")}</button></div>`;
     } else {
@@ -222,12 +222,19 @@
     if (!quiet && tm.phase === "work" && tm.left > 0) cmdTickRound(tm); // Federn & Antritt: commands in the round
     // partner theme block: the next stage starts – signal, voice and the card (Teil 43)
     const stageNew = tm.phase === "work" && tm.left > 0 && !quiet && pbTick(tm);
-    if (!quiet && tm.left === 10 && tm.phase === "work") beep(660, 0.12, 1);
-    if (!quiet && ["prep", "rest"].includes(tm.phase) && tm.left > 0 && tm.left <= 3) beep(740, 0.08, 1);
+    if (!quiet && tm.left === 10 && tm.phase === "work") {
+      beep(660, 0.12, 1);
+      silentFx("warn", t("win").ten);
+    }
+    if (!quiet && ["prep", "rest"].includes(tm.phase) && tm.left > 0 && tm.left <= 3) {
+      beep(740, 0.08, 1);
+      silentFx("count", String(tm.left));
+    }
     if (!quiet && tm.phase === "rest" && tm.left === Math.min(10, tm.rest - 1)) callTick(tm);
     if (tm.left > 0) return !!stageNew;
     const W = t("win"),
-      fx = (k, txt) => !quiet && ui.focus && timerFx(k, txt);
+      // the splash: in the focus view as before; with „Musik hat Vorrang“ everywhere – it replaces the bell (Teil 73)
+      fx = (k, txt) => !quiet && (ui.focus ? timerFx(k, txt) : silentFx(k, txt));
     if (tm.phase === "prep") {
       tm.phase = "work";
       tm.left = itemWork(tm, tm.round);

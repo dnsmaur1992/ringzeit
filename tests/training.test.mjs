@@ -8188,39 +8188,72 @@ test("Ringwaage (02.12.2026): the tour names the sync in its profile step – ad
   assert.equal(a.run("tourProfRw(t('tour').prof[1])"), base, "under 18: not mentioned");
 });
 
-test("Musik (03.12.2026): „Weiterspielen“ – the bell comes from Web Audio, never from an <audio> element; „nur Glocke“ keeps the calls off while a round timer runs", () => {
+test("Musik hat Vorrang (03.12.2026, Teil 73): in the training Ringzeit makes no sound at all – no bell, no beep, no voice, no audio graph – and shows the changes instead", () => {
   const a = app();
   a.run("navigator.audioSession={type:'auto'};S.profile.voice=true;");
   assert.equal(a.run("audioSessionOk()"), true);
-  // interrupt: the <audio> bell as before
-  a.run("S.profile.mixMusic=false");
-  assert.equal(a.run("mixing()"), false);
-  // keep playing with calls: mixing, calls stay
-  a.run("S.profile.mixMusic=true;ui.timer={running:true}");
-  assert.equal(a.run("mixing()"), true);
-  assert.equal(a.run("quietCalls()"), false);
+  // interrupt (default): everything sounds as before
+  a.run("S.profile.mixMusic=false;ui.timer={running:true}");
+  assert.equal(a.run("silentNow()"), false);
+  assert.equal(a.run("voiceOn()"), a.run("canSpeak()"));
+  assert.equal(a.run("voiceBtnOk()"), a.run("canSpeak()"));
+  // music first: silent while a round timer runs, in the guided training (also between its steps) and in the free timer
+  a.run("S.profile.mixMusic=true");
+  assert.equal(a.run("silentNow()"), true);
+  assert.equal(a.run("voiceOn()"), false);
+  assert.equal(a.run("voiceBtnOk()"), false, "no voice button – it could do nothing");
+  a.run("ui.timer={running:false};ui.workout={step:2}");
+  assert.equal(a.run("silentNow()"), true, "between two steps of the guided training");
+  a.run("ui.workout=null;ui.ft={phase:'prep'}");
+  assert.equal(a.run("silentNow()"), true, "free timer open");
+  a.run("ui.ft=null");
+  assert.equal(a.run("silentNow()"), false, "outside the training (voice test in the profile) the voice stays");
+  a.run("ui.workout={step:1};ui.relax={run:true}");
+  assert.equal(a.run("silentNow()"), false, "breathing keeps its voice");
+  a.run("ui.relax=null;ui.mob={run:true}");
+  assert.equal(a.run("silentNow()"), false, "mobility keeps its voice");
+  a.run("ui.mob=null");
+  // nothing creates audio: not the unlock on a tap, not the keep-awake tone, not beep or the real bell
+  a.run("ui.timer={running:true};actx=null;var made=0;window.AudioContext=function(){made++;this.state='running';this.resume=()=>Promise.resolve();this.createBufferSource=()=>({connect(){},start(){}});this.createBuffer=()=>({});this.createOscillator=()=>({frequency:{},connect(){},start(){},stop(){}});this.createGain=()=>({gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){}});this.destination={};this.currentTime=0;}");
+  a.run("unlockAudio();beep(660,0.1,1);audioKeep(needsAudioKeep() && !silentNow())");
+  assert.equal(a.run("made"), 0, "no audio graph – creating it alone stops Spotify");
+  assert.equal(a.run("keepTone"), null);
+  // with interrupt the same tap does make it (the check is real)
+  a.run("S.profile.mixMusic=false;unlockAudio()");
+  assert.equal(a.run("made"), 1);
+  // the changes are shown big instead – also outside the focus view
+  a.run("S.profile.mixMusic=true;actx=null;ui.focus=false;var fx=[];timerFx=(k,t)=>fx.push(k+':'+t)");
+  a.run("silentFx('count','3')");
+  assert.equal(a.run("fx.join('|')"), "count:3");
+  // the round timer: 3 · 2 · 1 in the rest and „Los“ – without the focus view
+  a.run("fx.length=0;ui.timer={running:true};var tmx={phase:'rest',left:4,rest:30,work:120,round:1,total:3,ds:'x'};timerStep(tmx,false);timerStep(tmx,false)");
+  assert.equal(a.run("fx.join('|')"), "count:3|count:2");
+  a.run("fx.length=0;timerStep({phase:'work',left:11,rest:30,work:120,round:1,total:3,ds:'x'},false)");
+  assert.equal(a.run("fx.join('|')"), "warn:Noch 10 s");
+  a.run("S.profile.mixMusic=false;fx.length=0;silentFx('count','3')");
+  assert.equal(a.run("fx.length"), 0, "with interrupt the beep is enough");
+  // the profile offers two choices; older backups („mit Ansagen“ true, „nur Glocke“ 2) become „Musik hat Vorrang“
+  a.run("draft=null;S.profile.mixMusic=true;ui.timer=null;ui.tab='profile';ui.profSec='app'");
+  const h = a.run("renderProfile()");
+  assert.match(h, /data-mix="0" aria-pressed="false">Unterbrechen<\/button><button type="button" data-mix="1" aria-pressed="true">Musik hat Vorrang<\/button><\/div>/);
+  assert.match(h, /hält jeder Ton aus Ringzeit deine Musik an/);
   a.run("applyAudioMode()");
   assert.equal(a.run("navigator.audioSession.type"), "ambient");
-  // (that the bell then comes from Web Audio, not from an <audio> element, is checked in a real browser – the test
-  // harness replaces bell())
-  // bell only: no calls while a round timer runs – breathing and mobility keep their voice
-  a.run("S.profile.mixMusic=2;ui.timer={running:true}");
-  assert.equal(a.run("quietCalls()"), true);
-  assert.equal(a.run("voiceOn()"), false);
-  // between two steps of the guided training no timer runs – still no calls (03.12.2026, 2nd test)
-  a.run("ui.timer={running:false};ui.workout={step:2}");
-  assert.equal(a.run("quietCalls()"), true);
-  a.run("ui.workout=null;ui.ft={phase:'prep'}");
-  assert.equal(a.run("quietCalls()"), true, "free timer open");
-  a.run("ui.ft=null");
-  assert.equal(a.run("quietCalls()"), false, "outside the training (breathing, voice test) the voice stays");
-  // the profile offers three choices
-  a.run("draft=null;S.profile.mixMusic=2;ui.tab='profile';ui.profSec='app'");
-  const h = a.run("renderProfile()");
-  assert.match(h, /data-mix="0" aria-pressed="false">Unterbrechen[\s\S]*data-mix="1" aria-pressed="false">Weiterspielen mit Ansagen[\s\S]*data-mix="2" aria-pressed="true">Weiterspielen, nur Glocke/);
-  // backups
-  for (const [v, w] of [[2, 2], [true, true], [false, false], ["x", undefined], [3, undefined]]) {
+  for (const [v, w] of [[2, true], [true, true], [false, false], ["x", undefined], [3, undefined]]) {
     const c = JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1],mixMusic:${JSON.stringify(v)}},log:[],weights:[],tests:[]}))`));
     assert.equal(c.data.profile.mixMusic, w, String(v));
   }
 });
+
+test("Ton-Test (03.12.2026): only in the development copy – every button does exactly one thing, nothing breaks", () => {
+  const a = app();
+  const dev = a.run("APP_ID.endsWith('-dev')");
+  const h = a.run("soundTestHtml()");
+  assert.equal(h !== "", dev, "visible only in the development copy");
+  if (dev) {
+    assert.equal((h.match(/data-sndtest=/g) || []).length, 11);
+    for (const k of ["type", "ctx", "resume", "wake", "beep", "bellwa", "bellel", "keep", "say", "cancel", "lock"]) a.run(`soundTest('${k}')`);
+    assert.match(a.run("soundTestHtml()"), /1 getippt[\s\S]*11 getippt/);
+  }
+});
+

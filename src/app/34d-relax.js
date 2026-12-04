@@ -315,7 +315,7 @@
   function rxTone(f) {
     withAudio(() => {
       try {
-        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        actx = actx || newCtx();
         const o = actx.createOscillator(),
           g = actx.createGain(),
           s = actx.currentTime;

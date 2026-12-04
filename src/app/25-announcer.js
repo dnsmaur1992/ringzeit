@@ -21,8 +21,8 @@
     typeof window !== "undefined" &&
     "speechSynthesis" in window &&
     typeof SpeechSynthesisUtterance !== "undefined";
-  // (03.12.2026: „Weiterspielen ohne Ansagen“ – while a round timer runs the calls stay off, the music keeps going)
-  const voiceOn = () => canSpeak() && S.profile.voice !== false && !quietCalls();
+  // („Musik hat Vorrang“, Teil 73: in the training the voice stays off – every sound of the app stops the music on the iPhone)
+  const voiceOn = () => canSpeak() && S.profile.voice !== false && !silentNow();
   function comboWords(c) {
     const lg = S.profile.lang,
       sd = sides(c),

@@ -1,12 +1,25 @@
   /* ============ Timer ============ */
   let actx = null,
-    wake = null;
+    wake = null,
+    actxInfo = null;
+  /* (03.12.2026) the audio graph remembers under which audio session it was made – iOS keeps that category for its
+     whole life, so a graph made while "Unterbrechen" claimed the playback keeps stopping the music later */
+  function newCtx() {
+    const c = new (window.AudioContext || window.webkitAudioContext)();
+    let ty = "–";
+    try {
+      ty = audioSessionOk() ? navigator.audioSession.type : "–";
+    } catch (e) {}
+    actxInfo = { type: ty, at: Date.now() };
+    return c;
+  }
   function beep(f = 880, d = 0.18, n = 1) {
+    if (silentNow()) return;
     withAudio(() => beepNow(f, d, n));
   }
   function beepNow(f, d, n) {
     try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      actx = actx || newCtx();
       for (let i = 0; i < n; i++) {
         const o = actx.createOscillator(),
           g = actx.createGain();
@@ -23,9 +36,10 @@
   }
   /* iOS only allows sound that was first started from a tap: unlock audio and speech on the first touch */
   function unlockAudio() {
-    if (!mixing()) unlockBells();
+    if (silentNow()) return; // „Musik hat Vorrang“: not even the audio graph may be made – it alone stops the music
+    unlockBells();
     try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      actx = actx || newCtx();
       if (actx.state === "suspended") actx.resume();
       const src = actx.createBufferSource();
       src.buffer = actx.createBuffer(1, 1, 22050);
@@ -42,7 +56,7 @@
     primeU = null;
   function primeSpeech() {
     try {
-      if (speechPrimed || !voiceOn() || quietCalls() || Date.now() - primeAt < 1500) return;
+      if (speechPrimed || !voiceOn() || Date.now() - primeAt < 1500) return;
       if (speechSynthesis.speaking || speechSynthesis.pending) return;
       primeAt = Date.now();
       const u = makeUtterance(".");
@@ -89,7 +103,7 @@
   /* iOS puts web audio into "interrupted" (or "suspended") after speech or a pause; wake it before playing */
   function withAudio(play) {
     try {
-      actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+      actx = actx || newCtx();
       const run = () => {
         play();
         scheduleAudioSleep();
@@ -105,7 +119,7 @@
   function audioKeep(on) {
     try {
       if (on && !keepTone) {
-        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        actx = actx || newCtx();
         if (actx.state !== "running") actx.resume();
         const o = actx.createOscillator(),
           g = actx.createGain();
@@ -204,7 +218,8 @@
     } catch (e) {}
   }
   function bell(n = 1) {
-    const el = !mixing() && bellEls && bellEls[n > 1 ? 3 : 1];
+    if (silentNow()) return;
+    const el = bellEls && bellEls[n > 1 ? 3 : 1];
     if (el && el._ok) {
       try {
         el.muted = false;
@@ -313,7 +328,7 @@
     timerSpeechJobs.forEach((job) => clearTimeout(job));
     timerSpeechJobs.clear();
     try {
-      if (canSpeak() && !primeU) speechSynthesis.cancel();
+      if (canSpeak() && !primeU && !silentNow()) speechSynthesis.cancel();
     } catch (e) {}
   }
   function queueTimerSpeech(text, delay, valid, rate = 0.95) {
@@ -437,8 +452,8 @@
     clearTimeout(audioIdle);
     audioIdle = null;
     applyAudioMode();
-    audioKeep(needsAudioKeep());
-    if (!mixing()) unlockBells();
+    audioKeep(needsAudioKeep() && !silentNow());
+    if (!silentNow()) unlockBells();
     scheduleAudioSleep();
     if (wake || wakeRequest || !timerVisible()) return wakeRequest;
     const epoch = wakeEpoch;
@@ -495,23 +510,118 @@
     }
     scheduleTimers();
   });
-  /* Music while training (iPhone): "pause" = bell and voice interrupt the music (default, works on silent mode);
-       "mix" = music keeps playing and the bell sounds on top (needs the ring/silent switch on ring);
-       mixMusic 2 (03.12.2026) = music keeps playing, bell only – no calls while a round timer runs */
+  /* Music while training (iPhone). false = "Unterbrechen": bell and calls sound, the music stops (default).
+       true = "Musik hat Vorrang" (03.12.2026, Teil 73): Ringzeit stays silent in the training and shows every change big.
+     Why silent: the operator's device test (iPhone, home-screen app, Spotify) showed that EVERY sound of a web app stops
+     the music – merely creating the audio graph, an <audio> file, the system voice – whatever the audio session says
+     ("ambient" is ignored), and a web app can't restart the music. Older backups: true and 2 both mean this mode. */
   const audioSessionOk = () => typeof navigator !== "undefined" && "audioSession" in navigator;
-  /* (03.12.2026, Betreiber: the music stopped at the bell and the calls despite "Weiterspielen") – while mixing, the bell
-     is drawn by Web Audio only: an <audio> element claims the iPhone's playback and pauses the music. Spoken calls go
-     through the system voice, which iOS always ducks (WebKit bug 278598) – "Weiterspielen ohne Ansagen" keeps them out. */
-  const mixing = () => audioSessionOk() && !!S.profile.mixMusic;
+  const musicFirst = () => audioSessionOk() && !!S.profile.mixMusic;
   const roundTimerRunning = () => !!ui.timer?.running || freeRunning() || !!ui.exerciseTimer?.running;
-  // (03.12.2026, 2nd test: the music still stopped when a round began – the guided training speaks "Nächste Übung …"
-  // between the steps, while no timer runs; so the whole guided training and the open free timer count)
-  const quietCalls = () => audioSessionOk() && S.profile.mixMusic === 2 && (roundTimerRunning() || !!ui.workout || !!ui.ft);
+  // the training: a round or exercise timer, the guided training (also between its steps) and the open free timer;
+  // breathing and mobility keep their sound – they are started on their own and live from the voice
+  const silentNow = () =>
+    musicFirst() && (roundTimerRunning() || !!ui.workout || !!ui.ft) && !relaxRunning() && !mobRunning();
+  // the voice button makes no sense while the training stays silent
+  const voiceBtnOk = () => canSpeak() && !musicFirst();
+  // silent: the change is shown instead of sounded – also outside the focus view, the screen must be on
+  const silentFx = (k, txt) => silentNow() && timerVisible() && timerFx(k, txt);
   // idle (nothing running): "ambient" – the app never interrupts other audio; while a timer runs the chosen mode
+  // (03.12.2026: written only when it changes – every write reconfigures the iPhone's session; a changed category gets a
+  // new audio graph, the old one would keep the old category)
   function applyAudioMode() {
     try {
-      if (audioSessionOk()) navigator.audioSession.type = S.profile.mixMusic || !timerRunning() ? "ambient" : "auto";
+      if (!audioSessionOk()) return;
+      const want = S.profile.mixMusic || !timerRunning() ? "ambient" : "auto";
+      if (navigator.audioSession.type === want) return;
+      navigator.audioSession.type = want;
+      if (actx && actxInfo && actxInfo.type !== want) {
+        try {
+          if (keepTone) keepTone.stop();
+        } catch (e) {}
+        keepTone = null;
+        try {
+          actx.close()?.catch(() => {});
+        } catch (e) {}
+        actx = null;
+      }
     } catch (e) {}
+  }
+  /* Ton-Test – nur in der Entwicklungskopie (03.12.2026): Spotify hält trotz „Weiterspielen, nur Glocke“ an. Jeder Knopf
+     macht genau EINE Sache, mit der Audio-Sitzung wie beim Mischen („ambient“). Wer Musik laufen lässt und der Reihe nach
+     tippt, sieht, welcher Schritt sie anhält. In der stabilen App nicht sichtbar. */
+  const SND_TESTS = [
+    ["type", "Audio-Einstellung auf „ambient“ (ohne Ton)"],
+    ["ctx", "Neuen Audio-Baustein erzeugen (ohne Ton)"],
+    ["resume", "Audio-Baustein starten (ohne Ton)"],
+    ["wake", "Stiller Ton (1 Sample) – wie beim Start"],
+    ["beep", "Piepton (wie Countdown)"],
+    ["bellwa", "Gong aus der App (Web Audio)"],
+    ["bellel", "Gong als Audiodatei (<audio>)"],
+    ["keep", "Unhörbarer Dauerton an/aus (hält den Ton wach)"],
+    ["say", "Ansage „Runde eins“ (iPhone-Stimme)"],
+    ["cancel", "Ansage abbrechen (ohne dass gesprochen wird)"],
+    ["lock", "Bildschirm wach halten (Wake Lock)"],
+  ];
+  const sndLog = [];
+  function soundTestHtml() {
+    if (!APP_ID.endsWith("-dev")) return ""; // (only the development copy)
+    let ty = "–";
+    try {
+      ty = audioSessionOk() ? navigator.audioSession.type : "keine Audio-Sitzung (API fehlt)";
+    } catch (e) {}
+    return `<div class="panel"><div class="field"><span class="lab">Ton-Test (nur Dev)</span><span class="sub">Version ${esc(APP_VER)} · Musik-Einstellung: ${esc(String(S.profile.mixMusic ?? false))} · Audio-Sitzung jetzt: ${esc(ty)} · AudioContext: ${esc(actx ? actx.state + " (erzeugt bei Sitzung " + (actxInfo ? actxInfo.type : "?") + ", vor " + Math.round((Date.now() - (actxInfo ? actxInfo.at : Date.now())) / 1000) + " s)" : "noch keiner")}</span><span class="sub">Spotify starten, dann hier der Reihe nach tippen und nach jedem Tipp 3 Sekunden warten. Notiere die erste Nummer, bei der die Musik anhält.</span>${SND_TESTS.map(([k, l], i) => `<button type="button" class="btn sec" data-sndtest="${k}" style="text-align:left">${i + 1} · ${esc(l)}</button>`).join("")}${sndLog.length ? `<span class="sub">${sndLog.map(esc).join("<br>")}</span>` : ""}</div></div>`;
+  }
+  function soundTest(k) {
+    try {
+      if (k === "type") {
+        if (audioSessionOk()) navigator.audioSession.type = "ambient";
+      } else if (k === "ctx") {
+        try {
+          if (keepTone) keepTone.stop();
+        } catch (e) {}
+        keepTone = null;
+        try {
+          actx && actx.close();
+        } catch (e) {}
+        actx = newCtx();
+      } else if (k === "resume") {
+        actx = actx || newCtx();
+        actx.resume();
+      } else if (k === "wake") {
+        actx = actx || newCtx();
+        if (actx.state === "suspended") actx.resume();
+        const src = actx.createBufferSource();
+        src.buffer = actx.createBuffer(1, 1, 22050);
+        src.connect(actx.destination);
+        src.start(0);
+      } else if (k === "beep") withAudio(() => beepNow(740, 0.12, 1));
+      else if (k === "bellwa") withAudio(() => bellNow(1));
+      else if (k === "bellel") {
+        if (!bellEls) bellEls = { 1: new Audio(bellWav(1)), 3: new Audio(bellWav(3)) };
+        bellEls[1].muted = false;
+        bellEls[1].currentTime = 0;
+        bellEls[1].play();
+      } else if (k === "keep") audioKeep(!keepTone);
+      else if (k === "say") {
+        const u = makeUtterance(S.profile.lang === "de" ? "Runde eins" : "Round one");
+        applyVoice(u);
+        speechSynthesis.speak(u);
+      } else if (k === "cancel") speechSynthesis.cancel();
+      else if (k === "lock")
+        navigator.wakeLock
+          ?.request("screen")
+          .then((l) => setTimeout(() => l.release(), 5000))
+          .catch((e) => sndLog.push("11: " + e.message));
+    } catch (e) {
+      sndLog.push(k + ": Fehler " + e.message);
+    }
+    let ty = "–";
+    try {
+      ty = audioSessionOk() ? navigator.audioSession.type : "–";
+    } catch (e) {}
+    sndLog.push(`${SND_TESTS.findIndex((x) => x[0] === k) + 1} getippt · Sitzung ${ty}${k === "keep" ? " · Dauerton " + (keepTone ? "an" : "aus") : ""}`);
+    while (sndLog.length > 30) sndLog.shift();
   }
   const roundBlock = (sess) => sess && sess.blocks.find((b) => b.rounds);
   /* Round length and break come from the round block (tournament format in prep weeks); older sessions fall back */

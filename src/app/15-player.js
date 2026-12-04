@@ -371,6 +371,7 @@
         tm.nextLabel || (last ? (nx && nx.kind !== "finish" ? stepTitle(sess, nx) : "") : nextPh?.label || "");
     if (ph.seconds < 20 && !last) return; // short intervals: the gong is enough
     beep(660, 0.12, 1);
+    silentFx("warn", t("win").ten);
     if (isRest) say(`${P.tenLeft}. ${P.nextSay}: ${nextName}`, 0.95);
     else say(`${P.tenLeft}${last && nextName ? `. ${P.nextSay}: ${nextName}` : ""}`, 0.95);
   }
@@ -907,11 +908,17 @@
         tm.running = false;
         tm.remainingMs = 0;
         completeExerciseTimer(tm);
-        if (now - tm.endAt < 1000) bell(3);
+        if (now - tm.endAt < 1000) {
+          bell(3);
+          silentFx("end", t("win").over);
+        }
         releaseWake();
       } else {
         tm.endAt += tm.phases[tm.index].seconds * 1000;
-        if (now < tm.endAt && now - (tm.endAt - tm.phases[tm.index].seconds * 1000) < 1000) bell(1);
+        if (now < tm.endAt && now - (tm.endAt - tm.phases[tm.index].seconds * 1000) < 1000) {
+          bell(1);
+          silentFx("go", tm.phases[tm.index].label || t("win").go);
+        }
       }
     }
     if (tm.running) tm.remainingMs = Math.max(0, tm.endAt - now);
@@ -1411,10 +1418,11 @@
       )
         .opts.map(
           (x, i) =>
-            `<button type="button" data-mix="${i}" aria-pressed="${(S.profile.mixMusic === 2 ? 2 : S.profile.mixMusic ? 1 : 0) === i}">${x}</button>`,
+            `<button type="button" data-mix="${i}" aria-pressed="${!!S.profile.mixMusic === !!i}">${x}</button>`,
         )
         .join("")}</div><span class="sub">${t("music").hint}</span></div></div>`;
     app = mycHtml() + app;
+    app += soundTestHtml(); // Ton-Test, nur Entwicklungskopie (03.12.2026)
     app += updPanelHtml(); // update on request (21.11.2026)
     app += undoPanelHtml(); // back to the data before the last loaded backup (25.11.2026)
     app += rwPanelHtml(); // Abgleich mit Ringwaage (01.12.2026)
