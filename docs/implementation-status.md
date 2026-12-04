@@ -1301,3 +1301,12 @@ Laden oder Abspielen wurden still geschluckt – deshalb jetzt sichtbar:
   dieselbe Technik wie im Training (mit Spotify im Hintergrund zu testen).
 - Die Aufnahmen jetzt mit 22 050 Hz wie im erfolgreichen Audio-Labor (vorher 16 000 Hz), Größe etwa gleich.
 - Tests 373 (1 neu), Baseline unverändert.
+
+## Teil 82: Ansagen lauter (04.12.2026)
+
+Auf Basis Teil 81 (Stand Dev `64489db`, Prod `359942f`). Betreiber: Mit Teil 81 laufen auf dem iPhone die Rundenansagen über der
+Musik („Ansage testen“ gut hörbar, Stimme bereit mit 294 Bausteinen, im Training über Spotify) – Wunsch: etwas lauter.
+- Alle Aufnahmen neu erzeugt (`tools/voice/build_voice.py`): tiefes Brummen unter 120 Hz weg, Sprachpräsenz um 3 kHz +4 dB, dann
+  +14 dB mit Begrenzer (kein Übersteuern). Mittlere Lautstärke vorher etwa −14 dB, jetzt etwa −9,5 dB (Spitze knapp unter 0 dB) –
+  deutlich lauter und über Musik klarer. Gleiche Bausteine, gleiches Format (22 050 Hz).
+- Tests 373, Baseline unverändert.

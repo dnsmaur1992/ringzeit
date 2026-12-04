@@ -43,9 +43,12 @@ def main():
                 mp3 = os.path.join(tmp, "p.mp3")
                 with wave.open(wav, "wb") as w:
                     voice.synthesize_wav(said, w, cfg)
-                # silence trimmed at both ends, mono MP3 (plays in every browser, Web Audio decodes it)
+                # silence trimmed at both ends; louder and clearer over music (Teil 82, Betreiber: „etwas lauter“): low rumble
+                # cut, presence +4 dB around 3 kHz, +14 dB with a limiter against clipping (about +5 dB perceived);
+                # mono MP3 at 22 050 Hz (the format of the audio lab that played on the iPhone – 16 kHz stayed silent there)
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af",
-                                "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
+                                "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                                "highpass=f=120,equalizer=f=3000:t=q:w=1:g=4,volume=14dB,alimiter=limit=0.95:attack=1:release=30:level=disabled",
                                 "-ac", "1", "-ar", "22050", "-b:a", "32k", mp3], check=True)
                 data = open(mp3, "rb").read()
                 idx[key] = [len(blob), len(data)]
