@@ -9,7 +9,8 @@
   /* version of the planning logic: a change rebuilds the planned, not begun sessions once (E14, 17.11.2026);
      begun or done sessions and every entry stay as they are */
   // 5: the technical difficulty decides the length of the combinations (01.12.2026)
-  const PLAN_LOGIC = 5; // 3: preparation for the focus (17.11.2026); 4: strength unit in the fitness gym (18.11.2026)
+  // 6: Kicker-Beweglichkeit in light and full contact – mobility sequence, leg swings and leg stretches (04.12.2026)
+  const PLAN_LOGIC = 6; // 3: preparation for the focus (17.11.2026); 4: strength unit in the fitness gym (18.11.2026)
   function refreshLegacyPlans() {
     const from = iso(today()), resume = resumeRead(),
       newLogic = S.profile.planLogic !== PLAN_LOGIC;

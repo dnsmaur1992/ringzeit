@@ -228,7 +228,7 @@
     }
     if (!quiet && ["prep", "rest"].includes(tm.phase) && tm.left > 0 && tm.left <= 3) {
       beep(740, 0.08, 1);
-      musicFx("count", String(tm.left));
+      countFx(tm.left);
     }
     if (!quiet && tm.phase === "rest" && tm.left === Math.min(10, tm.rest - 1)) callTick(tm);
     if (tm.left > 0) return !!stageNew;

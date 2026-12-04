@@ -805,6 +805,24 @@
         [196, 98],
       ],
     },
+    // Kicker-Beweglichkeit (Teil 77): chamber, side raise at the wall, three kicks from one chamber
+    "mob.chamber_holds": {
+      a: st({ W: [94, 66], EA: [0, 1], w: [128, 96] }),
+      b: st({ W: [94, 66], EA: [0, 1], w: [128, 96], f: [146, 112], ka: [1, -1] }),
+      props: [["wall", 82]],
+    },
+    "mob.wall_side_leg_raise": {
+      a: st({ W: [94, 66], EA: [0, 1], w: [128, 96] }),
+      b: st({ W: [94, 66], EA: [0, 1], w: [128, 96], f: [162, 104], ka: [0, -1] }),
+      props: [["wall", 82]],
+      slow: true,
+    },
+    "mob.one_chamber_kicks": {
+      a: st({ W: [94, 66], EA: [0, 1], w: [128, 96], f: [146, 112], ka: [1, -1] }),
+      b: st({ W: [94, 66], EA: [0, 1], w: [128, 96], f: [178, 94], ka: [0, -1] }),
+      props: [["wall", 82]],
+      slow: true,
+    },
     "mob.active_leg_raises": {
       a: {
         h: [182, 134],
@@ -899,6 +917,24 @@
       ["Lower leg stays on the floor", "Knee straight, foot flexed", "Lower slowly"],
       "Mit Schwung hochwerfen",
       "Throwing the leg up with momentum",
+    ],
+    "mob.chamber_holds": [
+      ["Knie höher als die Hüfte", "Fuß angezogen, Ferse nah am Gesäß", "Standbein leicht gebeugt"],
+      ["Knee higher than the hip", "Foot flexed, heel close to the glutes", "Standing knee slightly bent"],
+      "Oberkörper weicht weit nach hinten aus",
+      "Upper body leans far back",
+    ],
+    "mob.wall_side_leg_raise": [
+      ["Ohne Schwung heben", "Zehen zeigen nach vorn oder leicht nach unten", "Oben kurz halten, langsam ab"],
+      ["Lift without swinging", "Toes point forward or slightly down", "Hold briefly at the top, lower slowly"],
+      "Bein hochwerfen und in die Hüfte fallen",
+      "Throwing the leg up and dropping into the hip",
+    ],
+    "mob.one_chamber_kicks": [
+      ["Alle drei Tritte aus derselben Knieposition", "Zurück in die Ausholposition vor dem nächsten", "Knie bleibt weich"],
+      ["All three kicks from the same knee position", "Back into the chamber before the next one", "Knee stays soft"],
+      "Knie durchschlagen oder zwischendurch absetzen",
+      "Locking the knee or putting the foot down in between",
     ],
     "str.push_ups": [
       ["Hände unter den Schultern", "Körper bleibt ein Brett: Po und Bauch fest", "Brust bis knapp über den Boden"],

@@ -530,6 +530,9 @@
   const voiceBtnOk = () => canSpeak() && !musicFirst();
   // the change is shown big as well – also outside the focus view, the screen must be on
   const musicFx = (k, txt) => musicTraining() && timerVisible() && timerFx(k, txt);
+  // 3 · 2 · 1 before the end of a preparation, a rest or a phase of the exercise timer – for everyone (Teil 76, Betreiber:
+  // the numbers had become the signal people watch for), only while the screen is on
+  const countFx = (n) => timerVisible() && timerFx("count", String(n));
   /* Something in this app run already took over the playback ("auto", an <audio> element, the voice): with
      „Musik hat Vorrang“ the music would stop at the first bell until Ringzeit is closed once – say so. */
   let audioTaken = false,
@@ -563,83 +566,6 @@
         actx = null;
       }
     } catch (e) {}
-  }
-  /* Ton-Test – nur in der Entwicklungskopie (03.12.2026): Spotify hält trotz „Weiterspielen, nur Glocke“ an. Jeder Knopf
-     macht genau EINE Sache, mit der Audio-Sitzung wie beim Mischen („ambient“). Wer Musik laufen lässt und der Reihe nach
-     tippt, sieht, welcher Schritt sie anhält. In der stabilen App nicht sichtbar. */
-  const SND_TESTS = [
-    ["type", "Audio-Einstellung auf „ambient“ (ohne Ton)"],
-    ["ctx", "Neuen Audio-Baustein erzeugen (ohne Ton)"],
-    ["resume", "Audio-Baustein starten (ohne Ton)"],
-    ["wake", "Stiller Ton (1 Sample) – wie beim Start"],
-    ["beep", "Piepton (wie Countdown)"],
-    ["bellwa", "Gong aus der App (Web Audio)"],
-    ["bellel", "Gong als Audiodatei (<audio>)"],
-    ["keep", "Unhörbarer Dauerton an/aus (hält den Ton wach)"],
-    ["say", "Ansage „Runde eins“ (iPhone-Stimme)"],
-    ["cancel", "Ansage abbrechen (ohne dass gesprochen wird)"],
-    ["lock", "Bildschirm wach halten (Wake Lock)"],
-  ];
-  const sndLog = [];
-  function soundTestHtml() {
-    if (!APP_ID.endsWith("-dev")) return ""; // (only the development copy)
-    let ty = "–";
-    try {
-      ty = audioSessionOk() ? navigator.audioSession.type : "keine Audio-Sitzung (API fehlt)";
-    } catch (e) {}
-    return `<div class="panel"><div class="field"><span class="lab">Ton-Test (nur Dev)</span><span class="sub">Version ${esc(APP_VER)} · Musik-Einstellung: ${esc(String(S.profile.mixMusic ?? false))} · Audio-Sitzung jetzt: ${esc(ty)} · AudioContext: ${esc(actx ? actx.state + " (erzeugt bei Sitzung " + (actxInfo ? actxInfo.type : "?") + ", vor " + Math.round((Date.now() - (actxInfo ? actxInfo.at : Date.now())) / 1000) + " s)" : "noch keiner")}</span><span class="sub">Spotify starten, dann hier der Reihe nach tippen und nach jedem Tipp 3 Sekunden warten. Notiere die erste Nummer, bei der die Musik anhält.</span>${SND_TESTS.map(([k, l], i) => `<button type="button" class="btn sec" data-sndtest="${k}" style="text-align:left">${i + 1} · ${esc(l)}</button>`).join("")}${sndLog.length ? `<span class="sub">${sndLog.map(esc).join("<br>")}</span>` : ""}</div></div>`;
-  }
-  function soundTest(k) {
-    try {
-      if (k === "type") {
-        if (audioSessionOk()) navigator.audioSession.type = "ambient";
-      } else if (k === "ctx") {
-        try {
-          if (keepTone) keepTone.stop();
-        } catch (e) {}
-        keepTone = null;
-        try {
-          actx && actx.close();
-        } catch (e) {}
-        actx = newCtx();
-      } else if (k === "resume") {
-        actx = actx || newCtx();
-        actx.resume();
-      } else if (k === "wake") {
-        actx = actx || newCtx();
-        if (actx.state === "suspended") actx.resume();
-        const src = actx.createBufferSource();
-        src.buffer = actx.createBuffer(1, 1, 22050);
-        src.connect(actx.destination);
-        src.start(0);
-      } else if (k === "beep") withAudio(() => beepNow(740, 0.12, 1));
-      else if (k === "bellwa") withAudio(() => bellNow(1));
-      else if (k === "bellel") {
-        takeAudio();
-        if (!bellEls) bellEls = { 1: new Audio(bellWav(1)), 3: new Audio(bellWav(3)) };
-        bellEls[1].muted = false;
-        bellEls[1].currentTime = 0;
-        bellEls[1].play();
-      } else if (k === "keep") audioKeep(!keepTone);
-      else if (k === "say") {
-        const u = makeUtterance(S.profile.lang === "de" ? "Runde eins" : "Round one");
-        applyVoice(u);
-        speechSynthesis.speak(u);
-      } else if (k === "cancel") speechSynthesis.cancel();
-      else if (k === "lock")
-        navigator.wakeLock
-          ?.request("screen")
-          .then((l) => setTimeout(() => l.release(), 5000))
-          .catch((e) => sndLog.push("11: " + e.message));
-    } catch (e) {
-      sndLog.push(k + ": Fehler " + e.message);
-    }
-    let ty = "–";
-    try {
-      ty = audioSessionOk() ? navigator.audioSession.type : "–";
-    } catch (e) {}
-    sndLog.push(`${SND_TESTS.findIndex((x) => x[0] === k) + 1} getippt · Sitzung ${ty}${k === "keep" ? " · Dauerton " + (keepTone ? "an" : "aus") : ""}`);
-    while (sndLog.length > 30) sndLog.shift();
   }
   const roundBlock = (sess) => sess && sess.blocks.find((b) => b.rounds);
   /* Round length and break come from the round block (tournament format in prep weeks); older sessions fall back */

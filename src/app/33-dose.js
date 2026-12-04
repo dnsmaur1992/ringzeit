@@ -22,6 +22,9 @@
     "mob.neck_mobility": ["je Richtung 5", "5 each direction"],
     "mob.controlled_leg_swings": ["je Seite 10", "10 per side"],
     "mob.active_leg_raises": ["je Seite 8", "8 per side"],
+    "mob.chamber_holds": ["je Seite 3 Positionen × 5 s, 2 Durchgänge", "3 positions × 5 s per side, 2 rounds"],
+    "mob.wall_side_leg_raise": ["je Seite 8", "8 per side"],
+    "mob.one_chamber_kicks": ["je Seite 4 Durchgänge", "4 rounds per side"],
     // strength specials
     "str.pull_ups": ["so viele saubere wie möglich", "as many clean reps as possible"],
     "str.negative_pull_ups": ["3–5 Wdh.", "3–5 reps"],
@@ -210,7 +213,8 @@
   function blockHead(b, sess) {
     const de = S.profile.lang === "de";
     let info = b.sets || "";
-    if (b.key === "mob") info = de ? "je Übung ca. 3–4 Min., Halteübungen 60–90 s" : "about 3–4 min per exercise, holds 60–90 s";
+    // the fixed kicker mobility (Teil 77) says per phase what matters, in its own words (b.sets)
+    if (b.key === "mob" && !KICK_MOB_LBL.has(b.lbl)) info = de ? "je Übung ca. 3–4 Min., Halteübungen 60–90 s" : "about 3–4 min per exercise, holds 60–90 s";
     else if (isCirc(b)) info = de ? `${circN(b)} Durchgänge` : `${circN(b)} laps`;
     if (b.rounds) {
       const w = b.w || (b.items.some((i) => i.k !== "ex") ? 180 : 120),

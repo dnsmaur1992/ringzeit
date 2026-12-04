@@ -152,7 +152,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 0
@@ -383,11 +383,11 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 74
          }
         ],
         "fitnessLevel": 0
@@ -486,7 +486,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -584,14 +584,14 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
@@ -637,7 +637,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 0
@@ -825,15 +825,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 74
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 73
+         },
+         {
+          "kind": "ex",
+          "id": 72
          }
         ],
         "fitnessLevel": 0
@@ -931,7 +931,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -1035,17 +1035,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -1057,14 +1046,26 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
-         "seconds": 120,
+         "seconds": 60,
          "choices": [
-          120
+          60,
+          90
          ],
-         "perSet": 120
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -1098,7 +1099,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 0
@@ -1244,11 +1245,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 74
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 73
          }
         ],
         "fitnessLevel": 0
@@ -1325,7 +1326,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -1447,25 +1448,26 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
-         "seconds": 120,
+         "seconds": 60,
          "choices": [
-          120
+          60,
+          90
          ],
-         "perSet": 120
+         "perSet": 60
         }
        }
       ]
@@ -1501,7 +1503,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 0
@@ -1695,15 +1697,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 73
          },
          {
           "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 0
@@ -1794,7 +1796,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -1893,17 +1895,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -1913,6 +1904,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        },
        {
@@ -3219,29 +3221,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 0
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
-         },
-         {
-          "kind": "ex",
-          "id": 62
-         },
-         {
-          "kind": "ex",
-          "id": 85
          },
          {
           "kind": "ex",
@@ -3249,28 +3228,78 @@
          },
          {
           "kind": "ex",
-          "id": 64
-         },
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 0
        },
        {
-        "key": "cool",
-        "min": 7,
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
         "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
          {
           "kind": "ex",
           "id": 73
          },
+         {
+          "kind": "ex",
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 0
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
+         },
+         {
+          "kind": "ex",
+          "id": 124
+         },
+         {
+          "kind": "ex",
+          "id": 85
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 0
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 0
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -3279,7 +3308,9 @@
         "fitnessLevel": 0
        }
       ],
-      "notes": [],
+      "notes": [
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
+      ],
       "rpe": "3–4",
       "tHi": 4,
       "min": 45,
@@ -3317,27 +3348,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -3346,16 +3432,7 @@
         }
        },
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -3374,60 +3451,38 @@
          ],
          "perSet": 3
         }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
        }
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -3578,7 +3633,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 0
@@ -3809,11 +3864,11 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 74
          }
         ],
         "fitnessLevel": 0
@@ -3906,7 +3961,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -4004,14 +4059,14 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
@@ -4057,7 +4112,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 0
@@ -4224,15 +4279,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 74
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 73
+         },
+         {
+          "kind": "ex",
+          "id": 72
          }
         ],
         "fitnessLevel": 0
@@ -4324,7 +4379,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -4420,17 +4475,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -4442,14 +4486,26 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
-         "seconds": 120,
+         "seconds": 60,
          "choices": [
-          120
+          60,
+          90
          ],
-         "perSet": 120
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -4483,7 +4539,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 0
@@ -4617,11 +4673,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 73
          }
         ],
         "fitnessLevel": 0
@@ -4699,7 +4755,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -4816,17 +4872,6 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -4835,6 +4880,18 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "60–90 s halten",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
         }
        }
       ]
@@ -4870,7 +4927,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 0
@@ -5064,15 +5121,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 73
          },
          {
           "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 0
@@ -5158,7 +5215,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -5257,17 +5314,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -5277,6 +5323,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        },
        {
@@ -6423,29 +6480,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 0
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
-         },
-         {
-          "kind": "ex",
-          "id": 62
-         },
-         {
-          "kind": "ex",
-          "id": 85
          },
          {
           "kind": "ex",
@@ -6453,28 +6487,78 @@
          },
          {
           "kind": "ex",
-          "id": 64
-         },
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 0
        },
        {
-        "key": "cool",
-        "min": 7,
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
         "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
          {
           "kind": "ex",
           "id": 73
          },
+         {
+          "kind": "ex",
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 0
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
+         },
+         {
+          "kind": "ex",
+          "id": 124
+         },
+         {
+          "kind": "ex",
+          "id": 85
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 0
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 0
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -6483,7 +6567,9 @@
         "fitnessLevel": 0
        }
       ],
-      "notes": [],
+      "notes": [
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
+      ],
       "rpe": "3–4",
       "tHi": 4,
       "min": 45,
@@ -6521,27 +6607,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -6550,16 +6691,7 @@
         }
        },
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -6578,60 +6710,38 @@
          ],
          "perSet": 3
         }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
        }
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -6781,7 +6891,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -7016,11 +7126,11 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -7115,7 +7225,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -7216,25 +7326,26 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "60–90 s halten",
         "timer": {
-         "phases": 3,
-         "seconds": 65,
+         "phases": 1,
+         "seconds": 60,
          "choices": [
-          30
+          60,
+          90
          ],
-         "perSet": 30
+         "perSet": 60
         }
        }
       ]
@@ -7269,7 +7380,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -7572,7 +7683,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -7732,7 +7843,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -7878,11 +7989,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -7959,7 +8070,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -8074,14 +8185,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        },
        {
@@ -8128,7 +8239,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -8329,15 +8440,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 76
-         },
-         {
-          "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 73
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -8428,7 +8539,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -8532,25 +8643,26 @@
       ],
       [
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "60–90 s halten",
         "timer": {
-         "phases": 3,
-         "seconds": 65,
+         "phases": 1,
+         "seconds": 60,
          "choices": [
-          30
+          60,
+          90
          ],
-         "perSet": 30
+         "perSet": 60
         }
        },
        {
@@ -9909,29 +10021,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 1
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
-         },
-         {
-          "kind": "ex",
-          "id": 62
-         },
-         {
-          "kind": "ex",
-          "id": 85
          },
          {
           "kind": "ex",
@@ -9939,28 +10028,78 @@
          },
          {
           "kind": "ex",
-          "id": 64
-         },
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 1
        },
        {
-        "key": "cool",
-        "min": 7,
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
         "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
          {
           "kind": "ex",
           "id": 73
          },
+         {
+          "kind": "ex",
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
+         },
+         {
+          "kind": "ex",
+          "id": 124
+         },
+         {
+          "kind": "ex",
+          "id": 85
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -9969,7 +10108,9 @@
         "fitnessLevel": 1
        }
       ],
-      "notes": [],
+      "notes": [
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
+      ],
       "rpe": "3–4",
       "tHi": 4,
       "min": 45,
@@ -10007,27 +10148,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -10036,16 +10232,7 @@
         }
        },
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -10064,60 +10251,38 @@
          ],
          "perSet": 3
         }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
        }
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -10268,7 +10433,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -10503,11 +10668,11 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -10597,7 +10762,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -10698,25 +10863,26 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "60–90 s halten",
         "timer": {
-         "phases": 3,
-         "seconds": 65,
+         "phases": 1,
+         "seconds": 60,
          "choices": [
-          30
+          60,
+          90
          ],
-         "perSet": 30
+         "perSet": 60
         }
        }
       ]
@@ -10751,7 +10917,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -11024,7 +11190,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -11171,7 +11337,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -11301,15 +11467,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 73
          },
          {
           "kind": "ex",
           "id": 74
+         },
+         {
+          "kind": "ex",
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -11387,7 +11553,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -11492,17 +11658,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -11512,6 +11667,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        },
        {
@@ -11558,7 +11724,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -11759,15 +11925,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 76
-         },
-         {
-          "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 73
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -11853,7 +12019,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -11957,25 +12123,26 @@
       ],
       [
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "60–90 s halten",
         "timer": {
-         "phases": 3,
-         "seconds": 65,
+         "phases": 1,
+         "seconds": 60,
          "choices": [
-          30
+          60,
+          90
          ],
-         "perSet": 30
+         "perSet": 60
         }
        },
        {
@@ -13107,29 +13274,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 1
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
-         },
-         {
-          "kind": "ex",
-          "id": 62
-         },
-         {
-          "kind": "ex",
-          "id": 85
          },
          {
           "kind": "ex",
@@ -13137,28 +13281,78 @@
          },
          {
           "kind": "ex",
-          "id": 64
-         },
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 1
        },
        {
-        "key": "cool",
-        "min": 7,
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
         "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
          {
           "kind": "ex",
           "id": 73
          },
+         {
+          "kind": "ex",
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
+         },
+         {
+          "kind": "ex",
+          "id": 124
+         },
+         {
+          "kind": "ex",
+          "id": 85
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -13167,7 +13361,9 @@
         "fitnessLevel": 1
        }
       ],
-      "notes": [],
+      "notes": [
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
+      ],
       "rpe": "3–4",
       "tHi": 4,
       "min": 45,
@@ -13205,27 +13401,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -13234,16 +13485,7 @@
         }
        },
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -13262,60 +13504,38 @@
          ],
          "perSet": 3
         }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
        }
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -19871,7 +20091,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 2
@@ -20116,11 +20336,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 73
          },
          {
           "kind": "ex",
-          "id": 73
+          "id": 72
          }
         ],
         "fitnessLevel": 2
@@ -20206,7 +20426,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -20307,17 +20527,6 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -20327,6 +20536,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -20361,7 +20581,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 2
@@ -20635,11 +20855,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 73
          }
         ],
         "fitnessLevel": 2
@@ -20724,7 +20944,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -20847,17 +21067,6 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -20866,6 +21075,18 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "60–90 s halten",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
         }
        }
       ]
@@ -20899,7 +21120,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 2
@@ -21069,7 +21290,7 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          }
         ],
         "fitnessLevel": 2
@@ -21147,7 +21368,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -21301,14 +21522,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        }
       ]
@@ -21344,7 +21565,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 2
@@ -21556,11 +21777,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 74
          },
          {
           "kind": "ex",
-          "id": 74
+          "id": 72
          }
         ],
         "fitnessLevel": 2
@@ -21646,7 +21867,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -21760,14 +21981,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        },
        {
@@ -22989,29 +23210,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 2
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
-         },
-         {
-          "kind": "ex",
-          "id": 62
-         },
-         {
-          "kind": "ex",
-          "id": 85
          },
          {
           "kind": "ex",
@@ -23019,28 +23217,78 @@
          },
          {
           "kind": "ex",
-          "id": 64
-         },
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 2
        },
        {
-        "key": "cool",
-        "min": 7,
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
         "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
          {
           "kind": "ex",
           "id": 73
          },
+         {
+          "kind": "ex",
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 2
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
+         },
+         {
+          "kind": "ex",
+          "id": 124
+         },
+         {
+          "kind": "ex",
+          "id": 85
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 2
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 2
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -23049,7 +23297,9 @@
         "fitnessLevel": 2
        }
       ],
-      "notes": [],
+      "notes": [
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
+      ],
       "rpe": "3–4",
       "tHi": 4,
       "min": 45,
@@ -23087,27 +23337,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -23116,16 +23421,7 @@
         }
        },
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -23144,60 +23440,38 @@
          ],
          "perSet": 3
         }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
        }
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -23378,7 +23652,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 2
@@ -23623,11 +23897,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 73
          },
          {
           "kind": "ex",
-          "id": 73
+          "id": 72
          }
         ],
         "fitnessLevel": 2
@@ -23714,7 +23988,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -23815,17 +24089,6 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -23835,6 +24098,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -23869,7 +24143,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 2
@@ -24178,7 +24452,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -24338,7 +24612,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 2
@@ -24486,11 +24760,11 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 73
          },
          {
           "kind": "ex",
-          "id": 73
+          "id": 72
          }
         ],
         "fitnessLevel": 2
@@ -24569,7 +24843,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -24683,17 +24957,6 @@
         }
        },
        {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -24703,6 +24966,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -24738,7 +25012,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 2
@@ -24950,11 +25224,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 74
          },
          {
           "kind": "ex",
-          "id": 74
+          "id": 72
          }
         ],
         "fitnessLevel": 2
@@ -25041,7 +25315,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -25155,14 +25429,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        },
        {
@@ -26290,29 +26564,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 2
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
-         },
-         {
-          "kind": "ex",
-          "id": 62
-         },
-         {
-          "kind": "ex",
-          "id": 85
          },
          {
           "kind": "ex",
@@ -26320,28 +26571,78 @@
          },
          {
           "kind": "ex",
-          "id": 64
-         },
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 2
        },
        {
-        "key": "cool",
-        "min": 7,
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
         "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
          {
           "kind": "ex",
           "id": 73
          },
+         {
+          "kind": "ex",
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 2
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
+         },
+         {
+          "kind": "ex",
+          "id": 124
+         },
+         {
+          "kind": "ex",
+          "id": 85
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 2
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 2
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -26350,7 +26651,9 @@
         "fitnessLevel": 2
        }
       ],
-      "notes": [],
+      "notes": [
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
+      ],
       "rpe": "3–4",
       "tHi": 4,
       "min": 45,
@@ -26388,27 +26691,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -26417,16 +26775,7 @@
         }
        },
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -26445,60 +26794,38 @@
          ],
          "perSet": 3
         }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
        }
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -33524,7 +33851,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -33730,7 +34057,7 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -33804,7 +34131,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -33893,14 +34220,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        }
       ]
@@ -33935,7 +34262,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -34100,7 +34427,7 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -34174,7 +34501,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -34267,14 +34594,14 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        }
       ]
@@ -34308,7 +34635,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -34433,11 +34760,11 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 73
          },
          {
           "kind": "ex",
-          "id": 73
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -34514,7 +34841,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -34604,17 +34931,6 @@
         }
        },
        {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -34624,6 +34940,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -34659,7 +34986,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -34841,11 +35168,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 74
          },
          {
           "kind": "ex",
-          "id": 74
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -34919,7 +35246,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -35015,14 +35342,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        },
        {
@@ -36023,29 +36350,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 1
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
-         },
-         {
-          "kind": "ex",
-          "id": 62
-         },
-         {
-          "kind": "ex",
-          "id": 85
          },
          {
           "kind": "ex",
@@ -36053,28 +36357,78 @@
          },
          {
           "kind": "ex",
-          "id": 64
-         },
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 1
        },
        {
-        "key": "cool",
-        "min": 7,
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
         "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
          {
           "kind": "ex",
           "id": 73
          },
+         {
+          "kind": "ex",
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
+         },
+         {
+          "kind": "ex",
+          "id": 124
+         },
+         {
+          "kind": "ex",
+          "id": 85
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -36083,7 +36437,9 @@
         "fitnessLevel": 1
        }
       ],
-      "notes": [],
+      "notes": [
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
+      ],
       "rpe": "3–4",
       "tHi": 4,
       "min": 45,
@@ -36121,27 +36477,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -36150,16 +36561,7 @@
         }
        },
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -36178,60 +36580,38 @@
          ],
          "perSet": 3
         }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
        }
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -36382,7 +36762,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -36588,7 +36968,7 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -36664,7 +37044,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -36753,14 +37133,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        }
       ]
@@ -36795,7 +37175,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -36940,7 +37320,7 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -37016,7 +37396,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -37101,14 +37481,14 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        }
       ]
@@ -37142,7 +37522,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -37259,7 +37639,7 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -37337,7 +37717,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -37441,14 +37821,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        }
       ]
@@ -37484,7 +37864,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -37666,11 +38046,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 74
          },
          {
           "kind": "ex",
-          "id": 74
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -37746,7 +38126,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -37842,14 +38222,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        },
        {
@@ -38824,29 +39204,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 1
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
-         },
-         {
-          "kind": "ex",
-          "id": 62
-         },
-         {
-          "kind": "ex",
-          "id": 85
          },
          {
           "kind": "ex",
@@ -38854,28 +39211,78 @@
          },
          {
           "kind": "ex",
-          "id": 64
-         },
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 1
        },
        {
-        "key": "cool",
-        "min": 7,
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
         "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
          {
           "kind": "ex",
           "id": 73
          },
+         {
+          "kind": "ex",
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
+         },
+         {
+          "kind": "ex",
+          "id": 124
+         },
+         {
+          "kind": "ex",
+          "id": 85
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -38884,7 +39291,9 @@
         "fitnessLevel": 1
        }
       ],
-      "notes": [],
+      "notes": [
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
+      ],
       "rpe": "3–4",
       "tHi": 4,
       "min": 45,
@@ -38922,27 +39331,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -38951,16 +39415,7 @@
         }
        },
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -38979,60 +39434,38 @@
          ],
          "perSet": 3
         }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
        }
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -45799,7 +46232,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -46030,19 +46463,19 @@
         "items": [
          {
           "kind": "ex",
-          "id": 60
+          "id": 69
          },
          {
           "kind": "ex",
-          "id": 84
-         },
-         {
-          "kind": "ex",
-          "id": 73
+          "id": 61
          },
          {
           "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -46141,7 +46574,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -46231,12 +46664,23 @@
       ],
       [
        {
-        "dose": "10 Wechsel",
+        "dose": "je Seite 5",
         "timer": null
        },
        {
-        "dose": "je Seite 10",
+        "dose": "je Seite 6",
         "timer": null
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
        },
        {
         "dose": "60–90 s halten",
@@ -46248,17 +46692,6 @@
           90
          ],
          "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
         }
        }
       ]
@@ -46293,7 +46726,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -46480,19 +46913,19 @@
         "items": [
          {
           "kind": "ex",
+          "id": 69
+         },
+         {
+          "kind": "ex",
           "id": 62
          },
          {
           "kind": "ex",
-          "id": 61
+          "id": 72
          },
          {
           "kind": "ex",
           "id": 73
-         },
-         {
-          "kind": "ex",
-          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -46590,7 +47023,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -46681,8 +47114,19 @@
         "timer": null
        },
        {
-        "dose": "je Seite 6",
+        "dose": "je Seite 5",
         "timer": null
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
        },
        {
         "dose": "60–90 s halten",
@@ -46694,17 +47138,6 @@
           90
          ],
          "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
         }
        }
       ]
@@ -46738,7 +47171,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -46967,7 +47400,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -47132,7 +47565,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -47311,11 +47744,11 @@
         "items": [
          {
           "kind": "ex",
-          "id": 84
+          "id": 61
          },
          {
           "kind": "ex",
-          "id": 61
+          "id": 69
          },
          {
           "kind": "ex",
@@ -47417,7 +47850,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -47526,11 +47959,11 @@
       ],
       [
        {
-        "dose": "je Seite 10",
+        "dose": "je Seite 6",
         "timer": null
        },
        {
-        "dose": "je Seite 6",
+        "dose": "je Seite 5",
         "timer": null
        },
        {
@@ -48914,17 +49347,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 1
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 62
          },
          {
           "kind": "ex",
@@ -48932,40 +49354,78 @@
          },
          {
           "kind": "ex",
-          "id": 60
+          "id": 59
+         }
+        ],
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 66
          },
          {
           "kind": "ex",
-          "id": 69
+          "id": 73
          },
          {
           "kind": "ex",
-          "id": 61
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
          },
          {
           "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
+          "id": 124
          },
          {
           "kind": "ex",
           "id": 85
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
         "fitnessLevel": 1
        },
        {
         "key": "cool",
-        "min": 7,
+        "min": 3,
         "items": [
-         {
-          "kind": "ex",
-          "id": 73
-         },
          {
           "kind": "ex",
           "id": 76
@@ -48975,7 +49435,8 @@
        }
       ],
       "notes": [
-       "Schwerpunkt Beweglichkeit · Kick-Mobilität: kontrollierte Bewegung statt Schwung."
+       "Schwerpunkt Beweglichkeit · Kick-Mobilität: kontrollierte Bewegung statt Schwung.",
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
       ],
       "rpe": "3–4",
       "tHi": 4,
@@ -49017,27 +49478,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -49046,52 +49562,7 @@
         }
        },
        {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "10 Wechsel · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 6 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -49114,17 +49585,34 @@
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -49275,7 +49763,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -49506,19 +49994,19 @@
         "items": [
          {
           "kind": "ex",
-          "id": 60
+          "id": 69
          },
          {
           "kind": "ex",
-          "id": 84
-         },
-         {
-          "kind": "ex",
-          "id": 73
+          "id": 61
          },
          {
           "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -49613,7 +50101,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -49703,12 +50191,23 @@
       ],
       [
        {
-        "dose": "10 Wechsel",
+        "dose": "je Seite 5",
         "timer": null
        },
        {
-        "dose": "je Seite 10",
+        "dose": "je Seite 6",
         "timer": null
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
        },
        {
         "dose": "60–90 s halten",
@@ -49720,17 +50219,6 @@
           90
          ],
          "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
         }
        }
       ]
@@ -49765,7 +50253,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -49930,19 +50418,19 @@
         "items": [
          {
           "kind": "ex",
+          "id": 69
+         },
+         {
+          "kind": "ex",
           "id": 62
          },
          {
           "kind": "ex",
-          "id": 61
+          "id": 72
          },
          {
           "kind": "ex",
           "id": 73
-         },
-         {
-          "kind": "ex",
-          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -50036,7 +50524,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -50119,8 +50607,19 @@
         "timer": null
        },
        {
-        "dose": "je Seite 6",
+        "dose": "je Seite 5",
         "timer": null
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
        },
        {
         "dose": "60–90 s halten",
@@ -50132,17 +50631,6 @@
           90
          ],
          "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
         }
        }
       ]
@@ -50176,7 +50664,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -50300,11 +50788,11 @@
         "items": [
          {
           "kind": "ex",
-          "id": 61
+          "id": 69
          },
          {
           "kind": "ex",
-          "id": 62
+          "id": 61
          },
          {
           "kind": "ex",
@@ -50394,7 +50882,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -50493,11 +50981,11 @@
       ],
       [
        {
-        "dose": "je Seite 6",
+        "dose": "je Seite 5",
         "timer": null
        },
        {
-        "dose": "je Seite 5",
+        "dose": "je Seite 6",
         "timer": null
        },
        {
@@ -50556,7 +51044,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -50735,11 +51223,11 @@
         "items": [
          {
           "kind": "ex",
-          "id": 84
+          "id": 61
          },
          {
           "kind": "ex",
-          "id": 61
+          "id": 69
          },
          {
           "kind": "ex",
@@ -50837,7 +51325,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -50946,11 +51434,11 @@
       ],
       [
        {
-        "dose": "je Seite 10",
+        "dose": "je Seite 6",
         "timer": null
        },
        {
-        "dose": "je Seite 6",
+        "dose": "je Seite 5",
         "timer": null
        },
        {
@@ -52108,17 +52596,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 1
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 62
          },
          {
           "kind": "ex",
@@ -52126,40 +52603,78 @@
          },
          {
           "kind": "ex",
-          "id": 60
+          "id": 59
+         }
+        ],
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 66
          },
          {
           "kind": "ex",
-          "id": 69
+          "id": 73
          },
          {
           "kind": "ex",
-          "id": 61
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
          },
          {
           "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
+          "id": 124
          },
          {
           "kind": "ex",
           "id": 85
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
         "fitnessLevel": 1
        },
        {
         "key": "cool",
-        "min": 7,
+        "min": 3,
         "items": [
-         {
-          "kind": "ex",
-          "id": 73
-         },
          {
           "kind": "ex",
           "id": 76
@@ -52169,7 +52684,8 @@
        }
       ],
       "notes": [
-       "Schwerpunkt Beweglichkeit · Kick-Mobilität: kontrollierte Bewegung statt Schwung."
+       "Schwerpunkt Beweglichkeit · Kick-Mobilität: kontrollierte Bewegung statt Schwung.",
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
       ],
       "rpe": "3–4",
       "tHi": 4,
@@ -52211,27 +52727,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -52240,52 +52811,7 @@
         }
        },
        {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "10 Wechsel · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 6 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -52308,17 +52834,34 @@
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -59054,7 +59597,7 @@
          },
          {
           "kind": "ex",
-          "id": 5
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -59148,15 +59691,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 72
          },
          {
           "kind": "ex",
           "id": 74
+         },
+         {
+          "kind": "ex",
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -59254,7 +59797,7 @@
         }
        },
        {
-        "dose": "3 Min.",
+        "dose": "3 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 180,
@@ -59296,17 +59839,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -59326,6 +59858,18 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "60–90 s halten",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
         }
        }
       ]
@@ -59358,7 +59902,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -59454,11 +59998,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -59556,7 +60100,7 @@
         }
        },
        {
-        "dose": "3 Min. · je Bewegung 10 Wdh.",
+        "dose": "3 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 180,
@@ -59610,14 +60154,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        },
        {
@@ -59661,7 +60205,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -59760,11 +60304,11 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -59862,7 +60406,7 @@
         }
        },
        {
-        "dose": "3 Min.",
+        "dose": "3 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 180,
@@ -59915,17 +60459,6 @@
         }
        },
        {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -59934,6 +60467,18 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "60–90 s halten",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
         }
        }
       ]
@@ -59966,7 +60511,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -60056,11 +60601,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 73
          },
          {
           "kind": "ex",
-          "id": 73
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -60151,7 +60696,7 @@
         }
        },
        {
-        "dose": "3 Min.",
+        "dose": "3 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 180,
@@ -60223,17 +60768,6 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -60243,6 +60777,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -61200,51 +61745,70 @@
          },
          {
           "kind": "ex",
-          "id": 3
-         }
-        ],
-        "fitnessLevel": 1
-       },
-       {
-        "key": "mob",
-        "min": 15,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
-          "id": 85
-         },
-         {
-          "kind": "ex",
-          "id": 61
-         },
-         {
-          "kind": "ex",
-          "id": 69
+          "id": 84
          },
          {
           "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 1
        },
        {
-        "key": "cool",
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 5,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
+         {
+          "kind": "ex",
+          "id": 73
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
         "min": 7,
         "items": [
          {
           "kind": "ex",
-          "id": 75
+          "id": 86
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 124
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 8,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
          },
+         {
+          "kind": "ex",
+          "id": 125
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -61254,7 +61818,8 @@
        }
       ],
       "notes": [
-       "Wenig-Zeit-Modus: nur das Wesentliche – eigenes Körpergewicht (Sandsack oder Klimmzugstange, falls gewählt), kein Partner, alle Kicks auf Körperhöhe, Aufwärmen in voller Länge."
+       "Wenig-Zeit-Modus: nur das Wesentliche – eigenes Körpergewicht (Sandsack oder Klimmzugstange, falls gewählt), kein Partner, alle Kicks auf Körperhöhe, Aufwärmen in voller Länge.",
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
       ],
       "rpe": "3–4",
       "tHi": 4,
@@ -61293,21 +61858,30 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "3 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 180,
          "choices": [],
-         "perSet": 240
+         "perSet": 180
         }
        },
        {
-        "dose": "4 Min.",
+        "dose": "3 Min. · je Seite 10",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 180,
          "choices": [],
-         "perSet": 240
+         "perSet": 180
+        }
+       },
+       {
+        "dose": "3 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 180,
+         "choices": [],
+         "perSet": 180
         }
        }
       ],
@@ -61325,68 +61899,59 @@
         }
        },
        {
-        "dose": "je Seite 5 × 3–5 s · im Wechsel links/rechts, ca. 4–5 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
         "timer": {
-         "phases": 87,
-         "seconds": 275,
+         "phases": 1,
+         "seconds": 60,
          "choices": [
-          3,
-          5
+          60,
+          90
          ],
-         "perSet": 3
-        }
-       },
-       {
-        "dose": "je Seite 6 · insgesamt ca. 3 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 180,
-         "choices": [],
-         "perSet": 180
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 3 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 180,
-         "choices": [],
-         "perSet": 180
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 3 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 180,
-         "choices": [],
-         "perSet": 180
+         "perSet": 60
         }
        }
       ],
       [
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
+         "phases": 1,
+         "seconds": 240,
+         "choices": [],
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 45 s",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
+         "phases": 1,
+         "seconds": 240,
+         "choices": [],
+         "perSet": 240
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 240,
+         "choices": [],
+         "perSet": 240
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 240,
+         "choices": [],
+         "perSet": 240
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -61534,7 +62099,7 @@
          },
          {
           "kind": "ex",
-          "id": 5
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -61628,15 +62193,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 72
          },
          {
           "kind": "ex",
           "id": 74
+         },
+         {
+          "kind": "ex",
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -61729,7 +62294,7 @@
         }
        },
        {
-        "dose": "3 Min.",
+        "dose": "3 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 180,
@@ -61771,17 +62336,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -61801,6 +62355,18 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "60–90 s halten",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
         }
        }
       ]
@@ -61833,7 +62399,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -61929,11 +62495,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -62026,7 +62592,7 @@
         }
        },
        {
-        "dose": "3 Min. · je Bewegung 10 Wdh.",
+        "dose": "3 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 180,
@@ -62080,14 +62646,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        },
        {
@@ -62131,7 +62697,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -62230,11 +62796,11 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 73
          }
         ],
         "fitnessLevel": 1
@@ -62327,7 +62893,7 @@
         }
        },
        {
-        "dose": "3 Min.",
+        "dose": "3 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 180,
@@ -62380,17 +62946,6 @@
         }
        },
        {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -62399,6 +62954,18 @@
           45
          ],
          "perSet": 45
+        }
+       },
+       {
+        "dose": "60–90 s halten",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
         }
        }
       ]
@@ -62431,7 +62998,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -62533,11 +63100,11 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 73
          },
          {
           "kind": "ex",
-          "id": 73
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -62623,7 +63190,7 @@
         }
        },
        {
-        "dose": "3 Min.",
+        "dose": "3 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 180,
@@ -62699,17 +63266,6 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -62719,6 +63275,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -63641,51 +64208,70 @@
          },
          {
           "kind": "ex",
-          "id": 3
-         }
-        ],
-        "fitnessLevel": 1
-       },
-       {
-        "key": "mob",
-        "min": 15,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
-          "id": 85
-         },
-         {
-          "kind": "ex",
-          "id": 61
-         },
-         {
-          "kind": "ex",
-          "id": 69
+          "id": 84
          },
          {
           "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 1
        },
        {
-        "key": "cool",
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 5,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
+         {
+          "kind": "ex",
+          "id": 73
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
         "min": 7,
         "items": [
          {
           "kind": "ex",
-          "id": 75
+          "id": 86
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 124
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 8,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
          },
+         {
+          "kind": "ex",
+          "id": 125
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -63695,7 +64281,8 @@
        }
       ],
       "notes": [
-       "Wenig-Zeit-Modus: nur das Wesentliche – eigenes Körpergewicht (Sandsack oder Klimmzugstange, falls gewählt), kein Partner, alle Kicks auf Körperhöhe, Aufwärmen in voller Länge."
+       "Wenig-Zeit-Modus: nur das Wesentliche – eigenes Körpergewicht (Sandsack oder Klimmzugstange, falls gewählt), kein Partner, alle Kicks auf Körperhöhe, Aufwärmen in voller Länge.",
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
       ],
       "rpe": "3–4",
       "tHi": 4,
@@ -63734,21 +64321,30 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "3 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 180,
          "choices": [],
-         "perSet": 240
+         "perSet": 180
         }
        },
        {
-        "dose": "4 Min.",
+        "dose": "3 Min. · je Seite 10",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 180,
          "choices": [],
-         "perSet": 240
+         "perSet": 180
+        }
+       },
+       {
+        "dose": "3 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 180,
+         "choices": [],
+         "perSet": 180
         }
        }
       ],
@@ -63766,68 +64362,59 @@
         }
        },
        {
-        "dose": "je Seite 5 × 3–5 s · im Wechsel links/rechts, ca. 4–5 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
         "timer": {
-         "phases": 87,
-         "seconds": 275,
+         "phases": 1,
+         "seconds": 60,
          "choices": [
-          3,
-          5
+          60,
+          90
          ],
-         "perSet": 3
-        }
-       },
-       {
-        "dose": "je Seite 6 · insgesamt ca. 3 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 180,
-         "choices": [],
-         "perSet": 180
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 3 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 180,
-         "choices": [],
-         "perSet": 180
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 3 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 180,
-         "choices": [],
-         "perSet": 180
+         "perSet": 60
         }
        }
       ],
       [
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
+         "phases": 1,
+         "seconds": 240,
+         "choices": [],
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 45 s",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
+         "phases": 1,
+         "seconds": 240,
+         "choices": [],
+         "perSet": 240
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 240,
+         "choices": [],
+         "perSet": 240
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 240,
+         "choices": [],
+         "perSet": 240
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -70700,7 +71287,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -70920,15 +71507,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 72
          },
          {
           "kind": "ex",
           "id": 73
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -71017,7 +71604,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -71121,17 +71708,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -71152,6 +71728,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -71186,7 +71773,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -71470,7 +72057,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -71636,7 +72223,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -71789,15 +72376,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 73
          },
          {
           "kind": "ex",
           "id": 74
+         },
+         {
+          "kind": "ex",
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -71876,7 +72463,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -71999,17 +72586,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -72019,6 +72595,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        },
        {
@@ -72065,7 +72652,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -72271,11 +72858,11 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -72362,7 +72949,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -72501,14 +73088,14 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
@@ -73753,29 +74340,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 1
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
-         },
-         {
-          "kind": "ex",
-          "id": 62
-         },
-         {
-          "kind": "ex",
-          "id": 85
          },
          {
           "kind": "ex",
@@ -73783,28 +74347,78 @@
          },
          {
           "kind": "ex",
-          "id": 64
-         },
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 1
        },
        {
-        "key": "cool",
-        "min": 7,
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
         "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
          {
           "kind": "ex",
           "id": 73
          },
+         {
+          "kind": "ex",
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
+         },
+         {
+          "kind": "ex",
+          "id": 124
+         },
+         {
+          "kind": "ex",
+          "id": 85
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -73813,7 +74427,9 @@
         "fitnessLevel": 1
        }
       ],
-      "notes": [],
+      "notes": [
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
+      ],
       "rpe": "3–4",
       "tHi": 4,
       "min": 45,
@@ -73851,27 +74467,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -73880,16 +74551,7 @@
         }
        },
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -73908,60 +74570,38 @@
          ],
          "perSet": 3
         }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
        }
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {
@@ -74116,7 +74756,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -74336,15 +74976,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 72
          },
          {
           "kind": "ex",
           "id": 73
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -74434,7 +75074,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -74538,17 +75178,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
@@ -74569,6 +75198,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -74603,7 +75243,7 @@
          },
          {
           "kind": "ex",
-          "id": 3
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -74768,15 +75408,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 76
-         },
-         {
-          "kind": "ex",
           "id": 73
          },
          {
           "kind": "ex",
           "id": 72
+         },
+         {
+          "kind": "ex",
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -74865,7 +75505,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -74959,17 +75599,6 @@
       ],
       [
        {
-        "dose": "2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 120,
-         "choices": [
-          120
-         ],
-         "perSet": 120
-        }
-       },
-       {
         "dose": "60–90 s halten",
         "timer": {
          "phases": 1,
@@ -74979,6 +75608,17 @@
           90
          ],
          "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        },
        {
@@ -75023,7 +75663,7 @@
          },
          {
           "kind": "ex",
-          "id": 1
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -75172,7 +75812,7 @@
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 72
          }
         ],
         "fitnessLevel": 1
@@ -75252,7 +75892,7 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -75380,14 +76020,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        }
       ]
@@ -75423,7 +76063,7 @@
          },
          {
           "kind": "ex",
-          "id": 4
+          "id": 84
          }
         ],
         "fitnessLevel": 1
@@ -75629,11 +76269,11 @@
          },
          {
           "kind": "ex",
-          "id": 76
+          "id": 72
          },
          {
           "kind": "ex",
-          "id": 72
+          "id": 74
          }
         ],
         "fitnessLevel": 1
@@ -75721,7 +76361,7 @@
         }
        },
        {
-        "dose": "2 Min. · je Bewegung 10 Wdh.",
+        "dose": "2 Min. · je Seite 10",
         "timer": {
          "phases": 1,
          "seconds": 120,
@@ -75860,14 +76500,14 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        },
        {
@@ -76998,29 +77638,6 @@
          {
           "kind": "ex",
           "id": 2
-         }
-        ],
-        "fitnessLevel": 1
-       },
-       {
-        "key": "mob",
-        "min": 30,
-        "items": [
-         {
-          "kind": "ex",
-          "id": 65
-         },
-         {
-          "kind": "ex",
-          "id": 68
-         },
-         {
-          "kind": "ex",
-          "id": 62
-         },
-         {
-          "kind": "ex",
-          "id": 85
          },
          {
           "kind": "ex",
@@ -77028,28 +77645,78 @@
          },
          {
           "kind": "ex",
-          "id": 64
-         },
-         {
-          "kind": "ex",
-          "id": 70
-         },
-         {
-          "kind": "ex",
           "id": 59
          }
         ],
-        "sets": "je 60–90 s, ruhig atmen",
         "fitnessLevel": 1
        },
        {
-        "key": "cool",
-        "min": 7,
+        "key": "mob",
+        "lbl": "mstat",
+        "min": 9,
         "items": [
+         {
+          "kind": "ex",
+          "id": 66
+         },
          {
           "kind": "ex",
           "id": 73
          },
+         {
+          "kind": "ex",
+          "id": 74
+         }
+        ],
+        "sets": "langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mact",
+        "min": 12,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 86
+         },
+         {
+          "kind": "ex",
+          "id": 124
+         },
+         {
+          "kind": "ex",
+          "id": 85
+         }
+        ],
+        "sets": "ohne Schwung heben, oben kurz halten, langsam ab",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "mob",
+        "lbl": "mkick",
+        "min": 14,
+        "items": [
+         {
+          "kind": "ex",
+          "id": 123
+         },
+         {
+          "kind": "ex",
+          "id": 125
+         },
+         {
+          "kind": "ex",
+          "id": 69
+         }
+        ],
+        "sets": "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition",
+        "fitnessLevel": 1
+       },
+       {
+        "key": "cool",
+        "min": 3,
+        "items": [
          {
           "kind": "ex",
           "id": 76
@@ -77058,7 +77725,9 @@
         "fitnessLevel": 1
        }
       ],
-      "notes": [],
+      "notes": [
+       "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden."
+      ],
       "rpe": "3–4",
       "tHi": 4,
       "min": 45,
@@ -77096,27 +77765,82 @@
      "items": [
       [
        {
-        "dose": "4 Min. · je Übung 15 Wdh.",
+        "dose": "2 Min. · je Übung 15 Wdh.",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
         }
        },
        {
-        "dose": "4 Min. · je Gelenk 10 Kreise",
+        "dose": "2 Min. · je Gelenk 10 Kreise",
         "timer": {
          "phases": 1,
-         "seconds": 240,
+         "seconds": 120,
          "choices": [],
-         "perSet": 240
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 10",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
+        }
+       },
+       {
+        "dose": "2 Min. · je Seite 6 Kreise",
+        "timer": {
+         "phases": 1,
+         "seconds": 120,
+         "choices": [],
+         "perSet": 120
         }
        }
       ],
       [
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 60,
+         "choices": [
+          60,
+          90
+         ],
+         "perSet": 60
+        }
+       },
+       {
+        "dose": "je Seite 45 s · insgesamt ca. 2 Min.",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
+        }
+       }
+      ],
+      [
+       {
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -77125,16 +77849,7 @@
         }
        },
        {
-        "dose": "10 Wdh. · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
+        "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 1,
          "seconds": 240,
@@ -77153,60 +77868,38 @@
          ],
          "perSet": 3
         }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "je Seite 10 · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
-       },
-       {
-        "dose": "60–90 s halten · insgesamt ca. 1–2 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
-        }
-       },
-       {
-        "dose": "je Seite 6 Kreise · insgesamt ca. 4 Min.",
-        "timer": {
-         "phases": 1,
-         "seconds": 240,
-         "choices": [],
-         "perSet": 240
-        }
        }
       ],
       [
        {
-        "dose": "60–90 s halten",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
          "phases": 1,
-         "seconds": 60,
-         "choices": [
-          60,
-          90
-         ],
-         "perSet": 60
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
         }
        },
+       {
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       },
+       {
+        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "timer": {
+         "phases": 1,
+         "seconds": 300,
+         "choices": [],
+         "perSet": 300
+        }
+       }
+      ],
+      [
        {
         "dose": "2 Min.",
         "timer": {

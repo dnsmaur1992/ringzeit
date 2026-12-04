@@ -922,7 +922,16 @@
         }
       }
     }
-    if (tm.running) tm.remainingMs = Math.max(0, tm.endAt - now);
+    if (tm.running) {
+      tm.remainingMs = Math.max(0, tm.endAt - now);
+      // 3 · 2 · 1 before every change of the exercise timer (phases longer than 5 s), once per number
+      const ph = tm.phases[tm.index],
+        sec = Math.ceil(tm.remainingMs / 1000);
+      if (ph && ph.seconds > 5 && sec >= 1 && sec <= 3 && tm.cd !== tm.index + ":" + sec) {
+        tm.cd = tm.index + ":" + sec;
+        countFx(sec);
+      }
+    }
     if (changed) resumeSave(true);
     cmdTickExercise(tm, changed); // Federn & Antritt: commands in the work phases
     prepTick(tm); // preparation for the focus: guiding sentence and parts are called
@@ -1423,7 +1432,6 @@
         )
         .join("")}</div><span class="sub">${t("music").hint}</span></div></div>`;
     app = mycHtml() + app;
-    app += soundTestHtml(); // Ton-Test, nur Entwicklungskopie (03.12.2026)
     app += updPanelHtml(); // update on request (21.11.2026)
     app += undoPanelHtml(); // back to the data before the last loaded backup (25.11.2026)
     app += rwPanelHtml(); // Abgleich mit Ringwaage (01.12.2026)

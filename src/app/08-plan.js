@@ -457,7 +457,29 @@
   /* exercises that need a lot of free floor (about 10–20 m run or a long jump): hall and outdoors only, never in the
      fitness gym (12.11.2026); at home they are already excluded by their places */
   // the modalities of the endurance kinds (29.11.2026) only come with their protocol, never into a normal circuit
-  const IV_ONLY = (e) => e.key.startsWith("cond.iv_");
+  /* Kicker-Beweglichkeit (Teil 77, Betreiber 04.12.2026) – light and full contact. A fixed order after the basic idea of the
+     great kickers' stretching (Bill „Superfoot“ Wallace as the model – the same aims, not a copy of his programme): warm the hip
+     up first, then stretch slowly and hold – never bounce –, then lift the legs actively, and at the end the chamber: knee up,
+     and every kick out of the same chamber in slow motion, the knee never locked. The same exercises every time, so the
+     progress shows. The three new exercises only appear here (not in the random picks of other units). */
+  const KICK_MOB = [
+    ["mstat", ["mob.frog_stretch", "cool.adductors_and_splits", "cool.hamstrings", "mob.pigeon_stretch"]],
+    ["mact", ["mob.active_leg_raises", "mob.wall_side_leg_raise", "mob.kick_holds"]],
+    ["mkick", ["mob.chamber_holds", "mob.one_chamber_kicks", "mob.slow_motion_kicks"]],
+  ];
+  const KICK_MOB_ALT = {
+    mstat: ["cool.hip_flexor_stretch", "mob.90_90_hip_switches", "mob.worlds_greatest_stretch"],
+    mact: ["mob.worlds_greatest_stretch", "mob.open_book_rotation"],
+    mkick: [],
+  };
+  const KICK_MOB_WARM = ["warm.joint_mobility", "mob.controlled_leg_swings", "mob.quadruped_hip_circles"];
+  const KICK_MOB_LBL = new Set(KICK_MOB.map((x) => x[0]));
+  const KICK_MOB_ONLY = new Set(["mob.chamber_holds", "mob.wall_side_leg_raise", "mob.one_chamber_kicks"]);
+  // the kick units of light and full contact also stretch the same way in a short form: leg swings in the warm-up, slow
+  // leg stretches in the cool-down – the stretching happens every time, not only in the mobility unit
+  const KICK_COOL = ["cool.adductors_and_splits", "cool.hamstrings", "cool.hip_flexor_stretch"];
+  const kickMobOn = () => !isBox() && !isTkd() && ["lc", "fc"].includes(discOf());
+  const IV_ONLY = (e) => e.key.startsWith("cond.iv_") || KICK_MOB_ONLY.has(e.key);
   const NO_STUDIO = new Set(["cond.bear_crawl", "cond.sprints", "pow.broad_jumps"]);
   function okEx(e, loc, eq) {
     if (isBox() && BOXT.BOX_NO_EX.has(e.key)) return false; // no kick exercises in boxing
@@ -2377,6 +2399,44 @@
     const lrole = type !== "M" ? loadRole(dateStr) : null;
     if (lrole) notes.push(t("loadDist").note[lrole.role]);
     if (lrole && lrole.why) notes.push(t("loadDist").note[lrole.why]);
+    if (type === "M" && kickMobOn()) {
+      const warm = 8,
+        cool = 3,
+        flow = D - warm - cool,
+        fits = (id) => !!EX[id] && okEx(EX[id], loc, eq) && !used.has(EX[id].id),
+        take = (id) => (used.add(EX[id].id), { kind: "ex", id: EX[id].id }),
+        // the holds of the first phase take less time than the rounds of lifting and kicking (the doses decide the minutes)
+        share = [0.25, 0.35, 0.4];
+      // resistance bands that were brought along are used (6b): band activation opens the warm-up
+      blocks.push({ key: "warm", min: warm, items: [...(eq.includes("bands") && fits("warm.band_activation") ? ["warm.band_activation"] : []), ...KICK_MOB_WARM.filter(fits)].map(take) });
+      // with limits (knee, ankle) a phase keeps its place with gentle stand-ins; a phase without any fitting exercise
+      // (the kicks with a knee limit) drops out – its exercises are then simply shorter in total, nothing is stretched to
+      // fill the time (the planned length stays the setting of the unit)
+      KICK_MOB.forEach(([lbl, ids], i) => {
+        const min = Math.max(4, Math.round(flow * share[i])),
+          n = Math.max(2, Math.min(ids.length, Math.round(min / 3.5))),
+          pick = ids.filter(fits).slice(0, n);
+        for (const id of KICK_MOB_ALT[lbl]) if (pick.length < n && fits(id) && !pick.includes(id)) pick.push(id);
+        if (!pick.length) return;
+        const items = pick.map(take);
+        blocks.push({ key: "mob", lbl, min: Math.max(3, Math.round((min * pick.length) / n)), items, sets: t("kickMob").sets[i] });
+      });
+      blocks.push({ key: "cool", min: cool, items: [take("cool.breathing")] });
+      notes.push(t("kickMob").note);
+      return progressSession({
+        date: dateStr,
+        type,
+        loc,
+        eq,
+        blocks,
+        notes,
+        rpe: rpe.txt,
+        tHi: rpe.hi,
+        min: D,
+        blk,
+        created: Date.now(),
+      });
+    }
     if (type === "M") {
       // sport focus (7b): WT active flexibility in the full range of motion, boxing loose footwork/shadow, ITF loose hand-foot links
       const wtM = isTkd() && tkdUnitStyle() === "wt",
@@ -2491,6 +2551,7 @@
       const a = pickEx("pow", n, loc, eq, used);
       return a.length >= n ? a : a.concat(pickEx("str", n - a.length, loc, eq, used));
     };
+    const kickWarm = kickMobOn() && ["T", "C", "P"].includes(type) && !(studio && type === "S") && okEx(EX["mob.controlled_leg_swings"], loc, eq);
     blocks.push({
       key: "warm",
       min: warmMin,
@@ -2506,7 +2567,9 @@
               eq.filter((x) => x === "rope"),
               used,
             ),
-            ...pickEx("warm", 2, loc, eq, used),
+            ...pickEx("warm", kickWarm ? 1 : 2, loc, eq, used),
+            // light and full contact (Teil 77): the leg swings belong to every kick unit – the hip is warmed up for kicking
+            ...(kickWarm ? [{ kind: "ex", id: (used.add(EX["mob.controlled_leg_swings"].id), EX["mob.controlled_leg_swings"].id) }] : []),
           ],
     });
     // before kicking sessions: a short pre-stretch after the pulse raiser, followed by dynamic work (short holds don't cost power)
@@ -2857,7 +2920,7 @@
               ...pickEx("mob", 2, loc, eq, used, byName(BLK_MOB[bi.st])),
               ...pickEx("cool", 2, loc, eq, used, byName(["cool.adductors_and_splits", "cool.hip_flexor_stretch"])),
             ]
-          : pickEx("cool", 3, loc, eq, used),
+          : pickEx("cool", 3, loc, eq, used, kickMobOn() && ["T", "C", "P"].includes(type) ? byName(KICK_COOL) : undefined),
     });
     if (work === "sit" && type !== "M") {
       const cb = blocks[blocks.length - 1];

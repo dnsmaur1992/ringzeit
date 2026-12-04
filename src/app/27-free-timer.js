@@ -190,7 +190,7 @@
     }
     if (!changed && ["prep", "rest"].includes(f.phase) && f.left <= 3 && f.left > 0) {
       beep(740, 0.08, 1);
-      musicFx("count", String(f.left));
+      countFx(f.left);
     }
     if (!timerVisible()) return;
     if (changed) return renderFt();

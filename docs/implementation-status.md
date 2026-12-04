@@ -1208,3 +1208,42 @@ laufendem Timer auf „auto“ und spielt den Gong als `<audio>`); das bleibt au
   Audio, kein Medien-Element, keine Ansage; bei „Unterbrechen“ wie bisher „auto“ und `<audio>`-Gong.
 - Ton-Test (nur Dev) bleibt bis zur Bestätigung im Training.
 - Tests 366 (Musik-Test umgeschrieben), Baseline unverändert.
+
+## Teil 76: 3 · 2 · 1 für alle Timer, Ton-Test entfernt (04.12.2026)
+
+Auf Basis Teil 75 (Stand Dev `1126fe3`, Prod `6c1ce3d`). Betreiber-Test mit Teil 75: Im Training laufen Gong und Countdown über
+Spotify, die Musik hält nicht mehr an; nur die iPhone-Stimme (Ton-Test 9) stoppt sie – bei „Musik hat Vorrang“ kommt im Training
+keine Stimme. Die Lösung ist damit auf dem Gerät bestätigt.
+- Die großen Zahlen 3 · 2 · 1 (seit Teil 73 nur bei „Musik hat Vorrang“) kommen jetzt bei beiden Musik-Einstellungen: am Ende
+  des Vorlaufs und jeder Pause im Rundentimer und im freien Timer, und neu auch vor jedem Wechsel im Übungstimer des geführten
+  Trainings (Abschnitte länger als 5 s, z. B. Bereit machen, Satz, Pause; jede Zahl einmal) – `countFx`.
+- Ton-Test (nur Dev, Teil 71/72) entfernt: `SND_TESTS`, `soundTestHtml`, `soundTest`, Knopf im Profil und `data-sndtest`.
+- Tests 366 (Ton-Test-Test entfernt, 1 neu für 3 · 2 · 1), Baseline unverändert.
+
+## Teil 77: Kicker-Beweglichkeit für Leicht- und Vollkontakt (04.12.2026)
+
+Auf Basis Teil 75 (Stand Dev `1126fe3`, Prod `6c1ce3d`); Teil 76 ist in diesem Paket enthalten. Wunsch des Betreibers: Mobility nach dem Muster von Bill
+„Superfoot“ Wallace, mit denselben Zielen. Umgesetzt als eigene, feste Abfolge nach den bekannten Grundgedanken (Hüfte erst warm,
+langsam dehnen und halten statt wippen, Beine aktiv heben, alle Tritte aus derselben Ausholposition, Knie nie durchstrecken) –
+keine Kopie seines Programms. Fragen vorab: nur Leicht- und Vollkontakt; feste Abfolge; 3 neue Übungen erlaubt; Einsatz so,
+dass die Ziele erreicht werden → Mobility-Einheit plus Kurzform in jeder Kick-Einheit.
+- **Mobility-Einheit (Typ M) bei LC/FC:** Aufwärmen (Gelenkmobilisation, Beinpendel kontrolliert, Hüftkreise im Vierfüßler; mit
+  Bändern vorab Band-Aktivierung) → „Ruhig dehnen“ (Frosch, Grätsche/Spagat-Dehnung, Oberschenkel hinten, Taube) → „Beine aktiv
+  heben“ (aktive Beinheber, Seitliches Beinheben an der Wand, Kick-Halten) → „Ausholen und Tritte in Zeitlupe“ (Ausholposition
+  halten, Ein Knie – drei Tritte in Zeitlupe, Zeitlupen-Kicks) → Atmung. Immer dieselben Übungen in derselben Reihenfolge
+  (`KICK_MOB`), je Phase ein Hinweis (`kickMob.sets`), dazu ein Satz zur Idee in den Hinweisen der Einheit. Anteile 25 / 35 / 40 %
+  der Zeit nach dem Aufwärmen; bei 30 Min. je Phase 2 Übungen. Haltezeiten: 60 s, sobald das leicht geht 90 s (Timer bietet
+  beides). Mit Einschränkungen (Knie, Sprunggelenk) fallen Tritte und kniebelastende Dehnungen weg, sanfte Ersatzübungen
+  (`KICK_MOB_ALT`) halten die Reihenfolge; eine Phase ohne passende Übung entfällt, nichts wird künstlich gestreckt.
+- **Kurzform in jeder Kick-Einheit (Technik, Technik & Kondition, Sparring) bei LC/FC:** im Aufwärmen „Beinpendel kontrolliert“
+  statt einer zweiten allgemeinen Aufwärmübung, im Cool-down bevorzugt Grätsche/Spagat-Dehnung, Oberschenkel hinten und
+  Hüftbeuger.
+- **Neue Übungen** (Katalog 123–125, mit Skizze, drei Hinweisen und typischem Fehler DE/EN, Dosis): „Ausholposition halten“,
+  „Seitliches Beinheben an der Wand“, „Ein Knie – drei Tritte in Zeitlupe“. Sie erscheinen nur in dieser Abfolge (nicht in
+  Zufallsauswahlen anderer Einheiten), im Boxen nie.
+- Kick-Light, Boxen und Taekwondo unverändert.
+- Planungslogik 6 (`PLAN_LOGIC`): geplante, noch nicht begonnene Einheiten werden beim nächsten Öffnen einmal neu gebaut, damit
+  die neue Abfolge sofort erscheint; begonnene und erledigte Einheiten bleiben.
+- Baseline neu geschrieben, begründet: Nur die Leichtkontakt-Profile ändern sich – Mobility zu Hause (neue Abfolge), Technik
+  Halle/zu Hause und Sparring Halle (Beinpendel im Aufwärmen, Bein-Dehnungen im Cool-down). Alle anderen Profile gleich.
+- Tests 367 (1 neu, 3 angepasst: Katalog 126 Einträge, Bänder in Mobility, Kickboxen-Mobility nach Disziplin).

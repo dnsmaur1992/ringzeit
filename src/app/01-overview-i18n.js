@@ -1276,7 +1276,7 @@
           formTo: "Lastverteilung: heute hart – übernommen von einem Tag mit schlechter Tagesform.",
         },
       },
-      blkLbl: { lowstr: "Kraft erhalten", lowiv: "Kurze Intervalle", prep: "Vorbereitung auf den Schwerpunkt", plyo: "Federn & Antritt", amob: "Aktive Beweglichkeit", foot: "Lockere Beinarbeit & Schatten", hf: "Lockere Hand-Fuß-Verbindungen", tough: "Handgelenk & Körperabhärtung", tstr: "Kraft für die Technik" },
+      blkLbl: { lowstr: "Kraft erhalten", lowiv: "Kurze Intervalle", prep: "Vorbereitung auf den Schwerpunkt", plyo: "Federn & Antritt", amob: "Aktive Beweglichkeit", mstat: "Ruhig dehnen", mact: "Beine aktiv heben", mkick: "Ausholen und Tritte in Zeitlupe", foot: "Lockere Beinarbeit & Schatten", hf: "Lockere Hand-Fuß-Verbindungen", tough: "Handgelenk & Körperabhärtung", tstr: "Kraft für die Technik" },
       core: "Rumpf",
       min: "min",
       round: "Runde",
@@ -1621,6 +1621,11 @@
       lightNote: (r, club) =>
         `Gestern viel ${r.map((k) => L.de.regionNames[k]).join(" und ")} (${club ? "Verein, hart" : "hartes Training"}) – heute etwas leichter und weniger Übungen dafür.`,
       holdNote: "je 60–90 s, ruhig atmen",
+      // Kicker-Beweglichkeit (Teil 77): the note of the unit and what matters in each phase
+      kickMob: {
+        note: "Kicker-Beweglichkeit: erst die Hüfte warm machen, dann langsam dehnen und halten – nie wippen –, dann die Beine aktiv heben und zum Schluss aus derselben Ausholposition in Zeitlupe treten. Knie nie durchstrecken. Jedes Mal dieselben Übungen – so siehst du, wie die Beine höher und lockerer werden.",
+        sets: ["langsam in die Dehnung, halten statt wippen, ruhig ausatmen – sobald 60 s leicht gehen, 90 s", "ohne Schwung heben, oben kurz halten, langsam ab", "Knie hoch, Fuß angezogen, jeder Tritt aus derselben Ausholposition"],
+      },
       weekday: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
       cats: {
         str: "Kraft",
@@ -2906,7 +2911,7 @@
           formTo: "Load distribution: hard today – taken over from a day with bad form.",
         },
       },
-      blkLbl: { lowstr: "Keep strength", lowiv: "Short intervals", prep: "Preparing the focus", plyo: "Bounce & burst", amob: "Active flexibility", foot: "Easy footwork & shadow", hf: "Easy hand-foot links", tough: "Wrists & body conditioning", tstr: "Strength for the technique" },
+      blkLbl: { lowstr: "Keep strength", lowiv: "Short intervals", prep: "Preparing the focus", plyo: "Bounce & burst", amob: "Active flexibility", mstat: "Stretch calmly", mact: "Lift the legs actively", mkick: "Chamber and slow-motion kicks", foot: "Easy footwork & shadow", hf: "Easy hand-foot links", tough: "Wrists & body conditioning", tstr: "Strength for the technique" },
       core: "Core",
       min: "min",
       round: "Round",
@@ -3245,6 +3250,10 @@
       lightNote: (r, club) =>
         `A lot of ${r.map((k) => L.en.regionNames[k]).join(" and ")} yesterday (${club ? "club, hard" : "hard training"}) – a little easier today with fewer exercises for it.`,
       holdNote: "60–90 s each, breathe slowly",
+      kickMob: {
+        note: "Kicker mobility: warm the hip up first, then stretch slowly and hold – never bounce –, then lift the legs actively, and finally kick in slow motion from the same chamber. Never lock the knee. The same exercises every time – so you see your legs get higher and looser.",
+        sets: ["ease into the stretch, hold instead of bouncing, breathe out slowly – once 60 s feel easy, 90 s", "lift without swinging, hold briefly at the top, lower slowly", "knee up, foot flexed, every kick from the same chamber"],
+      },
       weekday: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
       cats: {
         str: "Strength",

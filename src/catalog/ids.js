@@ -130,6 +130,10 @@ export const EX_KEYS = [
   "cond.iv_bike", // 120
   "cond.iv_shadow_max", // 121
   "cond.iv_bag_max", // 122
+  // Kicker-Beweglichkeit (Teil 77, 04.12.2026): only in the fixed mobility sequence of light and full contact
+  "mob.chamber_holds", // 123
+  "mob.wall_side_leg_raise", // 124
+  "mob.one_chamber_kicks", // 125
 ];
 const LEGACY = new Map(EX_KEYS.map((k, i) => [k, i]));
 /** old numeric id → stable id (anything else is returned unchanged) */

@@ -5589,7 +5589,10 @@ test("7b B7: boxing conditioning in 3-minute rounds (≈33 min), strength 24 + f
   const kk = sess7(a, "kickboxing", "K");
   assert.equal(blk(kk, (b) => b.key === "cond").w, 120);
   assert.equal(blk(sess7(a, "kickboxing", "S"), (b) => b.key === "str").min, 27);
+  // (Teil 77: light and full contact get the fixed kicker mobility with its phases; Kick-Light keeps its plain mobility)
+  a.run("S.profile.disc='kl'");
   assert.ok(!blk(sess7(a, "kickboxing", "M", { min: 45 }), (b) => b.lbl));
+  a.run("S.profile.disc='lc'");
   // children keep their short conditioning rounds
   assert.notEqual(blk(sess7(a, "boxing", "K", { by: 2015, lvl: 0, min: 45 }), (b) => b.key === "cond").w, 180);
 });
@@ -8087,7 +8090,7 @@ test("Schritt A (01.12.2026): planning logic 5 – planned units not begun are r
   assert.ok(mx("2026-11-25") <= 3, "not begun: rebuilt with 2–3 actions");
   assert.equal(mx("2026-11-27"), 6, "begun: kept as it was");
   assert.equal(a.run("JSON.stringify(S.sessions['2026-11-27'].checked)"), '{"1-0":1}', "entries kept");
-  assert.equal(a.run("S.profile.planLogic"), 5);
+  assert.equal(a.run("S.profile.planLogic"), a.run("PLAN_LOGIC")); // (Teil 77: 6)
 });
 
 test("Schritt A (01.12.2026): backup and import keep the planner's marks and drop forged ones", () => {
@@ -8261,18 +8264,6 @@ test("Musik hat Vorrang (Teil 73/75): bell and countdown only from Web Audio und
   }
 });
 
-test("Ton-Test (03.12.2026): only in the development copy – every button does exactly one thing, nothing breaks", () => {
-  const a = app();
-  const dev = a.run("APP_ID.endsWith('-dev')");
-  const h = a.run("soundTestHtml()");
-  assert.equal(h !== "", dev, "visible only in the development copy");
-  if (dev) {
-    assert.equal((h.match(/data-sndtest=/g) || []).length, 11);
-    for (const k of ["type", "ctx", "resume", "wake", "beep", "bellwa", "bellel", "keep", "say", "cancel", "lock"]) a.run(`soundTest('${k}')`);
-    assert.match(a.run("soundTestHtml()"), /1 getippt[\s\S]*11 getippt/);
-  }
-});
-
 test("Sicherung (Prüfung 03.12.2026): a wrong 6-week block or block history is repaired or left out – the today page never crashes", () => {
   const a = app();
   const load = (pr) => JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1],...${JSON.stringify(pr)}},log:[],weights:[],tests:[]}).data.profile)`));
@@ -8310,5 +8301,78 @@ test("Sicherung (Prüfung 03.12.2026): broken units and moves from a damaged bac
   // a moved day without the day it moved to is left out
   const cov = JSON.parse(a.run(`JSON.stringify(sanitizeData({ profile: { lang: 'de', days: [1] }, cov: { '2026-11-02': { off: 'moved', to: 'x<b>' }, '2026-11-03': { off: 'moved', to: '2026-11-04' } }, log: [], weights: [], tests: [] }).data.cov)`));
   assert.deepEqual(cov, { "2026-11-03": { off: "moved", to: "2026-11-04" } });
+});
+
+test("3 · 2 · 1 (Teil 76): the last three seconds of a preparation, a rest and every phase of the exercise timer are shown big – with either music setting", () => {
+  const a = app();
+  a.run("S.profile.mixMusic=false;ui.focus=true;var fx=[];timerFx=(k,t)=>fx.push(k+':'+t)");
+  a.run("ui.timer={running:true};var tm={phase:'rest',left:4,rest:30,work:120,round:1,total:3,ds:'x'};timerStep(tm,false);timerStep(tm,false);timerStep(tm,false)");
+  assert.equal(a.run("fx.filter((x)=>x.startsWith('count')).join('|')"), "count:3|count:2|count:1");
+  // exercise timer: a 30 s phase, 2.5 s left – the 3 once, then the 2
+  a.run("fx.length=0;ui.timer=null;ui.workout=null;ui.exerciseTimer={ds:'2026-11-02',key:'0.0',phases:[{seconds:30,label:'Satz 1/2'},{seconds:20,label:'Pause'}],index:0,running:true,done:false,endAt:Date.now()+2500,remainingMs:2500,restOnly:true}");
+  a.run("exerciseTick();exerciseTick()");
+  assert.equal(a.run("fx.join('|')"), "count:3");
+  a.run("ui.exerciseTimer.endAt=Date.now()+1500;exerciseTick()");
+  assert.equal(a.run("fx.join('|')"), "count:3|count:2");
+  // short phases (5 s and less, e.g. the change of sides) get no countdown
+  a.run("fx.length=0;ui.exerciseTimer={ds:'2026-11-02',key:'0.0',phases:[{seconds:5,label:'Wechsel'}],index:0,running:true,done:false,endAt:Date.now()+2500,remainingMs:2500,restOnly:true};exerciseTick()");
+  assert.equal(a.run("fx.length"), 0);
+});
+
+test("Kicker-Beweglichkeit (Teil 77): light and full contact – a fixed order (warm, stretch calmly, lift actively, chamber and slow kicks), the same exercises every time; the new exercises only there", () => {
+  const a = app();
+  const NEW = ["mob.chamber_holds", "mob.wall_side_leg_raise", "mob.one_chamber_kicks"];
+  const build = (disc, ty = "M", o = "{min:45}", loc = "home", eq = "[]") =>
+    JSON.parse(a.run(`(()=>{S.profile.sport='kickboxing';S.profile.disc='${disc}';S.profile.birthYear=1995;S.profile.limits=[];S.profile.minutes=60;return JSON.stringify(buildSession('2026-11-02','${ty}','${loc}',${eq},${o}))})()`));
+  const shape = (s) => s.blocks.map((b) => (b.lbl || b.key) + ":" + b.items.map((i) => i.id).join(","));
+  for (const disc of ["lc", "fc"]) {
+    const s = build(disc);
+    assert.deepEqual(shape(s), [
+      "warm:warm.joint_mobility,mob.controlled_leg_swings,mob.quadruped_hip_circles",
+      "mstat:mob.frog_stretch,cool.adductors_and_splits,cool.hamstrings",
+      "mact:mob.active_leg_raises,mob.wall_side_leg_raise,mob.kick_holds",
+      "mkick:mob.chamber_holds,mob.one_chamber_kicks,mob.slow_motion_kicks",
+      "cool:cool.breathing",
+    ], disc);
+    for (let i = 0; i < 5; i++) assert.deepEqual(shape(build(disc)), shape(s), "the same every time");
+    assert.ok(s.notes.some((n) => /nie wippen|never bounce/.test(n)));
+    const sum = s.blocks.reduce((n, b) => n + b.min, 0);
+    assert.ok(Math.abs(sum - 45) <= 2, String(sum));
+  }
+  // 30 minutes: every phase shorter, the order stays
+  assert.deepEqual(shape(build("lc", "M", "{min:30}")).map((x) => x.split(":")[0]), ["warm", "mstat", "mact", "mkick", "cool"]);
+  // knee limits: the kicks and the knee-loading stretches drop out, gentle stand-ins keep the order, nothing twice;
+  // the exercises are not stretched to fill the planned time
+  a.run("S.profile.limits=['knee']");
+  const kn = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-02','M','home',[],{min:45}))"));
+  assert.ok(!JSON.stringify(kn).match(/chamber|one_chamber|frog/), JSON.stringify(shape(kn)));
+  const ids = kn.blocks.flatMap((b) => b.items.map((i) => i.id));
+  assert.equal(new Set(ids).size, ids.length, "nothing twice");
+  assert.deepEqual(kn.blocks.map((b) => b.lbl || b.key), ["warm", "mstat", "mact", "cool"]);
+  assert.ok(kn.blocks.reduce((n, b) => n + b.min, 0) < 45);
+  a.run("S.profile.limits=[]");
+  // the kick units of light and full contact: leg swings in the warm-up, the slow leg stretches in the cool-down
+  for (const ty of ["T", "C", "P"]) {
+    const s = build("lc", ty, "{min:60}", "gym", "['bag']");
+    assert.ok(s.blocks.find((b) => b.key === "warm").items.some((i) => i.id === "mob.controlled_leg_swings"), ty);
+    const cool = s.blocks.find((b) => b.key === "cool").items.map((i) => i.id).sort();
+    assert.deepEqual(cool, ["cool.adductors_and_splits", "cool.hamstrings", "cool.hip_flexor_stretch"], ty);
+  }
+  // the new exercises never appear anywhere else (Kick-Light, boxing, taekwondo, every type)
+  for (const [sp, disc] of [["kickboxing", "kl"], ["kickboxing", "lc"], ["boxing", null], ["taekwondo", null]])
+    for (const ty of ["T", "C", "P", "S", "K", "M"]) {
+      if (sp === "kickboxing" && disc === "lc" && ty === "M") continue;
+      for (let i = 0; i < 4; i++) {
+        const s = a.run(`(()=>{S.profile.sport='${sp}';S.profile.disc=${JSON.stringify(disc)};return JSON.stringify(buildSession('2026-11-02','${ty}','home',['bands','bag'],{sport:'${sp}',min:60}))})()`);
+        for (const id of NEW) assert.ok(!s.includes(id), sp + " " + disc + " " + ty + " " + id);
+      }
+    }
+  // every new exercise: sketch, three cues and a mistake in both languages, a dose
+  for (const id of NEW) {
+    assert.ok(a.run(`hasSketch('${id}')`), id + " sketch");
+    assert.ok(a.run(`EXTIPS['${id}'][0].length===3 && EXTIPS['${id}'][1].length===3 && !!EXTIPS['${id}'][2] && !!EXTIPS['${id}'][3]`), id + " cues");
+    for (const lg of ["de", "en"]) assert.ok(a.run(`S.profile.lang='${lg}';doseTxt('${id}',{key:'mob',min:10,items:[{},{}]}).length>4`), id + " dose " + lg);
+  }
+  a.run("S.profile.lang='de'");
 });
 
