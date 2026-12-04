@@ -255,3 +255,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 04.12. | Kicker-Beweglichkeit (LC/FC): feste Mobility-Abfolge – warm, ruhig dehnen, aktiv heben, Ausholen und Tritte in Zeitlupe; 3 neue Übungen; Kurzform in jeder Kick-Einheit | 367 |
 | 04.12. | 3 · 2 · 1 auch in der geführten Mobility | 368 |
 | 04.12. | Ansagen über Musik: bei „Musik hat Vorrang“ sprechen Runde, Titel und Kombination mit eingebauter Computerstimme (DE/EN) über die Musik | 372 |
+| 04.12. | Musik-Einstellung zeigt den Zustand der Stimme, Knopf „Ansage testen“; Aufnahmen mit 22 kHz | 373 |

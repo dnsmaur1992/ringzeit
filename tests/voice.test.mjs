@@ -75,3 +75,24 @@ test("voice parts: the app cuts a call the same way the clips are keyed", () => 
   assert.deepEqual(JSON.parse(a.run("JSON.stringify(voiceSegs('Runde 3. Sandsack. Jab, Cross, Low Kick hinten.'))")), ["runde 3", "sandsack", "jab", "cross", "low kick hinten"]);
   assert.deepEqual(JSON.parse(a.run("JSON.stringify(voiceSegs('Block 1 von 3 · 10 Min.'))")), ["block 1 von 3", "10 minuten"]);
 });
+
+test("Teil 81: the music setting shows the state of the voice and offers a test call", () => {
+  const a = app();
+  a.run("navigator.audioSession={type:'ambient'};S.profile.lang='de';S.profile.mixMusic=true;draft=null;ui.tab='profile';ui.profSec='app';clipPack.de=null;clipErr=''");
+  assert.match(a.run("renderProfile()"), /noch nicht geladen[\s\S]*data-cliptest="1">Ansage testen/);
+  a.run("clipPack.de={idx:{'runde 1':[0,1],'jab':[1,1],'cross':[2,1]},bin:new ArrayBuffer(3),dec:new Map()}");
+  assert.match(a.run("renderProfile()"), /Stimme für die Ansagen ist bereit \(3 Bausteine\)/);
+  a.run("clipPack.de=null;clipErr='play: EncodingError'");
+  assert.match(a.run("renderProfile()"), /Fehler \(play: EncodingError\)/);
+  // with „Unterbrechen“ no voice line
+  a.run("S.profile.mixMusic=false");
+  assert.doesNotMatch(a.run("renderProfile()"), /data-cliptest/);
+  // the test text is made of clips in both languages
+  for (const lg of ["de", "en"]) {
+    a.run(`S.profile.lang='${lg}'`);
+    const keys = JSON.parse(a.run("JSON.stringify(voiceSegs(t('music').testSay))")),
+      have = JSON.parse(readFileSync(new URL(`../voice/${lg}.json`, import.meta.url), "utf8")).clips;
+    assert.ok(keys.every((k) => have[k]), lg + " " + keys.join("|"));
+  }
+});
+

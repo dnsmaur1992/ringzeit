@@ -182,8 +182,40 @@
       fetch(`voice/${lg}.json`).then((r) => (r.ok ? r.json() : Promise.reject())),
       fetch(`voice/${lg}.bin`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())),
     ])
-      .then(([idx, bin]) => (clipPack[lg] = { idx: idx.clips || idx, bin, dec: new Map() }))
-      .catch(() => delete clipPack[lg]); // offline or missing: tried again on the next call
+      .then(([idx, bin]) => {
+        clipPack[lg] = { idx: idx.clips || idx, bin, dec: new Map() };
+        clipErr = "";
+        if (ui.tab === "profile") render();
+      })
+      .catch((e) => {
+        delete clipPack[lg]; // offline or missing: tried again on the next call
+        clipErr = "load: " + ((e && e.message) || "offline");
+      });
+  }
+  /* (Teil 81) what the device did with the voice – shown under the music setting, with a test call from a tap */
+  let clipErr = "";
+  function clipStatus() {
+    const M = t("music"),
+      p = clipPack[clipLang()],
+      n = p && p.idx ? Object.keys(p.idx).length : 0;
+    return n ? M.vReady(n) : p === "loading" ? M.vLoading : clipErr ? M.vErr(clipErr) : M.vNone;
+  }
+  async function clipTest() {
+    try {
+      actx = actx || newCtx();
+      if (actx.state !== "running") actx.resume();
+      const src = actx.createBufferSource(); // a silent sample in the tap itself unlocks the output, as at a timer start
+      src.buffer = actx.createBuffer(1, 1, 22050);
+      src.connect(actx.destination);
+      src.start(0);
+    } catch (e) {
+      clipErr = "ctx: " + e.message;
+    }
+    clipLoad();
+    for (let i = 0; i < 40 && clipPack[clipLang()] === "loading"; i++) await new Promise((r) => setTimeout(r, 100));
+    const n = await clipSay(t("music").testSay);
+    if (!n && !clipErr) clipErr = "no clip";
+    render();
   }
   function clipVoiceOk() {
     const p = clipPack[clipLang()];
@@ -241,7 +273,10 @@
         t0 += b.duration + 0.12;
       }
       scheduleAudioSleep();
-    } catch (e) {}
+    } catch (e) {
+      clipErr = "play: " + ((e && (e.message || e.name)) || "decode");
+      return 0;
+    }
     return keys.length;
   }
   function spokenText(text) {

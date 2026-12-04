@@ -1430,7 +1430,11 @@
           (x, i) =>
             `<button type="button" data-mix="${i}" aria-pressed="${!!S.profile.mixMusic === !!i}">${x}</button>`,
         )
-        .join("")}</div><span class="sub">${t("music").hint}</span></div></div>`;
+        .join("")}</div><span class="sub">${t("music").hint}</span>${
+        S.profile.mixMusic
+          ? `<span class="sub">${esc(clipStatus())}</span><button type="button" class="btn sec" data-cliptest="1">${t("music").vTest}</button>`
+          : ""
+      }</div></div>`;
     app = mycHtml() + app;
     app += updPanelHtml(); // update on request (21.11.2026)
     app += undoPanelHtml(); // back to the data before the last loaded backup (25.11.2026)

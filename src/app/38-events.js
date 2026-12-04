@@ -172,6 +172,7 @@
       render();
       return toast(on ? t("fast").on : t("fast").off);
     }
+    if (ds.cliptest) return clipTest(); // Teil 81: a test call of the recorded voice, from the tap
     if (ds.mix) {
       S.profile.mixMusic = ds.mix === "1"; // „Musik hat Vorrang“ (Teil 75: bell and countdown over the music)
       applyAudioMode();

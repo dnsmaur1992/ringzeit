@@ -1289,3 +1289,15 @@ kurze feste Ansagen + Kombinationen (keine Übungsnamen), freie Computerstimme, 
 - Browser-Prüfung: Rundenansage „Runde 3. Sandsack. Jab, Cross, Low Kick hinten.“ → 5 Aufnahmen nacheinander, keine Systemstimme,
   kein `<audio>`, Sitzung nur „ambient“; „Noch 10 Sekunden. Als Nächstes: …“ → nur „Noch 10 Sekunden“.
 - Tests 372 (4 neu in `tests/voice.test.mjs`: Pakete, Abdeckung, Weiterleitung, Zerlegung), Baseline unverändert.
+
+## Teil 81: Stimme prüfbar machen – Zustand und „Ansage testen“ (04.12.2026)
+
+Auf Basis Teil 80 (Stand Dev `94f4bbb`, Prod `b9c77ec`; Repos geprüft: identisch mit der Lieferung, 372 Tests grün, Baseline
+gleich). Betreiber: Auf dem iPhone kamen bei „Musik hat Vorrang“ keine Ansagen. Im Browser laufen sie (Teil 80). Fehler im
+Laden oder Abspielen wurden still geschluckt – deshalb jetzt sichtbar:
+- Unter „Musik bei den Rundentimern“ (nur bei „Musik hat Vorrang“) steht der Zustand der Stimme: bereit (Anzahl Bausteine),
+  wird geladen, noch nicht geladen (Internet nötig) oder der Fehler mit Ursache (`load: …`, `play: …`, `ctx: …`, `no clip`).
+- Knopf „Ansage testen“: weckt im Tipp den Audio-Baustein, lädt die Stimme wenn nötig und spielt „Runde 1. Jab, Cross.“ über
+  dieselbe Technik wie im Training (mit Spotify im Hintergrund zu testen).
+- Die Aufnahmen jetzt mit 22 050 Hz wie im erfolgreichen Audio-Labor (vorher 16 000 Hz), Größe etwa gleich.
+- Tests 373 (1 neu), Baseline unverändert.

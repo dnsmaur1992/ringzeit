@@ -46,7 +46,7 @@ def main():
                 # silence trimmed at both ends, mono MP3 (plays in every browser, Web Audio decodes it)
                 subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af",
                                 "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
-                                "-ac", "1", "-ar", "16000", "-b:a", "32k", mp3], check=True)
+                                "-ac", "1", "-ar", "22050", "-b:a", "32k", mp3], check=True)
                 data = open(mp3, "rb").read()
                 idx[key] = [len(blob), len(data)]
                 blob += data

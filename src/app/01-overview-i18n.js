@@ -442,6 +442,13 @@
         opts: ["Unterbrechen", "Musik hat Vorrang"],
         hint: "Unterbrechen: Gong, Countdown und Ansagen klingen, die Musik hält dabei an und du startest sie danach selbst wieder. Musik hat Vorrang: Gong, Countdown und die Runden-Ansagen (Runde, Übung, Kombination) klingen über deiner Musik – gesprochen von einer eingebauten Computerstimme, weil die iPhone-Stimme die Musik anhalten würde. Längere Hinweise erscheinen nur auf dem Bildschirm. Der Stummschalter muss dafür aus sein. Nach einem Wechsel von „Unterbrechen“ Ringzeit einmal ganz schließen und neu öffnen. Atmen und Mobility sprechen weiter.",
         restart: "Damit deine Musik weiterläuft: Ringzeit einmal ganz schließen (in der App-Übersicht wegwischen) und neu öffnen.",
+        // Teil 81: the state of the recorded voice and a test call
+        vReady: (n) => `Stimme für die Ansagen ist bereit (${n} Bausteine).`,
+        vLoading: "Stimme für die Ansagen wird geladen …",
+        vNone: "Stimme für die Ansagen ist noch nicht geladen – Ringzeit einmal mit Internet öffnen.",
+        vErr: (e) => `Stimme für die Ansagen: Fehler (${e}).`,
+        vTest: "Ansage testen",
+        testSay: "Runde 1. Jab, Cross.",
       },
       seasonHint:
         "Heute-Seite, Ladebildschirm und Funken passen sich der Jahreszeit an – mit Mütze im Winter und Palme mit Liegestuhl im Sommer.",
@@ -2095,6 +2102,12 @@
         opts: ["Interrupt", "Music first"],
         hint: "Interrupt: bell, countdown and calls sound, the music stops and you restart it yourself afterwards. Music first: bell, countdown and the round calls (round, drill, combination) sound over your music – spoken by a built-in computer voice, because the iPhone voice would stop the music. Longer hints are only shown on the screen. The silent switch must be off. After switching from “Interrupt”, close Ringzeit fully once and reopen it. Breathing and mobility keep their voice.",
         restart: "To keep your music playing: close Ringzeit fully once (swipe it away in the app switcher) and reopen it.",
+        vReady: (n) => `The voice for the calls is ready (${n} parts).`,
+        vLoading: "Loading the voice for the calls …",
+        vNone: "The voice for the calls isn't loaded yet – open Ringzeit once with internet.",
+        vErr: (e) => `Voice for the calls: error (${e}).`,
+        vTest: "Test a call",
+        testSay: "Round 1. Jab, cross.",
       },
       seasonHint:
         "Today page, loading screen and sparks follow the season – with a hat in winter and a palm tree with a deckchair in summer.",
