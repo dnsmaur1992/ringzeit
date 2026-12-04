@@ -8188,60 +8188,71 @@ test("Ringwaage (02.12.2026): the tour names the sync in its profile step – ad
   assert.equal(a.run("tourProfRw(t('tour').prof[1])"), base, "under 18: not mentioned");
 });
 
-test("Musik hat Vorrang (03.12.2026, Teil 73): in the training Ringzeit makes no sound at all – no bell, no beep, no voice, no audio graph – and shows the changes instead", () => {
+test("Musik hat Vorrang (Teil 73/75): bell and countdown only from Web Audio under „ambient“, never an <audio> element or „auto“, no voice in the training; changes also shown big", () => {
   const a = app();
   a.run("navigator.audioSession={type:'auto'};S.profile.voice=true;");
   assert.equal(a.run("audioSessionOk()"), true);
   // interrupt (default): everything sounds as before
   a.run("S.profile.mixMusic=false;ui.timer={running:true}");
-  assert.equal(a.run("silentNow()"), false);
+  assert.equal(a.run("musicTraining()"), false);
   assert.equal(a.run("voiceOn()"), a.run("canSpeak()"));
   assert.equal(a.run("voiceBtnOk()"), a.run("canSpeak()"));
   // music first: silent while a round timer runs, in the guided training (also between its steps) and in the free timer
   a.run("S.profile.mixMusic=true");
-  assert.equal(a.run("silentNow()"), true);
+  assert.equal(a.run("musicTraining()"), true);
   assert.equal(a.run("voiceOn()"), false);
   assert.equal(a.run("voiceBtnOk()"), false, "no voice button – it could do nothing");
   a.run("ui.timer={running:false};ui.workout={step:2}");
-  assert.equal(a.run("silentNow()"), true, "between two steps of the guided training");
+  assert.equal(a.run("musicTraining()"), true, "between two steps of the guided training");
   a.run("ui.workout=null;ui.ft={phase:'prep'}");
-  assert.equal(a.run("silentNow()"), true, "free timer open");
+  assert.equal(a.run("musicTraining()"), true, "free timer open");
   a.run("ui.ft=null");
-  assert.equal(a.run("silentNow()"), false, "outside the training (voice test in the profile) the voice stays");
+  assert.equal(a.run("musicTraining()"), false, "outside the training (voice test in the profile) the voice stays");
   a.run("ui.workout={step:1};ui.relax={run:true}");
-  assert.equal(a.run("silentNow()"), false, "breathing keeps its voice");
+  assert.equal(a.run("musicTraining()"), false, "breathing keeps its voice");
   a.run("ui.relax=null;ui.mob={run:true}");
-  assert.equal(a.run("silentNow()"), false, "mobility keeps its voice");
+  assert.equal(a.run("musicTraining()"), false, "mobility keeps its voice");
   a.run("ui.mob=null");
-  // nothing creates audio: not the unlock on a tap, not the keep-awake tone, not beep or the real bell
-  a.run("ui.timer={running:true};actx=null;var made=0;window.AudioContext=function(){made++;this.state='running';this.resume=()=>Promise.resolve();this.createBufferSource=()=>({connect(){},start(){}});this.createBuffer=()=>({});this.createOscillator=()=>({frequency:{},connect(){},start(){},stop(){}});this.createGain=()=>({gain:{setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){}});this.destination={};this.currentTime=0;}");
-  a.run("unlockAudio();beep(660,0.1,1);audioKeep(needsAudioKeep() && !silentNow())");
-  assert.equal(a.run("made"), 0, "no audio graph – creating it alone stops Spotify");
-  assert.equal(a.run("keepTone"), null);
-  // with interrupt the same tap does make it (the check is real)
-  a.run("S.profile.mixMusic=false;unlockAudio()");
-  assert.equal(a.run("made"), 1);
+  // the tap that starts a timer: Web Audio yes (plays over the music after a fresh start), but no <audio> element,
+  // no keep-awake tone, and the session stays "ambient"
+  a.run("ui.timer={running:true};actx=null;var made=0;window.AudioContext=function(){made++;this.state='running';this.resume=()=>Promise.resolve();this.createBufferSource=()=>({connect(){},start(){}});this.createBuffer=()=>({});this.createOscillator=()=>({frequency:{},connect(){},start(){},stop(){}});this.createGain=()=>({gain:{value:0,setValueAtTime(){},exponentialRampToValueAtTime(){}},connect(){},disconnect(){}});this.destination={};this.currentTime=0;this.suspend=()=>Promise.resolve();}");
+  a.run("var made2=0;bellWav=()=>'blob:x';Audio=function(){made2++;this.play=()=>Promise.resolve();this.pause=()=>{};};");
+  a.run("unlockAudio();audioKeep(needsAudioKeep() && !musicFirst());applyAudioMode()");
+  assert.equal(a.run("made"), 1, "the audio graph is made");
+  assert.equal(a.run("made2"), 0, "no <audio> element");
+  assert.equal(a.run("keepTone"), null, "no keep-awake tone");
+  assert.equal(a.run("navigator.audioSession.type"), "ambient");
+  assert.equal(a.run("audioTaken"), false);
+  // interrupt: the same start switches to "auto" and makes the <audio> bells – the app run counts as taken over
+  a.run("S.profile.mixMusic=false;actx=null;applyAudioMode();unlockAudio()");
+  assert.equal(a.run("navigator.audioSession.type"), "auto");
+  assert.equal(a.run("made2"), 2);
+  assert.equal(a.run("audioTaken"), true);
+  // switching to „Musik hat Vorrang“ in the same app run: once a hint to close and reopen Ringzeit
+  a.run("var toasts=[];toast=(m)=>toasts.push(m);S.profile.mixMusic=true;musicHint();musicHint()");
+  assert.equal(a.run("toasts.length"), 1);
+  assert.match(a.run("toasts[0]"), /einmal ganz schließen/);
   // the changes are shown big instead – also outside the focus view
   a.run("S.profile.mixMusic=true;actx=null;ui.focus=false;var fx=[];timerFx=(k,t)=>fx.push(k+':'+t)");
-  a.run("silentFx('count','3')");
+  a.run("musicFx('count','3')");
   assert.equal(a.run("fx.join('|')"), "count:3");
   // the round timer: 3 · 2 · 1 in the rest and „Los“ – without the focus view
   a.run("fx.length=0;ui.timer={running:true};var tmx={phase:'rest',left:4,rest:30,work:120,round:1,total:3,ds:'x'};timerStep(tmx,false);timerStep(tmx,false)");
   assert.equal(a.run("fx.join('|')"), "count:3|count:2");
   a.run("fx.length=0;timerStep({phase:'work',left:11,rest:30,work:120,round:1,total:3,ds:'x'},false)");
   assert.equal(a.run("fx.join('|')"), "warn:Noch 10 s");
-  // the end of the last round: still silent – the timer counts as running until the signal is through (Prüfung 03.12.2026)
-  a.run("ui.workout=null;ui.ft=null;var heard=[];bell=(n)=>heard.push(n+':'+silentNow());fx.length=0;var tmz={phase:'work',left:1,rest:30,work:120,round:3,total:3,ds:'x',running:true};ui.timer=tmz;timerStep(tmz,false)");
+  // the end of the last round: the bell and the splash come while the timer still counts as running (Prüfung 03.12.2026)
+  a.run("ui.workout=null;ui.ft=null;var heard=[];bell=(n)=>heard.push(n+':'+musicTraining());fx.length=0;var tmz={phase:'work',left:1,rest:30,work:120,round:3,total:3,ds:'x',running:true};ui.timer=tmz;timerStep(tmz,false)");
   assert.equal(a.run("heard.join('|')"), "3:true");
   assert.equal(a.run("fx.join('|')"), "done:Geschafft!");
   assert.equal(a.run("tmz.running"), false);
-  a.run("S.profile.mixMusic=false;fx.length=0;silentFx('count','3')");
+  a.run("S.profile.mixMusic=false;fx.length=0;musicFx('count','3')");
   assert.equal(a.run("fx.length"), 0, "with interrupt the beep is enough");
   // the profile offers two choices; older backups („mit Ansagen“ true, „nur Glocke“ 2) become „Musik hat Vorrang“
   a.run("draft=null;S.profile.mixMusic=true;ui.timer=null;ui.tab='profile';ui.profSec='app'");
   const h = a.run("renderProfile()");
   assert.match(h, /data-mix="0" aria-pressed="false">Unterbrechen<\/button><button type="button" data-mix="1" aria-pressed="true">Musik hat Vorrang<\/button><\/div>/);
-  assert.match(h, /hält jeder Ton aus Ringzeit deine Musik an/);
+  assert.match(h, /Gong und Countdown klingen über deiner Musik/);
   a.run("applyAudioMode()");
   assert.equal(a.run("navigator.audioSession.type"), "ambient");
   for (const [v, w] of [[2, true], [true, true], [false, false], ["x", undefined], [3, undefined]]) {

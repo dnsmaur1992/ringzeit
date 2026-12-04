@@ -16,7 +16,7 @@
     } catch (e) {}
     // with „Musik hat Vorrang“ the splash is the only signal – shown without motion then, never left out (Teil 73)
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (still && !silentNow()) return;
+    if (still && !musicTraining()) return;
     document.querySelectorAll(".tfx").forEach((x) => x.remove()); // 3 · 2 · 1 – one number at a time
     const el = document.createElement("div");
     // the kind as „k-…“: a bare „go“ took the round start button's look (.go) – the splash sat small in the corner

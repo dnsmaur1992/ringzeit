@@ -177,7 +177,7 @@
     if (!changed && old === f.left) return;
     if (!changed && f.phase === "work" && f.cfg.warn && f.left === 10) {
       beep(660, 0.1, 2);
-      silentFx("warn", t("win").ten);
+      musicFx("warn", t("win").ten);
     }
     if (f.phase === "work" && f.cfg.coach && f.left > 4 && f.cfg.w - f.left >= 3) {
       const gap = [8, 6, 5][techniqueLevel()] || 6;
@@ -190,7 +190,7 @@
     }
     if (!changed && ["prep", "rest"].includes(f.phase) && f.left <= 3 && f.left > 0) {
       beep(740, 0.08, 1);
-      silentFx("count", String(f.left));
+      musicFx("count", String(f.left));
     }
     if (!timerVisible()) return;
     if (changed) return renderFt();

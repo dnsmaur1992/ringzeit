@@ -224,17 +224,17 @@
     const stageNew = tm.phase === "work" && tm.left > 0 && !quiet && pbTick(tm);
     if (!quiet && tm.left === 10 && tm.phase === "work") {
       beep(660, 0.12, 1);
-      silentFx("warn", t("win").ten);
+      musicFx("warn", t("win").ten);
     }
     if (!quiet && ["prep", "rest"].includes(tm.phase) && tm.left > 0 && tm.left <= 3) {
       beep(740, 0.08, 1);
-      silentFx("count", String(tm.left));
+      musicFx("count", String(tm.left));
     }
     if (!quiet && tm.phase === "rest" && tm.left === Math.min(10, tm.rest - 1)) callTick(tm);
     if (tm.left > 0) return !!stageNew;
     const W = t("win"),
       // the splash: in the focus view as before; with „Musik hat Vorrang“ everywhere – it replaces the bell (Teil 73)
-      fx = (k, txt) => !quiet && (ui.focus ? timerFx(k, txt) : silentFx(k, txt));
+      fx = (k, txt) => !quiet && (ui.focus ? timerFx(k, txt) : musicFx(k, txt));
     if (tm.phase === "prep") {
       tm.phase = "work";
       tm.left = itemWork(tm, tm.round);

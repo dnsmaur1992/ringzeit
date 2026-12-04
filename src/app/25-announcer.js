@@ -22,7 +22,7 @@
     "speechSynthesis" in window &&
     typeof SpeechSynthesisUtterance !== "undefined";
   // („Musik hat Vorrang“, Teil 73: in the training the voice stays off – every sound of the app stops the music on the iPhone)
-  const voiceOn = () => canSpeak() && S.profile.voice !== false && !silentNow();
+  const voiceOn = () => canSpeak() && S.profile.voice !== false && !musicTraining();
   function comboWords(c) {
     const lg = S.profile.lang,
       sd = sides(c),
@@ -137,6 +137,7 @@
      breathing and meditation, voice sample, retries) gets the written-out wording here, so no path can bypass it.
      Retries pass the raw text again, so the expansion runs exactly once per utterance. */
   function makeUtterance(text) {
+    takeAudio(); // the voice takes over the playback (see musicHint)
     return new SpeechSynthesisUtterance(spokenText(text));
   }
   function speakUtterance(text, rate, skip, started) {

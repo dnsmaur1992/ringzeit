@@ -371,7 +371,7 @@
         tm.nextLabel || (last ? (nx && nx.kind !== "finish" ? stepTitle(sess, nx) : "") : nextPh?.label || "");
     if (ph.seconds < 20 && !last) return; // short intervals: the gong is enough
     beep(660, 0.12, 1);
-    silentFx("warn", t("win").ten);
+    musicFx("warn", t("win").ten);
     if (isRest) say(`${P.tenLeft}. ${P.nextSay}: ${nextName}`, 0.95);
     else say(`${P.tenLeft}${last && nextName ? `. ${P.nextSay}: ${nextName}` : ""}`, 0.95);
   }
@@ -907,7 +907,7 @@
         // the end signal while the timer still counts as running („Musik hat Vorrang“ stays silent here too)
         if (now - tm.endAt < 1000) {
           bell(3);
-          silentFx("end", t("win").over);
+          musicFx("end", t("win").over);
         }
         tm.done = true;
         tm.running = false;
@@ -918,7 +918,7 @@
         tm.endAt += tm.phases[tm.index].seconds * 1000;
         if (now < tm.endAt && now - (tm.endAt - tm.phases[tm.index].seconds * 1000) < 1000) {
           bell(1);
-          silentFx("go", tm.phases[tm.index].label || t("win").go);
+          musicFx("go", tm.phases[tm.index].label || t("win").go);
         }
       }
     }

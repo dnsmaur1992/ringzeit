@@ -14,7 +14,6 @@
     return c;
   }
   function beep(f = 880, d = 0.18, n = 1) {
-    if (silentNow()) return;
     withAudio(() => beepNow(f, d, n));
   }
   function beepNow(f, d, n) {
@@ -36,8 +35,8 @@
   }
   /* iOS only allows sound that was first started from a tap: unlock audio and speech on the first touch */
   function unlockAudio() {
-    if (silentNow()) return; // „Musik hat Vorrang“: not even the audio graph may be made – it alone stops the music
-    unlockBells();
+    // „Musik hat Vorrang“: no <audio> element at all – Web Audio under "ambient" plays over the music (Teil 75)
+    if (!musicFirst()) unlockBells();
     try {
       actx = actx || newCtx();
       if (actx.state === "suspended") actx.resume();
@@ -218,12 +217,13 @@
     } catch (e) {}
   }
   function bell(n = 1) {
-    if (silentNow()) return;
-    const el = bellEls && bellEls[n > 1 ? 3 : 1];
+    // „Musik hat Vorrang“: the bell only from Web Audio – an <audio> element would take over the iPhone's playback
+    const el = !musicFirst() && bellEls && bellEls[n > 1 ? 3 : 1];
     if (el && el._ok) {
       try {
         el.muted = false;
         el.currentTime = 0;
+        takeAudio();
         const p = el.play();
         if (p && p.catch) p.catch(() => withAudio(() => bellNow(n)));
         return;
@@ -328,7 +328,7 @@
     timerSpeechJobs.forEach((job) => clearTimeout(job));
     timerSpeechJobs.clear();
     try {
-      if (canSpeak() && !primeU && !silentNow()) speechSynthesis.cancel();
+      if (canSpeak() && !primeU && !musicTraining()) speechSynthesis.cancel();
     } catch (e) {}
   }
   function queueTimerSpeech(text, delay, valid, rate = 0.95) {
@@ -452,8 +452,9 @@
     clearTimeout(audioIdle);
     audioIdle = null;
     applyAudioMode();
-    audioKeep(needsAudioKeep() && !silentNow());
-    if (!silentNow()) unlockBells();
+    audioKeep(needsAudioKeep() && !musicFirst());
+    if (!musicFirst()) unlockBells();
+    musicHint();
     scheduleAudioSleep();
     if (wake || wakeRequest || !timerVisible()) return wakeRequest;
     const epoch = wakeEpoch;
@@ -511,21 +512,36 @@
     scheduleTimers();
   });
   /* Music while training (iPhone). false = "Unterbrechen": bell and calls sound, the music stops (default).
-       true = "Musik hat Vorrang" (03.12.2026, Teil 73): Ringzeit stays silent in the training and shows every change big.
-     Why silent: the operator's device test (iPhone, home-screen app, Spotify) showed that EVERY sound of a web app stops
-     the music – merely creating the audio graph, an <audio> file, the system voice – whatever the audio session says
-     ("ambient" is ignored), and a web app can't restart the music. Older backups: true and 2 both mean this mode. */
+       true = "Musik hat Vorrang" (Teil 75, 04.12.2026): bell and countdown sound over the music, calls are only shown.
+     The operator's device tests (iPhone, home-screen app, Spotify): after a FRESH start, with the audio session on
+     "ambient", the audio graph, the beep and the Web-Audio bell play over the music; only the system voice stops it.
+     Once the app has switched to "auto" or played an <audio> element (that is what "Unterbrechen" does while a timer runs),
+     iOS keeps treating it as a player until it is closed – then every sound stops the music, "ambient" or not.
+     So with "Musik hat Vorrang": the session is never set to "auto", no <audio> element is made or played, no voice in the
+     training; changes are also shown big (musicFx). Older backups: true and 2 both mean this mode. */
   const audioSessionOk = () => typeof navigator !== "undefined" && "audioSession" in navigator;
   const musicFirst = () => audioSessionOk() && !!S.profile.mixMusic;
   const roundTimerRunning = () => !!ui.timer?.running || freeRunning() || !!ui.exerciseTimer?.running;
   // the training: a round or exercise timer, the guided training (also between its steps) and the open free timer;
-  // breathing and mobility keep their sound – they are started on their own and live from the voice
-  const silentNow = () =>
+  // breathing and mobility keep their voice – they are started on their own and live from it
+  const musicTraining = () =>
     musicFirst() && (roundTimerRunning() || !!ui.workout || !!ui.ft) && !relaxRunning() && !mobRunning();
-  // the voice button makes no sense while the training stays silent
+  // the voice button makes no sense while the training keeps the voice off
   const voiceBtnOk = () => canSpeak() && !musicFirst();
-  // silent: the change is shown instead of sounded – also outside the focus view, the screen must be on
-  const silentFx = (k, txt) => silentNow() && timerVisible() && timerFx(k, txt);
+  // the change is shown big as well – also outside the focus view, the screen must be on
+  const musicFx = (k, txt) => musicTraining() && timerVisible() && timerFx(k, txt);
+  /* Something in this app run already took over the playback ("auto", an <audio> element, the voice): with
+     „Musik hat Vorrang“ the music would stop at the first bell until Ringzeit is closed once – say so. */
+  let audioTaken = false,
+    musicHintShown = false;
+  const takeAudio = () => (audioTaken = true);
+  function musicHint() {
+    if (!musicFirst() || !audioTaken || musicHintShown || !roundTimerRunning()) return;
+    musicHintShown = true;
+    try {
+      toast(t("music").restart);
+    } catch (e) {}
+  }
   // idle (nothing running): "ambient" – the app never interrupts other audio; while a timer runs the chosen mode
   // (03.12.2026: written only when it changes – every write reconfigures the iPhone's session; a changed category gets a
   // new audio graph, the old one would keep the old category)
@@ -535,6 +551,7 @@
       const want = S.profile.mixMusic || !timerRunning() ? "ambient" : "auto";
       if (navigator.audioSession.type === want) return;
       navigator.audioSession.type = want;
+      if (want === "auto") takeAudio();
       if (actx && actxInfo && actxInfo.type !== want) {
         try {
           if (keepTone) keepTone.stop();
@@ -598,6 +615,7 @@
       } else if (k === "beep") withAudio(() => beepNow(740, 0.12, 1));
       else if (k === "bellwa") withAudio(() => bellNow(1));
       else if (k === "bellel") {
+        takeAudio();
         if (!bellEls) bellEls = { 1: new Audio(bellWav(1)), 3: new Audio(bellWav(3)) };
         bellEls[1].muted = false;
         bellEls[1].currentTime = 0;

@@ -1187,3 +1187,24 @@ alle Prüfungen, dazu ein Durchlauf mit der echten Sicherung und gezielt beschä
   ganzen Trainingsdurchlauf bestehen die Prüfung ohne Verlust; Fortsetzen nach Neuladen; Durchlauf mit der echten Sicherung
   (alle Seiten, alle Einheiten, geführtes Training mit Timern, freier Timer, Atmen, Mobility) ohne JS-Fehler.
 - Tests 366 (2 neu zur Datenprüfung, Musik-Test erweitert), Baseline unverändert.
+
+## Teil 75: „Musik hat Vorrang“ mit Gong und Countdown über der Musik (04.12.2026)
+
+Auf Basis Teil 74 (Stand Dev `3403eff`, Prod `5b68c2f`). Entscheidender Gerätetest des Betreibers (iPhone, App vom Home-Bildschirm,
+Spotify): Nach einem **frischen Start** liefen Ton-Test 1 (Sitzung „ambient“), 2 (Audio-Baustein), 5 (Piepton) und 6 (Gong aus
+Web Audio) über der Musik – beide Töne hörbar, die Musik lief weiter. Erst 9 (iPhone-Stimme) hielt sie an. Die früheren
+Fehlschläge kamen also daher, dass die App vorher schon einmal die Wiedergabe übernommen hatte („Unterbrechen“ stellt bei
+laufendem Timer auf „auto“ und spielt den Gong als `<audio>`); das bleibt auf dem iPhone bis zum Schließen der App hängen.
+- „Musik hat Vorrang“: Gong und Countdown klingen wieder – nur aus Web Audio. Die Sitzung bleibt immer „ambient“ (nie „auto“),
+  es wird kein `<audio>`-Element erzeugt oder abgespielt, kein unhörbarer Dauerton. Ansagen bleiben im Training aus (die
+  iPhone-Stimme hält die Musik an) und werden wie in Teil 73 groß eingeblendet (`musicFx`, vorher `silentFx`; `musicTraining`,
+  vorher `silentNow`).
+- Hat in diesem App-Lauf schon etwas die Wiedergabe übernommen („auto“, ein `<audio>`-Gong, die iPhone-Stimme – z. B. vorher
+  „Unterbrechen“, Atmen mit Stimme, Stimmtest), sagt Ringzeit einmal beim Timerstart bzw. beim Umschalten: einmal ganz
+  schließen und neu öffnen (`audioTaken`, `musicHint`).
+- Hinweistext der Einstellung neu (DE/EN): Stummschalter muss aus sein; nach einem Wechsel von „Unterbrechen“ neu öffnen.
+- „Unterbrechen“ unverändert.
+- Browser-Prüfung: Bei „Musik hat Vorrang“ wird die Sitzung nur auf „ambient“ gestellt, ein Audio-Baustein, 17 Töne aus Web
+  Audio, kein Medien-Element, keine Ansage; bei „Unterbrechen“ wie bisher „auto“ und `<audio>`-Gong.
+- Ton-Test (nur Dev) bleibt bis zur Bestätigung im Training.
+- Tests 366 (Musik-Test umgeschrieben), Baseline unverändert.

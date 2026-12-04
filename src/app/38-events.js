@@ -177,9 +177,10 @@
       return render();
     }
     if (ds.mix) {
-      S.profile.mixMusic = ds.mix === "1"; // „Musik hat Vorrang“ (Teil 73)
+      S.profile.mixMusic = ds.mix === "1"; // „Musik hat Vorrang“ (Teil 75: bell and countdown over the music)
       applyAudioMode();
       store.save();
+      if (S.profile.mixMusic && audioTaken) toast(t("music").restart);
       return render();
     }
     if (ds.season) {

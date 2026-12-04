@@ -440,7 +440,8 @@
       music: {
         lbl: "Musik bei den Rundentimern",
         opts: ["Unterbrechen", "Musik hat Vorrang"],
-        hint: "Auf dem iPhone hält jeder Ton aus Ringzeit deine Musik an – auch ein einzelner Gong – und Ringzeit kann sie danach nicht wieder starten. Unterbrechen: Gong, Countdown und Ansagen klingen, die Musik startest du danach selbst wieder. Musik hat Vorrang: Im Training bleibt Ringzeit ganz still und zeigt jeden Wechsel groß an – Los, Rundenende, Pause, die letzten 10 Sekunden und 3 · 2 · 1. Lass dafür den Bildschirm an. Atmen und Mobility sprechen weiter.",
+        hint: "Unterbrechen: Gong, Countdown und Ansagen klingen, die Musik hält dabei an und du startest sie danach selbst wieder. Musik hat Vorrang: Gong und Countdown klingen über deiner Musik; die Ansagen erscheinen nur groß auf dem Bildschirm, weil die iPhone-Stimme die Musik anhalten würde. Der Stummschalter muss dafür aus sein. Nach einem Wechsel von „Unterbrechen“ Ringzeit einmal ganz schließen und neu öffnen. Atmen und Mobility sprechen weiter.",
+        restart: "Damit deine Musik weiterläuft: Ringzeit einmal ganz schließen (in der App-Übersicht wegwischen) und neu öffnen.",
       },
       seasonHint:
         "Heute-Seite, Ladebildschirm und Funken passen sich der Jahreszeit an – mit Mütze im Winter und Palme mit Liegestuhl im Sommer.",
@@ -2087,7 +2088,8 @@
       music: {
         lbl: "Music during round timers",
         opts: ["Interrupt", "Music first"],
-        hint: "On the iPhone every sound from Ringzeit stops your music – even a single bell – and Ringzeit can't restart it afterwards. Interrupt: bell, countdown and calls sound, you restart the music yourself afterwards. Music first: in the training Ringzeit stays completely silent and shows every change big – go, end of round, rest, the last 10 seconds and 3 · 2 · 1. Keep the screen on for it. Breathing and mobility keep their voice.",
+        hint: "Interrupt: bell, countdown and calls sound, the music stops and you restart it yourself afterwards. Music first: bell and countdown sound over your music; the calls are only shown big on the screen, because the iPhone voice would stop the music. The silent switch must be off. After switching from “Interrupt”, close Ringzeit fully once and reopen it. Breathing and mobility keep their voice.",
+        restart: "To keep your music playing: close Ringzeit fully once (swipe it away in the app switcher) and reopen it.",
       },
       seasonHint:
         "Today page, loading screen and sparks follow the season – with a hat in winter and a palm tree with a deckchair in summer.",
