@@ -1432,7 +1432,13 @@
         )
         .join("")}</div><span class="sub">${t("music").hint}</span>${
         S.profile.mixMusic
-          ? `<span class="sub">${esc(clipStatus())}</span><button type="button" class="btn sec" data-cliptest="1">${t("music").vTest}</button>`
+          ? `${
+              S.profile.lang === "de"
+                ? `<span class="lab">${t("music").vWho}</span><div class="seg g1">${t("music")
+                    .vWhoOpts.map((x, i) => `<button type="button" data-cvoice="${i ? "f" : "m"}" aria-pressed="${(S.profile.callVoice === "f") === !!i}">${x}</button>`)
+                    .join("")}</div>`
+                : ""
+            }<span class="sub">${esc(clipStatus())}</span><button type="button" class="btn sec" data-cliptest="1">${t("music").vTest}</button>`
           : ""
       }</div></div>`;
     app = mycHtml() + app;

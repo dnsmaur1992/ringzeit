@@ -122,6 +122,8 @@
     // music during round timers: false = interrupt, true = „Musik hat Vorrang“ (silent training, Teil 73)
     // 2 was „Weiterspielen, nur Glocke“ – since Teil 73 both keep-playing choices are „Musik hat Vorrang“ (true)
     if (p.mixMusic === 2) p.mixMusic = true;
+    // the voice of the German calls (Teil 83): "m" Thorsten, "f" Kerstin
+    if (p.callVoice != null && p.callVoice !== "m" && p.callVoice !== "f") delete p.callVoice;
     if (p.mixMusic != null && p.mixMusic !== true && p.mixMusic !== false) delete p.mixMusic;
     if (p.hide != null) {
       const h = {};

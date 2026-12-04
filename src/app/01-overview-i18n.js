@@ -449,6 +449,8 @@
         vErr: (e) => `Stimme für die Ansagen: Fehler (${e}).`,
         vTest: "Ansage testen",
         testSay: "Runde 1. Jab, Cross.",
+        vWho: "Stimme der Ansagen",
+        vWhoOpts: ["Männlich", "Weiblich"],
       },
       seasonHint:
         "Heute-Seite, Ladebildschirm und Funken passen sich der Jahreszeit an – mit Mütze im Winter und Palme mit Liegestuhl im Sommer.",
@@ -2108,6 +2110,8 @@
         vErr: (e) => `Voice for the calls: error (${e}).`,
         vTest: "Test a call",
         testSay: "Round 1. Jab, cross.",
+        vWho: "Voice of the calls",
+        vWhoOpts: ["Male", "Female"],
       },
       seasonHint:
         "Today page, loading screen and sparks follow the season – with a hat in winter and a palm tree with a deckchair in summer.",

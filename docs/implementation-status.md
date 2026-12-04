@@ -1310,3 +1310,16 @@ Musik („Ansage testen“ gut hörbar, Stimme bereit mit 294 Bausteinen, im Tra
   +14 dB mit Begrenzer (kein Übersteuern). Mittlere Lautstärke vorher etwa −14 dB, jetzt etwa −9,5 dB (Spitze knapp unter 0 dB) –
   deutlich lauter und über Musik klarer. Gleiche Bausteine, gleiches Format (22 050 Hz).
 - Tests 373, Baseline unverändert.
+
+## Teil 83: Zügigere Männerstimme und eine Frauenstimme (04.12.2026)
+
+Auf Basis Teil 82 (Stand Dev `37a9273`, Prod `d6914ab`). Betreiber: Die Stimme wirkt lethargisch, sie soll wie ein Coach im Gym
+klingen. Hörproben (schneller, betonter, tiefer, mehr Bass) gefielen nicht; andere freie Stimmen (Hugging Face) sind in dieser
+Umgebung nicht erreichbar. Entscheidung: Thorsten zügiger (Variante B) und zusätzlich eine Frauenstimme.
+- Deutsch männlich: Thorsten, zügiger gesprochen (Tempo 0,88 statt 1,08, etwas lebendigere Betonung), Lautstärke wie Teil 82.
+- Deutsch weiblich (neu): Kerstin (Piper, CC0), gleiche Bausteine, gleiches Tempo – `voice/de-f.*`.
+- Unter „Musik bei den Rundentimern“ (bei „Musik hat Vorrang“, Sprache Deutsch): „Stimme der Ansagen – Männlich / Weiblich“
+  (`S.profile.callVoice`, in der Sicherung geprüft: nur "m"/"f"). Beim Umschalten wird die Stimme geladen und gleich die
+  Probe-Ansage gespielt. Englisch: unverändert Kathleen, keine Auswahl.
+- `tools/voice/build_voice.py` baut die Pakete einzeln (`de`, `de-f`, `en`) mit eigenem Tempo je Stimme.
+- Tests 374 (1 neu, Paket- und Abdeckungstests um `de-f` erweitert), Baseline unverändert.

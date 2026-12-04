@@ -173,6 +173,13 @@
       return toast(on ? t("fast").on : t("fast").off);
     }
     if (ds.cliptest) return clipTest(); // Teil 81: a test call of the recorded voice, from the tap
+    if (ds.cvoice) {
+      // Teil 83: the voice of the German calls – male (Thorsten) or female (Kerstin); loaded, then a test call
+      S.profile.callVoice = ds.cvoice === "f" ? "f" : "m";
+      store.save();
+      clipStop();
+      return clipTest();
+    }
     if (ds.mix) {
       S.profile.mixMusic = ds.mix === "1"; // „Musik hat Vorrang“ (Teil 75: bell and countdown over the music)
       applyAudioMode();

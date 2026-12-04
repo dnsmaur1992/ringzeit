@@ -4,15 +4,22 @@ and packs them for the app: voice/<lang>.bin (the MP3 clips one after the other)
 
 Voices (Piper, both CC0 – free to use, no attribution required):
   German : Thorsten  https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-de-thorsten-low.tar.gz
+  German : Kerstin   https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-de-kerstin-low.tar.gz
   English: Kathleen  https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-kathleen-low.tar.gz
 Unpack them into a folder (default tools/voice/models/, not part of the repo) and run:
-  pip install piper-tts ; node tools/voice/inventory.mjs ; python3 tools/voice/build_voice.py [models-folder]
+  pip install piper-tts ; node tools/voice/inventory.mjs ; python3 tools/voice/build_voice.py [models-folder] [pack ...]
+(packs: de, de-f, en – default all)
 Needs ffmpeg. The app looks a part up by its key (lower case, as voiceSegs() in src/app/25-announcer.js cuts the text)."""
 import json, os, subprocess, sys, tempfile, wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MODELS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "tools", "voice", "models")
-VOICES = {"de": ("de-thorsten-low", "Thorsten (Piper, CC0)"), "en": ("en-us-kathleen-low", "Kathleen (Piper, CC0)")}
+# pack -> (language of the parts, model, name, speed): the German voices a bit brisker, like a coach (Teil 83)
+VOICES = {
+    "de": ("de", "de-thorsten-low", "Thorsten (Piper, CC0)", dict(length_scale=0.88, noise_scale=0.75, noise_w_scale=0.9)),
+    "de-f": ("de", "de-kerstin-low", "Kerstin (Piper, CC0)", dict(length_scale=0.88, noise_scale=0.75, noise_w_scale=0.9)),
+    "en": ("en", "en-us-kathleen-low", "Kathleen (Piper, CC0)", dict(length_scale=1.08)),
+}
 # what the voice says differently from how it is written
 SAY = {"de": {"&": " und ", "–": " ", "(": ", ", ")": ""}, "en": {"&": " and ", "–": " ", "(": ", ", ")": ""}}
 
@@ -30,9 +37,12 @@ def main():
     phrases = json.load(open(os.path.join(ROOT, "tools", "voice", "phrases.json"), encoding="utf-8"))
     out_dir = os.path.join(ROOT, "voice")
     os.makedirs(out_dir, exist_ok=True)
-    cfg = SynthesisConfig(length_scale=1.08)
-    for lang, parts in phrases.items():
-        voice = PiperVoice.load(model(VOICES[lang][0]))
+    packs = sys.argv[2:] or list(VOICES)
+    for pack in packs:
+        lang, name, label, speed = VOICES[pack]
+        parts = phrases[lang]
+        cfg = SynthesisConfig(**speed)
+        voice = PiperVoice.load(model(name))
         idx, blob = {}, bytearray()
         with tempfile.TemporaryDirectory() as tmp:
             for key, text in sorted(parts.items()):
@@ -53,9 +63,9 @@ def main():
                 data = open(mp3, "rb").read()
                 idx[key] = [len(blob), len(data)]
                 blob += data
-        open(os.path.join(out_dir, lang + ".bin"), "wb").write(blob)
-        json.dump({"voice": VOICES[lang][1], "clips": idx}, open(os.path.join(out_dir, lang + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-        print(lang, len(idx), "clips,", round(len(blob) / 1024), "KB")
+        open(os.path.join(out_dir, pack + ".bin"), "wb").write(blob)
+        json.dump({"voice": label, "clips": idx}, open(os.path.join(out_dir, pack + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print(pack, len(idx), "clips,", round(len(blob) / 1024), "KB")
 
 
 if __name__ == "__main__":

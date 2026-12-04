@@ -166,7 +166,7 @@
      Device test of the operator (iPhone, home-screen app, Spotify): a recorded voice played as a Web-Audio buffer under the
      "ambient" session plays over the music – the system voice stops it. So with „Musik hat Vorrang“ the training calls are
      put together from recorded clips: the spoken text is cut into its parts (round, title, each technique …), each part is a
-     clip of a free computer voice (German: Thorsten, English: Kathleen – both CC0, made with Piper by tools/voice/). Parts
+     clip of a free computer voice (German: Thorsten or Kerstin, English: Kathleen – all CC0, made with Piper by tools/voice/). Parts
      without a clip end the call there (the rest stays on the screen). The clips are loaded once (voice/<lang>.json + .bin). */
   const voiceSegs = (text) =>
     spokenText(text)
@@ -174,7 +174,8 @@
       .map((x) => x.replace(/\s+/g, " ").trim().toLowerCase())
       .filter(Boolean);
   const clipPack = {};
-  const clipLang = () => (S.profile.lang === "de" ? "de" : "en");
+  // the pack of the current language; German with a male (Thorsten) or female voice (Kerstin, Teil 83)
+  const clipLang = () => (S.profile.lang === "de" ? (S.profile.callVoice === "f" ? "de-f" : "de") : "en");
   function clipLoad(lg = clipLang()) {
     if (clipPack[lg] !== undefined || typeof fetch !== "function") return;
     clipPack[lg] = "loading";

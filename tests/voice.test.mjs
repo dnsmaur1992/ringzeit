@@ -10,7 +10,7 @@ const pack = (lg) => ({
 });
 
 test("voice packs: every clip lies inside the file and is an MP3 frame; free voices (CC0)", () => {
-  for (const lg of ["de", "en"]) {
+  for (const lg of ["de", "de-f", "en"]) {
     const { idx, bin } = pack(lg);
     assert.match(idx.voice, /CC0/);
     const clips = Object.entries(idx.clips);
@@ -31,6 +31,8 @@ test("voice coverage: the round calls, every technique of every sport, the free 
     const want = phrases(a, false),
       have = pack(lg).idx.clips,
       missing = [...want.keys()].filter((k) => !have[k]);
+    // the female German voice has exactly the parts of the male one
+    if (lg === "de") assert.deepEqual(Object.keys(pack("de-f").idx.clips).sort(), Object.keys(have).sort());
     // titles of rarely built rounds may be new after a change of the planner: then run tools/voice (README there)
     assert.ok(missing.length <= Math.ceil(want.size * 0.02), `${lg}: ${missing.length} of ${want.size} parts without a clip: ${missing.slice(0, 12).join(" | ")}`);
     for (const k of lg === "de" ? ["runde 1", "runde 12", "letzte runde", "pause", "geschafft", "noch 10 sekunden", "jab", "cross", "low kick hinten"] : ["round 1", "round 12", "last round", "rest", "done", "10 seconds left", "jab", "cross", "low kick rear"])
@@ -93,6 +95,24 @@ test("Teil 81: the music setting shows the state of the voice and offers a test 
     const keys = JSON.parse(a.run("JSON.stringify(voiceSegs(t('music').testSay))")),
       have = JSON.parse(readFileSync(new URL(`../voice/${lg}.json`, import.meta.url), "utf8")).clips;
     assert.ok(keys.every((k) => have[k]), lg + " " + keys.join("|"));
+  }
+});
+
+test("Teil 83: German calls with a male or a female voice – chosen under the music setting, kept in the backup", () => {
+  const a = app();
+  a.run("navigator.audioSession={type:'ambient'};S.profile.lang='de';S.profile.mixMusic=true;draft=null;ui.tab='profile';ui.profSec='app'");
+  assert.equal(a.run("clipLang()"), "de");
+  let h = a.run("renderProfile()");
+  assert.match(h, /Stimme der Ansagen[\s\S]*data-cvoice="m" aria-pressed="true">Männlich[\s\S]*data-cvoice="f" aria-pressed="false">Weiblich/);
+  a.run("S.profile.callVoice='f'");
+  assert.equal(a.run("clipLang()"), "de-f");
+  // English has one voice: no choice shown, the English pack
+  a.run("S.profile.lang='en'");
+  assert.equal(a.run("clipLang()"), "en");
+  assert.doesNotMatch(a.run("renderProfile()"), /data-cvoice/);
+  for (const [v, w] of [["f", "f"], ["m", "m"], ["x", undefined], [1, undefined]]) {
+    const c = JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1],callVoice:${JSON.stringify(v)}},log:[],weights:[],tests:[]}))`));
+    assert.equal(c.data.profile.callVoice, w, String(v));
   }
 });
 
