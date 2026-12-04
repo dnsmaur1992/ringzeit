@@ -1266,3 +1266,26 @@ erfasst. Jetzt: 3 · 2 · 1 vor dem Start der ersten Übung und vor jedem Wechse
 Halten …), jede Zahl einmal (`countFx`). Bei „Musik hat Vorrang“ bleibt die Stimme in der Mobility wie bisher an (sie wird
 dort gezielt gestartet).
 - Tests 368 (1 neu), Baseline unverändert.
+
+## Teil 80: Ansagen über Musik mit aufgenommener Stimme (04.12.2026)
+
+Auf Basis Teil 78 (Stand Dev `3d579b6`, Prod `67205ae`); Teil 79 ist in diesem Paket enthalten. Betreiber-Test mit dem Audio-Labor (Teil 78, App vom Home-Bildschirm,
+Spotify): Kontrollton, **vorab aufgenommene Sprache als Web-Audio-Puffer** und Ton–Sprache–Ton liefen über der Musik, Spotify
+spielte normal weiter. Damit sind Ansagen über Musik möglich – nur nicht mit der iPhone-Stimme. Entscheidungen des Betreibers:
+kurze feste Ansagen + Kombinationen (keine Übungsnamen), freie Computerstimme, Deutsch und Englisch.
+- **Stimmen:** Piper (Open Source), Deutsch „Thorsten“, Englisch „Kathleen“ – beide Datensätze CC0, frei nutzbar ohne
+  Namensnennung. Erzeugt mit `tools/voice/` (Werkzeug, nicht Teil der App): `inventory.mjs` sammelt mit dem echten App-Code alles,
+  was das Training sagen kann (Rundenansagen vieler Einheiten aller Sportarten, Stufen, Alter, Typen und Ausrüstung, alle Stufen
+  der Partnerblöcke, freier Timer, „Noch 10 Sekunden“, jede Technik jeder Sportart mit und ohne Seite) und zerlegt es in Teile;
+  `build_voice.py` spricht jeden Teil ein (MP3, 16 kHz mono) und packt sie: `voice/de.bin` + `voice/de.json` (294 Teile, ca. 1,4 MB),
+  `voice/en.*` (293 Teile, ca. 1,6 MB). Die Sprachmodelle selbst kommen nicht ins Repo (Download-Links im Werkzeug).
+- **App (`25-announcer.js`):** Bei „Musik hat Vorrang“ im Training geht jede Ansage (`say`) an `clipSay`: der Text wird wie beim
+  Aufnehmen zerlegt (`voiceSegs`), die vorderen Teile mit Aufnahme werden nacheinander über denselben Audio-Baustein („ambient“)
+  gespielt; fehlt ein Teil, endet die Ansage dort (der Rest steht auf dem Bildschirm). Nie die iPhone-Stimme, nie `<audio>`.
+  Das Paket der aktuellen Sprache wird beim Start bzw. beim Umschalten auf „Musik hat Vorrang“ einmal geladen und vom Service
+  Worker zwischengespeichert. Ohne Paket (offline beim ersten Mal) bleiben die Ansagen aus. Der Sprach-Knopf im Timer schaltet die
+  aufgenommenen Ansagen an und aus. „Unterbrechen“ und alles außerhalb des Trainings (Atmen, Mobility, Stimmtest) unverändert.
+- Hinweistext der Musik-Einstellung (DE/EN) angepasst.
+- Browser-Prüfung: Rundenansage „Runde 3. Sandsack. Jab, Cross, Low Kick hinten.“ → 5 Aufnahmen nacheinander, keine Systemstimme,
+  kein `<audio>`, Sitzung nur „ambient“; „Noch 10 Sekunden. Als Nächstes: …“ → nur „Noch 10 Sekunden“.
+- Tests 372 (4 neu in `tests/voice.test.mjs`: Pakete, Abdeckung, Weiterleitung, Zerlegung), Baseline unverändert.

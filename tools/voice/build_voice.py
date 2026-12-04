@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Ansagen über Musik (Teil 80, 04.12.2026): records the call parts of tools/voice/phrases.json with a free computer voice
+and packs them for the app: voice/<lang>.bin (the MP3 clips one after the other) + voice/<lang>.json (part -> [offset, length]).
+
+Voices (Piper, both CC0 – free to use, no attribution required):
+  German : Thorsten  https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-de-thorsten-low.tar.gz
+  English: Kathleen  https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-kathleen-low.tar.gz
+Unpack them into a folder (default tools/voice/models/, not part of the repo) and run:
+  pip install piper-tts ; node tools/voice/inventory.mjs ; python3 tools/voice/build_voice.py [models-folder]
+Needs ffmpeg. The app looks a part up by its key (lower case, as voiceSegs() in src/app/25-announcer.js cuts the text)."""
+import json, os, subprocess, sys, tempfile, wave
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MODELS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "tools", "voice", "models")
+VOICES = {"de": ("de-thorsten-low", "Thorsten (Piper, CC0)"), "en": ("en-us-kathleen-low", "Kathleen (Piper, CC0)")}
+# what the voice says differently from how it is written
+SAY = {"de": {"&": " und ", "–": " ", "(": ", ", ")": ""}, "en": {"&": " and ", "–": " ", "(": ", ", ")": ""}}
+
+
+def model(name):
+    for d, _, files in os.walk(MODELS):
+        if name + ".onnx" in files:
+            return os.path.join(d, name + ".onnx")
+    sys.exit(f"voice {name} missing in {MODELS} – see the download links at the top of this file")
+
+
+def main():
+    from piper import PiperVoice, SynthesisConfig
+
+    phrases = json.load(open(os.path.join(ROOT, "tools", "voice", "phrases.json"), encoding="utf-8"))
+    out_dir = os.path.join(ROOT, "voice")
+    os.makedirs(out_dir, exist_ok=True)
+    cfg = SynthesisConfig(length_scale=1.08)
+    for lang, parts in phrases.items():
+        voice = PiperVoice.load(model(VOICES[lang][0]))
+        idx, blob = {}, bytearray()
+        with tempfile.TemporaryDirectory() as tmp:
+            for key, text in sorted(parts.items()):
+                said = text
+                for a, b in SAY[lang].items():
+                    said = said.replace(a, b)
+                wav = os.path.join(tmp, "p.wav")
+                mp3 = os.path.join(tmp, "p.mp3")
+                with wave.open(wav, "wb") as w:
+                    voice.synthesize_wav(said, w, cfg)
+                # silence trimmed at both ends, mono MP3 (plays in every browser, Web Audio decodes it)
+                subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af",
+                                "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse",
+                                "-ac", "1", "-ar", "16000", "-b:a", "32k", mp3], check=True)
+                data = open(mp3, "rb").read()
+                idx[key] = [len(blob), len(data)]
+                blob += data
+        open(os.path.join(out_dir, lang + ".bin"), "wb").write(blob)
+        json.dump({"voice": VOICES[lang][1], "clips": idx}, open(os.path.join(out_dir, lang + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print(lang, len(idx), "clips,", round(len(blob) / 1024), "KB")
+
+
+if __name__ == "__main__":
+    main()

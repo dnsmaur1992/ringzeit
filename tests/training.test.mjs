@@ -8255,7 +8255,7 @@ test("Musik hat Vorrang (Teil 73/75): bell and countdown only from Web Audio und
   a.run("draft=null;S.profile.mixMusic=true;ui.timer=null;ui.tab='profile';ui.profSec='app'");
   const h = a.run("renderProfile()");
   assert.match(h, /data-mix="0" aria-pressed="false">Unterbrechen<\/button><button type="button" data-mix="1" aria-pressed="true">Musik hat Vorrang<\/button><\/div>/);
-  assert.match(h, /Gong und Countdown klingen über deiner Musik/);
+  assert.match(h, /Gong, Countdown und die Runden-Ansagen/);
   a.run("applyAudioMode()");
   assert.equal(a.run("navigator.audioSession.type"), "ambient");
   for (const [v, w] of [[2, true], [true, true], [false, false], ["x", undefined], [3, undefined]]) {

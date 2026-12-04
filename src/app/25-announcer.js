@@ -21,8 +21,9 @@
     typeof window !== "undefined" &&
     "speechSynthesis" in window &&
     typeof SpeechSynthesisUtterance !== "undefined";
-  // („Musik hat Vorrang“, Teil 73: in the training the voice stays off – every sound of the app stops the music on the iPhone)
-  const voiceOn = () => canSpeak() && S.profile.voice !== false && !musicTraining();
+  /* („Musik hat Vorrang“, Teil 80) the iPhone voice stops the music – in the training the calls come from recorded clips
+     played through Web Audio instead (see clipSay); elsewhere the system voice as before */
+  const voiceOn = () => S.profile.voice !== false && (musicTraining() ? clipVoiceOk() : canSpeak());
   function comboWords(c) {
     const lg = S.profile.lang,
       sd = sides(c),
@@ -161,6 +162,88 @@
   }
   /* Spoken words in full (Betreiber 16.11.2026): the screen keeps "30 s", "2 min", "3 × 10", "5 Wdh.", the voice says
      "30 Sekunden", "2 Minuten", "3 mal 10", "5 Wiederholungen" – in German and English. */
+  /* ============ Ansagen über Musik (Teil 80, 04.12.2026) ============
+     Device test of the operator (iPhone, home-screen app, Spotify): a recorded voice played as a Web-Audio buffer under the
+     "ambient" session plays over the music – the system voice stops it. So with „Musik hat Vorrang“ the training calls are
+     put together from recorded clips: the spoken text is cut into its parts (round, title, each technique …), each part is a
+     clip of a free computer voice (German: Thorsten, English: Kathleen – both CC0, made with Piper by tools/voice/). Parts
+     without a clip end the call there (the rest stays on the screen). The clips are loaded once (voice/<lang>.json + .bin). */
+  const voiceSegs = (text) =>
+    spokenText(text)
+      .split(/[.,;:!?]+/)
+      .map((x) => x.replace(/\s+/g, " ").trim().toLowerCase())
+      .filter(Boolean);
+  const clipPack = {};
+  const clipLang = () => (S.profile.lang === "de" ? "de" : "en");
+  function clipLoad(lg = clipLang()) {
+    if (clipPack[lg] !== undefined || typeof fetch !== "function") return;
+    clipPack[lg] = "loading";
+    Promise.all([
+      fetch(`voice/${lg}.json`).then((r) => (r.ok ? r.json() : Promise.reject())),
+      fetch(`voice/${lg}.bin`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())),
+    ])
+      .then(([idx, bin]) => (clipPack[lg] = { idx: idx.clips || idx, bin, dec: new Map() }))
+      .catch(() => delete clipPack[lg]); // offline or missing: tried again on the next call
+  }
+  function clipVoiceOk() {
+    const p = clipPack[clipLang()];
+    if (p === undefined) clipLoad();
+    return !!(p && p.idx);
+  }
+  let clipSrc = [],
+    clipEpoch = 0;
+  function clipStop() {
+    clipEpoch++;
+    clipSrc.forEach((x) => {
+      try {
+        x.stop();
+      } catch (e) {}
+    });
+    clipSrc = [];
+  }
+  function clipBuf(p, k) {
+    if (!p.dec.has(k)) {
+      const [o, n] = p.idx[k];
+      p.dec.set(
+        k,
+        new Promise((res, rej) => {
+          const r = actx.decodeAudioData(p.bin.slice(o, o + n), res, rej);
+          if (r && r.then) r.then(res, rej);
+        }),
+      );
+    }
+    return p.dec.get(k);
+  }
+  /* the leading parts of the text that have a clip, as one call; a new call replaces the running one */
+  async function clipSay(text) {
+    const p = clipPack[clipLang()];
+    if (!p || !p.idx) return 0;
+    const keys = [];
+    for (const k of voiceSegs(text)) {
+      if (!p.idx[k]) break;
+      keys.push(k);
+    }
+    if (!keys.length) return 0;
+    clipStop();
+    const ep = clipEpoch;
+    try {
+      actx = actx || newCtx();
+      const bufs = await Promise.all(keys.map((k) => clipBuf(p, k)));
+      if (ep !== clipEpoch) return 0;
+      if (actx.state !== "running") await actx.resume();
+      let t0 = actx.currentTime + 0.05;
+      for (const b of bufs) {
+        const src = actx.createBufferSource();
+        src.buffer = b;
+        src.connect(actx.destination);
+        src.start(t0);
+        clipSrc.push(src);
+        t0 += b.duration + 0.12;
+      }
+      scheduleAudioSleep();
+    } catch (e) {}
+    return keys.length;
+  }
   function spokenText(text) {
     const de = S.profile.lang === "de",
       one = (n) => /^1$/.test(n),
@@ -211,6 +294,10 @@
     return s;
   }
   function say(text, rate = 1) {
+    if (musicTraining()) {
+      if (voiceOn()) clipSay(text);
+      return;
+    }
     if (!voiceOn()) return;
     try {
       const u = speakUtterance(text, rate, [], Date.now());

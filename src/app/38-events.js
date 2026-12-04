@@ -175,6 +175,7 @@
     if (ds.mix) {
       S.profile.mixMusic = ds.mix === "1"; // „Musik hat Vorrang“ (Teil 75: bell and countdown over the music)
       applyAudioMode();
+      if (S.profile.mixMusic) clipLoad(); // the recorded calls (Teil 80)
       store.save();
       if (S.profile.mixMusic && audioTaken) toast(t("music").restart);
       return render();
@@ -359,6 +360,7 @@
       if (draft) draft.voice = S.profile.voice;
       store.save();
       if (S.profile.voice) say(t("voiceTest"));
+      else if (musicTraining()) clipStop();
       else if (canSpeak()) speechSynthesis.cancel();
       if (ui.ft) return renderFt();
       if (ui.focus) renderFocus();

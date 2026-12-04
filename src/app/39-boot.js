@@ -69,6 +69,7 @@
       };
     ensureExample();
     applyAudioMode();
+    if (musicFirst()) clipLoad(); // recorded calls over the music (Teil 80): loaded once, then cached
     render();
     prepLoader("loadingApp");
     openLoader(3500).then(() => {

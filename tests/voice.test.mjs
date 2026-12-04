@@ -1,0 +1,77 @@
+// Ansagen über Musik (Teil 80, 04.12.2026): the recorded calls – packs, coverage of what the training says, routing.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { app, phrases } from "../tools/voice/inventory.mjs";
+
+const pack = (lg) => ({
+  idx: JSON.parse(readFileSync(new URL(`../voice/${lg}.json`, import.meta.url), "utf8")),
+  bin: readFileSync(new URL(`../voice/${lg}.bin`, import.meta.url)),
+});
+
+test("voice packs: every clip lies inside the file and is an MP3 frame; free voices (CC0)", () => {
+  for (const lg of ["de", "en"]) {
+    const { idx, bin } = pack(lg);
+    assert.match(idx.voice, /CC0/);
+    const clips = Object.entries(idx.clips);
+    assert.ok(clips.length > 250, lg + " " + clips.length);
+    for (const [k, [o, n]] of clips) {
+      assert.ok(o >= 0 && n > 200 && o + n <= bin.length, k);
+      // an MP3 frame header (or an ID3 tag) at the start of each clip
+      assert.ok((bin[o] === 0xff && (bin[o + 1] & 0xe0) === 0xe0) || bin.slice(o, o + 3).toString() === "ID3", k);
+    }
+    assert.ok(bin.length < 2.2e6, lg + " pack size " + bin.length);
+  }
+});
+
+test("voice coverage: the round calls, every technique of every sport, the free timer and the countdown words have their clips", () => {
+  for (const lg of ["de", "en"]) {
+    const a = app();
+    a.run(`S.profile.lang='${lg}';`);
+    const want = phrases(a, false),
+      have = pack(lg).idx.clips,
+      missing = [...want.keys()].filter((k) => !have[k]);
+    // titles of rarely built rounds may be new after a change of the planner: then run tools/voice (README there)
+    assert.ok(missing.length <= Math.ceil(want.size * 0.02), `${lg}: ${missing.length} of ${want.size} parts without a clip: ${missing.slice(0, 12).join(" | ")}`);
+    for (const k of lg === "de" ? ["runde 1", "runde 12", "letzte runde", "pause", "geschafft", "noch 10 sekunden", "jab", "cross", "low kick hinten"] : ["round 1", "round 12", "last round", "rest", "done", "10 seconds left", "jab", "cross", "low kick rear"])
+      assert.ok(have[k], lg + " " + k);
+  }
+});
+
+test("Musik hat Vorrang (Teil 80): in the training every call goes to the recorded clips – the system voice is never used; outside the training it is", () => {
+  const a = app();
+  a.run(`navigator.audioSession={type:'ambient'};window.speechSynthesis=speechSynthesis={speak(){globalThis.sys=(globalThis.sys||0)+1},cancel(){globalThis.cancels=(globalThis.cancels||0)+1},speaking:false,pending:false,paused:false,getVoices:()=>[]};window.SpeechSynthesisUtterance=SpeechSynthesisUtterance=function(t){this.text=t};
+    S.profile.voice=true;S.profile.lang='de';var clips=[];clipSay=(t)=>clips.push(t);`);
+  // without the pack the calls are off and the voice button is hidden
+  a.run("S.profile.mixMusic=true;ui.timer={running:true}");
+  assert.equal(a.run("musicTraining()"), true);
+  a.run("clipPack.de=null");
+  assert.equal(a.run("voiceOn()"), false);
+  assert.equal(a.run("voiceBtnOk()"), false);
+  // with the pack: calls on, the button shows, say() plays clips and never the system voice
+  a.run("clipPack.de={idx:{'runde 3':[0,1]},bin:new ArrayBuffer(1),dec:new Map()}");
+  assert.equal(a.run("voiceOn()"), true);
+  assert.equal(a.run("voiceBtnOk()"), true);
+  a.run("say('Runde 3. Sandsack.')");
+  assert.equal(a.run("clips.join('|')"), "Runde 3. Sandsack.");
+  assert.equal(a.run("globalThis.sys||0"), 0);
+  // the voice button off: no calls
+  a.run("S.profile.voice=false;say('Runde 4.')");
+  assert.equal(a.run("clips.length"), 1);
+  // stopping the calls never touches the system voice in the training
+  a.run("S.profile.voice=true;cancelTimerSpeech()");
+  assert.equal(a.run("globalThis.cancels||0"), 0);
+  // outside the training (voice test in the profile) and with „Unterbrechen“: the system voice as before
+  a.run("ui.timer=null;say('Test')");
+  assert.equal(a.run("globalThis.sys||0") > 0, true);
+  a.run("S.profile.mixMusic=false;ui.timer={running:true};globalThis.sys=0;say('Runde 5.')");
+  assert.equal(a.run("globalThis.sys"), 1);
+  assert.equal(a.run("clips.length"), 1);
+});
+
+test("voice parts: the app cuts a call the same way the clips are keyed", () => {
+  const a = app();
+  a.run("S.profile.lang='de'");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(voiceSegs('Runde 3. Sandsack. Jab, Cross, Low Kick hinten.'))")), ["runde 3", "sandsack", "jab", "cross", "low kick hinten"]);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(voiceSegs('Block 1 von 3 · 10 Min.'))")), ["block 1 von 3", "10 minuten"]);
+});

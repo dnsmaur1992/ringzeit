@@ -55,7 +55,7 @@
     primeU = null;
   function primeSpeech() {
     try {
-      if (speechPrimed || !voiceOn() || Date.now() - primeAt < 1500) return;
+      if (speechPrimed || musicTraining() || !voiceOn() || Date.now() - primeAt < 1500) return;
       if (speechSynthesis.speaking || speechSynthesis.pending) return;
       primeAt = Date.now();
       const u = makeUtterance(".");
@@ -328,6 +328,7 @@
     timerSpeechJobs.forEach((job) => clearTimeout(job));
     timerSpeechJobs.clear();
     try {
+      clipStop();
       if (canSpeak() && !primeU && !musicTraining()) speechSynthesis.cancel();
     } catch (e) {}
   }
@@ -526,8 +527,8 @@
   // breathing and mobility keep their voice – they are started on their own and live from it
   const musicTraining = () =>
     musicFirst() && (roundTimerRunning() || !!ui.workout || !!ui.ft) && !relaxRunning() && !mobRunning();
-  // the voice button makes no sense while the training keeps the voice off
-  const voiceBtnOk = () => canSpeak() && !musicFirst();
+  // the voice button: with „Musik hat Vorrang“ for the recorded calls (Teil 80)
+  const voiceBtnOk = () => (musicFirst() ? clipVoiceOk() : canSpeak());
   // the change is shown big as well – also outside the focus view, the screen must be on
   const musicFx = (k, txt) => musicTraining() && timerVisible() && timerFx(k, txt);
   // 3 · 2 · 1 before the end of a preparation, a rest or a phase of the exercise timer – for everyone (Teil 76, Betreiber:
