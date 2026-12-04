@@ -904,14 +904,15 @@
         }
       }
       if (tm.index >= tm.phases.length) {
-        tm.done = true;
-        tm.running = false;
-        tm.remainingMs = 0;
-        completeExerciseTimer(tm);
+        // the end signal while the timer still counts as running („Musik hat Vorrang“ stays silent here too)
         if (now - tm.endAt < 1000) {
           bell(3);
           silentFx("end", t("win").over);
         }
+        tm.done = true;
+        tm.running = false;
+        tm.remainingMs = 0;
+        completeExerciseTimer(tm);
         releaseWake();
       } else {
         tm.endAt += tm.phases[tm.index].seconds * 1000;

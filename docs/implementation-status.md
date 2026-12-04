@@ -1166,3 +1166,24 @@ Musik gibt es auf dem iPhone keinen Ton aus Ringzeit.
 - Ton-Test (nur Dev) bleibt bis zur Bestätigung auf dem Gerät und wird danach entfernt.
 - Tests 364 (Musik-Test ersetzt und erweitert), Baseline unverändert; Browser-Prüfung: freier Timer mit „Musik hat Vorrang“ –
   kein AudioContext, kein Medien-Element, keine Ansage, Einblendungen 3 · 2 · 1 und „Los!“ mittig.
+
+## Teil 74: Gesamtprüfung (03./04.12.2026)
+
+Auf Basis Teil 72 (Stand `7f565a3`) plus Teil 73 (nicht einzeln hochgeladen, in diesem Paket enthalten). Frisch geklont,
+alle Prüfungen, dazu ein Durchlauf mit der echten Sicherung und gezielt beschädigte Sicherungen.
+- Ende der letzten Runde (Rundentimer ohne geführtes Training) und Ende eines Übungstimers aus der Liste: Der Schlussgong
+  kam auch bei „Musik hat Vorrang“, weil der Timer schon als beendet galt. Gong und Einblendung kommen jetzt, solange der
+  Timer noch läuft.
+- Datenprüfung: Eine beschädigte oder veränderte Sicherung konnte Ansichten abstürzen lassen – der 6-Wochen-Block
+  (`profile.block`, `blockHist`) wurde gar nicht geprüft (Heute-Seite stürzte ab), außerdem Einheiten mit Typ `null`,
+  `eq: null`, Übungen mit unbekannter Art, Runden ohne Rundenart (`k`) bzw. Übungsrunden ohne gültige Übung und
+  „verschoben“ ohne Zieltag. Diese Teile werden jetzt repariert oder weggelassen (und gezählt). Geprüft mit gezielt
+  beschädigten Varianten der echten Sicherung (alle 1 300 Datenstellen × 6 falsche Werte, alle 41 Profilfelder × 11 falsche
+  Werte) über den echten Ladeweg; 648 frisch erzeugte Einheiten (alle Sportarten, Stufen, Typen, Orte, Kind/Erwachsen)
+  kommen unverändert durch. Bewusst offen: Eine Übung ganz ohne id (`{}`) lässt die Einheitenansicht weiter abstürzen – solche
+  Einträge gelten seit der Sicherheitsprüfung 25.11. als ältere Form und werden nicht entfernt, weil Haken („0.0“) an der
+  Position hängen. Kommt nur in von Hand veränderten Dateien vor; Laden einer kaputten Datei wird sonst sauber abgelehnt.
+- Ohne Befund: HTML in allen Textfeldern einer Sicherung wird nirgends ausgeführt; die eigenen Daten der App nach einem
+  ganzen Trainingsdurchlauf bestehen die Prüfung ohne Verlust; Fortsetzen nach Neuladen; Durchlauf mit der echten Sicherung
+  (alle Seiten, alle Einheiten, geführtes Training mit Timern, freier Timer, Atmen, Mobility) ohne JS-Fehler.
+- Tests 366 (2 neu zur Datenprüfung, Musik-Test erweitert), Baseline unverändert.

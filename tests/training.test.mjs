@@ -8230,6 +8230,11 @@ test("Musik hat Vorrang (03.12.2026, Teil 73): in the training Ringzeit makes no
   assert.equal(a.run("fx.join('|')"), "count:3|count:2");
   a.run("fx.length=0;timerStep({phase:'work',left:11,rest:30,work:120,round:1,total:3,ds:'x'},false)");
   assert.equal(a.run("fx.join('|')"), "warn:Noch 10 s");
+  // the end of the last round: still silent – the timer counts as running until the signal is through (Prüfung 03.12.2026)
+  a.run("ui.workout=null;ui.ft=null;var heard=[];bell=(n)=>heard.push(n+':'+silentNow());fx.length=0;var tmz={phase:'work',left:1,rest:30,work:120,round:3,total:3,ds:'x',running:true};ui.timer=tmz;timerStep(tmz,false)");
+  assert.equal(a.run("heard.join('|')"), "3:true");
+  assert.equal(a.run("fx.join('|')"), "done:Geschafft!");
+  assert.equal(a.run("tmz.running"), false);
   a.run("S.profile.mixMusic=false;fx.length=0;silentFx('count','3')");
   assert.equal(a.run("fx.length"), 0, "with interrupt the beep is enough");
   // the profile offers two choices; older backups („mit Ansagen“ true, „nur Glocke“ 2) become „Musik hat Vorrang“
@@ -8255,5 +8260,44 @@ test("Ton-Test (03.12.2026): only in the development copy – every button does 
     for (const k of ["type", "ctx", "resume", "wake", "beep", "bellwa", "bellel", "keep", "say", "cancel", "lock"]) a.run(`soundTest('${k}')`);
     assert.match(a.run("soundTestHtml()"), /1 getippt[\s\S]*11 getippt/);
   }
+});
+
+test("Sicherung (Prüfung 03.12.2026): a wrong 6-week block or block history is repaired or left out – the today page never crashes", () => {
+  const a = app();
+  const load = (pr) => JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1],...${JSON.stringify(pr)}},log:[],weights:[],tests:[]}).data.profile)`));
+  assert.deepEqual(load({ block: { k: "pow", start: "2026-10-29", paused: null } }).block, { k: "pow", start: "2026-10-29", paused: null });
+  assert.deepEqual(load({ block: { k: "mob", start: "2026-10-29", paused: "2026-11-02" } }).block, { k: "mob", start: "2026-10-29", paused: "2026-11-02" });
+  for (const b of [{ k: "zz", start: "2026-10-29" }, { k: "end", start: "x" }, { k: "end", start: "2026-10-29", paused: "y" }, "pow", 7, []])
+    assert.equal(load({ block: b }).block, null, JSON.stringify(b));
+  assert.deepEqual(load({ blockHist: [{ k: "end", start: "2026-01-05", end: "2026-02-16", full: true }, { k: "zz" }, "x"] }).blockHist, [{ k: "end", start: "2026-01-05", end: "2026-02-16", full: true }]);
+  assert.deepEqual(load({ blockHist: "x" }).blockHist, []);
+  // the today page and the profile are drawn with the repaired data
+  a.run("S.profile.block={k:'zz',start:'x',paused:'y'};S.profile=migrate({...S.profile,...sanitizeData({profile:{...S.profile},log:[],weights:[],tests:[]}).data.profile})");
+  a.run("ui.tab='week';renderWeek()");
+});
+
+test("Sicherung (Prüfung 03.12.2026): broken units and moves from a damaged backup are left out – no view crashes, valid units stay unchanged", () => {
+  const a = app();
+  a.run("ui.sel='2026-11-02';S.ov[ui.sel]={t:'T'};globalThis.good=buildSession('2026-11-02','T','gym',['bag'],{min:45})");
+  const chk = (mut) => JSON.parse(a.run(`(() => { const s = JSON.parse(JSON.stringify(good)); (${mut})(s); const d = sanitizeData({ profile: { lang: 'de', days: [1] }, sessions: { '2026-11-02': s }, log: [], weights: [], tests: [] }); return JSON.stringify({ dropped: d.dropped, s: d.data.sessions['2026-11-02'] || null }); })()`));
+  // a valid unit passes unchanged
+  const ok = chk("(s) => {}");
+  assert.equal(ok.dropped, 0);
+  assert.equal(JSON.stringify(ok.s), a.run("JSON.stringify(good)"));
+  // type null or unknown: the unit is left out (older units without the field stay – see „security 25.11.2026“)
+  assert.equal(chk("(s) => { s.type = null; }").s, null);
+  assert.equal(chk("(s) => { s.type = 'zz'; }").s, null);
+  // equipment null becomes an empty list
+  assert.deepEqual(chk("(s) => { s.eq = null; }").s.eq, []);
+  // items with an unknown kind, a round without its kind (k) – left out, the rest stays
+  const n0 = ok.s.blocks.reduce((n, b) => n + b.items.length, 0);
+  for (const m of ["(s) => { s.blocks[0].items[0].kind = 'zz'; }", "(s) => { roundBlock(s).items[0].k = 'x<b>'; }"]) {
+    const r = chk(m);
+    assert.equal(r.dropped, 1, m);
+    assert.equal(r.s.blocks.reduce((n, b) => n + b.items.length, 0), n0 - 1, m);
+  }
+  // a moved day without the day it moved to is left out
+  const cov = JSON.parse(a.run(`JSON.stringify(sanitizeData({ profile: { lang: 'de', days: [1] }, cov: { '2026-11-02': { off: 'moved', to: 'x<b>' }, '2026-11-03': { off: 'moved', to: '2026-11-04' } }, log: [], weights: [], tests: [] }).data.cov)`));
+  assert.deepEqual(cov, { "2026-11-03": { off: "moved", to: "2026-11-04" } });
 });
 

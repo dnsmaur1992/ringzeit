@@ -249,3 +249,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 03.12. | Ton-Test in Ringzeit Dev (Eingrenzung: Musik hält an) | 364 |
 | 03.12. | Audio-Baustein wird bei geänderter Kategorie neu erzeugt; Ton-Test (Dev) mit 11 Schritten | 364 |
 | 03.12. | Musik: zwei Wahlen – „Unterbrechen“ oder „Musik hat Vorrang“ (Training ganz still, Wechsel groß angezeigt) | 364 |
+| 04.12. | Gesamtprüfung: Schlussgong bei „Musik hat Vorrang“ still, beschädigte Sicherungen lassen keine Ansicht mehr abstürzen (6-Wochen-Block, Einheiten, Verschiebungen) | 366 |

@@ -107,6 +107,18 @@
       if (r.height === "" || (+r.height >= 120 && +r.height <= 230)) o.height = r.height === "" ? "" : String(+r.height);
       p.rwSync = o;
     }
+    // 6-week focus block (Prüfung 03.12.2026: was not checked – a wrong kind or date crashed the today page)
+    if (p.block != null) {
+      const b = p.block;
+      if (sanObj(b) && ["end", "pow", "mob"].includes(b.k) && sanDate(b.start) && (b.paused == null || sanDate(b.paused)))
+        p.block = { k: b.k, start: b.start, paused: b.paused || null };
+      else p.block = null;
+    }
+    if (p.blockHist != null)
+      p.blockHist = sanArr(p.blockHist)
+        .filter((x) => sanObj(x) && ["end", "pow", "mob"].includes(x.k) && sanDate(x.start) && sanDate(x.end))
+        .map((x) => ({ k: x.k, start: x.start, end: x.end, full: x.full === true }))
+        .slice(-20);
     // music during round timers: false = interrupt, true = „Musik hat Vorrang“ (silent training, Teil 73)
     // 2 was „Weiterspielen, nur Glocke“ – since Teil 73 both keep-playing choices are „Musik hat Vorrang“ (true)
     if (p.mixMusic === 2) p.mixMusic = true;
@@ -198,8 +210,10 @@
     }
     return e;
   }
+  const SAN_ITEM_KINDS = ["ex", "round", "hard", "run", "exam"];
   function sanSession(s, ds, cnt) {
-    if (!sanObj(s) || (s.type != null && !TYPES_OK.includes(s.type)) || !Array.isArray(s.blocks)) return undefined;
+    // (Prüfung 03.12.2026) type null is no older shape (those lack the field) and can't be drawn – left out
+    if (!sanObj(s) || s.type === null || (s.type != null && !TYPES_OK.includes(s.type)) || !Array.isArray(s.blocks)) return undefined;
     if (s.date != null && s.date !== ds && !sanDate(s.date)) delete s.date;
     if (s.min != null) {
       const m = sanNum(s.min, 5, 300);
@@ -217,6 +231,9 @@
         if (!sanObj(it)) return cnt.n++, false;
         // exercises must exist in the catalogue; other kinds (hardening, focus …) have their own ids – a plain key then
         if (it.id != null && (typeof it.id !== "string" || ((it.kind == null || it.kind === "ex") ? !EX[it.id] : !sanKey(it.id)))) return cnt.n++, false;
+        // (Prüfung 03.12.2026) only kinds the app draws; a round needs its kind (k), an exercise round a known exercise
+        if (it.kind != null && !SAN_ITEM_KINDS.includes(it.kind)) return cnt.n++, false;
+        if (it.kind === "round" && (!sanKey(it.k) || (it.k === "ex" && !EX[it.id]))) return cnt.n++, false;
         for (const f of ["combo", "chain"]) if (it[f] != null) it[f] = sanArr(it[f]).filter((x) => typeof x === "string" && /^[a-z0-9_]{1,20}$/.test(x));
         if (it.k != null && !sanKey(it.k)) delete it.k;
         // (01.12.2026: marks set by the planner – an own longer combination, a repeated partner block)
@@ -242,7 +259,7 @@
     }
     if (s.notes != null) s.notes = sanArr(s.notes).map((x) => sanTxt(x, 500)).filter((x) => x !== undefined);
     if (s.rpe != null && !(typeof s.rpe === "string" && /^[0-9–\-. ]{1,12}$/.test(s.rpe))) delete s.rpe;
-    if (s.eq != null) s.eq = sanArr(s.eq).filter(sanKey);
+    if ("eq" in s) s.eq = sanArr(s.eq).filter(sanKey);
     for (const f of ["endu", "enduPick"]) if (s[f] != null && !sanKey(s[f])) delete s[f];
     if (s.loc != null && !sanKey(s.loc)) s.loc = "home";
     return s;
@@ -258,6 +275,8 @@
         if (ok !== undefined) x[k] = ok;
       } else if (typeof v === "number" ? isFinite(v) : typeof v === "boolean" || (typeof v === "string" && sanKey(v))) x[k] = v;
     }
+    // (Prüfung 03.12.2026) „moved“ needs the day it moved to – without it the week could not be drawn
+    if (x.off === "moved" && !x.to) return undefined;
     return Object.keys(x).length ? x : undefined;
   }
   const isIn = (list) => (v) => (list.includes(v) ? v : undefined),

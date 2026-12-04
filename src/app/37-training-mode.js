@@ -244,11 +244,12 @@
       completeTimerRound(tm);
       if (tm.round >= tm.total) {
         tm.phase = "done";
-        tm.running = false;
         tm.left = 0;
+        // bell and splash while the timer still counts as running – „Musik hat Vorrang“ must stay silent at the very end too
         if (!quiet) bell(3);
-        releaseWake();
         fx("done", W.fin);
+        tm.running = false;
+        releaseWake();
       } else {
         tm.phase = "rest";
         tm.call = null;
