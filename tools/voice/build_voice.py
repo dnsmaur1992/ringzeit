@@ -42,17 +42,20 @@ def main():
         lang, name, label, speed = VOICES[pack]
         parts = phrases[lang]
         cfg = SynthesisConfig(**speed)
+        # breathing and meditation (Teil 84): the same voice, slow and calm
+        calm = SynthesisConfig(length_scale=1.3, noise_scale=0.6, noise_w_scale=0.8)
         voice = PiperVoice.load(model(name))
         idx, blob = {}, bytearray()
         with tempfile.TemporaryDirectory() as tmp:
-            for key, text in sorted(parts.items()):
+            for key, entry in sorted(parts.items()):
+                text, style = entry if isinstance(entry, list) else (entry, "")
                 said = text
                 for a, b in SAY[lang].items():
                     said = said.replace(a, b)
                 wav = os.path.join(tmp, "p.wav")
                 mp3 = os.path.join(tmp, "p.mp3")
                 with wave.open(wav, "wb") as w:
-                    voice.synthesize_wav(said, w, cfg)
+                    voice.synthesize_wav(said, w, calm if style == "calm" else cfg)
                 # silence trimmed at both ends; louder and clearer over music (Teil 82, Betreiber: „etwas lauter“): low rumble
                 # cut, presence +4 dB around 3 kHz, +14 dB with a limiter against clipping (about +5 dB perceived);
                 # mono MP3 at 22 050 Hz (the format of the audio lab that played on the iPhone – 16 kHz stayed silent there)

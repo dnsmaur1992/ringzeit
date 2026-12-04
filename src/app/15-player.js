@@ -1407,6 +1407,16 @@
       const V = t("view");
       app = `<div class="panel"><div class="field"><span class="lab">${V.lbl}</span><div class="seg">${V.opts.map((x, i) => `<button type="button" data-simple="${i ? 0 : 1}" aria-pressed="${simpleView() === !i}">${x}</button>`).join("")}</div><span class="sub">${V.hint}</span></div></div>` + app;
     }
+    {
+      // the built-in voice (Teil 80/84): male or female (German), its state and a test call
+      const M = t("music"),
+        CV = t("cvoice");
+      app += `<div class="panel"><div class="field"><span class="lab">${CV.lbl}</span><span class="sub">${CV.hint}</span>${
+        S.profile.lang === "de"
+          ? `<div class="seg g1">${M.vWhoOpts.map((x, i) => `<button type="button" data-cvoice="${i ? "f" : "m"}" aria-pressed="${(S.profile.callVoice === "f") === !!i}">${x}</button>`).join("")}</div>`
+          : ""
+      }<span class="sub">${esc(clipStatus())}</span><button type="button" class="btn sec" data-cliptest="1">${M.vTest}</button></div></div>`;
+    }
     if (canSpeak()) {
       // 7l: choose a voice (with sample); a missing or failing choice falls back to the automatic one
       const V = t("vsel"),
@@ -1417,10 +1427,11 @@
         has = pick && list.some((v) => voiceKey(v) === pick.id),
         row = (id, name, tag) =>
           `<div class="vrow"><button type="button" class="chip" data-vpick="${esc(id)}" aria-pressed="${id ? !!has && pick.id === id : !has}">${esc(name)}${tag ? ` <small>${tag}</small>` : ""}</button>${id ? `<button type="button" class="btn ghost" data-vprobe="${esc(id)}" aria-label="${V.test}">▶</button>` : ""}</div>`;
-      app += `<div class="panel"><div class="field"><span class="lab">${V.lbl}</span><span class="sub">${pick && !has ? esc(V.missing(pick.name, bv ? bv.name : "–")) : has ? esc(V.chosen(pick.name)) : bv ? esc(V.now(bv.name)) : V.none}</span>${speechFail ? `<span class="sub">${esc(V.fail(speechFail.code, speechFail.voice))}</span>` : ""}<div class="vlist">${row("", V.auto, "")}${list
+      // (Teil 84) the iPhone voice is the reserve now: folded, it steps in where the built-in voice has no recording
+      app += `<div class="panel"><details class="vres"><summary class="lab">${V.lbl}</summary><div class="field"><span class="sub">${V.res}</span><span class="sub">${pick && !has ? esc(V.missing(pick.name, bv ? bv.name : "–")) : has ? esc(V.chosen(pick.name)) : bv ? esc(V.now(bv.name)) : V.none}</span>${speechFail ? `<span class="sub">${esc(V.fail(speechFail.code, speechFail.voice))}</span>` : ""}<div class="vlist">${row("", V.auto, "")}${list
         .slice(0, 16)
         .map((v) => row(voiceKey(v), v.name, (new RegExp(V.q[voiceQual(v)], "i").test(v.name) ? "" : V.q[voiceQual(v)]) + (v.localService === false ? " · online" : "")))
-        .join("")}</div><span class="sub">${isIOS() ? V.ios : isAndroid() ? V.android : V.other}</span>${isIOS() ? `<span class="sub">${V.iosWeb}</span>` : ""}<button type="button" class="btn sec" data-vtest="1">${V.test}</button></div></div>`;
+        .join("")}</div><span class="sub">${isIOS() ? V.ios : isAndroid() ? V.android : V.other}</span>${isIOS() ? `<span class="sub">${V.iosWeb}</span>` : ""}<button type="button" class="btn sec" data-vtest="1">${V.test}</button></div></details></div>`;
     }
     if (audioSessionOk())
       app += `<div class="panel"><div class="field"><span class="lab">${t("music").lbl}</span><div class="seg g1">${t(
@@ -1430,17 +1441,7 @@
           (x, i) =>
             `<button type="button" data-mix="${i}" aria-pressed="${!!S.profile.mixMusic === !!i}">${x}</button>`,
         )
-        .join("")}</div><span class="sub">${t("music").hint}</span>${
-        S.profile.mixMusic
-          ? `${
-              S.profile.lang === "de"
-                ? `<span class="lab">${t("music").vWho}</span><div class="seg g1">${t("music")
-                    .vWhoOpts.map((x, i) => `<button type="button" data-cvoice="${i ? "f" : "m"}" aria-pressed="${(S.profile.callVoice === "f") === !!i}">${x}</button>`)
-                    .join("")}</div>`
-                : ""
-            }<span class="sub">${esc(clipStatus())}</span><button type="button" class="btn sec" data-cliptest="1">${t("music").vTest}</button>`
-          : ""
-      }</div></div>`;
+        .join("")}</div><span class="sub">${t("music").hint}</span></div></div>`;
     app = mycHtml() + app;
     app += updPanelHtml(); // update on request (21.11.2026)
     app += undoPanelHtml(); // back to the data before the last loaded backup (25.11.2026)

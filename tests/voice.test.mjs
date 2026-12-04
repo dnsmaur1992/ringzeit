@@ -20,7 +20,8 @@ test("voice packs: every clip lies inside the file and is an MP3 frame; free voi
       // an MP3 frame header (or an ID3 tag) at the start of each clip
       assert.ok((bin[o] === 0xff && (bin[o + 1] & 0xe0) === 0xe0) || bin.slice(o, o + 3).toString() === "ID3", k);
     }
-    assert.ok(bin.length < 2.2e6, lg + " pack size " + bin.length);
+    // (Teil 84: training, guided training, breathing and mobility – one voice is loaded at a time)
+    assert.ok(bin.length < 9e6, lg + " pack size " + bin.length);
   }
 });
 
@@ -86,9 +87,9 @@ test("Teil 81: the music setting shows the state of the voice and offers a test 
   assert.match(a.run("renderProfile()"), /Stimme für die Ansagen ist bereit \(3 Bausteine\)/);
   a.run("clipPack.de=null;clipErr='play: EncodingError'");
   assert.match(a.run("renderProfile()"), /Fehler \(play: EncodingError\)/);
-  // with „Unterbrechen“ no voice line
+  // (Teil 84) the built-in voice speaks everywhere: its panel shows with „Unterbrechen“ too
   a.run("S.profile.mixMusic=false");
-  assert.doesNotMatch(a.run("renderProfile()"), /data-cliptest/);
+  assert.match(a.run("renderProfile()"), /data-cliptest/);
   // the test text is made of clips in both languages
   for (const lg of ["de", "en"]) {
     a.run(`S.profile.lang='${lg}'`);
@@ -114,5 +115,36 @@ test("Teil 83: German calls with a male or a female voice – chosen under the m
     const c = JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de',days:[1],callVoice:${JSON.stringify(v)}},log:[],weights:[],tests:[]}))`));
     assert.equal(c.data.profile.callVoice, w, String(v));
   }
+});
+
+test("Teil 84: the built-in voice speaks everywhere – training with „Unterbrechen“, breathing, mobility; the iPhone voice only steps in for parts without a recording", () => {
+  const a = app();
+  a.run(`navigator.audioSession={type:'auto'};window.speechSynthesis=speechSynthesis={speak(){globalThis.sys=(globalThis.sys||0)+1},cancel(){},speaking:false,pending:false,paused:false,getVoices:()=>[]};window.SpeechSynthesisUtterance=SpeechSynthesisUtterance=function(t){this.text=t};
+    S.profile.voice=true;S.profile.lang='de';S.profile.mixMusic=false;var clips=[];clipSay=(t,q)=>clips.push(t+(q?' [q]':''));
+    clipPack.de={idx:{'runde 3':[0,1],'sandsack':[1,1],'einatmen':[2,1],'kniebeugen':[3,1],'je seite 10':[4,1]},bin:new ArrayBuffer(5),dec:new Map()};`);
+  // training with „Unterbrechen“: a fully recorded call goes to the built-in voice, a call with a gap to the iPhone voice
+  a.run("ui.timer={running:true};say('Runde 3. Sandsack.')");
+  assert.equal(a.run("clips.join('|')"), "Runde 3. Sandsack.");
+  assert.equal(a.run("globalThis.sys||0"), 0);
+  a.run("say('Runde 3. Neue Übung.')");
+  assert.equal(a.run("globalThis.sys"), 1, "a gap: the whole call by the iPhone voice");
+  // breathing and mobility: queued, so their sentences follow each other
+  a.run("ui.timer=null;ui.relax={voice:true};rxSay('Einatmen')");
+  assert.equal(a.run("clips[1]"), "Einatmen [q]");
+  a.run("ui.relax=null;S.profile.relax={voice:true};mobSay('Kniebeugen. je Seite 10.')");
+  assert.equal(a.run("clips[2]"), "Kniebeugen. je Seite 10. [q]");
+  a.run("mobSay('Unbekannte Übung.')");
+  assert.equal(a.run("globalThis.sys"), 2);
+  // the voice panel first, the iPhone voice folded as the reserve
+  a.run("draft=null;ui.tab='profile';ui.profSec='app'");
+  const h = a.run("renderProfile()");
+  assert.ok(h.indexOf("Stimme der Ansagen") < h.indexOf("iPhone-Stimme (Reserve)"), "order");
+  assert.match(h, /<details class="vres"><summary class="lab">iPhone-Stimme \(Reserve\)<\/summary>/);
+});
+
+test("Teil 84: a device voice listed twice under different ids shows once", () => {
+  const a = app();
+  a.run(`window.speechSynthesis=speechSynthesis={speak(){},cancel(){},getVoices:()=>[{name:'Anna',lang:'de-DE',voiceURI:'a1',localService:true},{name:'Anna',lang:'de-DE',voiceURI:'a2',localService:true},{name:'Markus',lang:'de-DE',voiceURI:'m',localService:true}]};window.SpeechSynthesisUtterance=SpeechSynthesisUtterance=function(t){this.text=t};S.profile.lang='de'`);
+  assert.equal(a.run("voiceList().map(v=>v.name).join(',')"), "Anna,Markus");
 });
 

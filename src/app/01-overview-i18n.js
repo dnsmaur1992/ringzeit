@@ -422,8 +422,14 @@
         onbQ: "Wie viel möchtest du sehen?",
         rows: { test: ["Fitnesstest", "Testen, wo du stehst"], log: ["Verlauf", "Einheiten, Gewicht, Bestleistungen"] },
       },
-      vsel: {
+      // (Teil 84) the built-in voice speaks everywhere; the iPhone voice is the reserve
+      cvoice: {
         lbl: "Stimme der Ansagen",
+        hint: "Ringzeit spricht mit einer eingebauten Stimme – im Training, beim Atmen und in der Mobility, auch über deiner Musik. Fehlt für eine Ansage einmal eine Aufnahme, springt die iPhone-Stimme ein (nicht bei „Musik hat Vorrang“).",
+      },
+      vsel: {
+        res: "Spricht nur, wenn die eingebaute Stimme für eine Ansage keine Aufnahme hat.",
+        lbl: "iPhone-Stimme (Reserve)",
         now: (n) => `Ringzeit nutzt automatisch die beste installierte Stimme. Gerade: ${n}.`,
         none: "Ringzeit nutzt die Standardstimme deines Geräts.",
         fail: (c, v) => `Letzte Ansage fehlgeschlagen: ${c}${v ? " (" + v + ")" : ""}. Ringzeit versucht dann eine andere Stimme.`,
@@ -440,7 +446,7 @@
       music: {
         lbl: "Musik bei den Rundentimern",
         opts: ["Unterbrechen", "Musik hat Vorrang"],
-        hint: "Unterbrechen: Gong, Countdown und Ansagen klingen, die Musik hält dabei an und du startest sie danach selbst wieder. Musik hat Vorrang: Gong, Countdown und die Runden-Ansagen (Runde, Übung, Kombination) klingen über deiner Musik – gesprochen von einer eingebauten Computerstimme, weil die iPhone-Stimme die Musik anhalten würde. Längere Hinweise erscheinen nur auf dem Bildschirm. Der Stummschalter muss dafür aus sein. Nach einem Wechsel von „Unterbrechen“ Ringzeit einmal ganz schließen und neu öffnen. Atmen und Mobility sprechen weiter.",
+        hint: "Unterbrechen: Gong, Countdown und Ansagen klingen, die Musik hält dabei an und du startest sie danach selbst wieder. Musik hat Vorrang: Gong, Countdown und Ansagen klingen über deiner Musik; was die eingebaute Stimme nicht aufgenommen hat, erscheint nur auf dem Bildschirm. Der Stummschalter muss dafür aus sein. Nach einem Wechsel von „Unterbrechen“ Ringzeit einmal ganz schließen und neu öffnen.",
         restart: "Damit deine Musik weiterläuft: Ringzeit einmal ganz schließen (in der App-Übersicht wegwischen) und neu öffnen.",
         // Teil 81: the state of the recorded voice and a test call
         vReady: (n) => `Stimme für die Ansagen ist bereit (${n} Bausteine).`,
@@ -2084,8 +2090,13 @@
         onbQ: "How much do you want to see?",
         rows: { test: ["Fitness test", "See where you stand"], log: ["History", "Sessions, weight, best results"] },
       },
+      cvoice: {
+        lbl: "Voice of the calls",
+        hint: "Ringzeit speaks with a built-in voice – in the training, while breathing and in the mobility, over your music too. If a call has no recording, the device voice steps in (not with “Music first”).",
+      },
       vsel: {
-        lbl: "Announcer voice",
+        res: "Only speaks when the built-in voice has no recording for a call.",
+        lbl: "Device voice (reserve)",
         now: (n) => `Ringzeit automatically uses the best installed voice. Right now: ${n}.`,
         none: "Ringzeit uses your device's default voice.",
         fail: (c, v) => `Last announcement failed: ${c}${v ? " (" + v + ")" : ""}. Ringzeit then tries another voice.`,
@@ -2102,7 +2113,7 @@
       music: {
         lbl: "Music during round timers",
         opts: ["Interrupt", "Music first"],
-        hint: "Interrupt: bell, countdown and calls sound, the music stops and you restart it yourself afterwards. Music first: bell, countdown and the round calls (round, drill, combination) sound over your music – spoken by a built-in computer voice, because the iPhone voice would stop the music. Longer hints are only shown on the screen. The silent switch must be off. After switching from “Interrupt”, close Ringzeit fully once and reopen it. Breathing and mobility keep their voice.",
+        hint: "Interrupt: bell, countdown and calls sound, the music stops and you restart it yourself afterwards. Music first: bell, countdown and calls sound over your music; whatever the built-in voice has no recording for is only shown on the screen. The silent switch must be off. After switching from “Interrupt”, close Ringzeit fully once and reopen it.",
         restart: "To keep your music playing: close Ringzeit fully once (swipe it away in the app switcher) and reopen it.",
         vReady: (n) => `The voice for the calls is ready (${n} parts).`,
         vLoading: "Loading the voice for the calls …",

@@ -55,7 +55,7 @@
     primeU = null;
   function primeSpeech() {
     try {
-      if (speechPrimed || musicTraining() || !voiceOn() || Date.now() - primeAt < 1500) return;
+      if (speechPrimed || musicTraining() || !canSpeak() || !voiceOn() || Date.now() - primeAt < 1500) return;
       if (speechSynthesis.speaking || speechSynthesis.pending) return;
       primeAt = Date.now();
       const u = makeUtterance(".");
@@ -528,7 +528,7 @@
   const musicTraining = () =>
     musicFirst() && (roundTimerRunning() || !!ui.workout || !!ui.ft) && !relaxRunning() && !mobRunning();
   // the voice button: with „Musik hat Vorrang“ for the recorded calls (Teil 80)
-  const voiceBtnOk = () => (musicFirst() ? clipVoiceOk() : canSpeak());
+  const voiceBtnOk = () => (musicFirst() ? clipVoiceOk() : clipVoiceOk() || canSpeak());
   // the change is shown big as well – also outside the focus view, the screen must be on
   const musicFx = (k, txt) => musicTraining() && timerVisible() && timerFx(k, txt);
   // 3 · 2 · 1 before the end of a preparation, a rest or a phase of the exercise timer – for everyone (Teil 76, Betreiber:

@@ -1323,3 +1323,23 @@ Umgebung nicht erreichbar. Entscheidung: Thorsten zügiger (Variante B) und zus�
   Probe-Ansage gespielt. Englisch: unverändert Kathleen, keine Auswahl.
 - `tools/voice/build_voice.py` baut die Pakete einzeln (`de`, `de-f`, `en`) mit eigenem Tempo je Stimme.
 - Tests 374 (1 neu, Paket- und Abdeckungstests um `de-f` erweitert), Baseline unverändert.
+
+## Teil 84: Die eingebaute Stimme für alles (04.12.2026)
+
+Auf Basis Teil 83 (Stand Dev `b7898bf`, Prod `48033ad`). Betreiber: die hochgeladenen Stimmen für alles benutzen. Entscheidungen:
+Training auch bei „Unterbrechen“, nächste Übung ansagen, Atmen und Mobility; fehlt eine Aufnahme, springt die iPhone-Stimme ein
+(nicht bei „Musik hat Vorrang“ – dort nur Anzeige); die iPhone-Stimmenwahl bleibt eingeklappt als Reserve.
+- **Aufnahmen:** `tools/voice/inventory.mjs` sammelt jetzt auch das geführte Training (jeder Schritt mit Titel und Dosis,
+  „Als Nächstes: …“, Schwerpunkt-Sätze, Vorbereitungssätze, Satz-/Pausen-Ansagen), Zahlen mit Einheiten, die geführte Mobility
+  (Einleitung, jede Übung mit Dosis, jeder Abschnitt, Ende) und Atmen/Meditation (alle Sätze). Atmen und Meditation werden
+  ruhig und langsam gesprochen (eigene Sprechweise je Teil, `phrases.json` = [Text, Stil]). Deutsch 1 287 Teile, Englisch 1 274;
+  je Stimme etwa 7–8 MB (`voice/de.*` Thorsten, `voice/de-f.*` Kerstin, `voice/en.*` Kathleen), geladen wird nur die gewählte.
+- **App:** `say()` spricht mit der eingebauten Stimme, wenn jeder Teil der Ansage aufgenommen ist, sonst mit der iPhone-Stimme
+  (bei „Musik hat Vorrang“ im Training: die aufgenommenen vorderen Teile, sonst nichts). Atmen und Mobility (`rxSay`, `mobSay`)
+  über `speakAny`: eingebaute Stimme, Sätze nacheinander (nicht abgeschnitten), sonst iPhone-Stimme. Pause/Stopp beenden auch die
+  Aufnahmen. Die Stimme wird beim Start geladen (immer, nicht nur bei „Musik hat Vorrang“). Dekodierte Bausteine höchstens 160
+  im Speicher (älteste gehen).
+- **Profil:** „Stimme der Ansagen“ (eingebaute Stimme: Männlich/Weiblich bei Deutsch, Zustand, „Ansage testen“) steht jetzt
+  immer und zuerst; darunter eingeklappt „iPhone-Stimme (Reserve)“ (spricht nur, wo keine Aufnahme da ist). Doppelte iPhone-Stimmen
+  (gleicher Name und gleiche Qualität) erscheinen einmal.
+- Tests 376 (2 neu, 2 angepasst), Baseline unverändert.

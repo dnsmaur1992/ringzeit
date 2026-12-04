@@ -204,24 +204,42 @@ new vm.Script(script);
    every stage of a partner block, the free timer, the guided training and the coach combinations */
 export function collect(a, full = true) {
   a.run(VOCAB_FN.replace("function vocabulary", "globalThis.vocabulary=function"));
-  a.run(`window.speechSynthesis=speechSynthesis={speak(){},cancel(){},speaking:false,pending:false,paused:false,getVoices:()=>[]};window.SpeechSynthesisUtterance=SpeechSynthesisUtterance=function(t){this.text=t};globalThis.__said=[];queueTimerSpeech=(t)=>__said.push(t);S.profile.voice=true;`);
+  a.run(`window.speechSynthesis=speechSynthesis={speak(){},cancel(){},speaking:false,pending:false,paused:false,getVoices:()=>[]};window.SpeechSynthesisUtterance=SpeechSynthesisUtterance=function(t){this.text=t};globalThis.__said=[];globalThis.__calm=[];__said.push=function(...x){ x.forEach(v=>{ if(!this.seen) Object.defineProperty(this,'seen',{value:new Set()}); if(!this.seen.has(v)){ this.seen.add(v); Array.prototype.push.call(this,v); } }); return this.length; };queueTimerSpeech=(t)=>__said.push(t);say=(t)=>__said.push(t);S.profile.voice=true;`);
   const combos = [["kickboxing", "kl"], ["kickboxing", "lc"], ["kickboxing", "fc"], ["kickboxing", "k1"], ["boxing", null], ["taekwondo", "wt"], ["taekwondo", "itf"]];
   const reps = full ? 3 : 1;
   for (const [sp, disc] of combos)
     for (const lvl of [0, 1, 2])
       for (const by of full ? [1995, 2014] : [1995])
-        for (const ty of ["T", "C", "P", "K", "S"])
-          for (const eq of full ? [["bag"], ["partner", "pads"], ["partner"], ["group"], []] : [["bag"], ["partner", "pads"]])
+        for (const ty of ["T", "C", "P", "K", "S", "M"])
+          for (const eq of full ? [["bag"], ["partner", "pads"], ["partner"], ["group"], [], ["bag", "rope", "weights", "bands"]] : [["bag"], ["partner", "pads"]])
             for (let rep = 0; rep < reps; rep++)
               a.run(`(()=>{S.profile.sport='${sp}';S.profile.disc=${JSON.stringify(disc)};S.profile.level=${lvl};S.profile.birthYear=${by};S.profile.birth='${by}-03-01';S.profile.limits=[];S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${disc === "itf" ? "itf" : "wt"}'});
-                const ds='2026-11-02'; let s; try{ s=buildSession(ds,'${ty}','gym',${JSON.stringify(eq)},{sport:'${sp}',min:60${sp === "taekwondo" ? `,tstyle:'${disc}'` : ""}}); }catch(e){return;}
-                S.sessions[ds]=s; const rb=roundBlock(s); if(!rb) return;
-                for(let r=1;r<=rb.items.length;r++){ const it=rb.items[r-1]; const tm={ds,phase:'work',round:r,total:rb.items.length,called:null,running:true}; try{callTick(tm);}catch(e){}
+                const ds='2026-11-02'; let s; try{ s=buildSession(ds,'${ty}','${rep === 1 ? "home" : "gym"}',${JSON.stringify(eq)},{sport:'${sp}',min:60${sp === "taekwondo" ? `,tstyle:'${disc}'` : ""}}); }catch(e){return;}
+                S.sessions[ds]=s; const rb=roundBlock(s);
+                if(rb) for(let r=1;r<=rb.items.length;r++){ const it=rb.items[r-1]; const tm={ds,phase:'work',round:r,total:rb.items.length,called:null,running:true}; try{callTick(tm);}catch(e){}
                   if(it.pb) it.pb.st.forEach((x,i)=>{ try{ __said.push(inUnit(s,()=>pbNow(it,i,S.profile.lang==='de'?0:1))); }catch(e){} }); }
+                // the guided training (Teil 84): what each step says, the focus sentences and the 10-second calls
+                const lg=S.profile.lang==='de'?'de':'en', P=playerText();
+                s.blocks.forEach(b=>b.items.forEach(it=>{ if(Array.isArray(it.steps)) it.steps.forEach(st=>{ try{ __said.push(PREP_TEMPO[lg][st.t]+'. '+st[lg]); }catch(e){} }); }));
+                try{ ui.sel=ds; ui.workout=null; startWorkout(); const st=playerSteps(s); for(let i=0;i<st.length;i++){ try{ playerGo(i); }catch(e){} const ti=stepTitle(s,st[i]); __said.push(P.tenLeft+'. '+P.nextSay+': '+ti, P.nextSay+': '+ti); try{ const d=stepDose(s,st[i]); __said.push(ti+(d?'. '+d.replace(/ · /g,', '):'')); }catch(e){} for(let n=1;n<=6;n++) for(const sec of [20,30,40,45,60]) __said.push(ti+'. '+n+' × '+sec+' '+(lg==='de'?'Sekunden':'seconds')); } ui.workout=null; ui.focus=false; ui.exerciseTimer=null; ui.timer=null; }catch(e){}
                 for(let i=0;i<${full ? 25 : 6};i++){ try{ const c=combo(Math.random()<0.5?'shadow':'bag',null); __said.push(comboWords(c)); }catch(e){} }
               })()`);
-  a.run(`(()=>{__said.push(...vocabulary());const L=t('ft');for(let r=1;r<=20;r++){__said.push(L.sayRound(r));__said.push((S.profile.lang==='de'?'Runde ':'Round ')+r);} __said.push(L.sayLast,L.restL,L.sayDone,playerText().tenLeft,t('voiceTest'));})()`);
-  return JSON.parse(a.run("JSON.stringify(__said.map(x=>[x, voiceSegs(x), spokenText(x)]))"));
+  a.run(`(()=>{__said.push(...vocabulary());const L=t('ft'),P=playerText(),W=workoutText();for(let r=1;r<=20;r++){__said.push(L.sayRound(r));__said.push((S.profile.lang==='de'?'Runde ':'Round ')+r);}
+    __said.push(L.sayLast,L.restL,L.sayDone,L.sayPrep,P.tenLeft,t('voiceTest'),P.tenLeft+'. '+P.nextSay+': '+W.rest,P.tenLeft+'. '+P.nextSay+': '+W.change);
+    const LR=legLabels(); for(let n=1;n<=6;n++) for(let i=1;i<=n;i++){ const x=W.set+' '+i+'/'+n; __said.push(P.tenLeft+'. '+P.nextSay+': '+x, P.tenLeft+'. '+P.nextSay+': '+x+' · '+LR[0], P.tenLeft+'. '+P.nextSay+': '+x+' · '+LR[1]); }
+    // numbers with their units as the doses say them (Teil 84)
+    const U=S.profile.lang==='de'?['Minuten','Minute','Sekunden','Wiederholungen','je Seite','Runden']:['minutes','minute','seconds','reps','per side','rounds'];
+    for(let n=1;n<=60;n++){ __said.push(spokenText(n+' Min.'), n+' '+U[2], n+' '+U[3], U[4]+' '+n, n+' '+U[5]); }
+    // guided mobility: intro, every exercise with its dose, every phase label, the end
+    const A=arcT(); __said.push(A.mobIntro, A.mobDone);
+    EX.filter(e=>['mob','cool','warm'].includes(e.cat)).forEach(e=>{ try{ const sess={type:'M',blocks:[{key:e.cat==='warm'?'warm':e.cat,min:8,items:[{kind:'ex',id:e.id}]}]}; const st=mobStep(sess,0,0); if(!st) return; const x=exText(st.id); __said.push(x.name+'. '+(st.dose?st.dose+'. ':'')+(st.kind==='reps'?A.mobRepsSay:'')); (st.phases||[]).forEach(p=>__said.push(mobSpeak(p.label))); }catch(e){} });
+    // breathing and meditation: said calmly (slower)
+    const R=rxT(); const walk=(o)=>{ if(typeof o==='string') __calm.push(o); else if(Array.isArray(o)) o.forEach(walk); else if(o&&typeof o==='object') Object.values(o).forEach(walk); };
+    ['sIntro','sEnd','ph','sHand','sLast','sEnc'].forEach(k=>walk(R[k]));
+    Object.values(RX_MED[S.profile.lang]||RX_MED.de).forEach(l=>l.forEach(x=>__calm.push(x[0])));
+  })()`);
+  const tag = (arr, calm) => JSON.parse(a.run(`JSON.stringify([...new Set(${arr})].filter(x=>typeof x==='string'&&x.trim()).map(x=>[x, voiceSegs(x), spokenText(x)]))`)).map((x) => [...x, calm]);
+  return [...tag("__said", false), ...tag("__calm", true)];
 }
 /* every technique of every sport and style as the combo calls say it – alone and with its side */
 export const VOCAB_FN = `function vocabulary(){const out=[],de=S.profile.lang==='de',lr=de?[' vorne',' hinten']:[' lead',' rear'];
@@ -229,12 +247,17 @@ export const VOCAB_FN = `function vocabulary(){const out=[],de=S.profile.lang===
     const keys=Object.keys(sp==='taekwondo'?tkm().TECH:TECH);
     for(const x of keys){let w;try{w=SPEAK[S.profile.lang][x]||techNm(x,true);}catch(e){continue;} if(!w)continue; out.push(w,w+lr[0],w+lr[1]);}}
   unitStyle=null;return out;}`;
-/* the parts: key = how the app looks a part up (voiceSegs), text = how it is said (first spoken form seen) */
+/* the parts: key = how the app looks a part up (voiceSegs) -> [text as it is said, "calm" for breathing and meditation];
+   a part the training also says keeps the training's pace */
 export function phrases(a, full = true) {
   const out = new Map();
-  for (const [, keys, spoken] of collect(a, full)) {
+  for (const [, keys, spoken, calm] of collect(a, full)) {
     const parts = spoken.split(/[.,;:!?]+/).map((x) => x.replace(/\s+/g, " ").trim()).filter(Boolean);
-    keys.forEach((k, i) => out.has(k) || out.set(k, parts[i] || k));
+    keys.forEach((k, i) => {
+      const cur = out.get(k);
+      if (!cur) out.set(k, [parts[i] || k, calm ? "calm" : ""]);
+      else if (cur[1] && !calm) cur[1] = "";
+    });
   }
   return out;
 }

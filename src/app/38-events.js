@@ -368,8 +368,10 @@
       if (draft) draft.voice = S.profile.voice;
       store.save();
       if (S.profile.voice) say(t("voiceTest"));
-      else if (musicTraining()) clipStop();
-      else if (canSpeak()) speechSynthesis.cancel();
+      else {
+        clipStop();
+        if (canSpeak() && !musicTraining()) speechSynthesis.cancel();
+      }
       if (ui.ft) return renderFt();
       if (ui.focus) renderFocus();
       else {

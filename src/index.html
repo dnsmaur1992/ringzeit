@@ -2394,6 +2394,28 @@
     background: rgba(201, 168, 106, 0.16);
     color: var(--ice);
   }
+  /* Teil 84: the iPhone voice as a folded reserve */
+  details.vres summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.vres summary::-webkit-details-marker {
+    display: none;
+  }
+  details.vres summary::after {
+    content: "›";
+    color: var(--mist);
+    transition: transform 0.2s;
+  }
+  details.vres[open] summary::after {
+    transform: rotate(90deg);
+  }
+  details.vres[open] summary {
+    margin-bottom: 8px;
+  }
   details.block summary {
     cursor: pointer;
     list-style: none;

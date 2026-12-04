@@ -334,11 +334,8 @@
   /* calm voice: own switch (independent of the coach voice), slower rate, never cuts a running sentence off */
   function rxSay(tx) {
     const r = ui.relax;
-    if (!r || !r.voice || !canSpeak()) return;
-    try {
-      if (speechSynthesis.paused) speechSynthesis.resume();
-      speechSynthesis.speak(speakUtterance(tx, 0.85, [], Date.now()));
-    } catch (e) {}
+    if (!r || !r.voice) return;
+    speakAny(tx, 0.85); // the built-in voice, calm (Teil 84); the iPhone voice where a sentence has no recording
   }
   const relaxRunning = () => !!(ui.relax && ui.relax.run);
   function relaxOpen(o = {}) {
@@ -360,7 +357,7 @@
     clearInterval(relaxStart.iv);
     relaxStart.iv = setInterval(relaxTick, 200);
     // the breathing starts after the spoken intro (about 8 s); the meditation starts with its first sentence
-    if (r.mode === "breath") r.start = Date.now() + (r.voice && canSpeak() ? 8000 : 1500);
+    if (r.mode === "breath") r.start = Date.now() + (r.voice && (clipVoiceOk() || canSpeak()) ? 8000 : 1500);
   }
   /* pause keeps the progress: on resume the clock moves on by the paused time (review 05.11.2026) */
   function relaxPause() {
@@ -371,6 +368,7 @@
     r.paused = true;
     r.pausedAt = Date.now();
     try {
+      clipStop();
       if (canSpeak()) speechSynthesis.cancel();
     } catch (e) {}
     syncTimers();
@@ -396,6 +394,7 @@
     r.run = false;
     r.paused = false;
     try {
+      if (!done) clipStop();
       if (!done && canSpeak()) speechSynthesis.cancel();
     } catch (e) {}
     r.phase = done ? "done" : "setup";

@@ -69,7 +69,7 @@
       };
     ensureExample();
     applyAudioMode();
-    if (musicFirst()) clipLoad(); // recorded calls over the music (Teil 80): loaded once, then cached
+    clipLoad(); // the built-in voice (Teil 80/84): loaded once, then cached by the service worker
     render();
     prepLoader("loadingApp");
     openLoader(3500).then(() => {

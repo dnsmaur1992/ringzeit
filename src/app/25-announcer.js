@@ -23,7 +23,8 @@
     typeof SpeechSynthesisUtterance !== "undefined";
   /* („Musik hat Vorrang“, Teil 80) the iPhone voice stops the music – in the training the calls come from recorded clips
      played through Web Audio instead (see clipSay); elsewhere the system voice as before */
-  const voiceOn = () => S.profile.voice !== false && (musicTraining() ? clipVoiceOk() : canSpeak());
+  // (Teil 84) the built-in voice everywhere; the iPhone voice steps in where a part has no recording (not with „Musik hat Vorrang“)
+  const voiceOn = () => S.profile.voice !== false && (musicTraining() ? clipVoiceOk() : clipVoiceOk() || canSpeak());
   function comboWords(c) {
     const lg = S.profile.lang,
       sd = sides(c),
@@ -58,7 +59,9 @@
         seen = new Set();
       return (speechSynthesis.getVoices() || [])
         .filter((v) => String(v.lang || "").toLowerCase().replace("_", "-").startsWith(lg) && !voiceOdd(v))
+        // (Teil 84) iOS lists some voices twice under different ids – one entry per name and quality
         .filter((v) => !seen.has(voiceKey(v)) && seen.add(voiceKey(v)))
+        .filter((v) => !seen.has(v.name + "|" + voiceQual(v)) && seen.add(v.name + "|" + voiceQual(v)))
         .sort((a, b) => rank[voiceQual(a)] - rank[voiceQual(b)] || String(a.name).localeCompare(String(b.name)));
     } catch (e) {
       return [];
@@ -223,9 +226,28 @@
     if (p === undefined) clipLoad();
     return !!(p && p.idx);
   }
+  /* every part of the text has a recording (then the built-in voice says all of it) */
+  function clipCovers(text) {
+    const p = clipPack[clipLang()];
+    if (!p || !p.idx) return false;
+    const keys = voiceSegs(text);
+    return keys.length > 0 && keys.every((k) => p.idx[k]);
+  }
+  /* breathing, meditation and mobility (Teil 84): the built-in voice if it has the whole sentence, else the iPhone voice;
+     their sentences follow each other (queued), they don't cut each other off */
+  function speakAny(text, rate) {
+    if (clipCovers(text)) return clipSay(text, true);
+    if (!canSpeak() || musicTraining()) return;
+    try {
+      if (speechSynthesis.paused) speechSynthesis.resume();
+      speechSynthesis.speak(speakUtterance(text, rate, [], Date.now()));
+    } catch (e) {}
+  }
   let clipSrc = [],
-    clipEpoch = 0;
+    clipEpoch = 0,
+    clipEnd = 0;
   function clipStop() {
+    clipEnd = 0;
     clipEpoch++;
     clipSrc.forEach((x) => {
       try {
@@ -235,6 +257,15 @@
     clipSrc = [];
   }
   function clipBuf(p, k) {
+    // decoded clips are kept for the calls that come again (rounds, techniques); the oldest go when there are many –
+    // a meditation would otherwise keep minutes of decoded sound in memory (Teil 84)
+    if (p.dec.has(k)) {
+      const hit = p.dec.get(k);
+      p.dec.delete(k);
+      p.dec.set(k, hit);
+      return hit;
+    }
+    while (p.dec.size >= 160) p.dec.delete(p.dec.keys().next().value);
     if (!p.dec.has(k)) {
       const [o, n] = p.idx[k];
       p.dec.set(
@@ -248,7 +279,7 @@
     return p.dec.get(k);
   }
   /* the leading parts of the text that have a clip, as one call; a new call replaces the running one */
-  async function clipSay(text) {
+  async function clipSay(text, queue = false) {
     const p = clipPack[clipLang()];
     if (!p || !p.idx) return 0;
     const keys = [];
@@ -257,14 +288,14 @@
       keys.push(k);
     }
     if (!keys.length) return 0;
-    clipStop();
+    if (!queue) clipStop();
     const ep = clipEpoch;
     try {
       actx = actx || newCtx();
       const bufs = await Promise.all(keys.map((k) => clipBuf(p, k)));
       if (ep !== clipEpoch) return 0;
       if (actx.state !== "running") await actx.resume();
-      let t0 = actx.currentTime + 0.05;
+      let t0 = Math.max(actx.currentTime + 0.05, queue ? clipEnd : 0);
       for (const b of bufs) {
         const src = actx.createBufferSource();
         src.buffer = b;
@@ -273,6 +304,7 @@
         clipSrc.push(src);
         t0 += b.duration + 0.12;
       }
+      clipEnd = t0;
       scheduleAudioSleep();
     } catch (e) {
       clipErr = "play: " + ((e && (e.message || e.name)) || "decode");
@@ -335,6 +367,14 @@
       return;
     }
     if (!voiceOn()) return;
+    if (clipCovers(text)) {
+      try {
+        if (canSpeak() && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+      } catch (e) {}
+      clipSay(text);
+      return;
+    }
+    if (!canSpeak()) return;
     try {
       const u = speakUtterance(text, rate, [], Date.now());
       // iOS Safari drops an utterance spoken right after cancel() and sometimes leaves the synth paused

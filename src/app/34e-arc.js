@@ -546,9 +546,7 @@
   const mobSpeak = (lbl) => (S.profile.lang === "de" ? lbl.replace(/(\d+)\/(\d+)/g, "$1 von $2") : lbl.replace(/(\d+)\/(\d+)/g, "$1 of $2"));
   function mobSay(tx) {
     if (S.profile.relax && S.profile.relax.voice === false) return;
-    try {
-      if (canSpeak()) speechSynthesis.speak(speakUtterance(tx, 0.95, [], Date.now()));
-    } catch (e) {}
+    speakAny(tx, 0.95); // the built-in voice (Teil 84); the iPhone voice where a sentence has no recording
   }
   function arcMobOpen() {
     ui.mob = Object.assign(arcMobPlan(), { run: false, paused: false, i: -1 });
@@ -627,6 +625,7 @@
     m.paused = true;
     m.pausedAt = Date.now();
     try {
+      clipStop();
       if (canSpeak()) speechSynthesis.cancel();
     } catch (e) {}
     syncTimers();
@@ -664,6 +663,7 @@
       rxTone(528);
     } else if (wasOn)
       try {
+        clipStop();
         if (canSpeak()) speechSynthesis.cancel();
       } catch (e) {}
     m.ended = wasOn || done;
