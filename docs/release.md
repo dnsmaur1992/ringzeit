@@ -253,3 +253,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 04.12. | „Musik hat Vorrang“: Gong und Countdown klingen über der Musik (nur Web Audio, Sitzung „ambient“), Ansagen nur angezeigt; Hinweis zum Neu-Öffnen | 366 |
 | 04.12. | Große 3 · 2 · 1 vor jedem Wechsel in allen Timern (auch Übungstimer im geführten Training); Ton-Test entfernt | 366 |
 | 04.12. | Kicker-Beweglichkeit (LC/FC): feste Mobility-Abfolge – warm, ruhig dehnen, aktiv heben, Ausholen und Tritte in Zeitlupe; 3 neue Übungen; Kurzform in jeder Kick-Einheit | 367 |
+| 04.12. | 3 · 2 · 1 auch in der geführten Mobility | 368 |

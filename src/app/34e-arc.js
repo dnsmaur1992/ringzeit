@@ -594,6 +594,12 @@
     const st = m.steps[m.i];
     if (!st || st.kind === "reps") return;
     const pos = mobPosition(m), k = pos.p;
+    // 3 · 2 · 1 before the start and before every change of a phase longer than 5 s, each number once (Teil 79)
+    const cdKey = (pos.lead ? "L" : k) + ":" + m.i + ":" + pos.seconds;
+    if (!pos.done && pos.seconds >= 1 && pos.seconds <= 3 && (pos.lead || st.phases[k].seconds > 5) && m.cd !== cdKey) {
+      m.cd = cdKey;
+      countFx(pos.seconds);
+    }
     if (pos.lead) return mobClock(pos.seconds);
     if (pos.done) return mobGo(m.i + 1);
     if (k !== m.p || m.spoke !== k) {

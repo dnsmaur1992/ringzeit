@@ -8376,3 +8376,18 @@ test("Kicker-Beweglichkeit (Teil 77): light and full contact – a fixed order (
   a.run("S.profile.lang='de'");
 });
 
+test("3 · 2 · 1 in the guided mobility (Teil 79): before the start and before every change of a longer phase, each number once", () => {
+  const a = app();
+  a.run("var fx=[];timerFx=(k,t)=>fx.push(k+':'+t);renderArc=()=>{};mobSay=()=>{};rxTone=()=>{}");
+  a.run("ui.mob={run:true,paused:false,i:0,p:0,spoke:0,steps:[{id:'mob.pigeon_stretch',kind:'timed',phases:[{seconds:60,label:'Seite 1/2'},{seconds:5,label:'Wechsel'},{seconds:60,label:'Seite 2/2'}]}],at:Date.now()-57500}");
+  a.run("arcMobTick();arcMobTick()");
+  assert.equal(a.run("fx.join('|')"), "count:3", "60-s phase: the 3 once");
+  // the 5-s change gets no countdown
+  a.run("fx.length=0;ui.mob.at=Date.now()-62500;arcMobTick()");
+  assert.equal(a.run("fx.length"), 0);
+  // the lead-in before the first exercise
+  a.run("fx.length=0;ui.mob.at=Date.now()+2500;ui.mob.cd=null;arcMobTick()");
+  assert.equal(a.run("fx.join('|')"), "count:3");
+  a.run("clearInterval(arcMobStart.iv);ui.mob=null");
+});
+
