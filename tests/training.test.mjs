@@ -754,9 +754,16 @@ test("legacy history: 40 weeks of generated strength plans carry base reps and e
     [8, 9, 10, 11, 12],
   );
   assert.ok(trajectory[5].kg > trajectory[4].kg);
-  result.forEach((c) => {
+  // Teil 85: the deload unit has no increase and no weight target; a bodyweight exercise keeps the level reached
+  // last time (reason "keep") instead of falling back to the bottom of the range
+  result.forEach((c, i) => {
     assert.equal(c[4].eligible, false);
-    assert.equal(c[4].targets.length, 0);
+    for (const t of c[4].targets) {
+      assert.equal(t.reason, "keep");
+      assert.equal(t.kg, null);
+      const before = c.slice(0, 4).flatMap((x) => x.targets).filter((x) => x.id === t.id);
+      if (before.length) assert.ok(t.r <= Math.max(...before.map((x) => x.r)) + 1, `cycle ${i}: ${t.id} ${t.r}`);
+    }
   });
   console.log(
     "Simulated strength base reps:",
@@ -8391,3 +8398,56 @@ test("3 · 2 · 1 in the guided mobility (Teil 79): before the start and before 
   a.run("clearInterval(arcMobStart.iv);ui.mob=null");
 });
 
+
+test("Eigengewicht (Teil 85): the target follows the last performance at once – from any prescription, also beyond the range; a day without progression keeps it", () => {
+  const a = app();
+  a.run("S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.work='sit';S.profile.lang='de'");
+  const log = (sets, rpe = 6, extra = "") =>
+    a.run(`S.log=[{id:'x1',date:'2026-10-31',src:'own',type:'T',minutes:75,inputConfirmed:true,rpe:${rpe},tLo:5,tHi:7,completed:true,perf:[{id:'str.lunges',sets:${JSON.stringify(sets)}}]${extra}}]`);
+  const tg = (sets, keep, id = "str.lunges") =>
+    a.run(`(()=>{const pr=progressionState('2026-11-02','T',false);const b={key:'str',sets:${JSON.stringify(sets)},items:[{kind:'ex',id:'${id}'}]};const sess={date:'2026-11-02',type:'T',loc:'home',eq:[],blocks:[b],notes:[],progression:pr};const t=strengthTarget(sess,b,b.items[0],${keep});return t?t.r+':'+t.reason:null})()`);
+  // last time 15 · 15 in a circuit without a target: one session is enough, the target leaves the range 8–12
+  log([{ r: 15, rL: 15, rR: 15 }, { r: 15, rL: 15, rR: 15 }]);
+  assert.equal(tg("3× 8–12", false), "15:follow");
+  // a deload / recovery day (2× 8–10): no increase, but the level reached – not the bottom of the range
+  assert.equal(tg("2× 8–10", true), "15:keep");
+  // per set the weaker leg, over all sets the weakest
+  log([{ r: 20, rL: 20, rR: 18 }, { r: 16, rL: 16, rR: 17 }]);
+  assert.equal(tg("3× 8–12", false), "16:follow");
+  // effort above the target: nothing follows (as before), the deload day stays generic
+  log([{ r: 15, rL: 15, rR: 15 }, { r: 15, rL: 15, rR: 15 }], 9);
+  assert.notEqual(tg("3× 8–12", false), "15:follow");
+  assert.equal(tg("2× 8–10", true), null);
+  // sets not filled in, a club session or no data: no change
+  log([{ r: 15 }, { r: null }]);
+  assert.equal(tg("2× 8–10", true), null);
+  log([{ r: 15 }, { r: 15 }], 6, ",src:'club'");
+  assert.equal(tg("2× 8–10", true), null);
+  a.run("S.log=[]");
+  assert.equal(tg("3× 8–12", false), "8:initial");
+  // with weight nothing changes: the range stays the limit
+  a.run(`S.log=[{id:'x1',date:'2026-10-31',src:'own',type:'S',minutes:60,inputConfirmed:true,rpe:6,tLo:5,tHi:7,completed:true,perf:[{id:'str.goblet_squats',sets:[{r:20,kg:16},{r:20,kg:16},{r:20,kg:16}]}]}]`);
+  assert.ok(+String(tg("3× 8–12", false, "str.goblet_squats")).split(":")[0] <= 12);
+  // through the unit: a day without progression shows the kept target in the plan text
+  log([{ r: 15, rL: 15, rR: 15 }, { r: 15, rL: 15, rR: 15 }]);
+  a.run("progressionEligible=()=>false");
+  const txt = a.run(`(()=>{const s=progressSession({date:'2026-11-02',type:'T',loc:'home',eq:[],notes:[],blocks:[{key:'str',sets:'2× 8–10',items:[{kind:'ex',id:'str.lunges'}]}]});const it=s.blocks[0].items[0];return it.target?targetText(it.target,it.id):''})()`);
+  assert.match(txt, /2 × 15 pro Bein · Heute ohne Steigerung/);
+});
+
+test("Ringwaage-Hinweis (Teil 85): never over a running training, timer, breathing or mobility – a visible one goes when it starts", () => {
+  const a = app();
+  assert.equal(a.run("rwBusy()"), false);
+  for (const k of ["workout", "timer", "ft", "relax", "mob", "focus"]) {
+    assert.equal(a.run(`(()=>{ui.${k}={};const r=rwBusy();ui.${k}=${k === "focus" ? "false" : "null"};return r})()`), true, k);
+  }
+  // the hint is not built while the training runs, even when it is due
+  a.run("S.profile.rwSync={on:true,got:Date.now(),last:0};var made=0;document.createElement=()=>(made++,{style:{}});document.body={appendChild(){}};var gid=document.getElementById;document.getElementById=(id)=>id==='rwBar'?null:gid(id)");
+  a.run("ui.workout={};rwBanner();ui.workout=null");
+  assert.equal(a.run("made"), 0);
+  a.run("rwBanner()");
+  assert.equal(a.run("made"), 1, "outside a training as before");
+  // a hint already on screen is removed when a training starts
+  a.run("var gone=0;document.getElementById=(id)=>id==='rwBar'?{remove(){gone++}}:gid(id);ui.relax={};rwBarCheck();ui.relax=null;rwBarCheck()");
+  assert.equal(a.run("gone"), 1);
+});

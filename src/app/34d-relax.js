@@ -466,6 +466,7 @@
     return `<div class="note act rxcard hint">${hintX("relax")}<span>${esc((deload ? L.cardDeload : L.card)(p.bmin))}</span><span class="minirow"><button type="button" class="btn ghost" data-rx="quick">${L.cardBtn}</button><button type="button" class="btn ghost" data-rx="open">${L.cardMore}</button></span></div>`;
   }
   function renderRelax() {
+    rwBarCheck(); // Teil 85: no Ringwaage hint over a running exercise
     const el = document.getElementById("relax"),
       r = ui.relax;
     if (!el) return;

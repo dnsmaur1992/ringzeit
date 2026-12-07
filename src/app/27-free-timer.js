@@ -44,6 +44,7 @@
     renderFt();
   }
   function renderFt() {
+    rwBarCheck(); // Teil 85: no Ringwaage hint over a running exercise
     const el = document.getElementById("ftimer"),
       f = ui.ft;
     if (!f) {

@@ -40,6 +40,8 @@
             down: "Wiederholt zu schwer: Ziel reduziert.",
             hold: "Mehr geschafft, aber die Anstrengung war hoch: Ziel bleibt.",
             carry: "Neuer Wiederholungsbereich: aus deiner letzten Leistung umgerechnet.",
+            follow: "Letztes Mal mehr geschafft: Ziel angepasst.",
+            keep: "Heute ohne Steigerung: dein Stand vom letzten Mal.",
             repeat: "Bisheriges Ziel wiederholen.",
             initial: "Ausgangsziel; Gewicht selbst wählen.",
           },
@@ -80,6 +82,8 @@
             down: "Repeatedly too hard: target reduced.",
             hold: "Did more, but the effort was high: target stays.",
             carry: "New rep range: converted from your last performance.",
+            follow: "Did more last time: target adjusted.",
+            keep: "No increase today: your level from last time.",
             repeat: "Repeat the previous target.",
             initial: "Starting target; choose your own weight.",
           },
@@ -420,7 +424,27 @@
      - one lever: more reps up to the top of the range; at the top +2.5 % weight and back to the bottom of the range;
        a heavier weight done in all sets in 2 of 3 is taken over (at most +10 %), also back to the bottom of the range
      - everything is derived from the log on each build: opening or rebuilding never adds the same performance twice */
-  function strengthTarget(sess, b, it) {
+  /* Teil 85 (06.12.2026, Betreiber: „bei Eigengewichtsübungen halt auch mehr“): the last complete own performance of a
+     bodyweight exercise, whatever it was prescribed as (another rep range, a circuit, no target) – one session is enough.
+     Per set the weaker leg counts; all sets filled in, within 12 weeks, the effort entered. */
+  const BW_TOP = 60;
+  function lastBwPerf(id, before) {
+    const from = iso(addDays(parse(before), -84));
+    let best = null;
+    for (const e of S.log) {
+      if (!e || e.src === "club" || !Array.isArray(e.perf) || e.date >= before || e.date > iso(today()) || e.date < from) continue;
+      if ((best && e.date <= best.date) || e.completed !== true || e.inputConfirmed !== true || !validEffort(e)) continue;
+      const p = e.perf.find((x) => x && x.id === id),
+        reps = (p && Array.isArray(p.sets) ? p.sets : []).map((r) => {
+          const lr = r ? [r.rL, r.rR].filter(Number.isFinite) : [];
+          return lr.length ? Math.min(...lr) : r && r.r;
+        });
+      if (!reps.length || !reps.every((v) => Number.isFinite(v) && v > 0)) continue;
+      best = { date: e.date, minR: Math.min(...reps), hard: e.rpe > e.tHi || p.effort === "hard" };
+    }
+    return best;
+  }
+  function strengthTarget(sess, b, it, keep = false) {
     const pr = sess.progression,
       timed = TIMED.has(it.id),
       match = (b.sets || "").match(/^\d+×\s*(\d+)[–-](\d+)/),
@@ -439,6 +463,10 @@
       [lo, hi] = range,
       eq = relevantEquipment(it.id, sess.eq),
       kgEx = hasKg(it.id),
+      // Teil 85: without weight the target may go beyond the range – the reps are the way up
+      bwFree = !kgEx && !timed,
+      top = bwFree ? Math.max(hi, BW_TOP) : hi,
+      bwLast = bwFree ? lastBwPerf(it.id, sess.date) : null,
       kind = `${pr.signature}:${sess.loc}:${eq}:${lo}-${hi}:${n}:${timed ? "s" : "r"}`,
       day = (k) => iso(addDays(parse(sess.date), -k)),
       eqOf = (tg) => {
@@ -463,7 +491,7 @@
         lo,
         hi,
         eq,
-        r: Math.max(lo, Math.min(hi, old?.baseR ?? old?.r ?? lo)),
+        r: Math.max(lo, Math.min(top, old?.baseR ?? old?.r ?? lo)),
         kg: old?.kg ?? null,
         timed,
         slow: bwHeavy(b, it.id) || undefined,
@@ -473,6 +501,13 @@
     if (kgEx && target.kg == null && last) {
       const weights = last.perf.sets.slice(0, n).map((r) => r.kg);
       if (weights.length === n && weights.every((w) => Number.isFinite(w) && w > 0 && w === weights[0])) target.kg = weights[0];
+    }
+    // Teil 85: a day without progression (deload, recovery, …) keeps your last level instead of the bottom of the range
+    if (keep) {
+      if (!bwLast || bwLast.hard) return null;
+      target.r = Math.max(lo, Math.min(top, bwLast.minR));
+      target.reason = "keep";
+      return { ...target, baseR: target.r };
     }
     // one performance per session: complete, the weakest of the target sets
     const perfOf = (x) => {
@@ -501,10 +536,16 @@
       changedLately = comp.some((x) => x.e.date >= day(13) && ["up", "down"].includes(x.perf.target.reason)),
       atLoad = (v) => !kgEx || target.kg == null || v.minKg >= target.kg;
     const waveTarget = () => {
+      // Teil 85: done more last time (not above the effort target) – the target follows at once, also beyond the range
+      if (bwLast && !bwLast.hard && target.reason !== "down" && bwLast.minR > target.r) {
+        target.r = Math.min(top, bwLast.minR);
+        target.reason = "follow";
+      }
       let off = pr.block || !exerciseReady || pr.data?.level === "collecting" ? 0 : [-1, 0, 1, 2, 0][pr.week - 1] * (timed ? 5 : 1);
       // the planned wave never adds to an increase of the same day
       if (target.reason === "up" || target.loadUp) off = Math.min(0, off);
-      return { ...target, baseR: target.r, r: Math.max(lo, Math.min(hi, target.r + off)) };
+      if (target.reason === "follow") off = Math.max(0, off); // never below what was just done (Teil 85)
+      return { ...target, baseR: target.r, r: Math.max(lo, Math.min(top, target.r + off)) };
     };
     // no increase in protected days: deload week, gentle return, KO lock, poor form, fasting, a hard week, taper and
     // recovery before/after a tournament, under 15; build phases may still progress strength (as before)
@@ -640,11 +681,23 @@
   /* short target line; the reason only when the target actually changed, the weight hint only for weighted exercises */
   function targetText(target, id) {
     const T = trainingText(),
-      why = ["up", "down", "hold", "carry"].includes(target.reason) ? ` · ${T.targetWhy[target.reason]}` : "",
+      why = ["up", "down", "hold", "carry", "follow", "keep"].includes(target.reason) ? ` · ${T.targetWhy[target.reason]}` : "",
       kgHint = target.kg == null && id != null && hasKg(id) ? ` · ${T.ownWeight}` : "";
     const slow = target.slow ? (S.profile.lang === "de" ? ", langsam (3 s ab)" : ", slow (3 s down)") : "";
     const per = id != null && EX[id] ? sideWord(EX[id].key) : "";
     return `${T.target}: ${target.n} × ${target.r}${target.timed ? " s" : ""}${per}${target.kg != null ? ` × ${numF(target.kg)} kg` : ""}${slow}${why}${kgHint}`;
+  }
+  /* Teil 85: on a day without progression bodyweight exercises keep the level reached last time (no increase, no wave) */
+  function bwKeep(sess) {
+    sess.blocks.forEach((b) => {
+      if (S.profile.work === "phys" || ["warm", "cool"].includes(b.key) || b.rounds) return;
+      b.items.forEach((it) => {
+        if (!EX[it.id] || hasKg(it.id) || TIMED.has(it.id)) return;
+        const target = strengthTarget(sess, b, it, true);
+        if (target) it.target = target;
+      });
+    });
+    return sess;
   }
   function progressSession(sess) {
     const pr = progressionState(sess.date, sess.type, sess.run),
@@ -654,7 +707,7 @@
     if (sess.blocks.some((b) => b.items.some((it) => it.basic))) sess.notes.push(flowText().anchors);
     if (!["T", "C", "K", "S"].includes(sess.type) || sess.run || young()) return sess;
     sess.notes.push(pr.eligible ? `${txt.cycle(pr.week, pr.weeks, pr.step)} ${sess.effortDose?.active ? (S.profile.lang === "de" ? "Die Abschlussbewertung steuert die nächste Dosierung." : "Final effort controls the next dose.") : txt[pr.reason]}` : txt.protected);
-    if (!pr.eligible) return sess;
+    if (!pr.eligible) return bwKeep(sess);
     sess.notes.push(txt.data(pr.data.level, pr.data.count, pr.data.weeks));
     if (pr.data.reason && !sess.effortDose?.active) sess.notes.push(txt.dataWhy[pr.data.reason]);
     // Increase density alone, never contact intensity or the official competition format.

@@ -259,3 +259,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 04.12. | Ansagen über Musik lauter und klarer | 373 |
 | 04.12. | Ansagen: Männerstimme zügiger, neue Frauenstimme (Deutsch), Auswahl unter der Musik-Einstellung | 374 |
 | 04.12. | Eingebaute Stimme für alles: Training (auch „Unterbrechen“), nächste Übung, Atmen (ruhig), Mobility; iPhone-Stimme als Reserve | 376 |
+| 06.12. | Ziel bei Eigengewichtsübungen folgt deiner letzten Leistung (auch über den Bereich, auch in der Entlastungswoche); Ringwaage-Hinweis nicht mehr über laufendem Training | 378 |

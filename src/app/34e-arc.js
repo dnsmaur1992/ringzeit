@@ -720,6 +720,7 @@
     renderArc();
   }
   function renderArc() {
+    rwBarCheck(); // Teil 85: no Ringwaage hint over a running exercise
     const el = document.getElementById("arcov"),
       r = ui.arc;
     if (!el) return;

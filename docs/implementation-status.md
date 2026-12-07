@@ -1343,3 +1343,26 @@ Training auch bei „Unterbrechen“, nächste Übung ansagen, Atmen und Mobilit
   immer und zuerst; darunter eingeklappt „iPhone-Stimme (Reserve)“ (spricht nur, wo keine Aufnahme da ist). Doppelte iPhone-Stimmen
   (gleicher Name und gleiche Qualität) erscheinen einmal.
 - Tests 376 (2 neu, 2 angepasst), Baseline unverändert.
+
+## Teil 85: Ziel bei Eigengewicht folgt dir, Ringwaage-Hinweis nicht im Training (06.12.2026)
+
+Auf Basis Teil 84 (Stand Dev `4460600`, Prod `99b0c53`). Betreiber-Foto aus dem laufenden Krafttraining: Ausfallschritte
+„2 × 8–10 Wdh. pro Bein“, Ziel 8, obwohl letztes Mal 15 · 15. Ursachen: (1) an Tagen ohne Steigerung (Entlastung, Erholung,
+Vorbereitung, Ramadan, Form, harte Woche – `progressionEligible` falsch) bekam keine Übung ein Ziel, es galt der feste Bereich
+2× 8–10; (2) sonst zählten nur frühere Einheiten mit genau demselben Bereich (eine Leistung im Zirkel oder ohne Ziel nie),
+(3) eine Steigerung brauchte zwei Einheiten und (4) das Ziel endete am oberen Rand des Bereichs. Entscheidungen des Betreibers:
+bei Eigengewichtsübungen auch mehr als der Bereich, eine Einheit reicht.
+- **Eigengewicht (ohne kg, nicht gehalten):** `lastBwPerf` nimmt die letzte vollständige eigene Leistung derselben Übung, egal
+  wie sie verordnet war (anderer Bereich, Zirkel, ohne Ziel; 12 Wochen, alle Sätze eingetragen, Anstrengung eingetragen, nicht
+  Verein); je Satz zählt das schwächere Bein, über die Sätze der schwächste. War die Anstrengung nicht über dem Ziel, folgt das
+  Ziel sofort („Letztes Mal mehr geschafft: Ziel angepasst.“), auch über den Bereich (bis 60); die Welle senkt es dann nicht.
+- **Tage ohne Steigerung:** Eigengewichtsübungen behalten den Stand vom letzten Mal („Heute ohne Steigerung: dein Stand vom
+  letzten Mal.“), keine Welle, kein Gewicht; die Entlastung kommt weiter über weniger Sätze. Ohne passende Leistung (oder nach
+  einer zu harten Einheit) bleibt es beim festen Bereich wie bisher.
+- **Mit Gewicht:** unverändert (Bereich als Grenze, Gewicht steigt).
+- **Ringwaage-Hinweis:** „Mit Ringwaage abgleichen?“ lag über dem Timer. Er erscheint nicht mehr während geführtem Training,
+  Rundentimer, freiem Timer, Atmen, Mobility, Fokus und Inbetriebnahme; ein schon sichtbarer verschwindet beim Start
+  (`rwBusy`, `rwBarCheck` in `render`, `renderRelax`, `renderArc`, `renderFt`).
+- `PLAN_LOGIC` 7: noch nicht begonnene geplante Einheiten werden einmal neu gebaut, damit die Ziele gelten.
+- Tests 378 (2 neu; „legacy history“ angepasst: die Entlastungseinheit hat jetzt Eigengewichts-Ziele „keep“ statt keine – so
+  gewollt, keine Steigerung, kein Gewicht). Baseline unverändert.

@@ -250,8 +250,16 @@
     const rs = S.profile.rwSync;
     return !!(rs && rs.got && (rwOn() || rwDetect()) && Date.now() - rs.got <= RW_ACTIVE_DAYS * 864e5 && !(rs.last && Date.now() - rs.last < 5 * 60 * 1000));
   }
+  /* Teil 85 (06.12.2026, Betreiber-Foto): nie über einem laufenden Training – der Hinweis lag im geführten Krafttraining über
+     dem Timer. Während Training, Rundentimer, freiem Timer, Atmen, Mobility und Inbetriebnahme kommt er nicht; ein schon
+     sichtbarer verschwindet beim Start (render). Danach fragt Ringzeit wie bisher beim nächsten Öffnen. */
+  const rwBusy = () => !!(ui.workout || ui.timer || ui.ft || ui.relax || ui.mob || ui.focus || ui.onb) || timerRunning();
+  function rwBarCheck() {
+    const bar = rwBusy() && document.getElementById("rwBar");
+    if (bar && bar.remove) bar.remove();
+  }
   function rwBanner() {
-    if (!rwWantBar() || ui.sheet || document.getElementById("rwBar")) return;
+    if (!rwWantBar() || rwBusy() || ui.sheet || document.getElementById("rwBar")) return;
     const el = document.createElement("div");
     el.id = "rwBar";
     el.style.cssText = "position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);z-index:60;max-width:536px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel2);border:1px solid var(--ice);border-radius:14px;padding:10px 12px;font-weight:600;font-size:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)";

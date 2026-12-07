@@ -10,7 +10,8 @@
      begun or done sessions and every entry stay as they are */
   // 5: the technical difficulty decides the length of the combinations (01.12.2026)
   // 6: Kicker-Beweglichkeit in light and full contact – mobility sequence, leg swings and leg stretches (04.12.2026)
-  const PLAN_LOGIC = 6; // 3: preparation for the focus (17.11.2026); 4: strength unit in the fitness gym (18.11.2026)
+  // 7: bodyweight targets follow the last performance, also beyond the range and on days without progression (06.12.2026)
+  const PLAN_LOGIC = 7; // 3: preparation for the focus (17.11.2026); 4: strength unit in the fitness gym (18.11.2026)
   function refreshLegacyPlans() {
     const from = iso(today()), resume = resumeRead(),
       newLogic = S.profile.planLogic !== PLAN_LOGIC;
