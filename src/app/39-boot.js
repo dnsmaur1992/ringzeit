@@ -55,6 +55,8 @@
     }
     if (!S.profile.planStart) S.profile.planStart = iso(today());
     if (local && refreshLegacyPlans()) store.save();
+    // Teil 86: units planned earlier take the newest history (e.g. a training saved on another day or from a backup)
+    if (local && retargetOpen(iso(today()))) store.save();
     askPersist();
     if (!local && S.profile.example)
       ui.onb = {

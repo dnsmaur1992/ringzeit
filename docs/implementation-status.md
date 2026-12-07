@@ -1366,3 +1366,18 @@ bei Eigengewichtsübungen auch mehr als der Bereich, eine Einheit reicht.
 - `PLAN_LOGIC` 7: noch nicht begonnene geplante Einheiten werden einmal neu gebaut, damit die Ziele gelten.
 - Tests 378 (2 neu; „legacy history“ angepasst: die Entlastungseinheit hat jetzt Eigengewichts-Ziele „keep“ statt keine – so
   gewollt, keine Steigerung, kein Gewicht). Baseline unverändert.
+
+## Teil 86: Geplante Einheiten lernen aus dem letzten Training; Testseite entfernt (07.12.2026)
+
+Auf Basis Teil 85 (Stand Dev `72b2386`, Prod `a955b3e`). Betreiber: Teil 84 (Stimme für alles) auf dem Handy bestätigt –
+„die Stimme klappt super“; die in Teil 85 gefundene Lücke schließen; `labor/` entfernen.
+- **Lücke:** Ziele wurden nur beim Anlegen einer Einheit berechnet. Eine schon angelegte Einheit (z. B. vorher angesehen)
+  kannte das danach gespeicherte Training nicht und zeigte das alte Ziel.
+- **Jetzt:** `retargetOpen` rechnet nach jeder Änderung am Verlauf (`changeLog`: Training speichern, Vereins-/Lauf-Eintrag,
+  Eintrag löschen) und beim Start der App die Kraftziele aller noch nicht begonnenen Einheiten ab heute neu – mit derselben
+  Logik wie beim Anlegen (Tage ohne Steigerung: nur Eigengewicht „Stand halten“). Übungen, Sätze, Reihenfolge und Hinweise
+  bleiben. Begonnene, erledigte und fortsetzbare Einheiten sowie das offene Training bleiben, wie sie gezeigt wurden. Kommt
+  dadurch neu eine Steigerung dazu, gilt die Ein-Hebel-Regel (Satzpause 60 s). Ein beschädigter Eintrag wird übersprungen.
+- **Entfernt:** `labor/audio-labor.html` (Testseite aus Teil 78). Der Knopf „Ansage testen“ in der App bleibt.
+  `tools/release.py` überspringt `labor/` weiter (schadet nicht).
+- Tests 379 (1 neu), Baseline unverändert.

@@ -431,7 +431,10 @@
     fn();
     const after = loadSig();
     loadCache = {};
-    if (before === after) return false;
+    if (before === after) {
+      retargetOpen(iso(today())); // Teil 86: planned units learn from the new entry
+      return false;
+    }
     dropOpenSessions(iso(today()));
     return true;
   }

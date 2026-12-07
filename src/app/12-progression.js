@@ -699,6 +699,44 @@
     });
     return sess;
   }
+  /* Teil 86 (07.12.2026, Betreiber: „die Lücke bitte schließen“): a unit planned before the last training learns from it.
+     After every change to the log (changeLog) the strength targets of the units from today on that are not begun yet are
+     worked out again from the new history – exercises, sets, order and notes stay as planned. Begun, done or resumable
+     units and the open training keep what was shown. A new increase follows the one-lever rule (set rest 60 s). */
+  const REST_NOTE = /^(Heute steigen Wiederholungen oder Gewicht|Reps or weight go up today|Abschlussbewertung: Satzpause|Final effort rating: set rest)/;
+  function retargetOpen(from) {
+    const res = typeof resumeRead === "function" ? resumeRead() : null,
+      upOn = (s) => s.blocks.some((b) => b.items.some((it) => it.target?.reason === "up" || it.target?.loadUp)),
+      n = (o) => Object.keys(o || {}).length;
+    let changed = 0;
+    for (const [ds, sess] of Object.entries(S.sessions)) {
+      if (ds < from || !sess || sess.date !== ds || !Array.isArray(sess.blocks) || !sess.progression || doneOn(ds)) continue;
+      if (sess.flow || n(sess.perf) || n(sess.checked) || n(sess.roundChecks) || res?.ds === ds || ui.workout?.ds === ds || ui.timer?.ds === ds) continue;
+      if (!["T", "C", "K", "S"].includes(sess.type) || sess.run || young() || S.profile.work === "phys") continue;
+      try {
+        const keep = !sess.progression.eligible,
+          before = JSON.stringify(sess.blocks.map((b) => b.items.map((it) => it.target || null))),
+          hadUp = upOn(sess);
+        sess.blocks.forEach((b) => {
+          if (["warm", "cool"].includes(b.key) || b.rounds) return;
+          b.items.forEach((it) => {
+            if (!EX[it.id] || (keep && (hasKg(it.id) || TIMED.has(it.id)))) return;
+            const target = strengthTarget(sess, b, it, keep);
+            if (target) it.target = target;
+            else delete it.target;
+          });
+        });
+        if (!keep && !hadUp && upOn(sess) && sess.effortDose?.active && sess.effortDose.eligible && sess.type === "S") {
+          sess.notes = (sess.notes || []).filter((x) => !REST_NOTE.test(x));
+          applyStrengthRestDose(sess);
+        }
+        if (JSON.stringify(sess.blocks.map((b) => b.items.map((it) => it.target || null))) !== before) changed++;
+      } catch (e) {
+        /* a damaged unit keeps what it had – saving a training or starting the app never fails here */
+      }
+    }
+    return changed;
+  }
   function progressSession(sess) {
     const pr = progressionState(sess.date, sess.type, sess.run),
       txt = trainingText();

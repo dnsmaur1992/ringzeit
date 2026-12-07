@@ -8451,3 +8451,29 @@ test("Ringwaage-Hinweis (Teil 85): never over a running training, timer, breathi
   a.run("var gone=0;document.getElementById=(id)=>id==='rwBar'?{remove(){gone++}}:gid(id);ui.relax={};rwBarCheck();ui.relax=null;rwBarCheck()");
   assert.equal(a.run("gone"), 1);
 });
+
+test("Ziele lernen nach (Teil 86): a unit planned before the last training takes the new result – begun, done and open units stay as shown", () => {
+  const a = app();
+  a.run("S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.work='sit';S.profile.lang='de';S.log=[];S.sessions={}");
+  const unit = (ds, eligible, extra = "") =>
+    a.run(`S.sessions['${ds}']={date:'${ds}',type:'T',loc:'home',eq:[],notes:['Plan'],progression:{...progressionState('${ds}','T',false),eligible:${eligible}},blocks:[{key:'warm',items:[{kind:'ex',id:'warm.joint_mobility'}]},{key:'str',sets:'${eligible ? "3× 8–12" : "2× 8–10"}',items:[{kind:'ex',id:'str.lunges'},{kind:'ex',id:'str.push_ups'}]}]${extra}}`);
+  unit("2026-11-04", true);
+  unit("2026-11-06", false);
+  unit("2026-11-05", true, ",perf:{'1.0':[{r:10}]}");
+  const before = a.run("JSON.stringify(S.sessions)");
+  const save = (sets) =>
+    a.run(`changeLog(()=>S.log.push({id:'e1',date:'2026-11-02',src:'own',type:'T',minutes:60,inputConfirmed:true,rpe:6,tLo:5,tHi:7,completed:true,perf:[{id:'str.lunges',sets:${JSON.stringify(sets)}}]}))`);
+  save([{ r: 20, rL: 20, rR: 20 }, { r: 20, rL: 20, rR: 20 }]);
+  const tg = (ds, n = 0) => a.run(`(()=>{const t=S.sessions['${ds}'].blocks[1].items[${n}].target;return t?t.r+':'+t.reason:null})()`);
+  assert.equal(tg("2026-11-04"), "20:follow", "planned unit follows the new entry");
+  assert.equal(tg("2026-11-06"), "20:keep", "deload unit keeps the new level");
+  assert.equal(tg("2026-11-05"), null, "a begun unit keeps what was shown");
+  // exercises, sets, notes and the other units' contents stay
+  assert.equal(a.run("JSON.stringify(S.sessions['2026-11-04'].blocks.map(b=>[b.key,b.sets,b.items.map(i=>i.id)]))"), a.run(`JSON.stringify(JSON.parse(${JSON.stringify(before)})['2026-11-04'].blocks.map(b=>[b.key,b.sets,b.items.map(i=>i.id)]))`));
+  assert.equal(a.run("S.sessions['2026-11-04'].notes.join('|')"), "Plan");
+  assert.equal(a.run("JSON.stringify(S.sessions['2026-11-05'])"), a.run(`JSON.stringify(JSON.parse(${JSON.stringify(before)})['2026-11-05'])`));
+  // deleting the entry again: the targets go back (no history – deload day generic again)
+  a.run("changeLog(()=>(S.log=[]))");
+  assert.equal(tg("2026-11-04"), "8:initial");
+  assert.equal(tg("2026-11-06"), null);
+});
