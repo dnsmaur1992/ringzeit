@@ -1531,3 +1531,27 @@ Betreiber: alle drei offenen Themen; Dehnungen „Gong, weiter per Tippen“, Tu
   läuft Teil für Teil ohne Absetzen.
 - Tests 389 (1 neu; angepasst: Cool-down-Halten, 10-Minuten-Routine (zwei Tests) und Teil-91-Test auf Stoppuhr bei
   Dehnungen – „Weiter“ statt Ablauf; WT-Kombis haben jetzt eine Animation). Baseline und Stimmpakete unverändert.
+
+## Teil 93: Animations-Fehler, Taegeuk-Formen, Prüfungswochen Taekwondo, Haltezeiten (08.12.2026)
+
+Betreiber: „alles“ (WT-Formen, Prüfungsvorbereitung, Halte-Verlauf) und der gemeldete Fehler „bei WT keine Animationen
+unter Technik“, „bei Boxen und Kickboxen fehlt das komplett“. Annahme (Frage nicht beantwortet): Prüfungswochen 4 Wochen,
+Umfang „deutlich“.
+- **Fehler behoben** (`19b-motion.js`, `08-plan.js`, `13-training-flow.js`): Ob eine Kombination animiert wird, hing vom
+  Hauptsport im Profil ab – eine Kickbox- oder Box-Einheit bei Taekwondo als Hauptsport (und umgekehrt) hatte keine
+  Animation. Jetzt entscheiden die Techniken (die Schlüssel der Sportarten überschneiden sich nicht); die Einheit geht als
+  `data-cbu` mit, Namen und Seiten im Blatt folgen ihr. Ausweich- und Konterrunden (Partner mit Gegenaktion) lassen sich
+  jetzt auch antippen – gezeigt wird die eigene Kombination.
+- **Taegeuk** (`wt-forms.js`, `20d-wt-plus.js`): die acht Formen mit Trigramm, Idee, typischen Techniken und drei
+  Schwerpunkten (keine Bewegungszahlen – die Zählweisen unterscheiden sich). WT-Technikeinheiten allein bekommen eine
+  Formen-Runde wie ITF (eigene oder nächste Prüfungsform); Kurzporträt auf der Gurt-Seite, Artikel „Poomsae verstehen“.
+  Die Formenrunde ersetzt zuerst eine Schattenrunde und nie die Runden des Schwerpunkts.
+- **Prüfungswochen Taekwondo** (4 Wochen vor einer geplanten Prüfung, `08-plan.js`): allein zweimal die Prüfungsform;
+  mit Partner die Partnerformen der Prüfung zuerst (ITF Sambo/Ibo/Ilbo/Jayu/Hosinsul, WT Step-Sparring/Pratze/Situation –
+  auch wenn der Grad sie sonst erst später freigibt); Hinweise auf Theorie und Bruchtest, wenn die Prüfung sie hat.
+  Nebenbei: Das Kickbox-Gürtelprogramm erschien vor einer Taekwondo-Prüfung in Taekwondo-Einheiten – nur noch Kickboxen.
+- **Haltezeiten im Verlauf** (`15c-progress.js`): pro Halteübung der beste Satz je Einheit (seit der Stoppuhr die
+  echte Zeit), erst → zuletzt mit Prozent und kleinen Balken der letzten 8 Einheiten; Nacken-Isometrie ausgenommen.
+  Die Halteübungen stehen damit nicht mehr doppelt unter „Kraft“ (dort nur noch Wiederholungen und Gewichte).
+- Stimmpakete: die acht Taegeuk-Namen.
+- Tests 390 (1 neu, keine bestehenden geändert). Baseline unverändert.

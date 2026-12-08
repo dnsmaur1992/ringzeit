@@ -1279,7 +1279,7 @@
   ];
   TASKS.push(...BOX_TASKS, ...TKDT.TASKS, ...ITFT.TASKS);
   const LIGHT_TASKS = ["hands", "kicks", "lead", "counter", "bodyhead", "control", "attdef"];
-  function sparRounds(n, loc, eq, light) {
+  function sparRounds(n, loc, eq, light, prefer = []) {
     const p = S.profile,
       ka = kneeAnk(),
       box = isBox(),
@@ -1294,7 +1294,8 @@
         !x.tul &&
         !(x.minAge && age != null && age < x.minAge) &&
         !(x.maxAge && age != null && age > x.maxAge) &&
-        !(x.kup != null && (tkdKup() == null ? techniqueLevel() < 1 : tkdKup() > x.kup)) &&
+        // (Teil 93: the partner forms of a coming exam are practised before the grade is reached)
+        !(x.kup != null && !prefer.includes(x.id) && (tkdKup() == null ? techniqueLevel() < 1 : tkdKup() > x.kup)) &&
         !(x.touch && (kid || light)) &&
         (mode === "p" || x.de[2]) &&
         (!x.disc || x.disc.includes(discOf())) &&
@@ -1304,8 +1305,8 @@
         !(light && !(LIGHT_TASKS.includes(x.id) || x.light)),
     );
     // discipline-specific tasks always make the cut, the rest is shuffled
-    const must = ok.filter((x) => x.disc),
-      rest = shuffle(ok.filter((x) => !x.disc));
+    const must = [...ok.filter((x) => prefer.includes(x.id)), ...ok.filter((x) => x.disc && !prefer.includes(x.id))],
+      rest = shuffle(ok.filter((x) => !x.disc && !prefer.includes(x.id)));
     const order = [...must, ...rest].slice(0, n);
     const picked = shuffle(order);
     const out = Array.from({ length: n }, (_, i) => ({
@@ -1328,23 +1329,63 @@
   /* Teil 91 (Betreiber 08.12.2026, ITF encyclopedia): an ITF technique unit gets one Tul round – the Tul of the own grade
      or of the next exam, by turns from day to day (without a grade entered: two Tul by the technique level). It takes
      the place of the last footwork or shadow round, so rounds and minutes stay the same. */
-  function tulCodes() {
-    const cur = tkdGradeOf("itf"),
+  /* Teil 93: the same for WT – a Taegeuk round (tk_form_N); and in the 4 weeks before a planned exam the form of that
+     exam, twice (Betreiber: "deutlich"). The form task of a grade: ITF its Tul, WT the Taegeuk of the exam FOR it. */
+  const formTask = (st, code) =>
+    st === "itf" ? (ITFT.TUL[code] ? "it_tul_" + code : null) : TKDT.WT_FORM[code] ? "tk_form_" + TKDT.WT_FORM[code][0] : null;
+  function formCodes(st) {
+    const cur = tkdGradeOf(st),
       age = ageAt(today());
     if (cur) {
-      const nx = TKDT.nextGrade("itf", cur, age);
-      return [cur, nx].filter((c) => c && ITFT.TUL[c]);
+      const nx = TKDT.nextGrade(st, cur, age);
+      return [cur, nx].filter((c) => c && formTask(st, c));
     }
-    return [["k8", "k7"], ["k6", "k5"], ["k3", "k2"]][Math.min(2, techniqueLevel())];
+    const lv = Math.min(2, techniqueLevel());
+    return st === "itf" ? [["k8", "k7"], ["k6", "k5"], ["k3", "k2"]][lv] : [["k7", "k6"], ["k5", "k4"], ["k2", "k1"]][lv];
   }
-  function tulRound(items, ds) {
-    const codes = tulCodes();
-    if (!codes.length || items.length < 4) return;
-    let k = -1;
-    for (let i = items.length - 1; i >= 1 && k < 0; i--) if (items[i].kind === "round" && ["foot", "shadow"].includes(items[i].k) && !items[i].ease) k = i;
-    if (k < 0) return;
+  function formRound(items, ds, st, examCode, theme) {
+    // the rounds of the focus stay (a footwork focus keeps its footwork rounds); shadow rounds go first
+    const keep = theme && theme.kinds ? String(theme.kinds) : "",
+      cand = ["shadow", "foot"].filter((k) => k !== keep);
+    const ids = [...new Set((examCode ? [examCode] : formCodes(st)).map((c) => formTask(st, c)).filter(Boolean))],
+      n = examCode ? 2 : 1;
+    if (!ids.length || items.length < 4) return;
     const day = Math.round(new Date(ds + "T12:00:00").getTime() / 864e5);
-    items[k] = { kind: "round", k: "task", id: "it_tul_" + codes[day % codes.length], m: "t" };
+    let placed = 0;
+    for (const k of cand)
+      for (let i = items.length - 1; i >= 1 && placed < n; i--)
+        if (items[i].kind === "round" && items[i].k === k && !items[i].ease) {
+          items[i] = { kind: "round", k: "task", id: examCode ? ids[0] : ids[day % ids.length], m: "t" };
+          placed++;
+        }
+  }
+  /* the taekwondo exam of the unit's style in the next 4 weeks: its grade (the target entered, else the next grade) */
+  function tkdExamNow(ds) {
+    if (!isTkd()) return null;
+    const st = tkdUnitStyle(),
+      d = parse(ds),
+      x = ((S.profile.tkd && S.profile.tkd.exams) || [])
+        .filter((e) => !e.result && (e.style || "wt") === st && e.date >= ds && daysBetween(d, parse(e.date)) <= 28)
+        .sort((a, b) => a.date.localeCompare(b.date))[0];
+    const next = () => (tkdGradeOf(st) ? TKDT.nextGrade(st, tkdGradeOf(st), ageAt(today())) : "k9");
+    if (x) return { code: x.target || next(), days: daysBetween(d, parse(x.date)), style: st };
+    const ph = phaseInfo(ds);
+    return ph.phase === "grade" ? { code: next(), days: ph.days, style: st } : null;
+  }
+  /* exam parts that have a partner task of their own */
+  const EXAM_TASK = { sambo: "it_sambo", ibo: "it_ibo", ilbo: "it_ilbo", jayu: "it_jayu", hosinsul: "it_hosin", step: "tk_step", pads: "tk_pad", situ: "tk_situ" };
+  const examTasks = (ex) => (ex ? TKDT.examParts(ex.style, ex.code).map((p) => EXAM_TASK[p]).filter(Boolean) : []);
+  /* the notes of the exam weeks: theory and breaking, when the exam has them */
+  function examNotes(ex) {
+    if (!ex) return [];
+    const parts = TKDT.examParts(ex.style, ex.code),
+      de = S.profile.lang === "de",
+      out = [];
+    if (parts.some((p) => p === "ilon" || p === "theory"))
+      out.push(de ? `Prüfung in ${ex.days} Tagen: Theorie wiederholen – Begriffe, Grundsätze und die Bedeutung der Formen stehen im Wissen.` : `Exam in ${ex.days} days: revise the theory – terms, tenets and the meaning of the forms are in the knowledge section.`);
+    if (parts.some((p) => /^(kyokpa|break)/.test(p)))
+      out.push(de ? "Bruchtest: Kraft und Treffgenauigkeit am Sack üben – volle Hüftdrehung, sauberes Ziel. Gebrochen wird nur im Verein unter Aufsicht." : "Breaking: train power and accuracy on the bag – full hip turn, a clean target. Breaking itself only in your club under supervision.");
+    return out;
   }
   /* head-height kicks: they need warm hips, so never in the opening round(s) */
   const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk", "jshook"]);
@@ -1627,13 +1668,20 @@
     if (it.mineLong && h) h += `<div class="last lkalt">${esc(t("mineLong"))}</div>`;
     return h;
   }
+  // (Teil 93: evade and partner rounds can be tapped too – the animation shows the own combination)
+  // the unit goes along (data-cbu: taekwondo with its style), so the sheet names the techniques as the unit does
+  const cbAttr = (c) => {
+    if (!c || !cbOk(c)) return "";
+    const u = cbUnit(c);
+    return ` data-cb="${esc(c.join(","))}" data-cbu="${u.sport}${u.tstyle ? ":" + u.tstyle : ""}"`;
+  };
   function reactHtml0(it) {
     const R = it.react,
       c = it.combo;
     // boxing evasion round: the defence, then the counter – nothing is said about the opponent
     if (it.evade && c) {
       const sd0 = sides(c);
-      return `<div class="combo pseq"><span class="dfn">${esc(DEFS[it.evade.d][S.profile.lang === "de" ? 0 : 1])}</span>${c.map((x, i) => techChip(x, sd0[i])).join("")}</div>`;
+      return `<div class="combo pseq"${cbAttr(c)}><span class="dfn">${esc(DEFS[it.evade.d][S.profile.lang === "de" ? 0 : 1])}</span>${c.map((x, i) => techChip(x, sd0[i])).join("")}</div>`;
     }
     if (!R) return c ? comboHtml(c) : "";
     const sd = sides(c),
@@ -1648,7 +1696,7 @@
     else g = [grp("a", chips(0))];
     // a second partner action (Wettkampf) or the counter after the combo
     if (R.post) g.push(grp("b", att(R.post)), grp("a", def(R.post) + (R.post.c ? techChip(R.post.c, oneSide(R.post.c)) : "")));
-    return `<div class="combo pseq">${g.join("")}</div>`;
+    return `<div class="combo pseq"${cbAttr(c)}>${g.join("")}</div>`;
   }
   const PARTNER_K = new Set(["partner", "pads", "counter"]);
   // Full Contact partner rounds: a short reminder to get straight back into the guard
@@ -2947,7 +2995,8 @@
       // gets a kick (no broad focus, the round kinds stay), so every unit with technique has its guiding sentence
       theme = type === "T" ? chooseFocus() : isTkd() ? chooseFocus(true) : chooseTheme();
       // grading prep: part of the session drills the belt programme
-      const exMin0 = ph.phase === "grade" && targetStage() ? Math.max(10, Math.min(20, Math.round(rest * 0.25))) : 0,
+      // (Teil 93: the kickboxing belt programme only in kickboxing units – a taekwondo exam has its own preparation)
+      const exMin0 = ph.phase === "grade" && !isTkd() && targetStage() ? Math.max(10, Math.min(20, Math.round(rest * 0.25))) : 0,
         exItems = exMin0 ? examPick(Math.max(3, Math.round(exMin0 / 3)), loc, eq) : [],
         exMin = exItems.length ? exMin0 : 0;
       const share = { T: 0.65, C: 0.45, P: 0.7 }[type],
@@ -3012,7 +3061,12 @@
               r,
               beg: techniqueLevel() === 0,
             });
-      } else if (type === "P") items = sparRounds(nR, loc, eq, soft || ph.phase === "grade");
+      } else if (type === "P") {
+        // (Teil 93: before a taekwondo exam the partner forms of the exam come first)
+        const ex = tkdExamNow(dateStr);
+        items = sparRounds(nR, loc, eq, soft || ph.phase === "grade", examTasks(ex));
+        notes.push(...examNotes(ex));
+      }
       else if (pbL) {
         items = pbUnit(type, pbL, theme);
         for (let k = 0; k < pbBag; k++) items.push({ kind: "round", k: "bag", combo: combo("bag", theme), w: fw, fin: 1 });
@@ -3054,11 +3108,13 @@
         // bursts stage: every second technique round in 15/15 intervals
         if (bk === "end" && bi.st === 2 && type === "T") items.forEach((it, i) => (it.pace = !it.ease && i % 2 === 1));
       }
-      if (type === "T" && isTkd() && tkdUnitStyle() === "itf") {
-        // (Teil 92, Betreiber: Tul rounds only when training alone)
-        if (!pbL && !eq.includes("partner")) tulRound(items, dateStr);
+      if (type === "T" && isTkd()) {
+        // (Teil 92, Betreiber: form rounds only when training alone; Teil 93: WT too, twice the exam form before an exam)
+        const ex = tkdExamNow(dateStr);
+        if (!pbL && !eq.includes("partner")) formRound(items, dateStr, tkdUnitStyle(), ex ? ex.code : null, theme);
+        notes.push(...examNotes(ex));
         // the coaching note of the day: one element of the theory of power (20c-itf-plus.js)
-        notes.push(itfPowerNote(dateStr));
+        if (tkdUnitStyle() === "itf") notes.push(itfPowerNote(dateStr));
       }
       blocks.push({
         key: "main",

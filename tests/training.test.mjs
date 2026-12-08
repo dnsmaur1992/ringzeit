@@ -8953,3 +8953,65 @@ test("Teil 92: stretches as a stopwatch (gong at the goal, 'Weiter' moves on, no
   assert.match(a.run("cbSheetHtml(['jir','sr2'])"), /data-gl="0"/);
   a.run("unitStyle=null");
 });
+
+test("Teil 93: combo animation by the techniques (not the profile sport), evade and partner rounds tappable; Taegeuk forms for WT; exam weeks for taekwondo; hold times in the progress", async () => {
+  const a = app();
+  // animation: decided by the techniques – a kickboxing combination while taekwondo is the main sport and the other way round
+  a.run("S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'wt'})");
+  assert.ok(a.run("cbOk(['jab','cross'])"), "kickboxing combo with taekwondo as main sport");
+  assert.match(a.run("comboHtml(['jab','cross'])"), /data-cbu="kickboxing"/);
+  a.run("S.profile.sport='kickboxing'");
+  assert.ok(a.run("cbOk(['ap','dol'])&&cbOk(['sr1'])"), "taekwondo combo with kickboxing as main sport");
+  assert.match(a.run("cbSheetHtml(['ap','dol'])"), /data-gl="0"/);
+  assert.doesNotMatch(a.run("cbSheetHtml(['jab','cross'])"), /data-gl/);
+  assert.match(a.run("cbSheetHtml(['jab','cross','round'])"), /data-nm="Jab\|Cross\|Roundhouse Körper · V"/);
+  // evade and partner rounds with a counter action can be tapped too
+  assert.match(a.run("reactHtml({k:'evade',combo:['jab','cross'],evade:{d:'parry'}})"), /class="combo pseq" data-cb="jab,cross"/);
+  assert.match(a.run("reactHtml({k:'partner',combo:['jab','cross','round'],react:{pre:{a:'jab',d:'parry'}}})"), /class="combo pseq" data-cb="jab,cross,round"/);
+  // WT: the eight Taegeuk, a form round when training alone (own grade or next exam), never with a partner
+  a.run(`S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'wt',wt:'k6',exams:[]});S.profile.level=1;S.profile.birthYear=1995;S.profile.limits=[]`);
+  assert.equal(a.run("Object.keys(TKDT.POOMSAE).length"), 8);
+  assert.equal(a.run("TKDT.POOMSAE[8].tri.join()"), "Gon,Erde,earth");
+  for (const [c, f] of Object.entries(JSON.parse(a.run("JSON.stringify(TKDT.WT_FORM)")))) assert.equal(a.run(`TKDT.POOMSAE[${f[0]}].n`), f[1], c);
+  const forms = new Set();
+  for (let d = 2; d <= 13; d++) {
+    const ds = `2026-11-${String(d).padStart(2, "0")}`,
+      s = a.run(`JSON.stringify(buildSession('${ds}','T','home',[],{sport:'taekwondo',tstyle:'wt'}))`);
+    for (const m of s.matchAll(/"id":"(tk_form_\d)"/g)) forms.add(m[1]);
+    assert.doesNotMatch(a.run(`JSON.stringify(buildSession('${ds}','T','gym',['partner'],{sport:'taekwondo',tstyle:'wt',min:30}))`), /tk_form_/);
+  }
+  assert.deepEqual([...forms].sort(), ["tk_form_2", "tk_form_3"], "k6: own (Ee Jang) and next exam (Sam Jang)");
+  for (let i = 0; i < 20; i++) assert.doesNotMatch(a.run(`JSON.stringify(buildSession('2026-11-05','P','gym',['partner'],{sport:'taekwondo',tstyle:'wt'}))`), /tk_form_/);
+  // grade card and article
+  assert.match(a.run("tkdOverviewHtml('wt','k5')"), /class="tulinfo"><div><b>Taegeuk Sam Jang<\/b> · Ri – Feuer/);
+  assert.ok(a.run("tkdReads().some(r=>r.k==='wpoom')"));
+  // exam weeks (4 weeks before a planned exam): twice the exam form alone, the exam partner forms first, theory and breaking notes
+  a.run(`S.profile.tkd.exams=[{id:'e1',style:'wt',date:'2026-11-20',target:'k5',result:null}]`);
+  const t = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-03','T','home',[],{sport:'taekwondo',tstyle:'wt'}))`));
+  assert.equal(t.blocks.find((b) => b.key === "main").items.filter((i) => i.id === "tk_form_3").length, 2, "twice the exam form");
+  assert.ok(t.notes.some((n) => /^Prüfung in 17 Tagen: Theorie wiederholen/.test(n)));
+  assert.ok(!t.notes.some((n) => /^Bruchtest:/.test(n)), "the WT 5th Kup exam has no breaking");
+  const p = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-03','P','gym',['partner'],{sport:'taekwondo',tstyle:'wt'}))`));
+  assert.ok(p.blocks.find((b) => b.key === "main").items.some((i) => ["tk_step", "tk_pad", "tk_situ"].includes(i.id)), "exam partner forms");
+  // ITF: the exam Tul twice, the exam Matsogi in the sparring
+  a.run(`S.profile.tkd.style='itf';S.profile.tkd.itf='k6';S.profile.tkd.exams=[{id:'e2',style:'itf',date:'2026-11-20',target:'k5',result:null}]`);
+  const ti = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-03','T','home',[],{sport:'taekwondo',tstyle:'itf'}))`));
+  assert.equal(ti.blocks.find((b) => b.key === "main").items.filter((i) => i.id === "it_tul_k5").length, 2);
+  assert.ok(ti.notes.some((n) => /^Bruchtest:/.test(n)), "the ITF 5th Kup exam has Kyok-Pa");
+  const pi = a.run(`JSON.stringify(buildSession('2026-11-03','P','gym',['partner'],{sport:'taekwondo',tstyle:'itf'}))`);
+  assert.match(pi, /"it_ibo"/, "Ibo Matsogi of the 5th Kup exam first");
+  assert.doesNotMatch(pi, /"key":"exam"|Gürtelprüfung zum/, "no kickboxing belt programme in a taekwondo unit");
+  // after the exam window: back to one form round
+  const late = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-30','T','home',[],{sport:'taekwondo',tstyle:'itf'}))`));
+  assert.ok(late.blocks.find((b) => b.key === "main").items.filter((i) => /^it_tul_/.test(i.id || "")).length <= 1);
+  // hold times in the progress: best set per unit, first → latest, small bars; neck isometrics not
+  a.run("S.profile.sport='kickboxing';S.profile.lang='de'");
+  const plank = a.run("exKey(e=>e.key==='str.plank')"),
+    neck = a.run("exKey(e=>e.key==='str.neck_iso_hold')");
+  a.run(`S.log=[['2026-11-02',[30,25]],['2026-11-05',[40,35]],['2026-11-09',[52,45]]].map(([date,r])=>({date,type:'S',rpe:6,perf:[{id:'${plank}',sets:r.map(x=>({r:x}))},{id:'${neck}',sets:[{r:10}]}]}))`);
+  const h = a.run("progressHtml()");
+  assert.match(h, /Haltezeiten/);
+  assert.match(h, /30 s → 52 s/);
+  assert.equal((h.match(/<span class="progh"[^>]*>(<i [^>]*><\/i>)+<\/span>/g) || []).length, 1);
+  assert.doesNotMatch(h.slice(h.indexOf("Haltezeiten")), /Nacken/);
+});

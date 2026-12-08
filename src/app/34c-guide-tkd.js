@@ -145,7 +145,7 @@
         },
       },
       // Teil 91: the ITF knowledge after the encyclopedia (20c-itf-plus.js)
-      ...(itf ? itfReads() : []),
+      ...(itf ? itfReads() : wtReads()),
     ];
   }
   /* shared reads for taekwondo: the few kickboxing words in them are swapped (hand wrapping -> belt) */

@@ -488,3 +488,12 @@ Grundübungen der Krafteinheit, die Schwerpunkt-Kraftlisten und die Kicker-Beweg
 - **Dehnungen:** Wie lange gedehnt wird, entscheidet das Körpergefühl – die Vorgabe ist ein Ziel, kein Abbruch. Die Uhr
   zählt hoch, gongt am Ziel und wartet auf „Weiter“. Atmung und lockeres Auslaufen bleiben feste Zeiten.
 - **Tul:** nur in Einheiten ohne Partner; mit Partner gehört die Zeit den Partnerformen.
+
+## Teil 93: Formen, Prüfungswochen, Haltezeiten (08.12.2026)
+
+- **Formen (WT und ITF):** eine Runde pro Technikeinheit ohne Partner, im Wechsel eigene und nächste Prüfungsform; sie
+  ersetzt zuerst eine Schattenrunde, die Runden des Schwerpunkts bleiben.
+- **Prüfungswochen Taekwondo:** die letzten 4 Wochen vor einer geplanten Prüfung – zweimal die Prüfungsform, die
+  Partnerformen der Prüfung zuerst (auch vor ihrer normalen Freigabe, denn genau dafür wird geübt), Hinweise auf
+  Theorie und Bruchtest. Ohne Zielgrad: der nächste Grad.
+- **Haltezeiten:** der Verlauf zeigt die echten Haltezeiten (bester Satz je Einheit), damit die Steigerung sichtbar wird.

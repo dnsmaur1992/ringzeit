@@ -2,3 +2,4 @@
 export * from "./grades.js";
 export * from "./techniques.js";
 export * from "./rules.js";
+export * from "./wt-forms.js";

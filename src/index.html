@@ -5150,6 +5150,21 @@
   .btn.holdstop:disabled {
     opacity: 0.35;
   }
+  /* Teil 93: hold times in the progress – the last units as small bars */
+  .progh {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 28px;
+    width: 72px;
+    flex-shrink: 0;
+  }
+  .progh i {
+    flex: 1;
+    border-radius: 2px;
+    background: var(--c-S, #c8a35a);
+    opacity: 0.85;
+  }
   /* Teil 91: the Tul of an exam on the grade card */
   .tulinfo {
     display: grid;

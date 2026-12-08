@@ -409,7 +409,7 @@
   function comboHtml(c) {
     const sd = sides(c);
     // (Teil 89: a tap opens the combination as an animation – kickboxing and boxing)
-    return `<div class="combo"${cbOk(c) ? ` data-cb="${esc(c.join(","))}"` : ""}>${c.map((x, i) => techChip(x, sd[i])).join("")}</div>`;
+    return `<div class="combo"${cbAttr(c)}>${c.map((x, i) => techChip(x, sd[i])).join("")}</div>`;
   }
   /* Settings form of an existing session; "dirty" = the form was changed but the session not rebuilt yet */
   const setupOf = (sess, ds) => ({

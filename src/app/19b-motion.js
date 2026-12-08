@@ -241,7 +241,7 @@
         return [{ q: { f: [139, 148], F: [97, 148] }, d: 0.24, hop: 5, hold: 0.05 }];
       default: {
         // (Teil 92) a WT series: its parts one after the other, without setting down in between
-        const sr = isTkd() && tkm().SERIES && tkm().SERIES[x];
+        const sr = TKDT.SERIES && TKDT.SERIES[x];
         return sr ? sr.p.flatMap(([y, sd]) => cbFrames(y, sd || side)) : [];
       }
     }
@@ -286,11 +286,19 @@
   }
   /* a combination can be shown when it holds a strike – in taekwondo the ITF (Teil 91) and the WT combinations (Teil 92) */
   const TKD_CB = new Set(["ap", "dol", "dolh", "yeop", "mireo", "dwi", "nae", "ban", "dhu", "ttdol", "ttyeop", "jir", "dung"]);
-  const cbOk = (c) => Array.isArray(c) && (isTkd() ? c.some((x) => TKD_CB.has(x) || (tkm().SERIES && tkm().SERIES[x])) : c.some((x) => STRIKE.has(x)));
+  /* (Teil 93, Betreiber: "bei Boxen und Kickboxen fehlt das komplett") the decision comes from the techniques themselves,
+     not from the sport in the profile – a kickboxing unit seen while taekwondo is the main sport (or the other way round)
+     is animated as well; the technique keys of the sports do not overlap */
+  const tkdKey = (x) => TKD_CB.has(x) || !!(TKDT.SERIES && TKDT.SERIES[x]);
+  const cbOk = (c) => Array.isArray(c) && c.some((x) => STRIKE.has(x) || tkdKey(x));
+  /* the unit a combination belongs to: taekwondo with its style, or kickboxing/boxing (same names and sides) */
+  const cbUnit = (c) => (c.some(tkdKey) ? { sport: "taekwondo", tstyle: tkdUnitStyle() } : { sport: "kickboxing" });
   function cbSheetHtml(c) {
     const sd = sides(c),
-      L = S.profile.lang === "de";
-    return `<div class="cbanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}"${isTkd() ? ' data-gl="0"' : ""} role="img" aria-label="${esc(c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, !isTkd())}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c)}<p class="sub">${L ? "Zeitlupe, in Schleife. Seitenansicht, Auslage links vorn: hell = hinten, grau = vorne." : "Slow motion, on a loop. Side view, left foot forward: light = rear, grey = lead."}</p></div>`;
+      L = S.profile.lang === "de",
+      tkd = c.some(tkdKey),
+      nm = c.map((x, i) => (sd[i] ? techNm(x) + " · " + sideLbl(sd[i]) : techNm(x)));
+    return `<div class="cbanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}" data-nm="${esc(nm.join("|"))}"${tkd ? ' data-gl="0"' : ""} role="img" aria-label="${esc(c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, !tkd)}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c)}<p class="sub">${L ? "Zeitlupe, in Schleife. Seitenansicht, Auslage links vorn: hell = hinten, grau = vorne." : "Slow motion, on a loop. Side view, left foot forward: light = rear, grey = lead."}</p></div>`;
   }
   /* ---- the one loop ---- */
   const MV = { raf: 0, last: 0 };
@@ -335,7 +343,9 @@
           box.querySelectorAll(".combo > span").forEach((sp, k) => sp.classList.toggle("now", k === at.i));
           const now2 = box.querySelector(".cbnow"),
             x = el._c[at.i];
-          if (now2) now2.textContent = at.i >= 0 && x ? techNm(x) + (sides(el._c)[at.i] ? " · " + sideLbl(sides(el._c)[at.i]) : "") : " ";
+          // (Teil 93: the names as the sheet was built – in the unit's sport and style)
+          const nm = (el.dataset.nm || "").split("|");
+          if (now2) now2.textContent = at.i >= 0 && x ? nm[at.i] || techNm(x) : " ";
         }
       }
     });
@@ -354,7 +364,8 @@
         const c = el.dataset.cb.split(",").filter(Boolean);
         if (!cbOk(c)) return;
         ev.stopPropagation();
-        openSheet({ kind: "show", title: S.profile.lang === "de" ? "Kombination" : "Combination", html: cbSheetHtml(c) });
+        const u = el.dataset.cbu ? { sport: el.dataset.cbu.split(":")[0], tstyle: el.dataset.cbu.split(":")[1] || null } : cbUnit(c);
+        openSheet({ kind: "show", title: S.profile.lang === "de" ? "Kombination" : "Combination", html: inUnit(u, () => cbSheetHtml(c)) });
         mvKick();
       },
       true,
