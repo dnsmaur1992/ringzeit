@@ -2,8 +2,13 @@
    in techniques.js so that the planner takes either module by the style of the unit (docs/taekwondo-concept.md 2.2, 4.1, 5, 6).
    Names: only terms of the ITF-D examination rules (PO, R4a) and the ITF competition rules (R4c) carry the ITF spelling; what
    they do not name (axe kick, crescent kick, push kick, steps, back fist as a strike) is named in German/English only
-   (the third field stays null, rule D4: no invented Korean terms). */
+   (the third field stays null, rule D4: no invented Korean terms).
+   Teil 91 (08.12.2026): what the exam rules do not name takes the term of General Choi's Condensed Encyclopedia (1999) –
+   axe kick (Naeryo Chagi), crescent kick (Bandal Chagi), back-fist side strike, sliding, turning; push kick, the steps and
+   the stance switch have no own term there and stay German/English. */
 import { KICKS, LIGHT, HEAD, SIDED as WT_SIDED, FIXED as WT_FIXED, SIDE_DEF as WT_SIDE_DEF } from "./techniques.js";
+import { TUL } from "./itf-tul.js";
+export * from "./itf-tul.js";
 
 /* [de, en, ITF spelling or null] */
 export const TECH = {
@@ -13,19 +18,19 @@ export const TECH = {
   yeop: ["Seitwärtstritt", "Side kick", "Yop Chagi"],
   mireo: ["Schiebetritt", "Push kick", null],
   dwi: ["Rückwärtstritt", "Back kick", "Dwit Chagi"],
-  nae: ["Axttritt", "Axe kick", null],
-  ban: ["Sicheltritt", "Crescent kick", null],
+  nae: ["Axttritt", "Axe kick", "Naeryo Chagi"],
+  ban: ["Sicheltritt", "Crescent kick", "Bandal Chagi"],
   dhu: ["Drehhakentritt", "Spinning hook kick", "Bandae Dollyo Chagi"],
   ttdol: ["Gesprungener Halbkreistritt", "Jumping roundhouse kick", "Twimyo Dollyo Chagi"],
   ttyeop: ["Gesprungener Seitwärtstritt", "Jumping side kick", "Twimyo Yop Chagi"],
   jir: ["Fauststoß (Vorderfaust)", "Punch (front fist)", "Ap Joomuk Jirugi"],
-  dung: ["Faustrücken-Schlag", "Back-fist strike", null],
+  dung: ["Faustrücken-Schlag", "Back-fist strike", "Dung Joomuk Yop Taerigi"],
   stepf: ["Schritt vor", "Step forward", null],
   stepb: ["Schritt zurück", "Step back", null],
   steps: ["Schritt seitlich", "Step sideways", null],
-  turn: ["Drehschritt", "Turning step", null],
+  turn: ["Drehschritt", "Turning step", "Dolgi"],
   swch: ["Stellungswechsel (kleiner Hüpfer)", "Stance switch (small hop)", null],
-  slide: ["Gleitschritt", "Sliding step", null],
+  slide: ["Gleitschritt", "Sliding step", "Mikulgi"],
 };
 export const SERIES = {}; // no series chips in the ITF plans
 export { KICKS, HEAD, LIGHT };
@@ -222,3 +227,53 @@ export const TASKS = [
     en: ["Hosinsul (self-defence, slow)", "A slowly grabs a wrist or throws a slow punch, B releases or evades and finishes with a controlled kick into the air. All in slow motion, nothing carried through; deepen Hosinsul in your club.", null],
   },
 ];
+
+/* Teil 91 (Betreiber 08.12.2026, ITF encyclopedia): two more Matsogi forms of the system of sparring, and one Tul round per
+   Tul – the Tul rounds go only into the technique units (one round, the Tul of the own grade or the next exam, 08-plan.js),
+   never into the sparring picks (tul). Principles in our own words: the right distance, eyes on the eyes, block just
+   before the technique arrives, one counter only, both sides equally. */
+TASKS.push(
+  {
+    id: "it_sambo1", sport: "taekwondo", style: "itf", light: true, minAge: 12,
+    de: [
+      "Sambo Matsogi allein (Drei-Schritt)",
+      "A und B üben nebeneinander dieselbe Drei-Schritt-Folge in die Luft: drei Schritte Angriff mit Fauststoß, dann drei Schritte zurück mit Abwehr und am Ende ein Konter. Blick nach vorn wie auf einen Gegner, beide Seiten gleich oft.",
+      "Drei Schritte vor mit Fauststoß, drei Schritte zurück mit Abwehr, am Ende ein Konter – allein in die Luft. Blick nach vorn wie auf einen Gegner, beide Seiten gleich oft, Stände tief und sauber.",
+    ],
+    en: [
+      "Sambo Matsogi alone (three-step)",
+      "A and B practise the same three-step sequence side by side into the air: three steps of attack with a punch, then three steps back with blocks and a counter at the end. Eyes forward as on an opponent, both sides equally often.",
+      "Three steps forward with a punch, three steps back with blocks, a counter at the end – alone into the air. Eyes forward as on an opponent, both sides equally often, stances low and clean.",
+    ],
+  },
+  {
+    id: "it_banjayu", sport: "taekwondo", style: "itf", light: true, minAge: 12, kup: 5,
+    de: [
+      "Ban Jayu Matsogi (halbfrei)",
+      "Beide stehen im Niunja Sogi mit Schutzblock. A wählt Distanz, Schritte und Technik frei, B wehrt ab und kontert – genau ein Austausch, dann neu aufstellen. Kontrolliert, nach 3–5 Austauschen Rollen tauschen.",
+      null,
+    ],
+    en: [
+      "Ban Jayu Matsogi (semi-free)",
+      "Both stand in L-stance with a guarding block. A chooses distance, steps and technique freely, B defends and counters – exactly one exchange, then reset. Controlled, swap roles every 3–5 exchanges.",
+      null,
+    ],
+  },
+  ...Object.entries(TUL).map(([code, x]) => ({
+    id: "it_tul_" + code,
+    sport: "taekwondo",
+    style: "itf",
+    light: true,
+    tul: code,
+    de: [
+      `Tul ${x.n}`,
+      `${x.n} (${x.mv} Bewegungen): einmal langsam Bewegung für Bewegung, dann zweimal im Tempo. Worauf es ankommt: ${x.cues[0].join(" · ")}. B schaut zu und achtet auf Stand und Blick, dann tauschen.`,
+      `${x.n} (${x.mv} Bewegungen): einmal langsam Bewegung für Bewegung, dann zweimal im Tempo. Worauf es ankommt: ${x.cues[0].join(" · ")}.`,
+    ],
+    en: [
+      `Tul ${x.n}`,
+      `${x.n} (${x.mv} movements): once slowly movement by movement, then twice at speed. What matters: ${x.cues[1].join(" · ")}. B watches stance and eyes, then swap.`,
+      `${x.n} (${x.mv} movements): once slowly movement by movement, then twice at speed. What matters: ${x.cues[1].join(" · ")}.`,
+    ],
+  })),
+);

@@ -248,6 +248,8 @@ export const VOCAB_FN = `function vocabulary(){const out=[],de=S.profile.lang===
     for(const x of keys){let w;try{w=SPEAK[S.profile.lang][x]||techNm(x,true);}catch(e){continue;} if(!w)continue; out.push(w);if(STRIKE.has(x)||(tkm().SIDED&&tkm().SIDED.has(x)))out.push(w+lr[0],w+lr[1]);}}
   // (Teil 87) every defence by name – a rare one (the shoulder roll from Fortgeschritten) is easily missed by the samples
   for(const d of Object.values(DEFS))out.push(d[de?0:1]);
+  // (Teil 91) every partner and Tul task by name – the samples give one Tul round per technique unit, not all nine
+  for(const x of TASKS)out.push(x[de?'de':'en'][0]);
   unitStyle=null;return out;}`;
 /* the parts: key = how the app looks a part up (voiceSegs) -> [text as it is said, "calm" for breathing and meditation];
    a part the training also says keeps the training's pace */

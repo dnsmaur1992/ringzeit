@@ -265,3 +265,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 08.12. | Kicken nach Wallace: Schwerpunkt „Kick antäuschen“, Abwehren Knie-Stopp, Zurücklehnen, V-Schritt, 4+2 Sparringsaufgaben, Artikel „Kicken wie Superfoot“, neue Tipps | 384 |
 | 08.12. | Übungsbilder bewegen sich flüssig; Kombinationen antippen → Animation in Zeitlupe mit Technikname (Kickboxen, Boxen) | 385 |
 | 08.12. | 20 neue Übungen (Rumpf, hintere Kette, Schulter- und Schienbeinschutz, Richtungswechsel, Cool-down) mit Bild und Technikhinweisen; Technikhinweise für alle Aufwärm-, Konditions-, Mobility- und Cool-down-Übungen | 386 |
+| 08.12. | Halteübungen mit Stoppuhr (zählt hoch, Ziel sichtbar, „Stopp“ trägt die echte Zeit ein); ITF: Tul-Runde in Technikeinheiten, Saju Jirugi/Makgi, neue Matsogi-Aufgaben, Theorie der Kraft, 5 Artikel, Fachbegriffe, Kombi-Animation | 388 |

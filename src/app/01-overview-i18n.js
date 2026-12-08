@@ -1392,6 +1392,7 @@
         p: "Partner-Sparring",
         b: "Sack-Sparring",
         s: "Schatten-Sparring",
+        t: "Tul",
       },
       gearNote: "Sparring mit Partner nur mit kompletter Schutzausrüstung und unter Aufsicht eines Trainers.",
       // Teil 87: the partner as the corner – he names what got through, the gap behind it is yours to close
@@ -3050,6 +3051,7 @@
         p: "Partner sparring",
         b: "Bag sparring",
         s: "Shadow sparring",
+        t: "Tul",
       },
       gearNote: "Partner sparring only in full protective gear and under a coach's supervision.",
       cornerNote: "After every round your partner names one technique that got through to you – e.g. “right roundhouse kick lands”. Close the gap behind it (here: right hand too low) in the next round.",

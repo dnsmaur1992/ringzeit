@@ -193,6 +193,52 @@
         return [{ q: { ...cbShift(CB_G, 18, 2), h: [146, 48] }, d: 0.32, hold: 0.1 }];
       case "fakek":
         return [{ q: { F: [144, 118], KA: [1, -1] }, d: 0.22, hold: 0.1 }];
+      /* Teil 91 (Betreiber 08.12.2026): the ITF techniques – the kicks and punches take the frames of their kickboxing
+         twins, crescent kick, back fist and the steps have their own */
+      case "ap":
+      case "mireo":
+        return cbFrames("front", side);
+      case "dol":
+        return cbFrames("round", side);
+      case "dolh":
+        return cbFrames("roundh", side);
+      case "yeop":
+        return cbFrames("side", side);
+      case "dwi":
+        return cbFrames("back", side);
+      case "nae":
+        return cbFrames("axe", side);
+      case "dhu":
+        return cbFrames("shook", side);
+      case "ttdol":
+        return cbFrames("round", side).map((f) => ({ ...f, hop: 12 }));
+      case "ttyeop":
+        return cbFrames("side", side).map((f) => ({ ...f, hop: 14 }));
+      case "jir":
+        return cbFrames(L ? "jab" : "cross", side);
+      case "ban":
+        return [
+          { q: { [Ft]: [118, 92], [K]: [1, -1], s: [112, 68], h: [110, 46] }, d: 0.24 },
+          { q: { [Ft]: [146, 52], [K]: [1, 0], s: [106, 70], h: [100, 50] }, d: 0.2 },
+          { q: { [Ft]: [168, 88], [K]: [1, 0.2], s: [108, 69], h: [103, 48] }, d: 0.18, hold: 0.12 },
+        ];
+      case "dung":
+        return [
+          { q: { [H]: [126, 48], [E]: [0, -1], [Hother]: guardOther }, d: 0.18 },
+          { q: { [H]: [160, 46], [E]: [0, -1], [Hother]: guardOther, s: [L ? 121 : 125, 66], h: [L ? 127 : 131, 44] }, d: 0.2, hold: 0.18 },
+        ];
+      case "stepf":
+        return [{ q: cbShift(CB_G, 16, 0), d: 0.26, hold: 0.05 }];
+      case "stepb":
+        return [{ q: cbShift(CB_G, -16, 0), d: 0.26, hold: 0.05 }];
+      case "steps":
+        return [{ q: cbShift(CB_G, 6, 2), d: 0.24, hold: 0.05 }];
+      case "slide":
+        return [{ q: cbShift(CB_G, 24, 3), d: 0.3, hold: 0.06 }];
+      case "turn":
+        return [{ q: { h: [108, 60], s: [111, 72], p: [116, 101], w: [118, 58], W: [123, 62] }, d: 0.3, hold: 0.06 }];
+      case "swch":
+        return [{ q: { f: [139, 148], F: [97, 148] }, d: 0.24, hop: 5, hold: 0.05 }];
       default:
         return [];
     }
@@ -235,12 +281,13 @@
       u = b.t > a.t ? Math.min(1, Math.max(0, (x - a.t) / (b.t - a.t))) : 1;
     return { q: mvLerp(a.q, b.q, mvEase(u)), i: u < 0.5 ? a.i : b.i };
   }
-  /* a combination can be shown when it holds a strike and the sport is not taekwondo */
-  const cbOk = (c) => !isTkd() && Array.isArray(c) && c.some((x) => STRIKE.has(x));
+  /* a combination can be shown when it holds a strike – in taekwondo the ITF combinations (Teil 91) */
+  const ITF_CB = new Set(["ap", "dol", "dolh", "yeop", "mireo", "dwi", "nae", "ban", "dhu", "ttdol", "ttyeop", "jir", "dung"]);
+  const cbOk = (c) => Array.isArray(c) && (isTkd() ? tkm() === ITFT && c.some((x) => ITF_CB.has(x)) : c.some((x) => STRIKE.has(x)));
   function cbSheetHtml(c) {
     const sd = sides(c),
       L = S.profile.lang === "de";
-    return `<div class="cbanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}" role="img" aria-label="${esc(c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, true)}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c)}<p class="sub">${L ? "Zeitlupe, in Schleife. Seitenansicht, Auslage links vorn: hell = hinten, grau = vorne." : "Slow motion, on a loop. Side view, left foot forward: light = rear, grey = lead."}</p></div>`;
+    return `<div class="cbanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}"${isTkd() ? ' data-gl="0"' : ""} role="img" aria-label="${esc(c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, !isTkd())}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c)}<p class="sub">${L ? "Zeitlupe, in Schleife. Seitenansicht, Auslage links vorn: hell = hinten, grau = vorne." : "Slow motion, on a loop. Side view, left foot forward: light = rear, grey = lead."}</p></div>`;
   }
   /* ---- the one loop ---- */
   const MV = { raf: 0, last: 0 };
@@ -276,7 +323,8 @@
       }
       const sec = (now - el._t0) / 1000,
         at = cbAt(el._tl, reduce ? Math.floor(sec / 1.2) * 1.2 : sec);
-      g.innerHTML = skFigure(at.q, null, null, true);
+      // (Teil 91: taekwondo without gloves)
+      g.innerHTML = skFigure(at.q, null, null, el.dataset.gl !== "0");
       if (at.i !== el._i) {
         el._i = at.i;
         const box = el.closest(".cbanim");

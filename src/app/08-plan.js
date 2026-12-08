@@ -484,7 +484,10 @@
   const kickMobOn = () => !isBox() && !isTkd() && ["lc", "fc"].includes(discOf());
   const IV_ONLY = (e) => e.key.startsWith("cond.iv_") || KICK_MOB_ONLY.has(e.key);
   const NO_STUDIO = new Set(["cond.bear_crawl", "cond.sprints", "pow.broad_jumps", "cond.shuttle_runs"]);
+  // Teil 91: the ITF fundamental exercises and the stance drill only in ITF units
+  const ITF_ONLY_EX = new Set(["warm.saju_jirugi", "warm.saju_makgi", "warm.itf_stances"]);
   function okEx(e, loc, eq) {
+    if (ITF_ONLY_EX.has(e.key) && !(isTkd() && tkdUnitStyle() === "itf")) return false;
     if (isBox() && BOXT.BOX_NO_EX.has(e.key)) return false; // no kick exercises in boxing
     if (isTkd() && TKDT.NO_EX.has(e.key)) return false; // no kickboxing technique exercises in taekwondo (own plans: 6b/6c)
     if (e.cat === "plyo" && !plyoFits(e.key)) return false; // Federn & Antritt: only the drills of the sport and discipline
@@ -531,6 +534,8 @@
       pow: ["pow.jump_squats", "pow.lateral_bounds", "pow.explosive_push_ups"],
       cond: ["cond.kick_intervals", "cond.band_punches", "cond.speed_rounds", "cond.skater_jumps", "cond.sprints"],
       mob: ["mob.frog_stretch", "mob.pigeon_stretch", "mob.90_90_hip_switches", "mob.open_book_rotation", "mob.band_dislocates", "mob.adductor_rockbacks"],
+      // Teil 91: Saju Jirugi, Saju Makgi and the stance drill as the ITF warm-up
+      warm: ["warm.saju_jirugi", "warm.saju_makgi", "warm.itf_stances"],
     },
   };
   const SPORT_W = 2;
@@ -550,6 +555,9 @@
     if (score) pool.sort((a, b) => score(b) - score(a));
     if (pool.length < n)
       pool = pool.concat(shuffle(EX.filter((e) => e.cat === cat && !IV_ONLY(e) && okEx(e, loc, eq) && !pool.includes(e))));
+    // Teil 91: one ITF fundamental exercise per warm-up is enough – the joints and the pulse need their part too
+    let itfIn = [...used].some((id) => EX[id] && ITF_ONLY_EX.has(EX[id].key));
+    pool = pool.filter((e) => !ITF_ONLY_EX.has(e.key) || (!itfIn && (itfIn = true)));
     const out = pool.slice(0, n);
     out.forEach((e) => used.add(e.id));
     return out.map((e) => ({ kind: "ex", id: e.id }));
@@ -1283,6 +1291,7 @@
     const ok = TASKS.filter(
       (x) =>
         (box ? x.sport === "boxing" : tkd ? x.sport === "taekwondo" && (!x.style || x.style === tkdUnitStyle()) : x.sport !== "boxing" && x.sport !== "taekwondo") &&
+        !x.tul &&
         !(x.minAge && age != null && age < x.minAge) &&
         !(x.maxAge && age != null && age > x.maxAge) &&
         !(x.kup != null && (tkdKup() == null ? techniqueLevel() < 1 : tkdKup() > x.kup)) &&
@@ -1315,6 +1324,27 @@
       else if (other.length) r.id = other[i % other.length].id;
     });
     return out;
+  }
+  /* Teil 91 (Betreiber 08.12.2026, ITF encyclopedia): an ITF technique unit gets one Tul round – the Tul of the own grade
+     or of the next exam, by turns from day to day (without a grade entered: two Tul by the technique level). It takes
+     the place of the last footwork or shadow round, so rounds and minutes stay the same. */
+  function tulCodes() {
+    const cur = tkdGradeOf("itf"),
+      age = ageAt(today());
+    if (cur) {
+      const nx = TKDT.nextGrade("itf", cur, age);
+      return [cur, nx].filter((c) => c && ITFT.TUL[c]);
+    }
+    return [["k8", "k7"], ["k6", "k5"], ["k3", "k2"]][Math.min(2, techniqueLevel())];
+  }
+  function tulRound(items, ds) {
+    const codes = tulCodes();
+    if (!codes.length || items.length < 4) return;
+    let k = -1;
+    for (let i = items.length - 1; i >= 1 && k < 0; i--) if (items[i].kind === "round" && ["foot", "shadow"].includes(items[i].k) && !items[i].ease) k = i;
+    if (k < 0) return;
+    const day = Math.round(new Date(ds + "T12:00:00").getTime() / 864e5);
+    items[k] = { kind: "round", k: "task", id: "it_tul_" + codes[day % codes.length], m: "t" };
   }
   /* head-height kicks: they need warm hips, so never in the opening round(s) */
   const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk", "jshook"]);
@@ -3023,6 +3053,11 @@
           });
         // bursts stage: every second technique round in 15/15 intervals
         if (bk === "end" && bi.st === 2 && type === "T") items.forEach((it, i) => (it.pace = !it.ease && i % 2 === 1));
+      }
+      if (type === "T" && isTkd() && tkdUnitStyle() === "itf") {
+        if (!pbL) tulRound(items, dateStr);
+        // the coaching note of the day: one element of the theory of power (20c-itf-plus.js)
+        notes.push(itfPowerNote(dateStr));
       }
       blocks.push({
         key: "main",

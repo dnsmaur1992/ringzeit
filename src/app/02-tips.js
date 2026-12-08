@@ -680,5 +680,56 @@
       de: "Kontrolle vor Kraft: Im ITF-Sparring zählt die kontrolliert platzierte Technik, nicht der härteste Schlag.",
       en: "Control before power: in ITF sparring the well-placed, controlled technique counts, not the hardest blow.",
     },
+    // Teil 91 (08.12.2026): theory of power and tenets after General Choi's encyclopedia (1999), own words
+    {
+      tk: "itf",
+      de: "Reaktionskraft: Die andere Hand zieht genau im Treffer zur Hüfte – Zug und Stoß verstärken sich gegenseitig.",
+      en: "Reaction force: the other hand pulls to the hip right at impact – pull and push strengthen each other.",
+    },
+    {
+      tk: "itf",
+      de: "Konzentration: Erst kurz vor dem Ziel ganz anspannen. Wer von Anfang an verkrampft, ist langsam und trifft weich.",
+      en: "Concentration: tense fully only just before the target. Tensing from the start makes you slow and soft on impact.",
+    },
+    {
+      tk: "itf",
+      de: "Gleichgewicht: Im Treffer bleibt die hintere Ferse am Boden – sonst geht die Kraft verloren.",
+      en: "Equilibrium: at impact the rear heel stays on the floor – otherwise the power is lost.",
+    },
+    {
+      tk: "itf",
+      de: "Atmung: Kurz und scharf ausatmen, wenn die Technik trifft – nie im Treffer einatmen.",
+      en: "Breathing: breathe out short and sharp as the technique lands – never breathe in at impact.",
+    },
+    {
+      tk: "itf",
+      de: "Geschwindigkeit zählt doppelt: Sie geht im Quadrat in die Kraft ein. Locker und schnell schlägt hart und langsam.",
+      en: "Speed counts twice: it enters power squared. Loose and fast beats hard and slow.",
+    },
+    {
+      tk: "itf",
+      de: "Fast jede Technik beginnt mit einer kleinen Ausholbewegung – und hält dann bis ins Ziel nicht mehr an.",
+      en: "Almost every technique starts with a small backward motion – and then does not stop until the target.",
+    },
+    {
+      tk: "itf",
+      de: "Schau dem Partner in die Augen, nicht auf Hände oder Füße: Eine schnelle Technik ist schneller als jede Reaktion, nur der Blick verrät sie früh.",
+      en: "Look your partner in the eyes, not at hands or feet: a fast technique is quicker than any reaction, only the eyes give it away early.",
+    },
+    {
+      tk: "itf",
+      de: "Die fünf Grundsätze des Taekwon-Do: Höflichkeit, Integrität, Durchhaltevermögen, Selbstbeherrschung und unbezwingbarer Geist.",
+      en: "The five tenets of Taekwon-Do: courtesy, integrity, perseverance, self-control and indomitable spirit.",
+    },
+    {
+      tk: "itf",
+      de: "Selbstbeherrschung im Sparring heißt: Wer die Kontrolle verliert, gefährdet sich und den Partner. Ruhig bleiben ist eine Technik.",
+      en: "Self-control in sparring means: losing control endangers you and your partner. Staying calm is a technique.",
+    },
+    {
+      tk: "itf",
+      de: "Tul: Der Blick geht immer zuerst in die neue Richtung, dann folgt der Körper.",
+      en: "Tul: the eyes always go to the new direction first, then the body follows.",
+    },
   ];
 

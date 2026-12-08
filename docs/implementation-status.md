@@ -1487,3 +1487,33 @@ Betreiber: Trainingsinhalte nur ergänzen, damit das Training umfangreicher und 
   **Baseline neu geschrieben:** die größeren Auswahllisten verschieben die Zufallsfolge – in 194 von 216 Einheiten kommt
   mindestens eine neue Übung vor, andere Übungen in 202, dadurch anderer Schwerpunkt in 74, andere Runden in 75 und der
   zufällige kurze Sprungblock in 8 Einheiten anders; keine Regel für bestehende Inhalte geändert.
+
+## Teil 91: Stoppuhr für Halteübungen, ITF-Enzyklopädie (08.12.2026)
+
+Betreiber: Halteübungen mit Stoppuhr (reine Stoppuhr, jeder Satz zählt weiter bis zum Antippen, großer Knopf, nur
+Kraft-Halteübungen); ITF-Inhalte aus General Choi, *Condensed Encyclopedia of Taekwon-Do* (1999) – Tul-Wissen, Theorie
+der Kraft, Stellungen & Grundübungen, Schrittkampf, fehlende Fachbegriffe, ITF-Animationen, Grundsätze; Tul als Runde in
+der Technikeinheit. Alles in eigenen Worten, keine Texte oder Bilder aus dem Buch.
+- **Stoppuhr** (`15-player.js`): Kraft-Halteübungen (Plank, Seitstütz, Hollow Hold, Dead Hang, Copenhagen, Kick-Halten,
+  Farmer's Walk, Schulter-Taps) zählen im Player und im Satz-Timer von 0 hoch; das Ziel steht dabei („Satz 1/3 · Ziel
+  0:30“), am Ziel ein Doppelgong, dann zählt die Uhr weiter, bis „Stopp · Zeit eintragen“ gedrückt wird – eingetragen
+  werden die wirklich gehaltenen Sekunden (zwei Seiten: die schwächere zählt). Obergrenze 3 × Ziel (2–5 Min.), dann
+  wird die Obergrenze eingetragen. Seitenwechsel und Satzpausen bleiben Countdown; Nacken-Isometrie bleibt fester
+  Countdown (nie bis an die Grenze), Mobility und Cool-down unverändert. Die Steigerung arbeitet damit mit echten Werten.
+- **ITF-Begriffe** (`itf.js`): Naeryo Chagi, Bandal Chagi, Dung Joomuk Yop Taerigi, Mikulgi, Dolgi (D4 erweitert).
+- **Tul** (`itf-tul.js`): Chon-Ji bis Choong-Moo mit Bewegungszahl, Bereitschaftsstellung, Bedeutung, typischen Techniken
+  und drei Schwerpunkten. In ITF-Technikeinheiten (Rundenform) ersetzt eine Tul-Runde die letzte Beinarbeits-/Schatten-
+  runde – im Wechsel das Tul des eigenen Gurts und der nächsten Prüfung (ohne Gurt: zwei Tul nach Technikstufe); Runden
+  und Minuten bleiben gleich. Die Gurt-Übersicht zeigt das Tul der Prüfung im Kurzporträt.
+- **Grundübungen**: Saju Jirugi, Saju Makgi und ein Stellungs-Drill als neue Aufwärmübungen (`ids.js` 146–148, Bild,
+  Hinweise) – nur in ITF-Einheiten und höchstens eine pro Aufwärmen.
+- **Schrittkampf**: neue Aufgaben Sambo Matsogi allein und Ban Jayu Matsogi (ab 5. Kup), Regeln im Artikel.
+- **Theorie der Kraft**: jede ITF-Technikeinheit bekommt einen Coaching-Hinweis des Tages (Reaktionskraft, Konzentration,
+  Gleichgewicht, Atmung, Masse, Geschwindigkeit im Wechsel); 10 neue ITF-Tipps (Kraft, Grundsätze).
+- **Wissen**: fünf ITF-Artikel – Tul verstehen, Theorie der Kraft, Die fünf Grundsätze, Stellungen & Grundübungen,
+  Matsogi vom Drei-Schritt zum freien Kampf.
+- **Animation**: ITF-Kombinationen antippen → Zeitlupe wie bei Kickboxen/Boxen, eigene Bilder für Sicheltritt,
+  Faustrücken und die Schritte, in Taekwondo ohne Handschuhe. WT noch ohne Animation.
+- Tests 388 (2 neu; angepasst: Zahl der IDs 149; vier Timer-Tests auf Stoppuhr umgestellt – Ziel trägt nichts mehr ein,
+  „Stopp“ trägt die gehaltene Zeit ein, keine „Noch 10 Sekunden“ in der Halteübung; ITF-Namenstest: Axttritt heißt jetzt
+  Naeryo Chagi, der Schiebetritt prüft weiter „nichts erfunden“). Baseline unverändert.

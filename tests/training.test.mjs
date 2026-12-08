@@ -1255,10 +1255,17 @@ test("finishing a timed strength set fills only that set; set rests do not compl
   a.run(
     `ui.sel='x';ui.tab='session';const id=exKey(e=>e.de==='Unterarmstütz');S.sessions.x={date:'2026-11-02',type:'S',eq:[],blocks:[{key:'str',min:10,sets:'3× 8–12',items:[{id,target:{r:30}}]}]};ui.workout={ds:'x',block:0};S.sessions.x.flow={block:0};exerciseTimerAction('start',{key:'0.0',setIndex:'1'});`,
   );
+  // Teil 91: the hold is a stopwatch – reaching the goal enters nothing, "Stopp" enters the seconds actually held
   a.advance(30000);
   assert.deepEqual(
     JSON.parse(a.run("JSON.stringify(S.sessions.x.perf['0.0'].map(r=>r.r))")),
-    [null, 30, null],
+    [null, null, null],
+  );
+  a.advance(4000);
+  a.run("exerciseTimerAction('holdstop')");
+  assert.deepEqual(
+    JSON.parse(a.run("JSON.stringify(S.sessions.x.perf['0.0'].map(r=>r.r))")),
+    [null, 34, null],
   );
   assert.equal(a.run("itemDone(S.sessions.x,0,0)"), false);
   a.run("exerciseTimerAction('rest',{key:'0.0'})");
@@ -1266,7 +1273,7 @@ test("finishing a timed strength set fills only that set; set rests do not compl
   assert.equal(a.run("itemDone(S.sessions.x,0,0)"), false);
   assert.deepEqual(
     JSON.parse(a.run("JSON.stringify(S.sessions.x.perf['0.0'].map(r=>r.r))")),
-    [null, 30, null],
+    [null, 34, null],
   );
 });
 
@@ -1552,10 +1559,19 @@ test("player: timed strength runs set → rest → set with gong like rounds, fi
     tm.map((p) => (p[2] ? "prep" : p[1] != null ? "set" : "rest")),
     ["prep", "set", "rest", "set", "rest", "set"],
   );
+  // Teil 91: each set is a stopwatch – the goal enters nothing, "Stopp" enters the seconds held, then the rest runs
   a.advance(10000 + hold * 1000 + 50);
-  assert.equal(a.run("S.sessions.x.perf['0.0'][0].r"), hold);
+  assert.equal(a.run("S.sessions.x.perf['0.0'][0].r"), null);
+  a.advance(5000);
+  await a.click({ dataset: { exerciseTimer: "holdstop" } });
+  assert.equal(a.run("S.sessions.x.perf['0.0'][0].r"), hold + 5);
   assert.equal(a.run("S.sessions.x.perf['0.0'][1].r"), null);
-  a.advance(60000 + hold * 1000 + 60000 + hold * 1000 + 50);
+  a.advance(60000 + 12000);
+  a.run("exerciseTimerAction('holdstop')");
+  assert.equal(a.run("S.sessions.x.perf['0.0'][1].r"), 12);
+  // the cap ends a forgotten hold and enters it
+  a.advance(60000 + a.run("ui.exerciseTimer.phases[5].cap") * 1000 + 50);
+  assert.equal(a.run("S.sessions.x.perf['0.0'][2].r"), a.run("ui.exerciseTimer.phases[5].cap"));
   assert.equal(a.run("itemDone(S.sessions.x,0,0)"), true);
   a.advance(1500);
   assert.equal(a.run("playerStep().kind"), "timed");
@@ -1568,9 +1584,11 @@ test("player: 10 seconds before a hold ends and before the next set starts there
   );
   await a.click({ dataset: { player: "toggle" } });
   const hold = a.run("ui.exerciseTimer.phases[1].seconds");
+  // Teil 91: a hold is a stopwatch now – no "10 seconds left" in it, only before the next set
   a.advance(10000 + (hold - 9) * 1000);
-  assert.match(a.run("said.join('|')"), /Noch 10 Sekunden/);
-  a.advance(9000 + 51000);
+  assert.doesNotMatch(a.run("said.join('|')"), /Noch 10 Sekunden/);
+  a.run("exerciseTimerAction('holdstop')");
+  a.advance(51000);
   assert.match(a.run("said[said.length-1]"), /Noch 10 Sekunden\. Als Nächstes: Satz 2/);
 });
 
@@ -1631,8 +1649,14 @@ test("one-legged exercises are entered per leg; the set counts once both legs ar
   );
   const legs = JSON.parse(a.run("JSON.stringify(ui.exerciseTimer.phases.filter(p=>p.leg).map(p=>p.leg))"));
   assert.deepEqual(legs, ["rL", "rR", "rL", "rR"]);
-  a.advance(10000 + a.run("ui.exerciseTimer.phases[1].seconds") * 2000 + 5000 + 50);
-  assert.ok(a.run("S.sessions.y.perf['0.0'][0].r") > 0);
+  // Teil 91: stopwatch per leg – left 25 s, change, right 20 s → the set counts the weaker leg
+  a.advance(10000 + 25000);
+  a.run("exerciseTimerAction('holdstop')");
+  a.advance(5000 + 20000);
+  a.run("exerciseTimerAction('holdstop')");
+  assert.equal(a.run("S.sessions.y.perf['0.0'][0].rL"), 25);
+  assert.equal(a.run("S.sessions.y.perf['0.0'][0].rR"), 20);
+  assert.equal(a.run("S.sessions.y.perf['0.0'][0].r"), 20);
 });
 
 test("free timer: switching coach calls on also switches the voice on; the timer has its own voice button", async () => {
@@ -5220,7 +5244,9 @@ test("6c: ITF units have ITF names, hand-foot combos, only allowed techniques, I
   assert.equal(a.run("techNm('ap')"), "Ap Chagi");
   assert.equal(a.run("techNm('dwi')"), "Dwit Chagi");
   assert.equal(a.run("techNm('dhu')"), "Bandae Dollyo Chagi");
-  assert.equal(a.run("techNm('nae')"), "Axttritt", "not in the PO: no invented Korean term");
+  // Teil 91: what the PO does not name takes the term of General Choi's encyclopedia (1999); what has none there stays German
+  assert.equal(a.run("techNm('nae')"), "Naeryo Chagi", "encyclopedia term");
+  assert.equal(a.run("techNm('mireo')"), "Schiebetritt", "no own term in the PO or the encyclopedia: no invented Korean term");
   a.run("unitStyle='wt'");
   assert.equal(a.run("techNm('ap')"), "Ap-chagi", "WT spelling unchanged");
   // hand-foot weighting about 40 / 60
@@ -8705,7 +8731,7 @@ test("Teil 90: more exercises – appended after the old ids, each drawn and coa
   const NEW = "str.side_plank str.bird_dog str.nordic_curls str.single_leg_rdl str.band_external_rotation str.farmers_carry str.pike_push_ups str.tibialis_raises str.superman cond.shuttle_runs cond.high_knees warm.jumping_jacks warm.inchworms mob.wrist_mobility mob.adductor_rockbacks cool.calves cool.glutes_figure4 cool.childs_pose cool.quad_stretch cool.forearm_stretch".split(" ");
   // appended only: the old rows keep their place, the new ones follow in this order
   assert.equal(a.run("EX[125].key"), "mob.one_chamber_kicks");
-  assert.deepEqual(JSON.parse(a.run("JSON.stringify(EX.slice(126).map(e=>e.key))")), NEW);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(EX.slice(126,146).map(e=>e.key))")), NEW);
   // every new exercise: drawing, three cues and a mistake in both languages, a dose in both languages
   for (const id of NEW) {
     assert.ok(a.run(`hasSketch('${id}')`), id + " sketch");
@@ -8750,4 +8776,119 @@ test("Teil 90: more exercises – appended after the old ids, each drawn and coa
   a.run("S.profile.sport='boxing'");
   for (const id of NEW) assert.ok(!a.run(`BOXT.BOX_NO_EX.has('${id}')`), id);
   a.run("S.profile.sport='kickboxing'");
+});
+
+test("Teil 91: strength holds run as a stopwatch – counts up with the goal, gong at the goal, big stop button enters the seconds, two sides count the weaker, cap ends it, neck isometrics stay a countdown", async () => {
+  const a = app();
+  a.run("globalThis.bells=[];const b0=bell;bell=(n)=>{bells.push(n);b0(n)};");
+  // list timer of a two-sided hold: side 1 – change – side 2
+  a.run(
+    `ui.sel='x';ui.tab='session';const id=exKey(e=>e.key==='str.side_plank');S.sessions.x={date:'2026-11-02',type:'S',eq:[],blocks:[{key:'str',min:10,sets:'3× 8–12',items:[{id,target:{r:20}}]}]};ui.workout={ds:'x',block:0};S.sessions.x.flow={block:0};exerciseTimerAction('start',{key:'0.0',setIndex:'0'});`,
+  );
+  const ph = JSON.parse(a.run("JSON.stringify(ui.exerciseTimer.phases.map(p=>[!!p.up,p.seconds,p.cap||0]))"));
+  assert.deepEqual(ph, [[true, 20, 120], [false, 5, 0], [true, 20, 120]]);
+  assert.match(a.run("ui.exerciseTimer.phases[0].label"), /Ziel 0:20/);
+  a.advance(12000);
+  assert.equal(a.run("Math.floor(holdElapsed(ui.exerciseTimer)/1000)"), 12, "counts up");
+  assert.match(a.run("workoutHtml()"), /data-exercise-timer="holdstop"[^>]*>Stopp · Zeit eintragen/);
+  a.run("bells.length=0");
+  a.advance(9000);
+  assert.ok(a.run("bells.includes(2)"), "gong when the goal is reached");
+  assert.equal(a.run("ui.exerciseTimer.index"), 0, "keeps counting after the goal");
+  a.advance(4000);
+  a.run("exerciseTimerAction('holdstop')");
+  assert.equal(a.run("ui.exerciseTimer.index"), 1, "change of side");
+  assert.equal(a.run("S.sessions.x.perf['0.0'][0].r"), null, "nothing entered before both sides");
+  a.run("exerciseTimerAction('holdstop')"); // pressed during the change: ignored
+  assert.equal(a.run("ui.exerciseTimer.index"), 1);
+  a.advance(5000 + 18000);
+  a.run("exerciseTimerAction('holdstop')");
+  assert.equal(a.run("ui.exerciseTimer.done"), true);
+  assert.equal(a.run("S.sessions.x.perf['0.0'][0].r"), 18, "the weaker side counts");
+  // the cap of a forgotten stopwatch: 3 × goal, at least 2 and at most 5 minutes
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify([holdCap(20),holdCap(60),holdCap(150)])")), [120, 180, 300]);
+  // English
+  a.run("S.profile.lang='en';ui.exerciseTimer=null;exerciseTimerAction('start',{key:'0.0',setIndex:'1'})");
+  assert.match(a.run("workoutHtml()"), /Stop · log the time/);
+  assert.match(a.run("ui.exerciseTimer.phases[0].label"), /Goal 0:20/);
+  a.run("S.profile.lang='de';ui.exerciseTimer=null");
+  // neck isometrics: still a fixed countdown in the player
+  a.run(
+    `const nid=exKey(e=>e.key==='str.neck_iso_hold');S.sessions.z={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'str',min:10,sets:'2× 8–12',items:[{id:nid}]}]};ui.sel='z';ui.workout=null;startWorkout();playerStartSets();`,
+  );
+  assert.equal(a.run("ui.exerciseTimer.phases.some(p=>p.up)"), false);
+  // mobility and cool-down holds stay a countdown
+  a.run(`S.sessions.c={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'cool',min:6,items:[{id:exKey(e=>e.key==='cool.calves')}]}]};`);
+  assert.equal(a.run("exerciseTiming(S.sessions.c,0,0).phases.some(p=>p.up)"), false);
+});
+
+test("Teil 91: ITF after the encyclopedia – terms, Tul data and one Tul round in technique units, Saju warm-ups (ITF only, one per unit), new Matsogi tasks, power note, articles, grade card, tips, combo animation without gloves", () => {
+  const a = app();
+  itfProfile(a, { grade: "k6" });
+  a.run("S.profile.tkd.names='ko';unitStyle='itf';");
+  // terms: encyclopedia where the PO is silent, nothing invented
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(['nae','ban','dung','slide','turn','mireo','stepf'].map(x=>techNm(x)))")), ["Naeryo Chagi", "Bandal Chagi", "Dung Joomuk Yop Taerigi", "Mikulgi", "Dolgi", "Schiebetritt", "Schritt vor"]);
+  a.run("unitStyle=null");
+  // the Tul data matches the Tul of the grading regulations
+  for (const [c, n] of Object.entries(JSON.parse(a.run("JSON.stringify(TKDT.ITF_TUL)")))) {
+    assert.equal(a.run(`ITFT.TUL['${c}'].n`), n, c);
+    assert.ok(a.run(`ITFT.TUL['${c}'].mv>=19&&ITFT.TUL['${c}'].cues[0].length===3&&ITFT.TUL['${c}'].cues[1].length===3`), c);
+  }
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(['k8','k5','k4','d1'].map(c=>ITFT.TUL[c].mv))")), [19, 28, 38, 30]);
+  // technique units: one Tul round – own grade (Do-San) or next exam (Won-Hyo) – in place of a footwork/shadow round
+  const tul = new Set();
+  for (let d = 2; d <= 13; d++) {
+    const ds = `2026-11-${String(d).padStart(2, "0")}`;
+    const s = JSON.parse(a.run(`JSON.stringify(buildSession('${ds}','T','home',[],{sport:'taekwondo',tstyle:'itf'}))`));
+    const main = s.blocks.find((b) => b.key === "main");
+    const t = main.items.filter((i) => i.k === "task" && /^it_tul_/.test(i.id));
+    assert.ok(t.length <= 1, ds);
+    t.forEach((i) => { tul.add(i.id); assert.equal(i.m, "t"); });
+    assert.ok(s.notes.some((n) => /^Theorie der Kraft heute – /.test(n)), "power note " + ds);
+    const warm = s.blocks.find((b) => b.key === "warm").items.map((i) => i.id);
+    assert.ok(warm.filter((x) => /^warm\.(saju_|itf_)/.test(x)).length <= 1, "one ITF warm-up " + warm);
+  }
+  assert.deepEqual([...tul].sort(), ["it_tul_k5", "it_tul_k6"]);
+  assert.match(a.run("TASKS.find(x=>x.id==='it_tul_k5').de[2]"), /^Won-Hyo \(28 Bewegungen\)/);
+  assert.equal(a.run("t('sparMode').t"), "Tul");
+  // the ITF fundamental exercises somewhere in the warm-ups, never outside ITF
+  let saju = 0;
+  for (let i = 0; i < 20; i++) saju += (a.run(`JSON.stringify(buildSession('2026-11-03','T','gym',[],{sport:'taekwondo',tstyle:'itf'}))`).match(/warm\.(saju_|itf_)/g) || []).length;
+  assert.ok(saju >= 10, "saju " + saju);
+  for (const [sp, st] of [["taekwondo", "wt"], ["kickboxing", ""], ["boxing", ""]]) {
+    a.run(`S.profile.sport='${sp}';${st ? `S.profile.tkd.style='${st}';` : ""}`);
+    for (let i = 0; i < 15; i++) for (const ty of ["T", "S", "K"]) {
+      const s = a.run(`JSON.stringify(buildSession('2026-11-03','${ty}','gym',[],{min:60${st ? `,sport:'taekwondo',tstyle:'${st}'` : ""}}))`);
+      assert.ok(!/warm\.(saju_|itf_)|it_tul_/.test(s), sp + " " + ty);
+    }
+  }
+  itfProfile(a, { grade: "k4" });
+  // sparring picks never take a Tul round; the semi-free form from the 5th Kup, three-step alone from 12
+  const seen = new Set();
+  for (let i = 0; i < 40; i++) for (const m of a.run(`JSON.stringify(buildSession('2026-11-05','P','gym',['partner'],{sport:'taekwondo',tstyle:'itf'}))`).matchAll(/"id":"(it_[a-z0-9_]+)"/g)) seen.add(m[1]);
+  assert.ok(![...seen].some((x) => x.startsWith("it_tul_")), [...seen].join());
+  assert.ok(seen.has("it_banjayu"), [...seen].join());
+  assert.equal(a.run("TASKS.find(x=>x.id==='it_banjayu').kup"), 5);
+  // grade card: the Tul of the exam in short
+  const card = a.run("tkdOverviewHtml('itf','k3')");
+  assert.match(card, /class="tulinfo"><div><b>Joong-Gun<\/b> · 32 Bewegungen/);
+  // articles: five ITF reads, none for WT
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(tkdReads().map(r=>r.k).slice(-5))")), ["itul", "ipower", "itenets", "istance", "imatsogi"]);
+  assert.match(a.run("JSON.stringify(tkdReads().find(r=>r.k==='itul').de.secs)"), /Choong-Moo · 30 Bewegungen/);
+  assert.match(a.run("JSON.stringify(tkdReads().find(r=>r.k==='ipower').en.secs)"), /Reaction force \(Bandong Ryok\)/);
+  assert.ok(a.run("TIPS.filter(x=>x.tk==='itf').length>=14"));
+  a.run("S.profile.tkd.style='wt'");
+  assert.ok(!a.run("tkdReads().some(r=>/^i(tul|power|tenets|stance|matsogi)$/.test(r.k))"));
+  // combo animation: ITF yes (without gloves), WT not yet, kickboxing unchanged
+  a.run("S.profile.tkd.style='itf';unitStyle='itf'");
+  assert.ok(a.run("cbOk(['jir','dol','dung','yeop'])"));
+  assert.match(a.run("cbSheetHtml(['jir','dol'])"), /data-gl="0"/);
+  assert.ok(a.run("['ap','dol','dolh','yeop','mireo','dwi','nae','ban','dhu','ttdol','ttyeop','jir','dung','stepf','stepb','steps','slide','turn','swch'].every(x=>cbFrames(x,'L').length>0)"));
+  a.run("unitStyle='wt'");
+  assert.equal(a.run("cbOk(['jir','dol'])"), false);
+  a.run("unitStyle=null;S.profile.sport='kickboxing'");
+  assert.ok(a.run("cbOk(['jab','cross'])"));
+  assert.doesNotMatch(a.run("cbSheetHtml(['jab','cross'])"), /data-gl/);
+  // the new warm-ups are drawn and coached
+  for (const id of ["warm.saju_jirugi", "warm.saju_makgi", "warm.itf_stances"]) assert.ok(a.run(`hasSketch('${id}')&&EXTIPS['${id}'][0].length===3`), id);
 });

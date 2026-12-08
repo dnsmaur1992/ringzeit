@@ -103,9 +103,9 @@
           secs: [
             ["Wortbausteine", "Chagi heißt Tritt, Jirugi Stoß oder Schlag mit der Faust, Makgi Block. Der Dojang ist die Trainingshalle, der Dobok der Anzug, Ti der Gürtel."],
             ["Die Techniken in Ringzeit", terms("de") + "."],
-            ["Schreibweisen", itf ? "Hier gilt die Schreibweise der ITF-D-Prüfungsordnung. Was die Ordnung nicht benennt, steht nur auf Deutsch oder Englisch – Ringzeit erfindet keine Namen." : "Hier gilt die Umschrift der Kukkiwon-Fachbegriffe. In den Einstellungen wählst du, ob koreanische Namen oder App-Namen angezeigt werden; Ansagen sind immer in der App-Sprache."],
+            ["Schreibweisen", itf ? "Hier gilt die Schreibweise der ITF-D-Prüfungsordnung; was sie nicht benennt, folgt der Enzyklopädie von General Choi (1999). Was auch dort keinen eigenen Namen hat, steht nur auf Deutsch oder Englisch – Ringzeit erfindet keine Namen." : "Hier gilt die Umschrift der Kukkiwon-Fachbegriffe. In den Einstellungen wählst du, ob koreanische Namen oder App-Namen angezeigt werden; Ansagen sind immer in der App-Sprache."],
           ],
-          src: itf ? "ITF-D Prüfungsordnung (PO), ITF Tournament Rules" : "Kukkiwon Taekwondo Technical Terminology (2012)",
+          src: itf ? "ITF-D Prüfungsordnung (PO), ITF Tournament Rules, Choi: Condensed Encyclopedia of Taekwon-Do (1999)" : "Kukkiwon Taekwondo Technical Terminology (2012)",
         },
         en: {
           t: "Terms",
@@ -113,9 +113,9 @@
           secs: [
             ["Word parts", "Chagi means kick, jirugi a punch or strike with the fist, makgi a block. The dojang is the training hall, the dobok the uniform, ti the belt."],
             ["Techniques in Ringzeit", terms("en") + "."],
-            ["Spelling", itf ? "The spelling of the ITF-D grading regulations applies here. What the regulations do not name is given in German or English only – Ringzeit does not invent names." : "The romanisation of the Kukkiwon terminology applies here. In the settings you choose between Korean names and app names; announcements are always in the app language."],
+            ["Spelling", itf ? "The spelling of the ITF-D grading regulations applies here; what they do not name follows General Choi's encyclopedia (1999). What has no own name there either is given in German or English only – Ringzeit does not invent names." : "The romanisation of the Kukkiwon terminology applies here. In the settings you choose between Korean names and app names; announcements are always in the app language."],
           ],
-          src: itf ? "ITF-D grading regulations (PO), ITF Tournament Rules" : "Kukkiwon Taekwondo Technical Terminology (2012)",
+          src: itf ? "ITF-D grading regulations (PO), ITF Tournament Rules, Choi: Condensed Encyclopedia of Taekwon-Do (1999)" : "Kukkiwon Taekwondo Technical Terminology (2012)",
         },
       },
       {
@@ -144,6 +144,8 @@
           src: "Wikipedia (Taekwondo; ITF; DTU); taekwondonation.com; Olympedia",
         },
       },
+      // Teil 91: the ITF knowledge after the encyclopedia (20c-itf-plus.js)
+      ...(itf ? itfReads() : []),
     ];
   }
   /* shared reads for taekwondo: the few kickboxing words in them are swapped (hand wrapping -> belt) */

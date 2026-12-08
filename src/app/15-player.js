@@ -297,6 +297,31 @@
   }
   /* timed strength (plank & co.): get ready → set → rest → set …, like rounds; values fill in set by set */
   const timedSets = (st, sess) => st?.kind === "sets" && TIMED.has(sess.blocks[st.bi].items[st.ni].id);
+  /* Teil 91 (Betreiber 08.12.2026): strength holds run as a stopwatch – it counts up from 0, shows the goal, signals when
+     the goal is reached and keeps counting until "Stopp" (the real seconds are entered) or the cap (3 × goal, 2–5 min).
+     A hold phase keeps the goal in `seconds` (texts and sums stay the same), the clock runs on `cap`. */
+  const holdCap = (goal) => Math.min(300, Math.max(120, goal * 3)),
+    goalWord = () => (S.profile.lang === "de" ? "Ziel" : "Goal"),
+    holdPhase = (goal, label, o = {}) => ({ ...o, seconds: goal, cap: holdCap(goal), up: true, label: `${label} · ${goalWord()} ${fmt(goal)}` }),
+    phMs = (ph) => ((ph?.up ? ph.cap : ph?.seconds) || 0) * 1000,
+    holdElapsed = (tm) => {
+      const ph = tm?.phases?.[tm.index];
+      return ph?.up ? Math.max(0, phMs(ph) - (tm.remainingMs || 0)) : 0;
+    },
+    holdStopTxt = () => (S.profile.lang === "de" ? "Stopp · Zeit eintragen" : "Stop · log the time");
+  function holdRecord(tm, ph, secs) {
+    const sess = S.sessions[tm.ds];
+    if (!sess) return;
+    if (tm.chainSets && ph.set != null) {
+      const row = sess.perf?.[tm.key]?.[ph.set];
+      if (!row) return;
+      if (ph.leg) {
+        row[ph.leg] = secs;
+        legSync(row);
+      } else row.r = secs;
+    } else if (tm.tracked) (tm.got ||= []).push(secs);
+    store.save();
+  }
   function playerStartSets() {
     const sess = S.sessions[ui.sel],
       st = playerStep();
@@ -316,10 +341,13 @@
       LR = legLabels();
     todo.forEach((i, k) => {
       if (leg) {
-        phases.push({ seconds: plan.seconds, label: `${W.set} ${i + 1}/${rows.length} · ${LR[0]}`, set: i, leg: "rL" });
+        phases.push(holdPhase(plan.seconds, `${W.set} ${i + 1}/${rows.length} · ${LR[0]}`, { set: i, leg: "rL" }));
         phases.push({ seconds: 5, label: W.change });
-        phases.push({ seconds: plan.seconds, label: `${W.set} ${i + 1}/${rows.length} · ${LR[1]}`, set: i, leg: "rR" });
-      } else phases.push({ seconds: plan.seconds, label: `${W.set} ${i + 1}/${rows.length}`, set: i });
+        phases.push(holdPhase(plan.seconds, `${W.set} ${i + 1}/${rows.length} · ${LR[1]}`, { set: i, leg: "rR" }));
+      } else if (EX[b.items[st.ni].id]?.key === "str.neck_iso_hold")
+        // neck isometrics stay a fixed countdown – never held to the limit
+        phases.push({ seconds: plan.seconds, label: `${W.set} ${i + 1}/${rows.length}`, set: i });
+      else phases.push(holdPhase(plan.seconds, `${W.set} ${i + 1}/${rows.length}`, { set: i }));
       if (k < todo.length - 1) phases.push({ seconds: setRest(sess), label: W.rest });
     });
     pauseOtherTimer("exercise");
@@ -358,7 +386,7 @@
     // 10 seconds before a phase ends: short beep and a call –
     // in a rest/change: what comes next; in work: "10 seconds left" (and, at the very end, the next exercise)
     const ph = tm.phases[tm.index];
-    if (!tm.running || !ph || ph.prep || tm.remainingMs > 10000 || tm.remainingMs <= 8000) return;
+    if (!tm.running || !ph || ph.prep || ph.up || tm.remainingMs > 10000 || tm.remainingMs <= 8000) return;
     tm.warned ||= {};
     if (tm.warned[tm.index]) return;
     tm.warned[tm.index] = true;
@@ -464,7 +492,7 @@
       setHere = tm && tm.tracked && st && tm.key === `${st.bi}.${st.ni}`,
       show = active || restHere || setHere;
     const label = show ? (tm.done ? workoutText().done : tm.phases[tm.index]?.label || "") : "",
-      secs = show ? Math.ceil((tm.remainingMs || 0) / 1000) : idle;
+      secs = show ? (tm.phases?.[tm.index]?.up ? Math.floor(holdElapsed(tm) / 1000) : Math.ceil((tm.remainingMs || 0) / 1000)) : idle;
     return `<div class="fring${small ? " small" : ""}"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="130" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle id="parc" class="arc" cx="140" cy="140" r="130" fill="none" stroke="var(--tc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/></svg><div class="mid"><span class="ph" id="exercisePhase">${esc(label)}</span><span class="clk" id="exerciseClock">${fmt(secs)}</span></div></div>`;
   }
   function playerSetsHtml(sess, st) {
@@ -530,6 +558,8 @@
       const idlePlan = st.kind === "timed" || timedSets(st, sess) ? exerciseTiming(sess, st.bi, st.ni, undefined, st.lap || 0) : null,
         idle = idlePlan ? (timedSets(st, sess) ? idlePlan.seconds : idlePlan.phases[0].seconds) || 0 : 0;
       if (st.kind === "timed" || timedSets(st, sess)) h += playerRing(tm, st, false, idle);
+      if (timedSets(st, sess) && tm && tm.player === i && !tm.done && tm.phases?.some((p) => p.up))
+        h += `<button type="button" class="btn holdstop" data-exercise-timer="holdstop" id="holdStop" ${tm.phases[tm.index]?.up ? "" : "disabled"}>${holdStopTxt()}</button>`;
       else if (st.kind === "sets" && timerHere)
         // set rest: its own pause/resume button (the big button is ✓ for the next set)
         h +=
@@ -709,7 +739,8 @@
     let phases = [],
       choices = [],
       seconds = 0,
-      sides = 1;
+      sides = 1,
+      hold = false;
     const tracked = EX[it.id]?.cat === "str" && !["warm", "cool"].includes(b.key) && tracksSets(it.id);
     // every prescription (core/prescription.js) gives text, phases and time from the same numbers
     const fromRx = (rx, o = {}) => {
@@ -737,6 +768,7 @@
           ][doseLevel(b)] || [30, 45];
       seconds = choices.includes(choice) ? choice : choices[0];
       sides = DOSE_SIDE.has(name) || DOSE_LEG.has(name) ? 2 : 1;
+      hold = true;
     } else {
       // Federn & Antritt: the prescription with the drill's progression step (same numbers as the text)
       const rx = EX[it.id]?.cat === "plyo" ? plyoRx(name, it) : RX[name];
@@ -755,6 +787,8 @@
         sides === 2
           ? [phase(seconds, `${W.side} 1/2`), phase(5, W.change), phase(seconds, `${W.side} 2/2`)]
           : [phase(seconds)];
+    // Teil 91: the set timer of a strength hold is a stopwatch (side change stays a short countdown)
+    if (hold) phases = phases.map((p) => (p.label === W.change ? p : holdPhase(p.seconds, p.label)));
     if (!phases.length || phases.some((p) => !Number.isFinite(p.seconds) || p.seconds <= 0)) return null;
     return {
       phases,
@@ -794,7 +828,7 @@
       h += `<button type="button" class="btn ghost" data-exercise-timer="rest" data-key="${key}">${W.restStart} · 1:00</button>`;
     if (active && cmdOf(b.items[ni])) h += `<div class="ftcall cmdcall" id="cmdcall" aria-live="polite">${tm.running ? esc(tm.cmdTxt || "") : ""}</div>`;
     if (active)
-      h += `<div class="exercise-countdown" role="timer"><span id="exercisePhase"></span><strong id="exerciseClock">${fmt(Math.ceil((tm.remainingMs ?? 0) / 1000))}</strong><div class="minirow"><button type="button" class="btn" data-exercise-timer="toggle" id="exerciseToggle"></button><button type="button" class="btn sec" data-exercise-timer="reset">${W.reset}</button></div></div>`;
+      h += `<div class="exercise-countdown" role="timer"><span id="exercisePhase"></span><strong id="exerciseClock">${fmt(tm.phases?.[tm.index]?.up ? Math.floor(holdElapsed(tm) / 1000) : Math.ceil((tm.remainingMs ?? 0) / 1000))}</strong>${tm.phases?.some((p) => p.up) ? `<button type="button" class="btn holdstop" data-exercise-timer="holdstop" id="holdStop" ${!tm.done && tm.phases[tm.index]?.up ? "" : "disabled"}>${holdStopTxt()}</button>` : ""}<div class="minirow"><button type="button" class="btn" data-exercise-timer="toggle" id="exerciseToggle"></button><button type="button" class="btn sec" data-exercise-timer="reset">${W.reset}</button></div></div>`;
     return h + "</div>";
   }
   function pauseExerciseTimer() {
@@ -818,6 +852,38 @@
       tm.running = true;
       tm.endAt = Date.now() + tm.remainingMs;
       syncTimers();
+      updateExerciseTimerUI();
+      return;
+    }
+    if (action === "holdstop") {
+      const tm = ui.exerciseTimer;
+      if (!tm || tm.done) return;
+      exerciseTick();
+      const ph = tm.phases[tm.index];
+      if (tm.done || !ph?.up) return;
+      const now = Date.now(),
+        rem = tm.running ? Math.max(0, tm.endAt - now) : tm.remainingMs || 0;
+      holdRecord(tm, ph, Math.max(1, Math.round((phMs(ph) - rem) / 1000)));
+      tm.index++;
+      if (tm.index >= tm.phases.length) {
+        bell(3);
+        tm.done = true;
+        tm.running = false;
+        tm.remainingMs = 0;
+        completeExerciseTimer(tm);
+        releaseWake();
+      } else {
+        const nx = tm.phases[tm.index];
+        tm.running = true;
+        tm.remainingMs = phMs(nx);
+        tm.endAt = now + tm.remainingMs;
+        bell(1);
+      }
+      resumeSave(true);
+      playerTimerTick(tm, tm.done);
+      syncTimers();
+      renderWorkout();
+      updateCompletionUI();
       updateExerciseTimerUI();
       return;
     }
@@ -854,8 +920,8 @@
       restOnly: action === "rest",
       running: true,
       done: false,
-      remainingMs: plan.phases[0].seconds * 1000,
-      endAt: Date.now() + plan.phases[0].seconds * 1000,
+      remainingMs: phMs(plan.phases[0]),
+      endAt: Date.now() + phMs(plan.phases[0]),
     };
     bell(1);
     syncTimers();
@@ -871,9 +937,15 @@
     if (tm.tracked) {
       const rows = perfRows(sess, tm.key, b);
       if (rows[tm.setIndex] && rows[tm.setIndex].r == null) {
-        rows[tm.setIndex].r = tm.seconds;
-        // the single-set timer already covers both legs (side 1 / side 2)
-        if (DOSE_LEG.has(EX[b.items[tm.ni].id]?.key)) rows[tm.setIndex].rL = rows[tm.setIndex].rR = tm.seconds;
+        const got = tm.got?.length ? tm.got : [tm.seconds],
+          row = rows[tm.setIndex];
+        // the single-set timer already covers both legs (side 1 / side 2); a stopwatch hold enters what was held –
+        // with two sides the weaker one counts for the set
+        if (DOSE_LEG.has(EX[b.items[tm.ni].id]?.key)) {
+          row.rL = got[0];
+          row.rR = got[1] ?? got[0];
+          row.r = Math.min(row.rL, row.rR);
+        } else row.r = Math.min(...got);
       }
     } else {
       // the player knows which lap ran; the plain list timer completes the next open lap
@@ -890,7 +962,8 @@
       const ended = tm.phases[tm.index];
       tm.index++;
       changed = true;
-      if (tm.chainSets && ended && ended.set != null) {
+      if (ended?.up) holdRecord(tm, ended, ended.cap); // the cap ends the hold
+      else if (tm.chainSets && ended && ended.set != null) {
         const sess = S.sessions[tm.ds],
           rows = sess?.perf?.[tm.key];
         const row = rows?.[ended.set];
@@ -915,8 +988,8 @@
         completeExerciseTimer(tm);
         releaseWake();
       } else {
-        tm.endAt += tm.phases[tm.index].seconds * 1000;
-        if (now < tm.endAt && now - (tm.endAt - tm.phases[tm.index].seconds * 1000) < 1000) {
+        tm.endAt += phMs(tm.phases[tm.index]);
+        if (now < tm.endAt && now - (tm.endAt - phMs(tm.phases[tm.index])) < 1000) {
           bell(1);
           musicFx("go", tm.phases[tm.index].label || t("win").go);
         }
@@ -927,9 +1000,14 @@
       // 3 · 2 · 1 before every change of the exercise timer (phases longer than 5 s), once per number
       const ph = tm.phases[tm.index],
         sec = Math.ceil(tm.remainingMs / 1000);
-      if (ph && ph.seconds > 5 && sec >= 1 && sec <= 3 && tm.cd !== tm.index + ":" + sec) {
+      if (ph && !ph.up && ph.seconds > 5 && sec >= 1 && sec <= 3 && tm.cd !== tm.index + ":" + sec) {
         tm.cd = tm.index + ":" + sec;
         countFx(sec);
+      }
+      // stopwatch: one double gong when the goal is reached – then it keeps counting
+      if (ph?.up && holdElapsed(tm) >= ph.seconds * 1000 && !(tm.goalHit ||= {})[tm.index]) {
+        tm.goalHit[tm.index] = true;
+        bell(2);
       }
     }
     if (changed) resumeSave(true);
@@ -969,7 +1047,10 @@
     const clock = document.getElementById("exerciseClock"),
       phase = document.getElementById("exercisePhase"),
       toggle = document.getElementById("exerciseToggle");
-    if (clock) clock.textContent = fmt(Math.ceil((tm.remainingMs || 0) / 1000));
+    const curPh = tm.phases?.[tm.index];
+    if (clock) clock.textContent = fmt(curPh?.up && !tm.done ? Math.floor(holdElapsed(tm) / 1000) : Math.ceil((tm.remainingMs || 0) / 1000));
+    const hs = document.getElementById("holdStop");
+    if (hs) hs.disabled = tm.done || !curPh?.up;
     if (phase) phase.textContent = tm.done ? workoutText().done : tm.phases[tm.index]?.label || "";
     cmdShow(tm.running && !tm.done ? tm.cmdTxt : "");
     if (toggle) {
@@ -980,8 +1061,9 @@
     const arc = document.getElementById("parc");
     if (arc) {
       const ph = tm.phases[tm.index],
-        len = (ph?.seconds || 1) * 1000,
-        frac = tm.done ? 1 : 1 - (tm.remainingMs || 0) / len,
+        len = phMs(ph) || 1000,
+        // stopwatch: the ring fills up to the goal
+        frac = tm.done ? 1 : ph?.up ? holdElapsed(tm) / (ph.seconds * 1000) : 1 - (tm.remainingMs || 0) / len,
         C = 2 * Math.PI * 130;
       arc.setAttribute("stroke-dashoffset", (C * (1 - Math.max(0, Math.min(1, frac)))).toFixed(1));
       const w = document.getElementById("workout"),

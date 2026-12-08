@@ -155,6 +155,10 @@ export const EX_KEYS = [
   "cool.childs_pose", // 143
   "cool.quad_stretch", // 144
   "cool.forearm_stretch", // 145
+  // Teil 91 (08.12.2026): ITF fundamental exercises and the stance drill (only in ITF units)
+  "warm.saju_jirugi", // 146
+  "warm.saju_makgi", // 147
+  "warm.itf_stances", // 148
 ];
 const LEGACY = new Map(EX_KEYS.map((k, i) => [k, i]));
 /** old numeric id → stable id (anything else is returned unchanged) */

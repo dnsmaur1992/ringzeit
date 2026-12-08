@@ -467,3 +467,18 @@ Grundübungen der Krafteinheit, die Schwerpunkt-Kraftlisten und die Kicker-Beweg
 - **Coaching:** jede Übung des Aufwärmens, der Kondition, der Mobility und des Cool-downs hat jetzt drei Hinweise und den
   typischen Fehler im Info-Blatt (ausgenommen die Intervall-Modalitäten und die Schwerpunkt-Vorbereitung, die ihre
   eigene Erklärung haben).
+
+## Teil 91: Stoppuhr und ITF-Inhalte (08.12.2026)
+
+- **Halteübungen als Stoppuhr:** Bisher lief die Zielzeit herunter und wurde eingetragen, auch wenn früher abgesetzt
+  wurde – die Steigerung sah immer „Ziel erreicht“. Jetzt zählt die Uhr hoch, zeigt das Ziel, gongt am Ziel und läuft
+  weiter, bis „Stopp“ gedrückt wird; eingetragen wird die gehaltene Zeit. Die Steigerung der Halteziele arbeitet damit
+  mit echten Werten. Grenze 3 × Ziel (2–5 Min.) gegen eine vergessene Uhr. Nacken-Isometrie bleibt ein fester Countdown.
+- **Tul in der Technikeinheit (ITF):** eine Runde pro Einheit (Rundenform, nicht in Partner-Themenblöcken), im Wechsel
+  eigenes und nächstes Prüfungs-Tul: einmal langsam Bewegung für Bewegung, dann zweimal im Tempo, mit drei Schwerpunkten.
+  Sparring-Einheiten nehmen nie eine Tul-Runde.
+- **Grundübungen (ITF):** Saju Jirugi, Saju Makgi und der Stellungs-Drill werden im Aufwärmen bevorzugt (Sportbezug),
+  höchstens eine pro Einheit, damit Gelenke und Puls ihren Teil bekommen.
+- **Schrittkampf nach Grad:** Sambo (allein) → Ibo → Ilbo → Ban Jayu (ab 5. Kup) → Jayu; Grundregeln (Blick, Distanz,
+  ein Konter, beide Seiten) im Artikel.
+- **Theorie der Kraft:** pro ITF-Technikeinheit ein Baustein als Hinweis des Tages.

@@ -76,6 +76,8 @@
       })
       .join("")}</div>`;
     if (style === "wt" && form && form[0] && code !== "d1" && code !== "p1") h += `<span class="sub">${K.formNote(form[0])}</span>`;
+    // Teil 91: the Tul of the exam in short – movements, ready posture, meaning, what matters (ITF encyclopedia)
+    if (style === "itf" && parts.includes("tul")) h += tulInfoHtml(code);
     if (style === "wt" && (parts.includes("break1") || parts.includes("break2")) && age != null && age < 15) h += `<span class="sub">${K.noBreak}</span>`;
     if (wait) h += `<span class="sub">${K.wait(wait, early ? fmtDate(early) : "")}</span>`;
     h += `<span class="sub">${K.partsNote(style)}</span></div>`;

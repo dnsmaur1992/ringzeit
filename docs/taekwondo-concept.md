@@ -172,7 +172,10 @@ Befunde:
 | Partnerformen | – | Sambo-, Ibo-, Ilbo-, Jayu Matsogi | Drei-, Zwei-, Ein-Schritt-, Freikampf | Three-, two-, one-step, free sparring |
 
 Hangul ist optional (die Kukkiwon-Terminologie, Fassung 01.03.2012, enthält es; eine neuere Kukkiwon-Fassung wurde nicht eingesehen). ITF-Begriffe, die weder in der ITF-D-PO stehen noch in einer
-anderen ITF-D-Quelle belegt sind, werden **nicht** eingeführt (D4).
+anderen ITF-D-Quelle belegt sind, werden **nicht** eingeführt (D4). Teil 91 (08.12.2026, Betreiber): Was die PO nicht
+benennt, nimmt den Begriff aus General Choi, *Condensed Encyclopedia of Taekwon-Do* (1999) – Axttritt (Naeryo Chagi),
+Sicheltritt (Bandal Chagi), Faustrücken-Schlag (Dung Joomuk Yop Taerigi), Gleitschritt (Mikulgi), Drehschritt (Dolgi);
+Schiebetritt, Schritte und Stellungswechsel haben dort keinen eigenen Namen und bleiben Deutsch/Englisch.
 
 ### 4.2 Verhalten in der App
 
@@ -255,7 +258,7 @@ Wochenmuster: WT plant bei 3+ Tagen eine M-Einheit mehr als Kickboxen (statt ein
 | D1 | Welches ITF-Regelwerk wendet ITF-D an? | **geklärt**: ITF (Wien), R4c (T11) |
 | D2 | Gürtelfarben der ITF-D-Kup-Grade | in PO und Kids-PO nicht für 9.–1. Kup festgelegt |
 | D3 | Zuordnung Tul/Partnerform je Kup (§ 7 ITF-D-PO) am Original prüfen | PDF-Tabelle schwer lesbar |
-| D4 | Weitere ITF-D-Terminologie (Stellungen, Blöcke) | keine ITF-D-Begriffsliste gefunden |
+| D4 | Weitere ITF-D-Terminologie (Stellungen, Blöcke) | keine ITF-D-Begriffsliste gefunden; **Teil 91**: Lücken nach der ITF-Enzyklopädie (Choi 1999) geschlossen |
 | D5 | Offizielle WT-Regel-PDF (in Kraft 01.06.2026) | auf worldtaekwondo.org vorhanden, aber nicht maschinell lesbar; Inhalte aus Fassung 01.01.2026 (nationale Kopien) und DTU-WOZ |
 
 ### 7.2 Trainerfragen (für Sichtung, keine Blockade)
