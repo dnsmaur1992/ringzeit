@@ -268,3 +268,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 08.12. | Halteübungen mit Stoppuhr (zählt hoch, Ziel sichtbar, „Stopp“ trägt die echte Zeit ein); ITF: Tul-Runde in Technikeinheiten, Saju Jirugi/Makgi, neue Matsogi-Aufgaben, Theorie der Kraft, 5 Artikel, Fachbegriffe, Kombi-Animation | 388 |
 | 08.12. | Dehnungen mit Stoppuhr (Gong am Ziel, „Weiter“); Tul-Runde nur beim Training allein; WT-Kombis als Animation | 389 |
 | 08.12. | Kombi-Animation unabhängig vom Hauptsport (Fehler behoben), auch Ausweich-/Konterrunden; WT-Taegeuk wie Tul; Prüfungswochen Taekwondo; Haltezeiten im Verlauf | 390 |
+| 08.12. | Kraftwerte (Gewicht, Wiederholungen) im Verlauf mit kleinen Balken wie die Haltezeiten | 391 |

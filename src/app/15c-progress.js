@@ -49,7 +49,7 @@
         // a change between weight and no weight is not comparable: only the kind of the latest entry counts
         const last = list[list.length - 1],
           same = list.filter((x) => x.kg === last.kg);
-        return { id, n: same.length, first: same[0], last };
+        return { id, n: same.length, first: same[0], last, list: same };
       })
       .filter((x) => x.n >= 2)
       .sort((a, b) => b.n - a.n || exText(a.id).name.localeCompare(exText(b.id).name))
@@ -76,6 +76,12 @@
       .sort((a, b) => b.last.date.localeCompare(a.last.date) || b.list.length - a.list.length)
       .slice(0, 4);
   }
+  /* small bars of the last 8 units (Teil 93 holds, Teil 94 strength): height relative to the best of them */
+  function progBars(list, fmtV) {
+    const last8 = list.slice(-8),
+      mx = Math.max(...last8.map((y) => y.v));
+    return `<span class="progh" aria-hidden="true">${last8.map((y) => `<i style="height:${Math.max(12, Math.round((y.v / mx) * 100))}%" title="${esc(fmtDate(y.date))}: ${esc(fmtV(y.v))}"></i>`).join("")}</span>`;
+  }
   function progHoldsHtml(st) {
     const hl = progHolds(st.from);
     if (!hl.length) return "";
@@ -87,7 +93,7 @@
           last8 = x.list.slice(-8),
           mx = Math.max(...last8.map((y) => y.v)),
           bars = last8.map((y) => `<i style="height:${Math.max(12, Math.round((y.v / mx) * 100))}%" title="${esc(fmtDate(y.date))}: ${y.v} s"></i>`).join("");
-        return `<div class="progw"><span class="progd"><b>${esc(exText(x.id).name)}</b><span class="sub">${x.list.length} ${t("prog").entries}</span></span><span class="progh" aria-hidden="true">${bars}</span><span class="progv">${x.first.v} s → ${x.last.v} s<span class="sub">${pct > 0 ? "+" : ""}${pct} %</span></span></div>`;
+        return `<div class="progw"><span class="progd"><b>${esc(exText(x.id).name)}</b><span class="sub">${x.list.length} ${t("prog").entries}</span><span class="progh" aria-hidden="true">${bars}</span></span><span class="progv">${x.first.v} s → ${x.last.v} s<span class="sub">${pct > 0 ? "+" : ""}${pct} %</span></span></div>`;
       })
       .join("");
     return h + `</div>`;
@@ -118,7 +124,8 @@
           const pct = Math.round((x.last.v / x.first.v - 1) * 100),
             unit = x.last.kg ? " kg" : TIMED.has(x.id) ? " s" : ` ${t("reps")}`,
             fmt = (v) => (x.last.kg ? Math.round(v * 2) / 2 : Math.round(v)) + unit;
-          return `<div class="progw"><span class="progd"><b>${esc(exText(x.id).name)}</b><span class="sub">${x.n} ${P.entries}</span></span><span class="progv">${fmt(x.first.v)} → ${fmt(x.last.v)}<span class="sub">${pct > 0 ? "+" : ""}${pct} %</span></span></div>`;
+          // (Teil 94, Betreiber: weights and reps with small bars like the hold times)
+          return `<div class="progw"><span class="progd"><b>${esc(exText(x.id).name)}</b><span class="sub">${x.n} ${P.entries}</span>${progBars(x.list, fmt)}</span><span class="progv">${fmt(x.first.v)} → ${fmt(x.last.v)}<span class="sub">${pct > 0 ? "+" : ""}${pct} %</span></span></div>`;
         })
         .join("");
       h += `<span class="sub">${str.some((x) => x.last.kg) ? P.est : P.raw}</span></div>`;

@@ -1555,3 +1555,12 @@ Umfang „deutlich“.
   Die Halteübungen stehen damit nicht mehr doppelt unter „Kraft“ (dort nur noch Wiederholungen und Gewichte).
 - Stimmpakete: die acht Taegeuk-Namen.
 - Tests 390 (1 neu, keine bestehenden geändert). Baseline unverändert.
+
+## Teil 94: Kraftwerte mit Balken im Verlauf (08.12.2026)
+
+Betreiber: Gewichte und Wiederholungen im Verlauf mit kleinen Balken wie die Haltezeiten.
+- `15c-progress.js`: Unter „Kraft“ bekommt jede Übung die Balken der letzten 8 Einheiten (mit Gewicht das geschätzte
+  Maximum des besten Satzes, ohne Gewicht die meisten Wiederholungen; Wert beim Antippen/Überfahren). Die Balken stehen
+  bei Kraft und Haltezeiten unter dem Namen, damit lange Namen nicht in die Balken laufen.
+- Tests 391 (1 neu; im Teil-93-Test zählen die Balken nur noch im Teil Haltezeiten, weil Kraft jetzt auch welche hat).
+  Baseline und Stimmpakete unverändert.

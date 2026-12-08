@@ -9012,6 +9012,23 @@ test("Teil 93: combo animation by the techniques (not the profile sport), evade 
   const h = a.run("progressHtml()");
   assert.match(h, /Haltezeiten/);
   assert.match(h, /30 s → 52 s/);
-  assert.equal((h.match(/<span class="progh"[^>]*>(<i [^>]*><\/i>)+<\/span>/g) || []).length, 1);
+  // (Teil 94: the strength part has bars too – here only the bars of the hold part count)
+  assert.equal((h.slice(h.indexOf("Haltezeiten")).match(/<span class="progh"[^>]*>(<i [^>]*><\/i>)+<\/span>/g) || []).length, 1);
   assert.doesNotMatch(h.slice(h.indexOf("Haltezeiten")), /Nacken/);
+});
+
+test("Teil 94: strength in the progress with small bars like the hold times – weight (estimated maximum) and reps", () => {
+  const a = app();
+  a.run("S.profile.sport='kickboxing';S.profile.lang='de'");
+  const sq = a.run("exKey(e=>e.key==='str.goblet_squats')||exKey(e=>/weights|kb/.test(e.eq)&&e.cat==='str')"),
+    pu = a.run("exKey(e=>e.key==='str.push_ups')");
+  a.run(`S.log=[['2026-11-02',20,10,12],['2026-11-05',22,10,14],['2026-11-09',24,8,15],['2026-11-12',24,10,18]].map(([date,kg,r,p])=>({date,type:'S',rpe:6,perf:[{id:'${sq}',sets:[{r,kg}]},{id:'${pu}',sets:[{r:p}]}]}))`);
+  const h = a.run("progressHtml()"),
+    part = h.slice(h.indexOf("Kraft"), h.indexOf("Haltezeiten") > 0 ? h.indexOf("Haltezeiten") : undefined);
+  const rows = part.match(/<div class="progw">.*?<\/div>/g) || [];
+  assert.equal(rows.length, 2);
+  for (const r of rows) assert.equal((r.match(/<i style="height:\d+%"/g) || []).length, 4, r);
+  assert.match(part, /12 Wdh\. → 18 Wdh\./);
+  assert.match(part, /title="[^"]*: 18 Wdh\."/);
+  assert.match(part, /kg →/);
 });
