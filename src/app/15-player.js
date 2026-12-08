@@ -308,7 +308,13 @@
       const ph = tm?.phases?.[tm.index];
       return ph?.up ? Math.max(0, phMs(ph) - (tm.remainingMs || 0)) : 0;
     },
-    holdStopTxt = () => (S.profile.lang === "de" ? "Stopp · Zeit eintragen" : "Stop · log the time");
+    holdStopTxt = (ph) => (ph?.gl ? (S.profile.lang === "de" ? "Weiter" : "Next") : S.profile.lang === "de" ? "Stopp · Zeit eintragen" : "Stop · log the time"),
+    /* Teil 92 (Betreiber 08.12.2026): stretches in cool-down and mobility as a stopwatch too – gong at the goal, "Weiter"
+       moves on; nothing is entered. The label stays the spoken one, the goal is added only on the screen (gl). */
+    STRETCH_NOT = new Set(["cool.breathing", "cool.easy_cool_down_jog"]),
+    isStretch = (key, b) => !!(RX[key] && RX[key].k === "hold" && /^(cool|mob)\./.test(key) && !STRETCH_NOT.has(key) && b && ["cool", "mob"].includes(b.key)),
+    stretchPhase = (p) => ({ ...p, cap: holdCap(p.seconds), up: true, gl: true }),
+    phLabel = (ph) => (ph ? (ph.gl ? `${ph.label} · ${goalWord()} ${fmt(ph.seconds)}` : ph.label || "") : "");
   function holdRecord(tm, ph, secs) {
     const sess = S.sessions[tm.ds];
     if (!sess) return;
@@ -491,7 +497,7 @@
       restHere = tm && tm.restOnly && st && tm.key === `${st.bi}.${st.ni}`,
       setHere = tm && tm.tracked && st && tm.key === `${st.bi}.${st.ni}`,
       show = active || restHere || setHere;
-    const label = show ? (tm.done ? workoutText().done : tm.phases[tm.index]?.label || "") : "",
+    const label = show ? (tm.done ? workoutText().done : phLabel(tm.phases[tm.index])) : "",
       secs = show ? (tm.phases?.[tm.index]?.up ? Math.floor(holdElapsed(tm) / 1000) : Math.ceil((tm.remainingMs || 0) / 1000)) : idle;
     return `<div class="fring${small ? " small" : ""}"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="130" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle id="parc" class="arc" cx="140" cy="140" r="130" fill="none" stroke="var(--tc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/></svg><div class="mid"><span class="ph" id="exercisePhase">${esc(label)}</span><span class="clk" id="exerciseClock">${fmt(secs)}</span></div></div>`;
   }
@@ -558,8 +564,8 @@
       const idlePlan = st.kind === "timed" || timedSets(st, sess) ? exerciseTiming(sess, st.bi, st.ni, undefined, st.lap || 0) : null,
         idle = idlePlan ? (timedSets(st, sess) ? idlePlan.seconds : idlePlan.phases[0].seconds) || 0 : 0;
       if (st.kind === "timed" || timedSets(st, sess)) h += playerRing(tm, st, false, idle);
-      if (timedSets(st, sess) && tm && tm.player === i && !tm.done && tm.phases?.some((p) => p.up))
-        h += `<button type="button" class="btn holdstop" data-exercise-timer="holdstop" id="holdStop" ${tm.phases[tm.index]?.up ? "" : "disabled"}>${holdStopTxt()}</button>`;
+      if ((timedSets(st, sess) || st.kind === "timed") && tm && tm.player === i && !tm.done && tm.phases?.some((p) => p.up))
+        h += `<button type="button" class="btn holdstop" data-exercise-timer="holdstop" id="holdStop" ${tm.phases[tm.index]?.up ? "" : "disabled"}>${holdStopTxt(tm.phases.find((p) => p.up))}</button>`;
       else if (st.kind === "sets" && timerHere)
         // set rest: its own pause/resume button (the big button is ✓ for the next set)
         h +=
@@ -789,6 +795,7 @@
           : [phase(seconds)];
     // Teil 91: the set timer of a strength hold is a stopwatch (side change stays a short countdown)
     if (hold) phases = phases.map((p) => (p.label === W.change ? p : holdPhase(p.seconds, p.label)));
+    else if (isStretch(name, b)) phases = phases.map((p) => (p.label === W.change ? p : stretchPhase(p)));
     if (!phases.length || phases.some((p) => !Number.isFinite(p.seconds) || p.seconds <= 0)) return null;
     return {
       phases,
@@ -828,7 +835,7 @@
       h += `<button type="button" class="btn ghost" data-exercise-timer="rest" data-key="${key}">${W.restStart} · 1:00</button>`;
     if (active && cmdOf(b.items[ni])) h += `<div class="ftcall cmdcall" id="cmdcall" aria-live="polite">${tm.running ? esc(tm.cmdTxt || "") : ""}</div>`;
     if (active)
-      h += `<div class="exercise-countdown" role="timer"><span id="exercisePhase"></span><strong id="exerciseClock">${fmt(tm.phases?.[tm.index]?.up ? Math.floor(holdElapsed(tm) / 1000) : Math.ceil((tm.remainingMs ?? 0) / 1000))}</strong>${tm.phases?.some((p) => p.up) ? `<button type="button" class="btn holdstop" data-exercise-timer="holdstop" id="holdStop" ${!tm.done && tm.phases[tm.index]?.up ? "" : "disabled"}>${holdStopTxt()}</button>` : ""}<div class="minirow"><button type="button" class="btn" data-exercise-timer="toggle" id="exerciseToggle"></button><button type="button" class="btn sec" data-exercise-timer="reset">${W.reset}</button></div></div>`;
+      h += `<div class="exercise-countdown" role="timer"><span id="exercisePhase"></span><strong id="exerciseClock">${fmt(tm.phases?.[tm.index]?.up ? Math.floor(holdElapsed(tm) / 1000) : Math.ceil((tm.remainingMs ?? 0) / 1000))}</strong>${tm.phases?.some((p) => p.up) ? `<button type="button" class="btn holdstop" data-exercise-timer="holdstop" id="holdStop" ${!tm.done && tm.phases[tm.index]?.up ? "" : "disabled"}>${holdStopTxt(tm.phases.find((p) => p.up))}</button>` : ""}<div class="minirow"><button type="button" class="btn" data-exercise-timer="toggle" id="exerciseToggle"></button><button type="button" class="btn sec" data-exercise-timer="reset">${W.reset}</button></div></div>`;
     return h + "</div>";
   }
   function pauseExerciseTimer() {
@@ -1051,7 +1058,7 @@
     if (clock) clock.textContent = fmt(curPh?.up && !tm.done ? Math.floor(holdElapsed(tm) / 1000) : Math.ceil((tm.remainingMs || 0) / 1000));
     const hs = document.getElementById("holdStop");
     if (hs) hs.disabled = tm.done || !curPh?.up;
-    if (phase) phase.textContent = tm.done ? workoutText().done : tm.phases[tm.index]?.label || "";
+    if (phase) phase.textContent = tm.done ? workoutText().done : phLabel(tm.phases?.[tm.index]);
     cmdShow(tm.running && !tm.done ? tm.cmdTxt : "");
     if (toggle) {
       toggle.textContent = tm.running ? workoutText().pause : workoutText().continue;

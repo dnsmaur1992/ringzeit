@@ -577,14 +577,28 @@
     renderArc();
   }
   /* One clock position for live ticks, paused views and redraws after a phase change. */
+  /* (Teil 92: a stretch phase is a stopwatch – it lasts until "Weiter" (m.dur) or its cap; the clock counts up) */
   function mobPosition(m) {
     const st = m?.steps[m.i];
     if (!st || st.kind !== "timed") return null;
     let elapsed = ((m.paused ? m.pausedAt : Date.now()) - m.at) / 1000;
     if (elapsed < 0) return { p: 0, seconds: Math.ceil(-elapsed), lead: true };
+    const dur = (k) => (m.dur && m.dur[m.i + ":" + k] != null ? m.dur[m.i + ":" + k] : st.phases[k].up ? st.phases[k].cap : st.phases[k].seconds);
     let p = 0;
-    while (p < st.phases.length && elapsed >= st.phases[p].seconds) elapsed -= st.phases[p++].seconds;
-    return { p, seconds: p < st.phases.length ? Math.ceil(st.phases[p].seconds - elapsed) : 0, done: p >= st.phases.length };
+    while (p < st.phases.length && elapsed >= dur(p)) elapsed -= dur(p++);
+    if (p >= st.phases.length) return { p, seconds: 0, done: true };
+    return st.phases[p].up ? { p, seconds: Math.floor(elapsed), up: true, el: elapsed } : { p, seconds: Math.ceil(dur(p) - elapsed) };
+  }
+  /* "Weiter" in a stretch: the phase ends now */
+  function mobRelease() {
+    const m = ui.mob,
+      st = m && m.steps[m.i],
+      pos = st && st.kind === "timed" ? mobPosition(m) : null;
+    if (!pos || !pos.up) return false;
+    (m.dur ||= {})[m.i + ":" + pos.p] = pos.el;
+    arcMobTick();
+    renderArc();
+    return true;
   }
   function arcMobTick() {
     const m = ui.mob;
@@ -594,12 +608,17 @@
     const pos = mobPosition(m), k = pos.p;
     // 3 · 2 · 1 before the start and before every change of a phase longer than 5 s, each number once (Teil 79)
     const cdKey = (pos.lead ? "L" : k) + ":" + m.i + ":" + pos.seconds;
-    if (!pos.done && pos.seconds >= 1 && pos.seconds <= 3 && (pos.lead || st.phases[k].seconds > 5) && m.cd !== cdKey) {
+    if (!pos.done && !pos.up && pos.seconds >= 1 && pos.seconds <= 3 && (pos.lead || st.phases[k].seconds > 5) && m.cd !== cdKey) {
       m.cd = cdKey;
       countFx(pos.seconds);
     }
     if (pos.lead) return mobClock(pos.seconds);
     if (pos.done) return mobGo(m.i + 1);
+    // stopwatch: a double gong when the goal is reached, then it keeps counting until "Weiter"
+    if (pos.up && pos.el >= st.phases[k].seconds && !(m.gh ||= {})[m.i + ":" + k]) {
+      m.gh[m.i + ":" + k] = true;
+      bell(2);
+    }
     if (k !== m.p || m.spoke !== k) {
       const changed = k !== m.p;
       m.p = k;
@@ -690,10 +709,10 @@
       nx = m.steps[m.i + 1] ? exText(m.steps[m.i + 1].id).name : "";
     const bar = `<div class="mobsteps" aria-hidden="true">${m.steps.map((_, k) => `<i class="${k < m.i ? "on" : k === m.i ? "cur" : ""}"></i>`).join("")}</div>`;
     return `<div class="mobrun"><div class="rxtop"><span>${A.mobH} · ${m.i + 1}/${m.steps.length}</span><span class="num">${esc(A.mobAbout(Math.round(m.sec / 60)))}</span></div>${bar}
-      ${st.kind === "timed" ? `<div class="mobclk num" id="mobclk">${fmt(pos.seconds)}</div><p class="mobph">${esc(ph.label)}</p>` : `<div class="mobclk mobreps">${esc(st.dose)}</div><p class="mobph">${A.mobRepsH}</p>`}
+      ${st.kind === "timed" ? `<div class="mobclk num" id="mobclk">${fmt(pos.seconds)}</div><p class="mobph">${esc(phLabel(ph))}</p>` : `<div class="mobclk mobreps">${esc(st.dose)}</div><p class="mobph">${A.mobRepsH}</p>`}
       ${illustration}<h2>${esc(e.name)}</h2><p class="sub">${esc(st.dose)} · ${esc(e.desc)}</p>
       ${nx ? `<p class="sub">${A.mobNext}: ${esc(nx)}</p>` : ""}
-      ${m.paused ? `<p class="mobph">${A.mobPaused}</p><button type="button" class="btn" data-arc="mobresume">${A.resume}</button>` : st.kind === "reps" ? `<button type="button" class="btn" data-arc="mobnext">${A.mobNextBtn}</button>` : ""}
+      ${m.paused ? `<p class="mobph">${A.mobPaused}</p><button type="button" class="btn" data-arc="mobresume">${A.resume}</button>` : st.kind === "reps" ? `<button type="button" class="btn" data-arc="mobnext">${A.mobNextBtn}</button>` : pos && pos.up ? `<button type="button" class="btn holdstop" data-arc="mobnext">${A.mobNextBtn}</button>` : ""}
       <div class="inline">${m.paused ? "" : `<button type="button" class="btn ghost" data-arc="mobpause">${A.pause}</button>`}<button type="button" class="btn ghost" data-arc="mobstop">${A.stop}</button></div></div>`;
   }
   /* ---------- profile (Dates & goals) ---------- */
@@ -788,7 +807,7 @@
     if (act === "mobstart") return arcMobStart();
     if (act === "mobpause") return arcMobPause();
     if (act === "mobresume") return arcMobResume();
-    if (act === "mobnext") return ui.mob && ui.mob.run ? mobGo(ui.mob.i + 1) : undefined;
+    if (act === "mobnext") return ui.mob && ui.mob.run ? mobRelease() || mobGo(ui.mob.i + 1) : undefined;
     if (act === "mobstop") return arcMobStop(false);
     if (act === "mobclose") {
       if (ui.mob && (ui.mob.run || ui.mob.paused)) arcMobStop(false);

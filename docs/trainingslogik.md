@@ -482,3 +482,9 @@ Grundübungen der Krafteinheit, die Schwerpunkt-Kraftlisten und die Kicker-Beweg
 - **Schrittkampf nach Grad:** Sambo (allein) → Ibo → Ilbo → Ban Jayu (ab 5. Kup) → Jayu; Grundregeln (Blick, Distanz,
   ein Konter, beide Seiten) im Artikel.
 - **Theorie der Kraft:** pro ITF-Technikeinheit ein Baustein als Hinweis des Tages.
+
+## Teil 92: Dehnungen als Stoppuhr, Tul nur allein (08.12.2026)
+
+- **Dehnungen:** Wie lange gedehnt wird, entscheidet das Körpergefühl – die Vorgabe ist ein Ziel, kein Abbruch. Die Uhr
+  zählt hoch, gongt am Ziel und wartet auf „Weiter“. Atmung und lockeres Auslaufen bleiben feste Zeiten.
+- **Tul:** nur in Einheiten ohne Partner; mit Partner gehört die Zeit den Partnerformen.

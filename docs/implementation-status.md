@@ -1517,3 +1517,17 @@ der Technikeinheit. Alles in eigenen Worten, keine Texte oder Bilder aus dem Buc
 - Tests 388 (2 neu; angepasst: Zahl der IDs 149; vier Timer-Tests auf Stoppuhr umgestellt – Ziel trägt nichts mehr ein,
   „Stopp“ trägt die gehaltene Zeit ein, keine „Noch 10 Sekunden“ in der Halteübung; ITF-Namenstest: Axttritt heißt jetzt
   Naeryo Chagi, der Schiebetritt prüft weiter „nichts erfunden“). Baseline unverändert.
+
+## Teil 92: Stoppuhr für Dehnungen, Tul nur allein, WT-Animationen (08.12.2026)
+
+Betreiber: alle drei offenen Themen; Dehnungen „Gong, weiter per Tippen“, Tul-Runden nur wenn allein, WT wie ITF.
+- **Dehnungen als Stoppuhr** (`15-player.js`, `34e-arc.js`): Halte-Dehnungen im Cool-down und in der Mobility (Vorgabe
+  „hold“ in `prescription.js`, ohne Atmung und lockeres Auslaufen) zählen im Player, im Timer der Liste und in der
+  10-Minuten-Routine von 0 hoch, mit dem Ziel daneben („Seite 1/2 · Ziel 0:45“). Am Ziel ein Doppelgong, weiter mit
+  „Weiter“; eingetragen wird nichts. Seitenwechsel bleibt Countdown, Grenze 3 × Ziel (2–5 Min.). Die gesprochenen
+  Ansagen bleiben gleich (das Ziel steht nur auf dem Bildschirm).
+- **Tul nur allein** (`08-plan.js`): Mit Partner keine Tul-Runde, auch nicht in Einheiten mit Runden.
+- **WT-Animationen** (`19b-motion.js`): WT-Kombinationen antippen → Zeitlupe wie bei ITF, ohne Handschuhe; eine Serie
+  läuft Teil für Teil ohne Absetzen.
+- Tests 389 (1 neu; angepasst: Cool-down-Halten, 10-Minuten-Routine (zwei Tests) und Teil-91-Test auf Stoppuhr bei
+  Dehnungen – „Weiter“ statt Ablauf; WT-Kombis haben jetzt eine Animation). Baseline und Stimmpakete unverändert.

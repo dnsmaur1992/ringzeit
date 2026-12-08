@@ -3055,7 +3055,8 @@
         if (bk === "end" && bi.st === 2 && type === "T") items.forEach((it, i) => (it.pace = !it.ease && i % 2 === 1));
       }
       if (type === "T" && isTkd() && tkdUnitStyle() === "itf") {
-        if (!pbL) tulRound(items, dateStr);
+        // (Teil 92, Betreiber: Tul rounds only when training alone)
+        if (!pbL && !eq.includes("partner")) tulRound(items, dateStr);
         // the coaching note of the day: one element of the theory of power (20c-itf-plus.js)
         notes.push(itfPowerNote(dateStr));
       }

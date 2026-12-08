@@ -1238,10 +1238,16 @@ test("per-side cool-down holds include both sides and a changeover; ranges never
     Array.from(a.run("ui.exerciseTimer.phases.map(p=>p.seconds)")),
     [45, 5, 45],
   );
+  // (Teil 92: a stretch is a stopwatch – "Weiter" ends the side, the change stays a countdown)
   a.advance(45000);
   assert.equal(a.run("itemDone(S.sessions.x,0,0)"), false);
-  a.advance(50000);
+  a.advance(5000);
+  assert.equal(a.run("ui.exerciseTimer.index"), 0, "keeps counting after the goal");
+  a.run("exerciseTimerAction('holdstop')");
+  a.advance(5000 + 40000);
+  a.run("exerciseTimerAction('holdstop')");
   assert.equal(a.run("itemDone(S.sessions.x,0,0)"), true);
+  assert.equal(a.run("JSON.stringify(S.sessions.x.perf||{})"), "{}", "a stretch enters nothing");
   assert.deepEqual(
     Array.from(a.run("exerciseTiming(S.sessions.x,0,1).choices")),
     [60, 90],
@@ -6329,7 +6335,13 @@ test("7n+ mobility (review): shared doses – both sides with a change for the p
   const sp = JSON.stringify([step("mob.pigeon_stretch"), step("mob.cat_cow")]);
   a.run(`globalThis.__now=1e12;Date.now=()=>__now;ui.mob={steps:${sp},sec:${pigeon.sec + 60},run:false,paused:false,i:-1};ui.arc={view:'mob'};arcMobStart();`);
   assert.equal(a.run("timerRunning()"), true, "screen stays awake");
-  for (let s = 0; s <= 135; s += 0.5) a.run(`__now=1e12+3000+${s * 1000};arcMobTick()`);
+  // (Teil 92: the pigeon is a stopwatch – "Weiter" ends each side, the change runs by itself)
+  for (let s = 0; s <= 62; s += 0.5) a.run(`__now=1e12+3000+${s * 1000};arcMobTick()`);
+  assert.equal(a.run("ui.mob.i"), 0, "side 1 keeps counting after the goal");
+  assert.match(a.run("arcMobHtml()"), /class="btn holdstop" data-arc="mobnext">Weiter</);
+  a.run("arcAction('mobnext')");
+  for (let s = 62.5; s <= 130; s += 0.5) a.run(`__now=1e12+3000+${s * 1000};arcMobTick()`);
+  a.run("arcAction('mobnext')");
   const said = JSON.parse(a.run("JSON.stringify(spoken)"));
   assert.ok(said.some((x) => /^Taube\. je Seite 60 bis 90 Sekunden/.test(x)), "name and dose, spoken in full (16.11.2026)");
   assert.ok(said.includes("Seitenwechsel") && said.includes("Seite 2 von 2"), "change and side 2 said");
@@ -6695,16 +6707,19 @@ test('Winter Arc mobility: each generated step reuses its exercise illustration 
 test('Winter Arc mobility: paused and resumed views keep the actual remaining phase time',()=>{
   const a=app();
   a.run("S.profile.limits=[];globalThis.__now=1e12;Date.now=()=>__now;const arcTestStep=mobStep({blocks:[{key:'mob',min:10,items:[{id:'mob.pigeon_stretch'}]}]},0,0);ui.mob={steps:[arcTestStep],sec:arcTestStep.sec,run:false,paused:false,i:-1};ui.arc={view:'mob'};arcMobStart();__now+=20000;arcMobTick();arcMobPause();");
-  const remaining=a.run('mobPosition(ui.mob).seconds');assert.equal(remaining,43);
-  assert.match(a.run('arcMobHtml()'),/id="mobclk">0:43</);
+  // (Teil 92: the stretch counts up – 17 s held so far; the pause keeps it)
+  const remaining=a.run('mobPosition(ui.mob).seconds');assert.equal(remaining,17);
+  assert.match(a.run('arcMobHtml()'),/id="mobclk">0:17</);
   assert.match(a.run('arcMobHtml()'),/mobdemo skwrap is-paused/);
   a.run('__now+=300000;');
   assert.equal(a.run('mobPosition(ui.mob).seconds'),remaining);
   a.run('arcMobResume();');
   assert.equal(a.run('mobPosition(ui.mob).seconds'),remaining);
-  assert.match(a.run('arcMobHtml()'),/id="mobclk">0:43</);
+  assert.match(a.run('arcMobHtml()'),/id="mobclk">0:17</);
   assert.doesNotMatch(a.run('arcMobHtml()'),/mobdemo skwrap is-paused/);
   a.run('__now+=43000;arcMobTick();');
+  assert.equal(a.run('mobPosition(ui.mob).p'),0,'past the goal the side goes on');
+  a.run("arcAction('mobnext')");
   assert.equal(a.run('mobPosition(ui.mob).p'),1,'next phase starts at its actual boundary');
   assert.equal(a.run('mobPosition(ui.mob).seconds'),a.run('ui.mob.steps[0].phases[1].seconds'));
 });
@@ -8715,7 +8730,8 @@ test("Bewegung (Teil 89): exercise pictures move their joints smoothly from a to
   a.run("S.profile.sport='boxing'");
   assert.match(a.run("comboHtml(['jab','hook'])"), /data-cb=/);
   a.run("S.profile.sport='taekwondo';S.profile.tkd={...tkdOf(),style:'wt'}");
-  assert.doesNotMatch(a.run("comboHtml(['ap','dol'])"), /data-cb=/);
+  // (Teil 91/92: taekwondo combinations are animated too)
+  assert.match(a.run("comboHtml(['ap','dol'])"), /data-cb=/);
   a.run("S.profile.sport='kickboxing'");
   const sh = a.run("cbSheetHtml(['feint','jab','cross','round'])");
   assert.match(sh, /data-cmb="feint,jab,cross,round"/);
@@ -8817,9 +8833,9 @@ test("Teil 91: strength holds run as a stopwatch – counts up with the goal, go
     `const nid=exKey(e=>e.key==='str.neck_iso_hold');S.sessions.z={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'str',min:10,sets:'2× 8–12',items:[{id:nid}]}]};ui.sel='z';ui.workout=null;startWorkout();playerStartSets();`,
   );
   assert.equal(a.run("ui.exerciseTimer.phases.some(p=>p.up)"), false);
-  // mobility and cool-down holds stay a countdown
+  // (Teil 92: cool-down stretches are a stopwatch too – with "Weiter" instead of "Stopp")
   a.run(`S.sessions.c={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'cool',min:6,items:[{id:exKey(e=>e.key==='cool.calves')}]}]};`);
-  assert.equal(a.run("exerciseTiming(S.sessions.c,0,0).phases.some(p=>p.up)"), false);
+  assert.equal(a.run("exerciseTiming(S.sessions.c,0,0).phases.some(p=>p.up)"), true);
 });
 
 test("Teil 91: ITF after the encyclopedia – terms, Tul data and one Tul round in technique units, Saju warm-ups (ITF only, one per unit), new Matsogi tasks, power note, articles, grade card, tips, combo animation without gloves", () => {
@@ -8879,16 +8895,61 @@ test("Teil 91: ITF after the encyclopedia – terms, Tul data and one Tul round 
   assert.ok(a.run("TIPS.filter(x=>x.tk==='itf').length>=14"));
   a.run("S.profile.tkd.style='wt'");
   assert.ok(!a.run("tkdReads().some(r=>/^i(tul|power|tenets|stance|matsogi)$/.test(r.k))"));
-  // combo animation: ITF yes (without gloves), WT not yet, kickboxing unchanged
+  // combo animation: ITF yes (without gloves), WT too since Teil 92, kickboxing unchanged
   a.run("S.profile.tkd.style='itf';unitStyle='itf'");
   assert.ok(a.run("cbOk(['jir','dol','dung','yeop'])"));
   assert.match(a.run("cbSheetHtml(['jir','dol'])"), /data-gl="0"/);
   assert.ok(a.run("['ap','dol','dolh','yeop','mireo','dwi','nae','ban','dhu','ttdol','ttyeop','jir','dung','stepf','stepb','steps','slide','turn','swch'].every(x=>cbFrames(x,'L').length>0)"));
   a.run("unitStyle='wt'");
-  assert.equal(a.run("cbOk(['jir','dol'])"), false);
+  assert.equal(a.run("cbOk(['jir','dol'])"), true);
   a.run("unitStyle=null;S.profile.sport='kickboxing'");
   assert.ok(a.run("cbOk(['jab','cross'])"));
   assert.doesNotMatch(a.run("cbSheetHtml(['jab','cross'])"), /data-gl/);
   // the new warm-ups are drawn and coached
   for (const id of ["warm.saju_jirugi", "warm.saju_makgi", "warm.itf_stances"]) assert.ok(a.run(`hasSketch('${id}')&&EXTIPS['${id}'][0].length===3`), id);
+});
+
+test("Teil 92: stretches as a stopwatch (gong at the goal, 'Weiter' moves on, nothing entered), Tul rounds only when training alone, WT combinations animated (series part by part)", async () => {
+  const a = app();
+  a.run("globalThis.bells=[];const b0=bell;bell=(n)=>{bells.push(n);b0(n)};");
+  // which holds are stopwatches: stretches in cool-down and mobility – not breathing, not the easy jog
+  const ph = (id, key) => JSON.parse(a.run(`JSON.stringify(exerciseTiming({date:'2026-11-02',blocks:[{key:'${key}',min:6,items:[{id:exKey(e=>e.key==='${id}')}]}]},0,0).phases)`));
+  const calves = ph("cool.calves", "cool");
+  assert.deepEqual(calves.map((p) => [!!p.up, p.seconds, p.cap || 0, p.label]), [[true, 45, 135, "Seite 1/2"], [false, 5, 0, "Seitenwechsel"], [true, 45, 135, "Seite 2/2"]]);
+  assert.equal(a.run(`phLabel(${JSON.stringify(calves[0])})`), "Seite 1/2 · Ziel 0:45");
+  assert.equal(a.run(`holdStopTxt(${JSON.stringify(calves[0])})`), "Weiter");
+  assert.ok(ph("mob.frog_stretch", "mob").every((p) => p.up));
+  assert.ok(!ph("cool.breathing", "cool").some((p) => p.up), "breathing stays a countdown");
+  assert.ok(!ph("cool.easy_cool_down_jog", "cool").some((p) => p.up), "the jog stays a countdown");
+  // the player: get ready, then the stopwatch; the big button says "Weiter"
+  a.run(`ui.sel='x';ui.tab='session';S.sessions.x={date:'2026-11-02',type:'M',min:20,eq:[],blocks:[{key:'cool',min:6,items:[{id:exKey(e=>e.key==='cool.childs_pose')}]},{key:'cool',min:4,items:[{id:exKey(e=>e.key==='cool.calves')}]}]};startWorkout();`);
+  assert.equal(a.run("playerStep().kind"), "timed");
+  await a.click({ dataset: { player: "toggle" } });
+  a.run("bells.length=0");
+  a.advance(10000 + 62000);
+  assert.ok(a.run("bells.includes(2)"), "gong at 60 s");
+  assert.equal(a.run("ui.exerciseTimer.index"), 1, "still holding after the goal");
+  assert.match(a.run("playerHtml()"), /data-exercise-timer="holdstop"[^>]*>Weiter</);
+  assert.match(a.run("playerHtml()"), /Ziel 1:00/);
+  await a.click({ dataset: { exerciseTimer: "holdstop" } });
+  assert.equal(a.run("ui.exerciseTimer.done"), true);
+  a.advance(1500);
+  assert.equal(a.run("playerStep().bi"), 1, "moves on to the next exercise");
+  assert.equal(a.run("JSON.stringify(S.sessions.x.perf||{})"), "{}");
+  // Tul only when alone: with a partner no Tul round, alone there is one
+  a.run(`S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'itf',itf:'k6'});S.profile.level=1;S.profile.birthYear=1995;S.profile.limits=[];`);
+  let alone = 0;
+  for (let d = 2; d <= 9; d++) {
+    const ds = `2026-11-0${d}`;
+    assert.doesNotMatch(a.run(`JSON.stringify(buildSession('${ds}','T','gym',['partner'],{sport:'taekwondo',tstyle:'itf',min:30}))`), /it_tul_/, "partner " + ds);
+    assert.doesNotMatch(a.run(`JSON.stringify(buildSession('${ds}','T','gym',['partner','bag'],{sport:'taekwondo',tstyle:'itf'}))`), /it_tul_/, "partner+bag " + ds);
+    if (/it_tul_/.test(a.run(`JSON.stringify(buildSession('${ds}','T','home',[],{sport:'taekwondo',tstyle:'itf'}))`))) alone++;
+  }
+  assert.ok(alone >= 6, "alone " + alone);
+  // WT: combinations animated like ITF, a series part by part, no gloves
+  a.run("S.profile.tkd.style='wt';unitStyle='wt'");
+  assert.ok(a.run("cbOk(['ap','dol'])&&cbOk(['sr1'])"));
+  assert.equal(a.run("cbFrames('sr1','L').length"), a.run("cbFrames('dol','L').length+cbFrames('dol','R').length"));
+  assert.match(a.run("cbSheetHtml(['jir','sr2'])"), /data-gl="0"/);
+  a.run("unitStyle=null");
 });

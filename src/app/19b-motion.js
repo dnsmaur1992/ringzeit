@@ -239,8 +239,11 @@
         return [{ q: { h: [108, 60], s: [111, 72], p: [116, 101], w: [118, 58], W: [123, 62] }, d: 0.3, hold: 0.06 }];
       case "swch":
         return [{ q: { f: [139, 148], F: [97, 148] }, d: 0.24, hop: 5, hold: 0.05 }];
-      default:
-        return [];
+      default: {
+        // (Teil 92) a WT series: its parts one after the other, without setting down in between
+        const sr = isTkd() && tkm().SERIES && tkm().SERIES[x];
+        return sr ? sr.p.flatMap(([y, sd]) => cbFrames(y, sd || side)) : [];
+      }
     }
   }
   /* the whole loop of a combination: keyframes with their times (the stance between the techniques, a rest at the end) */
@@ -281,9 +284,9 @@
       u = b.t > a.t ? Math.min(1, Math.max(0, (x - a.t) / (b.t - a.t))) : 1;
     return { q: mvLerp(a.q, b.q, mvEase(u)), i: u < 0.5 ? a.i : b.i };
   }
-  /* a combination can be shown when it holds a strike – in taekwondo the ITF combinations (Teil 91) */
-  const ITF_CB = new Set(["ap", "dol", "dolh", "yeop", "mireo", "dwi", "nae", "ban", "dhu", "ttdol", "ttyeop", "jir", "dung"]);
-  const cbOk = (c) => Array.isArray(c) && (isTkd() ? tkm() === ITFT && c.some((x) => ITF_CB.has(x)) : c.some((x) => STRIKE.has(x)));
+  /* a combination can be shown when it holds a strike – in taekwondo the ITF (Teil 91) and the WT combinations (Teil 92) */
+  const TKD_CB = new Set(["ap", "dol", "dolh", "yeop", "mireo", "dwi", "nae", "ban", "dhu", "ttdol", "ttyeop", "jir", "dung"]);
+  const cbOk = (c) => Array.isArray(c) && (isTkd() ? c.some((x) => TKD_CB.has(x) || (tkm().SERIES && tkm().SERIES[x])) : c.some((x) => STRIKE.has(x)));
   function cbSheetHtml(c) {
     const sd = sides(c),
       L = S.profile.lang === "de";
