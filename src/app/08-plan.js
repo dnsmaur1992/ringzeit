@@ -613,6 +613,8 @@
     // Teil 87: quick shoulders and trunk for the feint, lateral power for cutting off
     feint: ["str.plank_shoulder_taps", "str.russian_twists", "str.pallof_press", "str.single_leg_calf_raises"],
     cutRing: ["pow.lateral_bounds", "str.single_leg_calf_raises", "str.lunges", "str.bulgarian_split_squats"],
+    // Teil 88: the knee held high on a steady standing leg
+    kickFake: ["str.hanging_knee_raises", "mob.active_leg_raises", "str.single_leg_calf_raises", "str.hollow_hold"],
     def: ["str.neck_iso_hold", "str.dead_bugs", "str.hollow_hold", "str.pallof_press", "str.plank"],
     k_dol: KF_STR,
     k_ban: KF_STR,
@@ -689,6 +691,8 @@
       // Teil 87 (08.12.2026): a feint before the combination; cutting off an opponent who keeps moving away
       { id: "feint", tag: "mix", lvl: 1 },
       { id: "cutRing", tag: "mix" },
+      // Teil 88 (Wallace): fake a kick, then the combination – kickboxing only
+      { id: "kickFake", tag: "kick", lvl: 1 },
     ],
     boxing: [
       { id: "tallOpp", tag: "hand", ap: tallAp },
@@ -857,16 +861,20 @@
     return fill2(c.filter((x, i) => !(x === "step" && i < c.length - 1)));
   }
   // Leichtkontakt: at most 7 techniques like everyone (26.11.2026, before 4) – the opener and the finish stay
-  function lcShort(c) {
-    if (discOf() !== "lc") return c;
-    c = c.slice();
+  // (Teil 88: the feint, cut-off or kick fake in front stays and does not count – shortened behind the opener, not the opener)
+  function lcShort(c0) {
+    if (discOf() !== "lc") return c0;
+    const p = PRE.has(c0[0]) ? c0[0] : null,
+      c = noPre(c0).slice();
     while (c.length > 7) c.splice(1, 1);
-    return c;
+    return p ? [p, ...c] : c;
   }
-  function fill2(c) {
-    if (!c.length) return ["jab", "cross"];
+  function fill2(c0) {
+    const p = PRE.has(c0[0]) ? c0[0] : null,
+      c = noPre(c0).slice();
+    if (!c.length) return p ? [p, "jab", "cross"] : ["jab", "cross"];
     if (c.length === 1 || (c.length === 2 && c[1] === "step")) c.splice(c[0] === "jab" ? 1 : 0, 0, c[0] === "jab" ? "cross" : "jab");
-    return c;
+    return p ? [p, ...c] : c;
   }
   const RT = {
     shadow: [
@@ -1194,6 +1202,65 @@
         "Start a combination and change the distance halfway: step back – a kick, step in – a hook.",
       ],
     },
+    /* Teil 88 (08.12.2026, B. Wallace: Dynamic Stretching and Kicking, 1982): fake kicks, leading the guard, keeping the
+       distance, stopping the kick with the knee */
+    {
+      id: "kfake",
+      lvl: 1,
+      de: [
+        "Kick antäuschen",
+        "A zieht das Knie hoch wie zum Rundkick oder Hook-Kick und trifft aus derselben Knieposition mit dem anderen Kick oder mit der Hand. B merkt sich, worauf er reagiert hat. Nach 3–5 Aktionen tauschen.",
+        "Knie hoch wie zum Rundkick, dann aus derselben Position Sidekick oder Hook-Kick – oder umgekehrt, ohne abzusetzen.",
+      ],
+      en: [
+        "Fake a kick",
+        "A lifts the knee as for a roundhouse or hook kick and hits from the same knee position with the other kick or with a punch. B notes what he reacted to. Swap every 3–5 exchanges.",
+        "Knee up as for a roundhouse kick, then from the same position a side kick or hook kick – or the other way round, without setting down.",
+      ],
+    },
+    {
+      id: "condition",
+      lvl: 1,
+      de: [
+        "Gegner lenken",
+        "A wirft drei-, viermal dieselbe Technik zum Körper – zum Beispiel den Rundkick –, bis B die Deckung senkt. Dann aus derselben Bewegung zum Kopf. Leichter Kontakt. Nach 3–5 Aktionen tauschen.",
+        "Dreimal dieselbe Technik zum Körper, beim vierten Mal aus derselben Bewegung zum Kopf.",
+      ],
+      en: [
+        "Leading the guard",
+        "A throws the same technique to the body three or four times – e.g. the roundhouse kick – until B drops his guard. Then from the same movement to the head. Light contact. Swap every 3–5 exchanges.",
+        "Three times the same technique to the body, the fourth time from the same movement to the head.",
+      ],
+    },
+    {
+      id: "range",
+      light: true,
+      de: [
+        "Distanz halten",
+        "Bleib so weit weg, dass B dich ohne Schritt nicht erreicht. Nur zum Treffen kurz rein, sofort wieder raus – im Zweifel zurück. Nach einer Minute tauschen.",
+        "Bleib außerhalb der Reichweite eines gedachten Gegners: nur zum Treffen rein, sofort wieder raus – im Zweifel zurück.",
+      ],
+      en: [
+        "Keeping your distance",
+        "Stay far enough away that B cannot reach you without a step. Only step in to hit, straight back out – when in doubt, back up. Swap after a minute.",
+        "Stay out of an imagined opponent's reach: only step in to hit, straight back out – when in doubt, back up.",
+      ],
+    },
+    {
+      id: "jamcounter",
+      lvl: 2,
+      risky: true,
+      de: [
+        "Kick stoppen & kontern",
+        "B kickt kontrolliert (Front-, Side- oder Rundkick). A stoppt den Kick früh mit hochgezogenem Knie oder geht schräg vor (V-Schritt) und kontert sofort mit einem Kick. Nach 3–5 Aktionen tauschen.",
+        null,
+      ],
+      en: [
+        "Stop the kick & counter",
+        "B kicks with control (front, side or roundhouse kick). A stops the kick early with the raised knee or steps forward at an angle (V-step) and counters at once with a kick. Swap every 3–5 exchanges.",
+        null,
+      ],
+    },
     {
       id: "free",
       lvl: 1,
@@ -1282,21 +1349,26 @@
     lift: ["Fuß anheben", "Lift the foot"],
     // Teil 87 (08.12.2026): turn the body away and roll the head with the cross over the lead shoulder, counter at once
     roll: ["Schulterrolle", "Shoulder roll"],
+    // Teil 88 (08.12.2026, Urquidez und Wallace): stop the kick with the raised knee before it unfolds, lean back out of
+    // range and answer with the kick, step forward and out at an angle (V-step to 11 or 1 o'clock)
+    jam: ["Kick mit dem Knie stoppen", "Jam the kick with your knee"],
+    lean: ["Zurücklehnen", "Lean back"],
+    angle: ["Schräg ausweichen (V-Schritt)", "Angle off (V-step)"],
   };
   Object.assign(DEFS, TKDT.DEFS, ITFT.DEFS); // taekwondo defences (Zurückweichen, Ausweichen, Abblocken, Eindrehen)
   const COUNTER_ATT = {
     // 28.11.2026: no double guard – parry, slip (outside; inside or with a cross only together with the counter), duck,
     // footwork or an active block
-    jab: { lvl: 0, d: [["parry", 0], ["step", 0], ["slip", 1], ["slipin", 2]] },
-    cross: { lvl: 0, d: [["parry", 0], ["step", 0], ["slip", 1], ["slipx", 2], ["roll", 2]] },
-    round: { lvl: 0, d: [["block", 0], ["step", 0]] },
+    jab: { lvl: 0, d: [["parry", 0], ["step", 0], ["slip", 1], ["slipin", 2], ["angle", 1], ["lean", 2]] },
+    cross: { lvl: 0, d: [["parry", 0], ["step", 0], ["slip", 1], ["slipx", 2], ["roll", 2], ["angle", 1], ["lean", 2]] },
+    round: { lvl: 0, d: [["block", 0], ["step", 0], ["jam", 2]] },
     hook: { lvl: 1, d: [["duck", 1], ["block", 1]] },
-    front: { lvl: 1, d: [["deflect", 1], ["step", 1]] },
+    front: { lvl: 1, d: [["deflect", 1], ["step", 1], ["jam", 2]] },
     roundh: { lvl: 2, d: [["block", 2], ["step", 2], ["duck", 2]] },
     upper: { lvl: 1, d: [["parry", 1], ["step", 1]] },
     hookb: { lvl: 1, d: [["block", 1]] },
     crossb: { lvl: 1, d: [["block", 1], ["step", 1]] },
-    side: { lvl: 1, d: [["deflect", 1], ["step", 1]] },
+    side: { lvl: 1, d: [["deflect", 1], ["step", 1], ["jam", 2]] },
     lowk: { lvl: 0, low: true, d: [["check", 0], ["step", 0]] },
     // foot sweep (foot against foot, allowed in all WAKO disciplines): from Fortgeschritten, not with ankle limits
     sweep: { lvl: 1, sweep: true, d: [["lift", 1], ["step", 1]] },
@@ -1316,6 +1388,11 @@
     step: ["jab", "front"],
     lift: ["round", "cross"],
     roll: ["cross", "jab"],
+    // (Teil 88: after the jam the kick of the same leg or the cross; leaning back opens the defensive side kick under the
+    // guard – boxing: the pull counter with the cross; out of the V-step the hook or the rear side)
+    jam: ["round", "side", "cross"],
+    lean: ["side", "front", "cross"],
+    angle: ["hook", "cross", "round"],
   };
   // low kicks: checked and stepped out half and half – alternating within a session, random start
   let lowTurn = 0;
@@ -1355,6 +1432,12 @@
         return ["cross", "crossb", "jab", "round", "roundh", "lowk"].includes(t);
       case "lift":
         return ["round", "roundh", "cross", "lowk"].includes(t);
+      case "jam":
+        return ["round", "roundh", "side", "front", "cross", "jab", "lowk"].includes(t);
+      case "lean":
+        return ["side", "front", "cross", "jab", "round"].includes(t);
+      case "angle":
+        return ["hook", "hookb", "cross", "crossb", "round", "roundh", "lowk", "upper"].includes(t);
       default:
         return true;
     }
@@ -1396,7 +1479,7 @@
         pool = fresh.length ? fresh : pool;
       }
       const a = pool[Math.floor(Math.random() * pool.length)],
-        ds = COUNTER_ATT[a].d.filter(([d, l]) => lvl >= l && !(kid && !["parry", "step", "block"].includes(d)) && !(ka && d === "check"));
+        ds = COUNTER_ATT[a].d.filter(([d, l]) => lvl >= l && !(kid && !["parry", "step", "block"].includes(d)) && !(ka && (d === "check" || d === "jam")));
       usedAtt.add(a);
       if (a === "lowk" && ds.length === 2) {
         const d = lowTurn % 2 ? "step" : "check";
@@ -1414,7 +1497,7 @@
       return (a) => (R === "C" ? NEAR.has(a) : R === "L" ? FAR.has(a) : a !== "knee");
     };
     // the defences that may be chosen against an attack (level, children, knee/ankle limit)
-    const defsOf = (a) => COUNTER_ATT[a].d.filter(([d, l]) => lvl >= l && !(kid && !["parry", "step", "block"].includes(d)) && !(ka && d === "check")).map(([d]) => d);
+    const defsOf = (a) => COUNTER_ATT[a].d.filter(([d, l]) => lvl >= l && !(kid && !["parry", "step", "block"].includes(d)) && !(ka && (d === "check" || d === "jam"))).map(([d]) => d);
     // the candidates at one cut: every attack/defence pair whose defence loads what A throws next
     const cands = (prev, next, side) => {
       const fits = prev ? fitsAt(prev) : () => true;

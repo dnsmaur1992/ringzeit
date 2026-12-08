@@ -33,6 +33,8 @@ export const TECH = {
   // Teil 87 (08.12.2026): what comes before the combination in the tactical foci – no strike, no side
   feint: ["Finte", "Feint"],
   cut: ["Weg abschneiden", "Cut off"],
+  // Teil 88 (Wallace): the knee comes up as for a kick – then the real technique
+  fakek: ["Kick antäuschen", "Fake a kick"],
 };
 export const KICKS = new Set([
   "front",

@@ -5513,6 +5513,30 @@
     font-size: 12px;
     font-weight: 600;
   }
+  /* Teil 89: the motion loop draws the movement in .fm – the two still pictures step aside */
+  .sketch.live .fa,
+  .sketch.live .fb {
+    display: none;
+  }
+  .cbanim {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cbanim .cbnow {
+    text-align: center;
+    font-weight: 700;
+    font-size: 18px;
+    min-height: 24px;
+    color: var(--ice);
+  }
+  .cbanim .combo > span.now {
+    outline: 2px solid var(--ice);
+    outline-offset: 1px;
+  }
+  .combo[data-cb] {
+    cursor: pointer;
+  }
   .sketch.moving .fa {
     animation: skA 2.8s ease-in-out infinite;
   }

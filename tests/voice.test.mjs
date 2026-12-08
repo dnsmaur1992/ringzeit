@@ -21,7 +21,8 @@ test("voice packs: every clip lies inside the file and is an MP3 frame; free voi
       assert.ok((bin[o] === 0xff && (bin[o + 1] & 0xe0) === 0xe0) || bin.slice(o, o + 3).toString() === "ID3", k);
     }
     // (Teil 84: training, guided training, breathing and mobility – one voice is loaded at a time)
-    assert.ok(bin.length < 9e6, lg + " pack size " + bin.length);
+    // (Teil 88: the content of Teil 87/88 – tactics, defences, tasks – added about 1 MB per voice; still loaded only once)
+    assert.ok(bin.length < 10e6, lg + " pack size " + bin.length);
   }
 });
 

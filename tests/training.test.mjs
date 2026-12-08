@@ -1919,11 +1919,11 @@ test("15.11.2026 help leads to a session that is really there (Codeprüfung): re
   go("start");
   assert.match(a.run("ui.sheet.html"), /chosen any Ringzeit days/);
 });
-test("guide: eleven articles in German and English, each opens and leads to the next", async () => {
+test("guide: twelve articles in German and English, each opens and leads to the next", async () => {
   const a = app();
   const info = JSON.parse(a.run("JSON.stringify(READS.map(r=>[r.k,r.de.secs.length,r.en.secs.length,!!r.de.src&&!!r.en.src,!!r.de.sub&&!!r.en.sub]))"));
-  // (Teil 87: + Taktik)
-  assert.equal(info.length, 11);
+  // (Teil 87: + Taktik; Teil 88: + Kicken wie Superfoot)
+  assert.equal(info.length, 12);
   for (const [k, d, e, src, sub] of info) {
     assert.equal(d, e, `${k}: same sections in both languages`);
     assert.ok(src && sub, `${k}: source and teaser`);
@@ -2511,7 +2511,7 @@ test("16.11.2026 tactical foci: taller/smaller opponent, kick vs punch counters,
   const ids = (sp, lvl, disc) => JSON.parse(a.run(`S.profile.sport='${sp}';S.profile.disc='${disc || "k1"}';S.profile.level=${lvl};S.profile.tkd={...tkdOf(),style:'wt'};JSON.stringify(tacticFoci().map(x=>x.id))`));
   // (Teil 87: + Finte from level 1, Ring abschneiden from the start – kickboxing and boxing)
   assert.deepEqual(ids("kickboxing", 0), ["tallOpp", "shortOpp", "cutRing"]);
-  assert.deepEqual(ids("kickboxing", 1), ["tallOpp", "shortOpp", "kickVsPunch", "punchVsKick", "sameStance", "openStance", "feint", "cutRing"]);
+  assert.deepEqual(ids("kickboxing", 1), ["tallOpp", "shortOpp", "kickVsPunch", "punchVsKick", "sameStance", "openStance", "feint", "cutRing", "kickFake"]);
   assert.deepEqual(ids("boxing", 1), ["tallOpp", "shortOpp", "sameStance", "openStance", "feint", "cutRing"]);
   assert.deepEqual(ids("taekwondo", 0), ["tallOpp", "shortOpp"]);
   assert.deepEqual(ids("taekwondo", 2), ["tallOpp", "shortOpp", "sameStance", "openStance"]);
@@ -2519,7 +2519,7 @@ test("16.11.2026 tactical foci: taller/smaller opponent, kick vs punch counters,
   a.run("S.profile.sport='kickboxing';S.profile.disc='fc';S.profile.level=1;");
   assert.ok(a.run("tacticFoci().every(t=>!t.counters||t.counters.every(c=>!c.c.includes('lowk')))"));
   // every tactical focus has its strength list and its sentence
-  for (const id of ["tallOpp", "shortOpp", "kickVsPunch", "punchVsKick", "sameStance", "openStance", "feint", "cutRing"]) {
+  for (const id of ["tallOpp", "shortOpp", "kickVsPunch", "punchVsKick", "sameStance", "openStance", "feint", "cutRing", "kickFake"]) {
     assert.ok(a.run(`(FOCUS_STR['${id}']||[]).length>=3`), id);
     assert.ok(a.run(`t('cues')['${id}'].length>40`), id);
   }
@@ -2837,7 +2837,9 @@ test("17.11.2026 focus Federn & Antritt: guiding sentence, bounce rounds with co
   const b = app();
   plyoSet(b, "kickboxing", "", "lc", 2);
   // the balance over the last units brings every focus up in turn
-  const rot = () => b.run("(()=>{const f=(chooseFocus()||{}).id;S.sessions['f'+Object.keys(S.sessions).length]={theme:f,created:Object.keys(S.sessions).length+1,blocks:[]};return f})()");
+  // (Teil 88: the units carry their type – without it the rotation saw no history and every pick was pure chance, which
+  // with more foci could miss the bounce focus in 60 picks)
+  const rot = () => b.run("(()=>{const f=(chooseFocus()||{}).id;S.sessions['f'+Object.keys(S.sessions).length]={type:'T',theme:f,created:Object.keys(S.sessions).length+1,blocks:[]};return f})()");
   assert.ok(Array.from({ length: 60 }, rot).includes("bounce"));
   plyoSet(b, "kickboxing", "", "lc", 2, "S.profile.limits=['ankle'];");
   assert.ok(!Array.from({ length: 60 }, rot).includes("bounce"));
@@ -4450,7 +4452,7 @@ test("4a-U: partner days – Aufgabensparring only; touch sparring max once, nev
   for (let i = 0; i < 30; i++) {
     const t = tasksOf(boxSess(a, "P", ["partner"], { min: 90 }));
     // (Teil 87: + Finten & Täuschen and Zielschießen – both without power)
-    assert.ok(t.every((x) => ["bx_lead", "bx_attdef", "bx_counter", "bx_bodyhead", "bx_first", "bx_feint", "bx_sharp"].includes(x.id)), t.map((x) => x.id).join());
+    assert.ok(t.every((x) => ["bx_lead", "bx_attdef", "bx_counter", "bx_bodyhead", "bx_first", "bx_feint", "bx_sharp", "bx_range"].includes(x.id)), t.map((x) => x.id).join());
   }
   // text with the notice is shown
   a.run("S.profile.comps=[];S.profile.level=2;");
@@ -7502,8 +7504,8 @@ test("Teil 43: partner units (technique and conditioning, all sports, children, 
       const oneBig=lvl===0&&rb.items.filter(x=>x.pb.r==='full').length===1&&n>=4;
       const roles=rb.items.map(x=>x.pb.r).join(),wantRoles=(kid?Array(n).fill('short'):n===1?['full']:n===2?['part','full']:n===3||oneBig?['part','full',...Array(n-2).fill('short')]:['part','full','part','full',...Array(n-4).fill('short')]).join();
       if(roles!==wantRoles)bad.push('structure '+tag+' '+roles);
-      rb.items.forEach((it,k)=>{if(it.pb.r==='part'){const f=rb.items[k+1];if(!f||!(f.mine||(','+f.combo.filter(y=>y!=='step'&&y!=='stepb'&&y!=='feint'&&y!=='cut').join()+',').startsWith(','+it.combo.filter(y=>y!=='step'&&y!=='stepb'&&y!=='feint'&&y!=='cut').join()+',')))bad.push('first block is the beginning of the whole '+tag);}});
-      for(const it of rb.items){const core=it.combo.filter(y=>y!=='step'&&y!=='stepb'&&y!=='feint'&&y!=='cut'),[lo,hi]=LEN[it.pb.r],L=lvl<2?actN(core):core.length,k2=rb.items.indexOf(it),same=it.pb.r==='part'&&rb.items[k2+1]&&rb.items[k2+1].combo.join()===it.combo.join();if(!it.mine&&!same&&!rb.items.some(x=>x.mine&&x.pb.r==='full')&&(L<lo||L>hi))bad.push('block length '+tag+' '+it.pb.r+' '+it.combo.join('-'));
+      rb.items.forEach((it,k)=>{if(it.pb.r==='part'){const f=rb.items[k+1];if(!f||!(f.mine||(','+f.combo.filter(y=>y!=='step'&&y!=='stepb'&&y!=='feint'&&y!=='cut'&&y!=='fakek').join()+',').startsWith(','+it.combo.filter(y=>y!=='step'&&y!=='stepb'&&y!=='feint'&&y!=='cut'&&y!=='fakek').join()+',')))bad.push('first block is the beginning of the whole '+tag);}});
+      for(const it of rb.items){const core=it.combo.filter(y=>y!=='step'&&y!=='stepb'&&y!=='feint'&&y!=='cut'&&y!=='fakek'),[lo,hi]=LEN[it.pb.r],L=lvl<2?actN(core):core.length,k2=rb.items.indexOf(it),same=it.pb.r==='part'&&rb.items[k2+1]&&rb.items[k2+1].combo.join()===it.combo.join();if(!it.mine&&!same&&!rb.items.some(x=>x.mine&&x.pb.r==='full')&&(L<lo||L>hi))bad.push('block length '+tag+' '+it.pb.r+' '+it.combo.join('-'));
         if(['tallOpp','shortOpp'].includes(s.theme)&&!it.mine&&it.combo[it.combo.length-1]!==(sp==='taekwondo'?'stepb':'step'))bad.push('exit step '+tag);}
       if(kid&&n>6)bad.push('children > 6 blocks '+tag);
       // the two big combinations are different ones
@@ -7974,7 +7976,7 @@ test("Schritt A (01.12.2026): the real length of every combination follows the t
         const key=sp+(d||'')+lv;
         for(const b of s.blocks)for(const it of b.items){
           if(it.kind!=='round'||!Array.isArray(it.combo)||it.mine)continue;
-          buildSport=sp;unitStyle=sp==='taekwondo'?d:null;const n=lv<2?actN(it.combo):it.combo.filter(x=>x!=='step'&&x!=='stepb'&&x!=='feint'&&x!=='cut').length;buildSport=null;unitStyle=null;
+          buildSport=sp;unitStyle=sp==='taekwondo'?d:null;const n=lv<2?actN(it.combo):it.combo.filter(x=>x!=='step'&&x!=='stepb'&&x!=='feint'&&x!=='cut'&&x!=='fakek').length;buildSport=null;unitStyle=null;
           // (a build-up without a clean beginning takes the whole combination – the next block is the same)
           const k2=b.items.indexOf(it),whole=it.pb&&it.pb.r==='part'&&b.items[k2+1]&&b.items[k2+1].combo.join()===it.combo.join();
           const hi=it.evade?T.len[1]+(lv>=1&&sp==='taekwondo'?2:0):it.pb?(it.pb.r==='full'||it.pb.rep||whole?T.big[1]:it.pb.r==='part'?T.part[1]:Math.max(T.short[1],T.big[1])):T.len[1];
@@ -8019,7 +8021,7 @@ test("Schritt A (01.12.2026): Grundlagen festigen – familiar combinations come
   seedRandom(a, 7101);
   const r = JSON.parse(
     a.run(`JSON.stringify((()=>{const o={rep:0,units:0,distinct:[],week:0,cover:0,lv1dup:0};
-      const solo=(s)=>s.blocks.flatMap(b=>b.items).filter(it=>it.kind==='round'&&Array.isArray(it.combo)&&!it.mine&&!it.evade&&!it.dist&&['shadow','bag'].includes(it.k)).map(it=>it.combo.filter(x=>x!=='step'&&x!=='feint'&&x!=='cut').join('-'));
+      const solo=(s)=>s.blocks.flatMap(b=>b.items).filter(it=>it.kind==='round'&&Array.isArray(it.combo)&&!it.mine&&!it.evade&&!it.dist&&['shadow','bag'].includes(it.k)).map(it=>it.combo.filter(x=>x!=='step'&&x!=='feint'&&x!=='cut'&&x!=='fakek').join('-'));
       for(const d of ['kl','lc','fc','k1'])for(let w=0;w<4;w++){${saProfile("kickboxing", "kl", 0)}S.profile.disc=d;S.sessions={};
         const d1=iso(addDays(parse('2026-11-23'),w*7)),d2=iso(addDays(parse(d1),2));
         S.sessions[d1]=buildSession(d1,'T','gym',['bag'],{min:75,disc:d});const s2=buildSession(d2,'T','gym',['bag'],{min:75,disc:d});
@@ -8055,7 +8057,7 @@ test("Schritt A (01.12.2026): partner and group blocks – Grundlagen festigen b
         // (a unit of only the first build-up keeps its one counter at the very end)
         if(lv===1&&it.length>2&&(re.includes(0)||re.includes(1)))bad.push('L1 counter in the first build-up '+tag+' '+re);
         if(lv===1&&!re.length)bad.push('L1 no counter at all '+tag);
-        if(lv===0&&it.length>=2&&it[0].pb.r==='part'){const p=it[0].combo.filter(x=>x!=='step'&&x!=='feint'&&x!=='cut'),f=it[1].combo.filter(x=>x!=='step'&&x!=='feint'&&x!=='cut');if(!(p.length===2&&f.length===3)&&p.join()!==f.join())bad.push('L0 build-up '+tag+' '+p+' / '+f);}
+        if(lv===0&&it.length>=2&&it[0].pb.r==='part'){const p=it[0].combo.filter(x=>x!=='step'&&x!=='feint'&&x!=='cut'&&x!=='fakek'),f=it[1].combo.filter(x=>x!=='step'&&x!=='feint'&&x!=='cut'&&x!=='fakek');if(!(p.length===2&&f.length===3)&&p.join()!==f.join())bad.push('L0 build-up '+tag+' '+p+' / '+f);}
         if(eq.includes('group')&&it.some(x=>x.combo.includes('lowk')&&!x.lk))bad.push('group stand-in '+tag);}
       return bad.slice(0,10);})())`),
   );
@@ -8585,4 +8587,111 @@ test("Taktik (Teil 87): tips, a fact and the article „Taktik: lesen, testen, t
   assert.equal(r.de.secs.length, r.en.secs.length);
   // no advice of one sport only: no kick or punch named in the shared article
   assert.ok(!/Kick|Rundkick|Jab|Haken/.test(r.de.secs.flat().join(" ")), "neutral");
+});
+
+test("Superfoot (Teil 88): Kick antäuschen as a kickboxing focus – the fake in front, a real kick after it; jam, lean back and V-step as partner defences; new sparring tasks", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  seedRandom(a, 8888);
+  a.run("S.profile.lang='de';S.profile.limits=[];S.profile.birthYear=1992;S.profile.birth='1992-05-01';S.profile.techLevels={};S.profile.myc=[];globalThis._cf=chooseFocus;");
+  const ids = (sp, lvl) => JSON.parse(a.run(`S.profile.sport='${sp}';S.profile.disc='kl';S.profile.level=${lvl};S.profile.tkd={...tkdOf(),style:'wt'};JSON.stringify(tacticFoci().map(x=>x.id))`));
+  assert.ok(ids("kickboxing", 1).includes("kickFake") && !ids("kickboxing", 0).includes("kickFake"));
+  assert.ok(!ids("boxing", 2).includes("kickFake") && !ids("taekwondo", 2).includes("kickFake"));
+  for (const eq of [["bag"], ["partner", "pads"]]) {
+    const s = JSON.parse(a.run(`(()=>{S.profile.sport='kickboxing';S.profile.disc='kl';S.profile.level=1;chooseFocus=()=>tacticFoci().find(x=>x.id==='kickFake');const s=buildSession('2026-11-26','T','gym',${JSON.stringify(eq)},{sport:'kickboxing',min:60});chooseFocus=_cf;return JSON.stringify(s)})()`));
+    const cs = s.blocks.flatMap((b) => b.items).filter((it) => Array.isArray(it.combo) && !it.mine && !it.evade && it.k !== "task" && !["shadow", "bag", "pads", "partner"].every((k) => k !== it.k));
+    assert.ok(cs.length);
+    for (const it of cs) {
+      assert.equal(it.combo[0], "fakek", it.combo.join("-"));
+      assert.ok(a.run(`${JSON.stringify(it.combo)}.slice(1).some(x=>FT[x]&&FT[x].k)`), "a real kick after the fake " + it.combo.join("-"));
+    }
+    const prep = s.blocks.flatMap((b) => b.items).find((it) => it.steps);
+    assert.match(prep.steps[0].de, /^Kick antäuschen im Stand/);
+  }
+  assert.equal(a.run("comboWords(['fakek','round','cross'])"), "Kick antäuschen, Roundhouse Körper hinten, Cross");
+  // defences: names, from which level, never for children, the jam not with a knee or ankle limit, no jam in boxing
+  for (const [d, de] of [["jam", "Kick mit dem Knie stoppen"], ["lean", "Zurücklehnen"], ["angle", "Schräg ausweichen (V-Schritt)"]]) assert.equal(a.run(`DEFS.${d}[0]`), de);
+  for (const att of ["front", "side", "round"]) assert.ok(a.run(`COUNTER_ATT.${att}.d.some(([d,l])=>d==='jam'&&l===2)`), att);
+  for (const att of ["jab", "cross"]) assert.ok(a.run(`COUNTER_ATT.${att}.d.some(([d,l])=>d==='angle'&&l===1)&&COUNTER_ATT.${att}.d.some(([d,l])=>d==='lean'&&l===2)`), att);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify([ANSWER.jam,ANSWER.lean,ANSWER.angle])")), [["round", "side", "cross"], ["side", "front", "cross"], ["hook", "cross", "round"]]);
+  assert.ok(a.run("BOXT.BOX_COUNTER.some(c=>c.d==='angle')&&BOXT.BOX_COUNTER.some(c=>c.d==='lean')&&!BOXT.BOX_COUNTER.some(c=>c.d==='jam')"));
+  // they turn up in the partner rounds of the higher levels – the jam never with a knee limit
+  const reacts = (lim) => {
+    const seen = new Set();
+    for (let i = 0; i < 25; i++) {
+      const s = JSON.parse(a.run(`S.profile.sport='kickboxing';S.profile.disc='kl';S.profile.level=2;S.profile.limits=${JSON.stringify(lim)};JSON.stringify(buildSession('2026-11-26','T','gym',['partner','pads'],{sport:'kickboxing',min:90}))`));
+      for (const it of s.blocks.flatMap((b) => b.items)) if (it.react) for (const r of Object.values(it.react)) if (r && r.d) seen.add(r.d);
+    }
+    return seen;
+  };
+  const free = reacts([]);
+  assert.ok(["jam", "lean", "angle"].some((d) => free.has(d)), [...free].join());
+  assert.ok(!reacts(["knee"]).has("jam"));
+  a.run("S.profile.limits=[]");
+  // tasks
+  for (const [id, lvl, light] of [["kfake", 1, false], ["condition", 1, false], ["range", 0, true], ["jamcounter", 2, false], ["bx_condition", 1, false], ["bx_range", 0, true]]) {
+    const x = JSON.parse(a.run(`JSON.stringify(TASKS.find(t=>t.id==='${id}'))`));
+    assert.ok(x && x.de[1].length > 60 && x.en[1].length > 60, id);
+    assert.equal(x.lvl || 0, lvl, id);
+    assert.equal(!!x.light, light, id);
+    if (id.startsWith("bx_")) assert.ok(!/Kick/i.test(x.de.join(" ") + x.en.join(" ")), id);
+  }
+  assert.ok(a.run("TASKS.find(t=>t.id==='jamcounter').risky===true&&TASKS.find(t=>t.id==='jamcounter').de[2]===null"));
+});
+
+test("Superfoot (Teil 88): tips, a fact and the article „Kicken wie Superfoot“ – kickboxing only", () => {
+  const a = app();
+  assert.ok(a.run("TIPS.filter(x=>/schnappen statt durchdrücken|Eine Ausholbewegung, drei Kicks|Hinter dem Knie|erste Kick macht den Weg frei|ohne Absetzen|zehn von zehn|Im Zweifel zurück|Jeder Block öffnet|Dehnen ohne Wippen|Gleichgewicht trainieren/.test(x.de)).length===10"));
+  assert.ok(a.run("FACTS.some(x=>/Bill Wallace beendete/.test(x.de)&&/Wallace/.test(x.s))"));
+  for (const [sp, want] of [["kickboxing", true], ["boxing", false], ["taekwondo", false]]) {
+    a.run(`S.profile.sport='${sp}';`);
+    assert.equal(a.run("readsFor().some(r=>r.k==='superfoot')"), want, sp);
+  }
+  const r = JSON.parse(a.run("JSON.stringify(READS.find(r=>r.k==='superfoot'))"));
+  assert.equal(r.de.secs.length, r.en.secs.length);
+  assert.match(r.de.secs.flat().join(" "), /Hüfte dreht trotzdem voll mit/);
+});
+
+test("Bewegung (Teil 89): exercise pictures move their joints smoothly from a to b; every kickboxing and boxing technique has a combination animation that stays in the picture", () => {
+  const a = app();
+  // the still pictures stay, the motion layer is added; pictures without a second pose stay still
+  const s = a.run("sketchSvg('str.push_ups')");
+  assert.match(s, /data-mv="str\.push_ups"/);
+  assert.match(s, /class="fa"[\s\S]*class="fb"[\s\S]*<g class="fm"><\/g>/);
+  const still = a.run("Object.keys(SKETCH).find(k=>!SKETCH[k].b)");
+  if (still) assert.doesNotMatch(a.run(`sketchSvg('${still}')`), /data-mv/);
+  // in between the joints move: half way the hands lie between a and b, the limbs keep their length (skFigure solves them)
+  const mid = JSON.parse(a.run("JSON.stringify(mvLerp(SKETCH['str.push_ups'].a,SKETCH['str.push_ups'].b,0.5))"));
+  const A = JSON.parse(a.run("JSON.stringify(mvFull(SKETCH['str.push_ups'].a))")),
+    B = JSON.parse(a.run("JSON.stringify(mvFull(SKETCH['str.push_ups'].b))"));
+  for (const k of ["h", "s", "p", "w", "f"]) assert.ok(Math.abs(mid[k][1] - (A[k][1] + B[k][1]) / 2) < 0.01, k);
+  assert.equal(a.run("mvPhase(0.1)"), 0);
+  assert.equal(a.run("mvPhase(0.6)"), 1);
+  assert.ok(a.run("mvPhase(0.4)>0&&mvPhase(0.4)<1"));
+  // every technique a kickboxing or boxing combination can hold has frames, and every frame stays inside the picture
+  const toks = JSON.parse(a.run("JSON.stringify(Object.keys(TECH))"));
+  const bad = JSON.parse(
+    a.run(`JSON.stringify((()=>{const bad=[];for(const x of ${JSON.stringify(toks)})for(const sd of ['L','R']){const fr=cbFrames(x,sd);if(!fr.length)bad.push('no frames '+x);for(const f of fr){let q={...CB_G,...f.q};if(f.hop)q=cbShift(q,0,-f.hop);for(const k of ['h','s','p','w','W','f','F']){const [px,py]=q[k];if(px<6||px>234||py<4||py>150)bad.push(x+sd+' '+k+' '+px+','+py);}}}return bad})())`),
+  );
+  assert.deepEqual(bad, []);
+  // the loop of a combination: the stance, each technique in turn, a rest – the marked technique follows the time
+  a.run("S.profile.sport='kickboxing';S.profile.disc='kl';S.profile.lang='de'");
+  const tl = JSON.parse(a.run("JSON.stringify(cbTimeline(['jab','cross','round'],sides(['jab','cross','round'])))"));
+  assert.ok(tl.T > 4 && tl.T < 12, String(tl.T));
+  const seen = JSON.parse(a.run(`JSON.stringify((()=>{const tl=cbTimeline(['jab','cross','round'],sides(['jab','cross','round']));const o=[];for(let t=0;t<tl.T;t+=0.1){const i=cbAt(tl,t).i;if(o[o.length-1]!==i)o.push(i);}return o})())`));
+  assert.deepEqual(seen.filter((i) => i >= 0), [0, 1, 2]);
+  // tappable in kickboxing and boxing, not in taekwondo; the sheet shows the figure with gloves, the chips and the name
+  assert.match(a.run("comboHtml(['jab','cross'])"), /data-cb="jab,cross"/);
+  a.run("S.profile.sport='boxing'");
+  assert.match(a.run("comboHtml(['jab','hook'])"), /data-cb=/);
+  a.run("S.profile.sport='taekwondo';S.profile.tkd={...tkdOf(),style:'wt'}");
+  assert.doesNotMatch(a.run("comboHtml(['ap','dol'])"), /data-cb=/);
+  a.run("S.profile.sport='kickboxing'");
+  const sh = a.run("cbSheetHtml(['feint','jab','cross','round'])");
+  assert.match(sh, /data-cmb="feint,jab,cross,round"/);
+  assert.match(sh, /class="cbnow"/);
+  assert.match(sh, /Zeitlupe/);
+  assert.match(a.run("skFigure(CB_G,null,null,true)"), /<circle[^>]*r="7"[\s\S]*<circle[^>]*r="7"/);
+  // without a screen the loop does nothing and fails nothing
+  assert.doesNotThrow(() => a.run("mvKick()"));
 });

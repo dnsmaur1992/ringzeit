@@ -120,6 +120,7 @@
     el.innerHTML = h + `</div>`;
     if (again && el.firstElementChild) el.firstElementChild.scrollTop = oldTop;
     el.hidden = false;
+    mvKick(); // Teil 89: moving pictures in the sheet
   }
   /* Keeps typed values when a sheet re-renders after a toggle */
   function readSheet() {

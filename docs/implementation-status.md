@@ -1413,3 +1413,51 @@ Regeln (WAKO/DBV/WT/ITF), ohne Text oder Bilder des Buchs:
   verschiebt die Zufallsfolge (18 von 216 Einheiten mit anderem Schwerpunkt, z. B. Frontkick-Eröffnung → Federn & Antritt,
   daraus andere Blöcke; andere Kombinationen und Aufgaben), dazu der neue Hinweis „Partner als Ecke“ in den Partnersparring-
   Einheiten. Keine Regel für bestehende Schwerpunkte geändert.
+
+## Teil 88: Kicken nach Bill Wallace, Abwehr nach Benny Urquidez (08.12.2026)
+
+Auf Basis Teil 87 (Stand Dev `bc3e6f6`, Prod `e9d337a`). Betreiber: „alles, um besser zu werden“ – aber keine Spiele;
+dazu das Buch „Bill Wallace – Dynamic Stretching and Kicking“ (1982). In eigenen Worten, nach heutigen Regeln:
+- **Schwerpunkt `kickFake`** „Kick antäuschen, dann der echte“ (Kickboxen, ab Stufe 1): neue Vorab-Aktion `fakek`
+  („Kick antäuschen“, über `PRE` wie Finte/Weg abschneiden aus Teil 87, zählt nicht zur Länge), `focusSpec` verlangt danach
+  einen echten Kick; Satz, Titel, Kraftliste (Knie heben, Standbein, Rumpf), eigene Vorbereitung.
+- **Abwehren** (`DEFS`, `COUNTER_ATT`, `ANSWER`, `followOk`): `jam` „Kick mit dem Knie stoppen“ gegen Front-, Side- und
+  Rundkick (Stufe 2; nicht bei Knie-/Sprunggelenk-Einschränkung, nie Kinder), `lean` „Zurücklehnen“ gegen Jab/Cross
+  (Stufe 2; Antwort Side-/Frontkick, im Boxen der Cross), `angle` „Schräg ausweichen (V-Schritt)“ gegen Jab/Cross (Stufe 1).
+  Boxen: `BOX_COUNTER` V-Schritt gegen den Jab (Stufe 1), Zurücklehnen gegen den Cross (Stufe 2).
+- **Sparringsaufgaben:** Kickboxen `kfake` (Stufe 1), `condition` „Gegner lenken“ (Stufe 1), `range` „Distanz halten“
+  (ohne Kraft), `jamcounter` „Kick stoppen & kontern“ (Stufe 2, nur Partner, `risky`); Boxen `bx_condition`, `bx_range`.
+- **Ratgeber:** Artikel „Kicken wie Superfoot“ (nur Kickboxen; eine Ausholbewegung für drei Kicks, Knie oben, schnappen
+  statt durchdrücken – die Hüfte dreht trotzdem voll mit –, räumen/stellen/treffen, lesen und lenken, täuschen, Distanz
+  statt Block, Abwehr mit dem Bein, so übst du); 10 neue Tipps, ein Wissenshappen (Wallace ungeschlagen, ~100 km/h).
+- **Bewusst nicht übernommen:** Partner-Dehnungen mit Druck (Wand/Partner drückt das Bein), Nacken-Brücken, Sparring auf
+  einem Bein, Spiele aus dem Urquidez-Buch (Betreiber: keine Spiele), Würfe/Kopfstoß. Die Einbein-Kickroutine und die
+  Ausholposition gibt es schon in der Kicker-Beweglichkeit (Teil 77).
+- **Korrektur zu Teil 87:** `lcShort` (Light Contact, höchstens 7 Teile) und `fill2` kürzten bzw. ergänzten mit der
+  Vorab-Aktion an Stelle 0 die falsche Stelle – eine sehr lange Light-Contact-Kombination mit Finte/Weg abschneiden konnte
+  so ohne ihren Eröffner beginnen (gefunden mit weiteren Zufallsstartwerten). Jetzt ohne die Vorab-Aktion gerechnet.
+- Stimme: neue Teile (Vorab-Aktion, Abwehren, Aufgaben, Vorbereitung), alle drei Stimmen neu gebaut; Grenze im Test für
+  ein Stimmpaket 9 → 10 MB (Englisch jetzt 9,0 MB; geladen wird nur die gewählte Stimme).
+- Tests 384 (2 neu; angepasst: Artikelzahl 12, Schwerpunktliste Kickboxen, leichte Boxaufgaben, Längenmessung auch ohne
+  „Kick antäuschen“, Federn-&-Antritt-Wechsel mit Einheitentyp – ohne ihn sah die Auswahl keinen Verlauf und zog rein
+  zufällig). **Baseline neu geschrieben:** größerer Schwerpunkt-, Aufgaben- und Abwehrpool verschiebt die
+  Zufallsfolge (18 von 216 Einheiten mit anderem Schwerpunkt – nur zwischen Federn & Antritt, Abwehr und Beinarbeit –,
+  andere Aufgaben in 22 und andere Gegenaktionen in 28 Einheiten); keine Regel für bestehende Inhalte geändert.
+
+## Teil 89: Flüssige Bewegung in den Übungsbildern, Kombinationen als Animation (08.12.2026)
+
+Auf Basis Teil 88 (noch nicht hochgeladen – dieses Paket enthält Teil 88 mit). Betreiber: Animationen überarbeiten und
+Kombinationen animieren; Entscheidungen: echte flüssige Bewegung, Kombination beim Antippen, zuerst Kickboxen und Boxen,
+Zeitlupe mit Technikname.
+- **Übungsbilder** (`19-sketches.js`, neu `19b-motion.js`): statt zwei Standbilder zu überblenden bewegen sich die Gelenke
+  weich von Pose a nach b und zurück (halten – bewegen – halten – zurück, 2,8 s bzw. 8 s bei langsamen Übungen); Geräte
+  wandern mit, wenn beide Posen dieselben haben. Eine Schleife (`requestAnimationFrame`, etwa 30 Bilder/s) zeichnet nur, was
+  auf dem Bildschirm ist, und steht still, wenn nichts da ist; pausierte Mobility hält das Bild an. Die beiden Standbilder
+  bleiben als Bild ohne Bewegung (reduzierte Bewegung, erstes Zeichnen).
+- **Kombinationen:** Antippen einer Kombination (Einheit, geführtes Training, eigene Kombinationen und – Betreiber-Frage – auch im
+  Vollbild-Timer: das Blatt liegt über dem Timer, die Runde läuft weiter; nicht Taekwondo) öffnet sie als Animation: Figur mit Handschuhen in Kampfstellung (Seitenansicht, Auslage links vorn –
+  hell = hinten, grau = vorne), Technik für Technik in Zeitlupe, die aktuelle Technik unten benannt (mit V/H) und in den
+  Chips markiert, in Schleife. Posen für alle Techniken aus `TECH` (Schläge, Körperschläge, alle Tritte inkl. gedrehter und
+  gesprungener, Knie, Feger, Abwehr/Schritt, Finte, Weg abschneiden, Kick antäuschen); bei reduzierter Bewegung Schritt für
+  Schritt ohne Übergang.
+- Tests 385 (1 neu).

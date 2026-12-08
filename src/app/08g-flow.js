@@ -257,7 +257,8 @@
      tactical foci Finte and Ring abschneiden put an action before the combination – a feint (head, shoulder, a hinted
      kick or punch) or cutting off the opponent's way with side steps. It is no strike: the movement rules, the length
      and the sides see the combination without it. */
-  const PRE = new Set(["feint", "cut"]);
+  // (Teil 88, B. Wallace: Dynamic Stretching and Kicking, 1982: the kick fake – knee up as for the kick, then the real one)
+  const PRE = new Set(["feint", "cut", "fakek"]);
   const noPre = (c) => (Array.isArray(c) && PRE.has(c[0]) ? c.slice(1) : c);
   // (a combination taken over from another round or unit gets the action of this unit's focus – and only that one)
   const withPre = (c, theme) => {
@@ -421,6 +422,9 @@
         return { pre: "feint" };
       case "cutRing":
         return { pre: "cut" };
+      case "kickFake":
+        // (after the fake a real kick has to come)
+        return { pre: "fakek", must: (c) => c.some((x) => FT[x] && FT[x].k) };
       default:
         return {};
     }

@@ -262,3 +262,5 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 06.12. | Ziel bei Eigengewichtsübungen folgt deiner letzten Leistung (auch über den Bereich, auch in der Entlastungswoche); Ringwaage-Hinweis nicht mehr über laufendem Training | 378 |
 | 07.12. | Geplante Einheiten übernehmen dein letztes Training (Kraftziele werden nach jedem Speichern neu berechnet) | 379 |
 | 08.12. | Taktik: Schwerpunkte Finte und Ring abschneiden, 5 neue Sparringsaufgaben, Schulterrolle, Partner als Ecke, Artikel „Taktik“, neue Tipps | 382 |
+| 08.12. | Kicken nach Wallace: Schwerpunkt „Kick antäuschen“, Abwehren Knie-Stopp, Zurücklehnen, V-Schritt, 4+2 Sparringsaufgaben, Artikel „Kicken wie Superfoot“, neue Tipps | 384 |
+| 08.12. | Übungsbilder bewegen sich flüssig; Kombinationen antippen → Animation in Zeitlupe mit Technikname (Kickboxen, Boxen) | 385 |

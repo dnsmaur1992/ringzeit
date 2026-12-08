@@ -718,6 +718,98 @@
         src: "B. Urquidez: Training and Fighting Skills (1981); training theory (general consensus)",
       },
     },
+    /* Teil 88 (08.12.2026): kicking after B. Wallace, Dynamic Stretching and Kicking (1982), in our own words – kickboxing */
+    {
+      k: "superfoot",
+      only: "k",
+      ico: '<path d="M7 4v8.5c0 1.5.8 2.6 2 3.4l3.5 2.3c1 .7 2.2 1 3.4.8H20"/><path d="M7 8h4"/><circle cx="17" cy="7" r="2.5"/>',
+      de: {
+        t: "Kicken wie Superfoot",
+        sub: "Eine Ausholbewegung, drei Kicks – und warum das Knie oben bleibt",
+        secs: [
+          [
+            "Eine Ausholbewegung, drei Kicks",
+            "Sidekick, Rundkick und Hook-Kick kommen aus derselben Knieposition. Der Gegner sieht das Knie hochkommen, weiß aber nicht, welcher Kick folgt – erst ganz am Ende entscheidet der Fuß.",
+          ],
+          [
+            "Das Knie bleibt oben",
+            "Ein hohes Knie schützt den Körper während des ganzen Kicks. Zieht es nach unten, wird der Kick zum Klatscher und der Gegner kann reinlaufen und kontern.",
+          ],
+          [
+            "Schnappen statt durchdrücken",
+            "Ein geschnappter Kick ist schnell draußen und schnell wieder zurück – die Hüfte dreht trotzdem voll mit, die Wirkung bleibt. Ein Kick, bei dem das Knie ins Ziel durchgestreckt wird, belastet das Kniegelenk – wer nach dem Kicktraining Knieschmerzen hat, sollte seine Technik prüfen lassen.",
+          ],
+          [
+            "Räumen, stellen, treffen",
+            "Der erste Kick macht den Weg frei, der zweite stellt den Gegner, der dritte trifft. Wer die Kombination ohne Absetzen schafft, bleibt außer Reichweite und gibt keine Lücke zum Kontern.",
+          ],
+          [
+            "Erst lesen, dann lenken",
+            "In den ersten Sekunden geht es nur um Reaktionen: Weicht er zurück, blockt er, kommt er rein? Dann lenken: Drei-, viermal der Rundkick zum Körper – die Deckung sinkt –, dann derselbe Kick zum Kopf.",
+          ],
+          [
+            "Täuschen",
+            "Ein halber Hook-Kick lässt den Gegner zurücklehnen – genau richtig für den Rundkick. Umgekehrt öffnet ein angetäuschter Rundkick den Weg für den Hook-Kick.",
+          ],
+          [
+            "Distanz statt Block",
+            "In Reichweite nur zum Arbeiten – rein, treffen, raus. Kann der Gegner dich ohne Schritt nicht erreichen, siehst du jeden Angriff kommen. Im Zweifel zurück.",
+          ],
+          [
+            "Abwehr mit dem Bein",
+            "Einen Kick stoppst du früh mit dem hochgezogenen Knie und konterst sofort mit einem Kick. Auf einen Schlag lehnst du dich zurück und schickst den Sidekick unter die Deckung.",
+          ],
+          [
+            "So übst du",
+            "Langsam, mit dem Knie immer in derselben Position. Kombinationen aus drei Kicks ohne Absetzen. Treffen, bis es zehn von zehn sind – auch, wenn der Partner die Pratze bewegt.",
+          ],
+        ],
+        src: "B. Wallace: Dynamic Stretching and Kicking (1982); Trainingslehre (allgemeiner Konsens)",
+      },
+      en: {
+        t: "Kicking like Superfoot",
+        sub: "One chamber, three kicks – and why the knee stays up",
+        secs: [
+          [
+            "One chamber, three kicks",
+            "Side kick, roundhouse and hook kick come from the same knee position. Your opponent sees the knee come up but does not know which kick follows – the foot only decides at the very end.",
+          ],
+          [
+            "The knee stays up",
+            "A high knee protects your body during the whole kick. If it drops, the kick becomes a slap and your opponent can walk in and counter.",
+          ],
+          [
+            "Snap instead of locking out",
+            "A snapped kick is out fast and back fast – the hip still turns all the way, the effect stays. A kick that locks the knee out into the target loads the knee joint – if your knees hurt after kick training, have your technique checked.",
+          ],
+          [
+            "Clear, set up, score",
+            "The first kick clears the way, the second sets your opponent up, the third scores. If you get through the combination without setting down, you stay out of reach and leave no gap to counter.",
+          ],
+          [
+            "Read first, then lead",
+            "In the first seconds it is all about reactions: does he step back, block, come in? Then lead him: three or four roundhouse kicks to the body – the guard drops – then the same kick to the head.",
+          ],
+          [
+            "Faking",
+            "Half a hook kick makes your opponent lean back – just right for the roundhouse kick. The other way round, a faked roundhouse kick opens the way for the hook kick.",
+          ],
+          [
+            "Distance instead of blocking",
+            "Within range only to work – in, hit, out. If your opponent can't reach you without a step, you see every attack coming. When in doubt, back up.",
+          ],
+          [
+            "Defending with the leg",
+            "Stop a kick early with the raised knee and counter at once with a kick. Against a punch, lean back and send the side kick under the guard.",
+          ],
+          [
+            "How to practise",
+            "Slowly, with the knee always in the same position. Combinations of three kicks without setting down. Hit until it is ten out of ten – also when your partner moves the pad.",
+          ],
+        ],
+        src: "B. Wallace: Dynamic Stretching and Kicking (1982); training theory (general consensus)",
+      },
+    },
     {
       k: "gloves",
       only: "k",

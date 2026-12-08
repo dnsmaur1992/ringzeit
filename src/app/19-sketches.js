@@ -107,7 +107,8 @@
     return "";
   }
   /* limb lengths: upper arm 22, forearm 21, thigh 28, shin 27; trunk ~34, head radius 12 */
-  function skFigure(q, pal, only) {
+  // (Teil 89: gl = boxing gloves on both hands, for the combination animation)
+  function skFigure(q, pal, only, gl) {
     const arm = (s, w, hint) => [s, ...skJoint(s, w, 22, 21, hint)],
       leg = (p, f, hint) => [p, ...skJoint(p, f, 28, 27, hint)];
     const W = q.W || q.w,
@@ -121,11 +122,13 @@
     if (only === "arm") return skPoly(arm(q.s, q.w, q.ea || [0, 1]), 10, near);
     let h = "";
     h += skPoly(arm(q.s, W, q.EA || q.ea || [0, 1]), 10, far);
+    if (gl) h += `<circle cx="${W[0].toFixed(1)}" cy="${W[1].toFixed(1)}" r="7" fill="#8E3A41" stroke="${SK.BG}" stroke-width="2"/>`;
     h += skPoly(leg(q.p, F, q.KA || q.ka || [1, 0]), 13, far);
     h += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(len / 2 + 8).toFixed(1)}" ry="15" transform="rotate(${rot.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="${near}" stroke="${SK.BG}" stroke-width="3"/>`;
     h += skPoly(leg(q.p, q.f, q.ka || [1, 0]), 13, near);
     h += `<circle cx="${q.h[0].toFixed(1)}" cy="${q.h[1].toFixed(1)}" r="12" fill="${near}" stroke="${SK.BG}" stroke-width="3"/>`;
     h += skPoly(arm(q.s, q.w, q.ea || [0, 1]), 10, near);
+    if (gl) h += `<circle cx="${q.w[0].toFixed(1)}" cy="${q.w[1].toFixed(1)}" r="7" fill="${SK.BAND}" stroke="${SK.BG}" stroke-width="2"/>`;
     return h;
   }
   /* curved arrow around a centre, angles in degrees (0 = right, clockwise) */
@@ -1056,7 +1059,8 @@
           .filter((x) => SK_FRONT.has(x[0]))
           .map(skProp)
           .join("")}</g>`;
-    return `<svg class="sketch${k.b ? " moving" : ""}${fast ? " fast" : ""}${k.slow ? " slow" : ""}" viewBox="0 0 240 156" role="img" aria-label="${esc(EX[name] ? (S.profile.lang === "de" ? EX[name].de : EX[name].en) : name)}"><defs><marker id="skHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${SK.BRASS}"/></marker></defs>${skProp(["floor"])}${layer(k.a, k.props, "fa")}${k.b ? layer(b, k.pb || k.props, "fb") : ""}${k.arrow ? skArrow(...k.arrow) : ""}${k.arc ? skArc(...k.arc) : ""}</svg>`;
+    // (Teil 89: data-mv – the motion loop moves the joints from a to b in the .fm layer; .fa/.fb stay as the still picture)
+    return `<svg class="sketch${k.b ? " moving" : ""}${fast ? " fast" : ""}${k.slow ? " slow" : ""}"${k.b ? ` data-mv="${esc(name)}"` : ""} viewBox="0 0 240 156" role="img" aria-label="${esc(EX[name] ? (S.profile.lang === "de" ? EX[name].de : EX[name].en) : name)}"><defs><marker id="skHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${SK.BRASS}"/></marker></defs>${skProp(["floor"])}${layer(k.a, k.props, "fa")}${k.b ? layer(b, k.pb || k.props, "fb") + `<g class="fm"></g>` : ""}${k.arrow ? skArrow(...k.arrow) : ""}${k.arc ? skArc(...k.arc) : ""}</svg>`;
   }
 
   /* ============ Self-defence sketches: you (light) and the attacker (grey), with the key move of the release ============ */

@@ -114,6 +114,15 @@ eigener Text in der Einheit; man erkennt ihn an den Runden und am Kraftblock (Be
   durchkam; die Lücke dahinter wird in der nächsten Runde geschlossen). Nicht übernommen (veraltet, riskant oder verboten):
   Abhärtung ohne Schoner, Nackenbrücke auf dem Kopf, Kopfstoß, Gelenk-/Augen-/Kehlentechniken, Einschüchterungs-Tricks,
   Ernährungs- und Laufregeln des Buchs.
+- **Kicken nach Wallace, Abwehr nach Urquidez (Teil 88, 08.12.2026):** Schwerpunkt *Kick antäuschen, dann der echte*
+  (nur Kickboxen, ab Stufe 1): „Kick antäuschen“ vor jeder Kombination, danach muss ein echter Kick kommen; eigene
+  Vorbereitung. Neue Abwehren in der Gegenaktion des Partners: *Kick mit dem Knie stoppen* gegen Front-, Side- und Rundkick
+  (ab Wettkampf, nicht bei Knie-/Sprunggelenkbeschwerden, nie Kinder; Antwort Rundkick, Sidekick oder Cross),
+  *Zurücklehnen* gegen Jab/Cross (ab Wettkampf; Antwort Sidekick/Frontkick unter die Deckung, Boxen: Cross) und
+  *Schräg ausweichen (V-Schritt)* gegen Jab/Cross (ab Fortgeschritten; Antwort Haken, Cross, Rundkick); Boxen zusätzlich
+  in den Ausweichrunden. Sparringsaufgaben: Kick antäuschen (Stufe 1), Gegner lenken (Stufe 1, auch Boxen), Distanz halten
+  (ohne Kraft, auch Boxen), Kick stoppen & kontern (Stufe 2, nur mit Partner, nicht bei Knie-/Sprunggelenkbeschwerden).
+  Nicht übernommen: Partner-Dehnungen mit Druck an der Wand, Nackenbrücken, Sparring auf einem Bein, Kopfstoß.
 - **Breite Schwerpunkte in allen Sportarten:** *Beinarbeit* (etwa die Hälfte der Runden nach dem Einstieg sind
   Beinarbeit-Runden) und *Verteidigung & Konter* (Ausweich- und Konterrunden; im Kickboxen mit Partner bekommt jede
   Partnerrunde nach der ersten eine Gegenaktion). Kinder bekommen nur Doppeldeckung, Rausgehen und Block.

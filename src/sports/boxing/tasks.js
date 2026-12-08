@@ -69,6 +69,17 @@ export const BOX_TASKS = [
     de: ["Distanz lesen", "B geht während der Aktion von A unerwartet zurück oder kommt entgegen. A passt die laufende Aktion an: Der Abstand wird größer – Schritt und Jab, er wird kleiner – Haken und Uppercut. Nach 3–5 Aktionen tauschen.", "Eine Kombination beginnen und mittendrin die Distanz wechseln: Schritt zurück – Jab, Schritt vor – Haken."],
     en: ["Reading distance", "B unexpectedly steps back or comes forward during A's action. A adapts what he is doing: the gap grows – step and jab, it shrinks – hooks and uppercut. Swap every 3–5 exchanges.", "Start a combination and change the distance halfway: step back – jab, step in – a hook."],
   },
+  // Teil 88 (08.12.2026): leading the guard and keeping the distance
+  {
+    id: "bx_condition", sport: "boxing", lvl: 1,
+    de: ["Gegner lenken", "A schlägt drei-, viermal denselben Schlag zum Körper – zum Beispiel den Jab –, bis B die Deckung senkt. Dann aus derselben Bewegung zum Kopf. Leichter Kontakt. Nach 3–5 Aktionen tauschen.", "Dreimal derselbe Schlag zum Körper, beim vierten Mal aus derselben Bewegung zum Kopf."],
+    en: ["Leading the guard", "A throws the same punch to the body three or four times – e.g. the jab – until B drops his guard. Then from the same movement to the head. Light contact. Swap every 3–5 exchanges.", "Three times the same punch to the body, the fourth time from the same movement to the head."],
+  },
+  {
+    id: "bx_range", sport: "boxing", light: true,
+    de: ["Distanz halten", "Bleib so weit weg, dass B dich ohne Schritt nicht erreicht. Nur zum Treffen kurz rein, sofort wieder raus – im Zweifel zurück. Nach einer Minute tauschen.", "Bleib außerhalb der Reichweite eines gedachten Gegners: nur zum Treffen rein, sofort wieder raus – im Zweifel zurück."],
+    en: ["Keeping your distance", "Stay far enough away that B cannot reach you without a step. Only step in to hit, straight back out – when in doubt, back up. Swap after a minute.", "Stay out of an imagined opponent's reach: only step in to hit, straight back out – when in doubt, back up."],
+  },
   {
     id: "bx_free", sport: "boxing", lvl: 1, gear: true, touch: true,
     de: ["Freies Touch-Sparring", "Frei boxen mit höchstens 30–40 % Schlaghärte, Partner und volle Schutzausrüstung. Freies Sparring nur nach Absprache mit deinem Trainer und unter Aufsicht.", null],

@@ -397,5 +397,6 @@
     renderOnb();
     loadAskCheck(); // automatic load distribution: the question from 5 training days (once per crossing)
     rwBarCheck(); // Teil 85: no Ringwaage hint over a running training
+    mvKick(); // Teil 89: the moving pictures on screen
   }
 

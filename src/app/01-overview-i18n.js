@@ -1064,6 +1064,7 @@
         openStance: "Gegen versetzte Auslage: Achte darauf, deinen Führfuß außen zu halten und mit der Schlaghand durch die Mitte zu treffen, ohne in seine Schlaghand zu laufen.",
         feint: "Achte darauf, vor jeder Kombination mit Kopf, Schulter oder einer angedeuteten Technik zu finten, ohne dabei die Deckung zu öffnen.",
         cutRing: "Gegen einen Gegner, der ausweicht: Achte darauf, ihm mit Seitschritten den Weg abzuschneiden, ohne ihm hinterherzulaufen.",
+        kickFake: "Achte darauf, das Knie beim Antäuschen genauso hoch zu ziehen wie beim echten Kick, ohne dabei die Hände sinken zu lassen.",
         k_ban: "Achte beim Sicheltritt auf Tempo und schnelles Zurückziehen, ohne die Deckung zu öffnen.",
       },
       // onboarding: answers that may not be skipped by accident (15.11.2026)
@@ -1338,6 +1339,7 @@
           openStance: "Versetzte Auslage: durch die Mitte",
           feint: "Finte, dann die Kombination",
           cutRing: "Den Weg abschneiden, dann treffen",
+          kickFake: "Kick antäuschen, dann der echte",
           k_dol: "Halbkreistritt",
           k_ap: "Frontkick",
           k_yeop: "Seitwärtstritt",
@@ -2723,6 +2725,7 @@
         openStance: "Against the opposite stance: focus on keeping your lead foot outside and landing the rear hand down the middle, without walking into their power hand.",
         feint: "Focus on feinting before every combination – head, shoulder or a hinted technique – without opening your guard.",
         cutRing: "Against an opponent who keeps moving away: focus on cutting off his way with side steps, without chasing him.",
+        kickFake: "Focus on lifting the knee just as high for the fake as for the real kick, without dropping your hands.",
         k_ban: "Focus on speed and a quick retraction in the crescent kick, without opening your guard.",
       },
       onbx: {
@@ -2994,6 +2997,7 @@
           openStance: "Open stance: through the middle",
           feint: "Feint, then the combination",
           cutRing: "Cut off the way, then hit",
+          kickFake: "Fake a kick, then the real one",
           k_dol: "Roundhouse kick",
           k_ap: "Front kick",
           k_yeop: "Side kick",

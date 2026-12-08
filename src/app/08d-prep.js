@@ -84,6 +84,15 @@
         (de) => (de ? `${techNm(kick)} langsam, mit Rückkehr in die Stellung.` : `${techNm(kick)} slowly, back into your stance.`),
         (de) => (c ? names(c) + "." : techNm(kick) + "."),
       ];
+    } else if (th.id === "kickFake") {
+      // Teil 88 (Wallace): the knee as for the kick, set down – then out of the same knee position into the combination
+      const cc = ref && ref.combo ? noPre(ref.combo).filter((x) => x !== "step").slice(0, 3) : [],
+        nm = () => (cc.length ? names(cc) : techNm("round"));
+      tpl = [
+        (de) => (de ? "Kick antäuschen im Stand: Knie hoch wie zum Rundkick, kurz halten, absetzen – die Hände bleiben oben." : "Fake a kick on the spot: knee up as for a roundhouse kick, hold briefly, set down – hands stay up."),
+        (de) => (de ? `Kick antäuschen, dann ${nm(de)} verbunden.` : `Fake a kick, then ${nm(de)} linked.`),
+        (de) => (de ? `Kick antäuschen, ${nm(de)}, danach heraus aus der Distanz.` : `Fake a kick, ${nm(de)}, then out of range.`),
+      ];
     } else if (th.id === "feint" || th.id === "cutRing") {
       // Teil 87: the feint or the cut-off on its own first, then in front of the unit's combination (without it)
       const cc = ref && ref.combo ? noPre(ref.combo).filter((x) => x !== "step").slice(0, 3) : [],

@@ -126,6 +126,11 @@
       s: "B. Urquidez: Training and Fighting Skills (1981)",
     },
     {
+      de: "Bill Wallace beendete seine Full-Contact-Karriere 1980 ungeschlagen. Sein linker Kick wurde mit rund 60 Meilen pro Stunde gemessen – knapp 100 km/h.",
+      en: "Bill Wallace ended his full contact career undefeated in 1980. His left kick was clocked at around 60 miles per hour – almost 100 km/h.",
+      s: "B. Wallace: Dynamic Stretching and Kicking (1982)",
+    },
+    {
       de: "Die Queensberry-Regeln von 1867 machten Handschuhe im Boxen zur Pflicht und führten Runden à 3 Minuten mit 1 Minute Pause ein.",
       en: "The Queensberry Rules of 1867 made gloves mandatory in boxing and introduced 3-minute rounds with a 1-minute break.",
       s: "Wikipedia: Marquess of Queensberry Rules",
@@ -342,6 +347,54 @@
     },
   ];
   const TIPS = [
+    /* Teil 88 (08.12.2026): kicking and stretching after B. Wallace, Dynamic Stretching and Kicking (1982) – in our own
+       words, checked against today's training science */
+    {
+      k: 1,
+      de: "Kick schnappen statt durchdrücken: schnell raus, schnell zurück – das schont das Kniegelenk und lässt dem Gegner keine Zeit zum Kontern.",
+      en: "Snap the kick instead of locking it out: fast out, fast back – it spares the knee joint and leaves your opponent no time to counter.",
+    },
+    {
+      k: 1,
+      de: "Eine Ausholbewegung, drei Kicks: Aus derselben Knieposition kommen Sidekick, Rundkick und Hook-Kick – der Gegner sieht erst am Ende, welcher es wird.",
+      en: "One chamber, three kicks: side kick, roundhouse and hook kick all come from the same knee position – your opponent only sees at the end which one it is.",
+    },
+    {
+      k: 1,
+      de: "Hinter dem Knie verstecken: Bleibt das Knie beim Kicken oben, schützt es deinen Körper gegen den Konter.",
+      en: "Hide behind your knee: if the knee stays up while you kick, it protects your body against the counter.",
+    },
+    {
+      k: 1,
+      de: "Der erste Kick macht den Weg frei, der zweite stellt den Gegner, der dritte trifft.",
+      en: "The first kick clears the way, the second sets your opponent up, the third scores.",
+    },
+    {
+      k: 1,
+      de: "Kick-Kombinationen ohne Absetzen: Wer zwischen den Kicks den Fuß abstellen muss, braucht mehr Gleichgewicht oder ein stärkeres Standbein – langsam üben.",
+      en: "Kick combinations without setting down: if you have to put your foot down between kicks, you need more balance or a stronger standing leg – practise slowly.",
+    },
+    {
+      k: 1,
+      de: "Treffsicherheit mit dem Fuß: Nicht neun von zehn, sondern zehn von zehn. Lass den Partner die Pratze bewegen – und triff trotzdem.",
+      en: "Accuracy with your foot: not nine out of ten, but ten out of ten. Let your partner move the pad – and still hit it.",
+    },
+    {
+      de: "Im Zweifel zurück: Wer dich ohne Schritt nicht erreicht, kann dich nicht überraschen – du siehst seinen Schritt und reagierst.",
+      en: "When in doubt, back up: if he can't reach you without a step, he can't surprise you – you see his step and react.",
+    },
+    {
+      de: "Jeder Block öffnet woanders: Der richtige Abstand ist oft die bessere Abwehr.",
+      en: "Every block opens something else: the right distance is often the better defence.",
+    },
+    {
+      de: "Dehnen ohne Wippen: langsam bis zur Spannung, Rücken gerade, aus der Hüfte beugen – und erst, wenn du warm bist.",
+      en: "Stretch without bouncing: slowly to the point of tension, back straight, bend from the hips – and only once you are warm.",
+    },
+    {
+      de: "Gleichgewicht trainieren: Blick auf einen festen Punkt, locker atmen. Wird es leicht, die Augen schließen.",
+      en: "Train your balance: eyes on a fixed point, breathe calmly. Once it gets easy, close your eyes.",
+    },
     /* Teil 87 (08.12.2026): tactics and training habits after B. Urquidez, Training and Fighting Skills (1981) – in our own
        words and checked against today's rules and training science */
     {
