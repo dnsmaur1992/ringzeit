@@ -29,6 +29,12 @@ export const RX = {
   "cool.adductors_and_splits": { k: "hold", s: [60, 90], sides: 1 },
   "cool.breathing": { k: "hold", s: 120, sides: 1 },
   "cool.easy_cool_down_jog": { k: "hold", s: 300, sides: 1, x: ["locker", "easy"] },
+  // Teil 90: more cool-down stretches
+  "cool.calves": { k: "hold", s: 45, sides: 2 },
+  "cool.glutes_figure4": { k: "hold", s: 45, sides: 2 },
+  "cool.childs_pose": { k: "hold", s: 60, sides: 1 },
+  "cool.quad_stretch": { k: "hold", s: 45, sides: 2 },
+  "cool.forearm_stretch": { k: "hold", s: 30, sides: 2 },
   "mob.frog_stretch": { k: "hold", s: [60, 90], sides: 1 },
   "mob.pigeon_stretch": { k: "hold", s: [60, 90], sides: 2 },
   "mob.deep_squat_hold": { k: "hold", s: [60, 90], sides: 1 },

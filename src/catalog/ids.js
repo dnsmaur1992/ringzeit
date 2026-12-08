@@ -134,6 +134,27 @@ export const EX_KEYS = [
   "mob.chamber_holds", // 123
   "mob.wall_side_leg_raise", // 124
   "mob.one_chamber_kicks", // 125
+  // Teil 90 (08.12.2026): more exercises – trunk, posterior chain, shoulder and shin care, direction changes, cool-down
+  "str.side_plank", // 126
+  "str.bird_dog", // 127
+  "str.nordic_curls", // 128
+  "str.single_leg_rdl", // 129
+  "str.band_external_rotation", // 130
+  "str.farmers_carry", // 131
+  "str.pike_push_ups", // 132
+  "str.tibialis_raises", // 133
+  "str.superman", // 134
+  "cond.shuttle_runs", // 135
+  "cond.high_knees", // 136
+  "warm.jumping_jacks", // 137
+  "warm.inchworms", // 138
+  "mob.wrist_mobility", // 139
+  "mob.adductor_rockbacks", // 140
+  "cool.calves", // 141
+  "cool.glutes_figure4", // 142
+  "cool.childs_pose", // 143
+  "cool.quad_stretch", // 144
+  "cool.forearm_stretch", // 145
 ];
 const LEGACY = new Map(EX_KEYS.map((k, i) => [k, i]));
 /** old numeric id → stable id (anything else is returned unchanged) */

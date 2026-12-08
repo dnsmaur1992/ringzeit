@@ -483,7 +483,7 @@
   const KICK_COOL = ["cool.adductors_and_splits", "cool.hamstrings", "cool.hip_flexor_stretch"];
   const kickMobOn = () => !isBox() && !isTkd() && ["lc", "fc"].includes(discOf());
   const IV_ONLY = (e) => e.key.startsWith("cond.iv_") || KICK_MOB_ONLY.has(e.key);
-  const NO_STUDIO = new Set(["cond.bear_crawl", "cond.sprints", "pow.broad_jumps"]);
+  const NO_STUDIO = new Set(["cond.bear_crawl", "cond.sprints", "pow.broad_jumps", "cond.shuttle_runs"]);
   function okEx(e, loc, eq) {
     if (isBox() && BOXT.BOX_NO_EX.has(e.key)) return false; // no kick exercises in boxing
     if (isTkd() && TKDT.NO_EX.has(e.key)) return false; // no kickboxing technique exercises in taekwondo (own plans: 6b/6c)
@@ -515,22 +515,22 @@
      equipment at hand keep priority; limits, age and equipment still filter (okEx). Kickboxing has no list (unchanged). */
   const SPORT_FOCUS = {
     boxing: {
-      str: ["str.cable_woodchop", "str.pallof_press", "str.russian_twists", "str.plank_shoulder_taps", "str.band_face_pulls", "str.cable_face_pulls", "str.dead_hang", "str.neck_iso_hold", "str.hollow_hold"],
+      str: ["str.cable_woodchop", "str.pallof_press", "str.russian_twists", "str.plank_shoulder_taps", "str.band_face_pulls", "str.cable_face_pulls", "str.dead_hang", "str.neck_iso_hold", "str.hollow_hold", "str.band_external_rotation", "str.farmers_carry"],
       pow: ["pow.explosive_push_ups", "pow.clap_push_ups"],
       cond: ["cond.shadow_sprints", "cond.bag_sprints", "cond.band_punches", "cond.speed_rounds", "cond.rope_intervals", "cond.bear_crawl"],
-      mob: ["mob.band_dislocates", "mob.open_book_rotation", "mob.worlds_greatest_stretch", "mob.neck_mobility", "mob.cat_cow"],
+      mob: ["mob.band_dislocates", "mob.open_book_rotation", "mob.worlds_greatest_stretch", "mob.neck_mobility", "mob.cat_cow", "mob.wrist_mobility"],
     },
     wt: {
-      str: ["str.bulgarian_split_squats", "str.single_leg_kick_hold", "str.step_ups", "str.single_leg_calf_raises", "str.copenhagen_plank", "str.hanging_knee_raises"],
+      str: ["str.bulgarian_split_squats", "str.single_leg_kick_hold", "str.step_ups", "str.single_leg_calf_raises", "str.copenhagen_plank", "str.hanging_knee_raises", "str.nordic_curls", "str.single_leg_rdl", "str.tibialis_raises"],
       pow: ["pow.jump_squats", "pow.lateral_bounds", "pow.broad_jumps"],
-      cond: ["cond.kick_intervals", "cond.skater_jumps", "cond.sprints", "cond.stair_or_bench_runs", "cond.rope_intervals"],
-      mob: ["mob.kick_holds", "mob.slow_motion_kicks", "mob.controlled_leg_swings", "mob.active_leg_raises"],
+      cond: ["cond.kick_intervals", "cond.skater_jumps", "cond.sprints", "cond.stair_or_bench_runs", "cond.rope_intervals", "cond.shuttle_runs"],
+      mob: ["mob.kick_holds", "mob.slow_motion_kicks", "mob.controlled_leg_swings", "mob.active_leg_raises", "mob.adductor_rockbacks"],
     },
     itf: {
-      str: ["str.bulgarian_split_squats", "str.single_leg_kick_hold", "str.step_ups", "str.pallof_press", "str.plank_shoulder_taps", "str.hanging_knee_raises"],
+      str: ["str.bulgarian_split_squats", "str.single_leg_kick_hold", "str.step_ups", "str.pallof_press", "str.plank_shoulder_taps", "str.hanging_knee_raises", "str.single_leg_rdl", "str.side_plank"],
       pow: ["pow.jump_squats", "pow.lateral_bounds", "pow.explosive_push_ups"],
       cond: ["cond.kick_intervals", "cond.band_punches", "cond.speed_rounds", "cond.skater_jumps", "cond.sprints"],
-      mob: ["mob.frog_stretch", "mob.pigeon_stretch", "mob.90_90_hip_switches", "mob.open_book_rotation", "mob.band_dislocates"],
+      mob: ["mob.frog_stretch", "mob.pigeon_stretch", "mob.90_90_hip_switches", "mob.open_book_rotation", "mob.band_dislocates", "mob.adductor_rockbacks"],
     },
   };
   const SPORT_W = 2;

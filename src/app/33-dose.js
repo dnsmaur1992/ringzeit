@@ -34,6 +34,14 @@
     "cond.strides": ["2 × 80 m", "2 × 80 m"],
     "cond.kettlebell_swings": ["15 Wdh.", "15 reps"],
     "cond.skater_jumps": ["pro Bein 10", "10 per leg"],
+    // Teil 90: the new exercises that are counted, not timed
+    "cond.shuttle_runs": ["4 Läufe, dazwischen zurückgehen", "4 runs, walk back in between"],
+    "warm.inchworms": ["6–8 Wdh.", "6–8 reps"],
+    "mob.wrist_mobility": ["je Bewegung 10 Wdh., Dehnhaltungen 20 s", "10 reps per movement, stretches 20 s"],
+    "mob.adductor_rockbacks": ["je Seite 8, hinten 2 s halten", "8 per side, hold 2 s at the back"],
+    "str.nordic_curls": ["3–6 Wdh., 3–5 s langsam absenken", "3–6 reps, lower over 3–5 s"],
+    "str.band_external_rotation": ["12–15 Wdh., langsam", "12–15 reps, slowly"],
+    "str.tibialis_raises": ["15–20 Wdh.", "15–20 reps"],
     // Federn & Antritt: landings that are counted, not timed
     "plyo.hop_stick": ["3 × 5 pro Bein · 2 s halten · 60 s Pause", "3 × 5 per leg · hold 2 s · 60 s rest"],
     "plyo.hop_check": ["3 × 6 pro Bein · 2 s halten · 60 s Pause", "3 × 6 per leg · hold 2 s · 60 s rest"],
@@ -58,6 +66,7 @@
     "cond.bike_sprints": 2,
     "cond.speed_rounds": 2,
     "cond.stepping_and_light_footwork": 3,
+    "cond.shuttle_runs": 1.5,
   };
   const DOSE_SIDE = new Set([
     "str.lunges",
@@ -69,6 +78,8 @@
     "str.copenhagen_plank",
     "str.russian_twists",
     "pow.lateral_bounds",
+    "str.side_plank",
+    "str.bird_dog",
   ]);
   /* one-legged exercises: the dose is per leg ("pro Bein") instead of "je Seite" */
   const DOSE_LEG = new Set([
@@ -80,9 +91,10 @@
     "cond.skater_jumps",
     "plyo.single_pogo",
     "plyo.single_line_jumps",
+    "str.single_leg_rdl",
   ]);
   /* sprint-type items that state their own count: a block with several sets repeats it ("3 × 4 Sprints") */
-  const DOSE_REPEAT = new Set(["cond.sprints", "cond.hill_sprints", "cond.strides"]);
+  const DOSE_REPEAT = new Set(["cond.sprints", "cond.hill_sprints", "cond.strides", "cond.shuttle_runs"]);
   const isExplSets = (sets) => /explosiv/i.test(sets || "");
   const sideWord = (key, de = S.profile.lang === "de") =>
     DOSE_LEG.has(key) ? (de ? " pro Bein" : " per leg") : DOSE_SIDE.has(key) ? (de ? " je Seite" : " per side") : "";

@@ -417,6 +417,8 @@
     "str.neck_iso_hold",
     "str.plank_shoulder_taps",
     "str.dead_hang",
+    "str.side_plank",
+    "str.farmers_carry",
   ]);
   const tracksSets = (id) => EX[id].cat === "str";
   const hasKg = (id) => /weights|kb|bb/.test(EX[id].eq) || (EX[id].eq.includes("studio") && EX[id].cat === "str");

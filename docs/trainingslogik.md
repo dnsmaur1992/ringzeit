@@ -448,3 +448,22 @@ Ersetzt die Partnerdrills in 3er-Runden aus Teil 42 (Blöcke, Stufen und roter F
   dem Muster der großen Kicker (Vorbild Bill Wallace, eigene Umsetzung): warm → ruhig dehnen (halten statt wippen) → Beine aktiv
   heben → Ausholposition und Tritte aus derselben Ausholposition in Zeitlupe. Immer dieselben Übungen, damit der Fortschritt
   sichtbar wird. Jede Kick-Einheit enthält eine Kurzform: Beinpendel im Aufwärmen, Bein-Dehnungen im Cool-down.
+
+## Teil 90: Übungskatalog ergänzt (08.12.2026)
+
+Nur Ergänzungen, keine bestehende Übung oder Regel geändert. Die neuen Übungen gehen in die normalen Zufallsauswahlen
+ihrer Kategorie (Kraft, Kondition, Aufwärmen, Mobility, Cool-down) mit denselben Filtern wie alle anderen: Ort, Ausrüstung,
+Einschränkungen (Vermeiden-Codes, daraus auch die Körperregionen der Lastverteilung), Technikstufe, Alter. Die festen
+Grundübungen der Krafteinheit, die Schwerpunkt-Kraftlisten und die Kicker-Beweglichkeit bleiben, wie sie sind.
+- **Auswahl der Inhalte:** was Kampfsportlern oft fehlt und gut belegt ist – seitliche und gegen Streckung arbeitende
+  Rumpfkraft (Seitstütz, Bird Dog, Rückenstrecker), exzentrische Kraft der hinteren Oberschenkel (Nordic Curls; gilt als
+  wirksamer Schutz vor Zerrungen bei Sprints), einbeinige Stabilität (einbeiniges Kreuzheben), Schulterschutz für viele
+  Schläge (Außenrotation), Griff und Rumpf unter Last (Farmer's Walk), Kraft über Kopf (Pike-Liegestütze),
+  Unterschenkel-Vorderseite gegen Überlastung (Tibialis), Richtungswechsel (Pendelläufe 5-10-5) und Dehnungen, die nach
+  Beinarbeit, Sack- und Pratzenarbeit fehlten (Waden, Gesäß, Oberschenkel vorn, Unterarme, Kindhaltung).
+- **Dosierung:** Halteübungen in Sekunden (Seitstütz, Farmer's Walk, Ziel wie bei den anderen Halteübungen nach
+  Niveau), Nordics bewusst wenig (3–6 Wdh., langsam ablassen), Außenrotation und Tibialis mit festen höheren
+  Wiederholungen (kleine Muskeln, keine Steigerungsziele), Dehnungen mit fester Zeit aus `prescription.js`.
+- **Coaching:** jede Übung des Aufwärmens, der Kondition, der Mobility und des Cool-downs hat jetzt drei Hinweise und den
+  typischen Fehler im Info-Blatt (ausgenommen die Intervall-Modalitäten und die Schwerpunkt-Vorbereitung, die ihre
+  eigene Erklärung haben).

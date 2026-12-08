@@ -1461,3 +1461,29 @@ Zeitlupe mit Technikname.
   gesprungener, Knie, Feger, Abwehr/Schritt, Finte, Weg abschneiden, Kick antäuschen); bei reduzierter Bewegung Schritt für
   Schritt ohne Übergang.
 - Tests 385 (1 neu).
+
+## Teil 90: Mehr Übungen, mehr Technikhinweise (08.12.2026)
+
+Betreiber: Trainingsinhalte nur ergänzen, damit das Training umfangreicher und inhaltlich hochwertiger wird. Bestehende
+Übungen, Regeln und Texte bleiben unverändert – nur angehängt.
+- **20 neue Übungen** (`ids.js` 126–145, `exercises.js`, je mit Bild, drei Technikhinweisen und typischem Fehler,
+  Dosierung): Kraft – Seitstütz (Halten, je Seite), Bird Dog, Nordic Hamstring Curls (ab Stufe 1, 3–6 langsame Wdh.),
+  einbeiniges Kreuzheben (pro Bein), Außenrotation mit Band (12–15), Farmer's Walk (Kurzhantel/Kettlebell, Sekunden),
+  Pike-Liegestütze (ab Stufe 1), Fußheben an der Wand (Tibialis, 15–20), Rückenstrecker in Bauchlage; Kondition –
+  Pendelläufe 5-10-5 (Halle/draußen, nicht im Studio), Kniehebelauf; Aufwärmen – Hampelmann, Raupe; Mobility –
+  Handgelenke mobilisieren, Adduktoren-Schaukel; Cool-down – Waden, Gesäß (Figur 4), Kindhaltung, Oberschenkel vorn,
+  Unterarme (Zeitvorgaben in `prescription.js`, damit Timer und Text gleich sind). Einschränkungen über die
+  Vermeiden-Codes (z. B. Knie: keine Nordics, Kindhaltung, Oberschenkel vorn, Adduktoren-Schaukel).
+- **Technikhinweise für alle** Aufwärm-, Konditions-, Mobility- und Cool-down-Übungen, die bisher nur die Kurzbeschreibung
+  hatten (33 Übungen), Bilder für Beinarbeit-Drill, Schattenboxen locker und Steppen (`20b-exercises-plus.js`).
+- **Sportbezug:** Die Vorzugslisten je Sportart (`SPORT_FOCUS`) bekommen passende neue Übungen (Boxen: Außenrotation,
+  Farmer's Walk, Handgelenke; WT: Nordics, einbeiniges Kreuzheben, Tibialis, Pendelläufe, Adduktoren-Schaukel; ITF:
+  einbeiniges Kreuzheben, Seitstütz, Adduktoren-Schaukel) – bevorzugt, nie ausschließlich. Keine der neuen Übungen ist eine
+  Kick-Übung, also gibt es alle auch im Boxen.
+- Stimmpakete um die neuen Namen und Mengen ergänzt.
+- Tests 386 (1 neu; angepasst: Zahl der IDs 146; ITF-Hand-Anteil mit 120 statt 40 Einheiten und Untergrenze 0,18 statt 0,2 – über 8 × 200
+  Einheiten liegt der Anteil vorher wie nachher bei 0,22, einzelne Läufe streuen 0,20–0,23, die Grenze 0,2 riss zufällig; „Grundlagen festigen“ mit anderem
+  festen Startwert – über 25 Startwerte verfehlte die Prüfung vorher wie nachher 9-mal, der neue hält in beiden Ständen).
+  **Baseline neu geschrieben:** die größeren Auswahllisten verschieben die Zufallsfolge – in 194 von 216 Einheiten kommt
+  mindestens eine neue Übung vor, andere Übungen in 202, dadurch anderer Schwerpunkt in 74, andere Runden in 75 und der
+  zufällige kurze Sprungblock in 8 Einheiten anders; keine Regel für bestehende Inhalte geändert.
