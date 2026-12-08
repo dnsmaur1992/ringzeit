@@ -84,6 +84,19 @@
         (de) => (de ? `${techNm(kick)} langsam, mit Rückkehr in die Stellung.` : `${techNm(kick)} slowly, back into your stance.`),
         (de) => (c ? names(c) + "." : techNm(kick) + "."),
       ];
+    } else if (th.id === "feint" || th.id === "cutRing") {
+      // Teil 87: the feint or the cut-off on its own first, then in front of the unit's combination (without it)
+      const cc = ref && ref.combo ? noPre(ref.combo).filter((x) => x !== "step").slice(0, 3) : [],
+        nm = (de) => (cc.length ? names(cc) : techNm("jab")),
+        fe = th.id === "feint";
+      tpl = [
+        (de) =>
+          fe
+            ? de ? `Finten im Stand: Kopf, Schulter, ein angedeuteter Jab oder ${sp === "boxing" ? "Haken" : "Kick"} – kurz und klein, die Deckung bleibt oben.` : `Feints on the spot: head, shoulder, a hinted jab or ${sp === "boxing" ? "hook" : "kick"} – short and small, guard stays up.`
+            : de ? "Seitschritte nach links und rechts, Füße nicht kreuzen – dann ein Schritt schräg nach vorn, der den Weg abschneidet." : "Side steps left and right, feet never crossing – then one step forward at an angle that cuts off the way.",
+        (de) => (fe ? (de ? `Finte, dann ${nm(de)} verbunden.` : `Feint, then ${nm(de)} linked.`) : de ? `Weg abschneiden, dann ${nm(de)}.` : `Cut off the way, then ${nm(de)}.`),
+        (de) => (fe ? (de ? `Finte, ${nm(de)}, danach heraus aus der Distanz.` : `Feint, ${nm(de)}, then out of range.`) : de ? `Um einen gedachten Gegner kreisen: abschneiden, ${nm(de)}, heraus.` : `Circle an imagined opponent: cut off, ${nm(de)}, get out.`),
+      ];
     } else if (c) {
       tpl = [
         (de) => (de ? `Die Techniken einzeln: ${names(c)} – nach jeder zurück in die Kampfstellung.` : `The techniques one by one: ${names(c)} – back into your stance after each.`),

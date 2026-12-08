@@ -610,6 +610,9 @@
     punchVsKick: ["str.copenhagen_plank", "mob.active_leg_raises", "str.single_leg_calf_raises", "str.russian_twists"],
     sameStance: ["str.pallof_press", "str.single_leg_calf_raises", "pow.lateral_bounds", "str.plank_shoulder_taps"],
     openStance: ["str.pallof_press", "str.russian_twists", "str.single_leg_calf_raises", "pow.lateral_bounds"],
+    // Teil 87: quick shoulders and trunk for the feint, lateral power for cutting off
+    feint: ["str.plank_shoulder_taps", "str.russian_twists", "str.pallof_press", "str.single_leg_calf_raises"],
+    cutRing: ["pow.lateral_bounds", "str.single_leg_calf_raises", "str.lunges", "str.bulgarian_split_squats"],
     def: ["str.neck_iso_hold", "str.dead_bugs", "str.hollow_hold", "str.pallof_press", "str.plank"],
     k_dol: KF_STR,
     k_ban: KF_STR,
@@ -683,12 +686,17 @@
       },
       { id: "sameStance", tag: "hand", lvl: 1, ap: sameAp },
       { id: "openStance", tag: "mix", lvl: 1, ap: openAp(true) },
+      // Teil 87 (08.12.2026): a feint before the combination; cutting off an opponent who keeps moving away
+      { id: "feint", tag: "mix", lvl: 1 },
+      { id: "cutRing", tag: "mix" },
     ],
     boxing: [
       { id: "tallOpp", tag: "hand", ap: tallAp },
       { id: "shortOpp", tag: "hand", ap: shortAp },
       { id: "sameStance", tag: "hand", lvl: 1, ap: sameAp },
       { id: "openStance", tag: "hand", lvl: 1, ap: openAp(false) },
+      { id: "feint", tag: "hand", lvl: 1 },
+      { id: "cutRing", tag: "hand" },
     ],
     taekwondo: [
       { id: "tallOpp", tag: "kick", prefer: ["stepf", "dol", "jir", "dhu"] },
@@ -815,7 +823,7 @@
           if (seen.has(k)) return false;
           seen.add(k);
           return comboFits(c, kind, theme) && headOk(c);
-        });
+        }).map(noPre);
       P = repPool.by[key] = { list: cand.slice(0, REP_N), i: 0 };
     }
     if (P.list.length < REP_N) {
@@ -826,9 +834,10 @@
       // comes from the cover of the unit)
       if (c && need && repPool.off && !comboFits(c, kind, theme)) c = gen(null) || c;
       if (c && !comboFits(c, kind, theme)) repPool.off = true;
-      if (c && (!P.list.length || !P.list.some((x) => x.join() === c.join()))) P.list.push(c);
+      if (c && (!P.list.length || !P.list.some((x) => x.join() === noPre(c).join()))) P.list.push(noPre(c));
     }
-    return P.list[P.i++ % P.list.length].slice();
+    // (Teil 87: the feint or the cut-off of this unit's focus in front – a combination of another unit never brings its own)
+    return withPre(P.list[P.i++ % P.list.length].slice(), theme);
   }
   /* boxing: punches only; with a wrist or shoulder limit short light work instead of bag and pad load */
   function boxCombo(kind, theme) {
@@ -1115,6 +1124,76 @@
         "Body first, then head – e.g. body hook, then high kick.",
       ],
     },
+    /* Teil 87 (08.12.2026): feints, cutting off, reading the opponent, aiming and distance – tactics instead of power */
+    {
+      id: "feint",
+      light: true,
+      de: [
+        "Finten & Täuschen",
+        "Jede Aktion beginnt mit einer Finte – Kopf, Schulter oder ein angedeuteter Kick oder Schlag. B versucht, nicht darauf hereinzufallen, und merkt sich, worauf er reagiert hat. Nach 3–5 Aktionen tauschen.",
+        "Vor jeder Kombination eine Finte: Kopf oder Schulter zucken, einen Kick oder Schlag andeuten – dann die echte Technik.",
+      ],
+      en: [
+        "Feints & fakes",
+        "Every action starts with a feint – head, shoulder or a hinted kick or punch. B tries not to fall for it and notes what he reacted to. Swap every 3–5 exchanges.",
+        "A feint before every combination: twitch your head or shoulder, hint a kick or punch – then the real technique.",
+      ],
+    },
+    {
+      id: "cutring",
+      de: [
+        "Ring abschneiden",
+        "B weicht kreisend aus. A läuft nicht hinterher, sondern schneidet mit Seitschritten den Weg ab und stellt B am Seil oder Mattenrand – erst dann eine kurze, kontrollierte Kombination. Nach 30–40 s tauschen.",
+        "Stell dir einen Gegner vor, der kreisend ausweicht: nicht hinterherlaufen, mit Seitschritten den Weg abschneiden, dann die Kombination.",
+      ],
+      en: [
+        "Cutting off the ring",
+        "B circles away. A does not chase but cuts off the way with side steps and traps B at the ropes or the mat edge – only then a short, controlled combination. Swap after 30–40 s.",
+        "Picture an opponent circling away: don't chase, cut off his way with side steps, then the combination.",
+      ],
+    },
+    {
+      id: "scout",
+      lvl: 1,
+      de: [
+        "Lesen, dann treffen",
+        "Erste Rundenhälfte nur testen – Finten, Jab, angedeutete Kicks – und merken, wie B reagiert: weicht er zurück, blockt er, kontert er? Zweite Hälfte: genau diese Reaktion ausnutzen. Nächste Runde Rollen tauschen.",
+        "Erste Rundenhälfte nur Finten und Jab, locker und lesend. Zweite Hälfte mit vollen Kombinationen angreifen.",
+      ],
+      en: [
+        "Read, then hit",
+        "First half of the round only test – feints, jab, hinted kicks – and note how B reacts: does he step back, block, counter? Second half: use exactly that reaction. Swap roles next round.",
+        "First half of the round only feints and jab, loose and reading. Second half attack with full combinations.",
+      ],
+    },
+    {
+      id: "sharp",
+      light: true,
+      de: [
+        "Zielschießen",
+        "Ohne Kraft, nur leichter Kontakt. Vor der Runde ein Ziel festlegen – zum Beispiel nur Körper oder nur der Jab zum Kopf. A erzwingt mit Finten und Beinarbeit die Lücke und trifft genau dort. Nach 3–5 Aktionen tauschen.",
+        "Ein Ziel pro Runde festlegen – Körper oder Kopf – und jede Technik genau dorthin. Genauigkeit vor Kraft.",
+      ],
+      en: [
+        "Sharpshooting",
+        "No power, light contact only. Pick one target before the round – e.g. only the body or only the jab to the head. A creates the opening with feints and footwork and hits exactly there. Swap every 3–5 exchanges.",
+        "Pick one target per round – body or head – and put every technique exactly there. Accuracy before power.",
+      ],
+    },
+    {
+      id: "distance",
+      lvl: 1,
+      de: [
+        "Distanz lesen",
+        "B geht während der Aktion von A unerwartet zurück oder kommt entgegen. A passt die laufende Aktion an: Der Abstand wird größer – ein Kick, er wird kleiner – die Hände. Nach 3–5 Aktionen tauschen.",
+        "Eine Kombination beginnen und mittendrin die Distanz wechseln: Schritt zurück – ein Kick, Schritt vor – ein Haken.",
+      ],
+      en: [
+        "Reading distance",
+        "B unexpectedly steps back or comes forward during A's action. A adapts what he is doing: the gap grows – a kick, it shrinks – the hands. Swap every 3–5 exchanges.",
+        "Start a combination and change the distance halfway: step back – a kick, step in – a hook.",
+      ],
+    },
     {
       id: "free",
       lvl: 1,
@@ -1201,13 +1280,15 @@
     deflect: ["Ableiten", "Deflect"],
     check: ["Checken (Schienbein-Block)", "Check (shin block)"],
     lift: ["Fuß anheben", "Lift the foot"],
+    // Teil 87 (08.12.2026): turn the body away and roll the head with the cross over the lead shoulder, counter at once
+    roll: ["Schulterrolle", "Shoulder roll"],
   };
   Object.assign(DEFS, TKDT.DEFS, ITFT.DEFS); // taekwondo defences (Zurückweichen, Ausweichen, Abblocken, Eindrehen)
   const COUNTER_ATT = {
     // 28.11.2026: no double guard – parry, slip (outside; inside or with a cross only together with the counter), duck,
     // footwork or an active block
     jab: { lvl: 0, d: [["parry", 0], ["step", 0], ["slip", 1], ["slipin", 2]] },
-    cross: { lvl: 0, d: [["parry", 0], ["step", 0], ["slip", 1], ["slipx", 2]] },
+    cross: { lvl: 0, d: [["parry", 0], ["step", 0], ["slip", 1], ["slipx", 2], ["roll", 2]] },
     round: { lvl: 0, d: [["block", 0], ["step", 0]] },
     hook: { lvl: 1, d: [["duck", 1], ["block", 1]] },
     front: { lvl: 1, d: [["deflect", 1], ["step", 1]] },
@@ -1234,6 +1315,7 @@
     deflect: ["cross", "round"],
     step: ["jab", "front"],
     lift: ["round", "cross"],
+    roll: ["cross", "jab"],
   };
   // low kicks: checked and stepped out half and half – alternating within a session, random start
   let lowTurn = 0;
@@ -2796,6 +2878,7 @@
         notes.push(t("gearNote"));
         // a mixed group: pairs spar under one rule
         if (grpLk()) notes.push(t("grpSpar"));
+        notes.push(t(box ? "cornerNoteBox" : isTkd() ? "cornerNoteTkd" : "cornerNote"));
         // what "complete protective gear" means in this sport (7e; boxing keeps its own note below)
         if (!box) notes.push(t(isTkd() ? (tkdUnitStyle() === "itf" ? "gearItf" : "gearWt") : "gearKb"));
         if (isTkd() && tkdUnitStyle() === "wt") notes.push(t("wtSparNote"));

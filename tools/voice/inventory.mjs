@@ -245,7 +245,9 @@ export function collect(a, full = true) {
 export const VOCAB_FN = `function vocabulary(){const out=[],de=S.profile.lang==='de',lr=de?[' vorne',' hinten']:[' lead',' rear'];
   for(const [sp,st] of [['kickboxing',null],['boxing',null],['taekwondo','wt'],['taekwondo','itf']]){S.profile.sport=sp;S.profile.tkd=Object.assign(S.profile.tkd||{},{style:st||'wt'});unitStyle=st;
     const keys=Object.keys(sp==='taekwondo'?tkm().TECH:TECH);
-    for(const x of keys){let w;try{w=SPEAK[S.profile.lang][x]||techNm(x,true);}catch(e){continue;} if(!w)continue; out.push(w,w+lr[0],w+lr[1]);}}
+    for(const x of keys){let w;try{w=SPEAK[S.profile.lang][x]||techNm(x,true);}catch(e){continue;} if(!w)continue; out.push(w);if(STRIKE.has(x)||(tkm().SIDED&&tkm().SIDED.has(x)))out.push(w+lr[0],w+lr[1]);}}
+  // (Teil 87) every defence by name – a rare one (the shoulder roll from Fortgeschritten) is easily missed by the samples
+  for(const d of Object.values(DEFS))out.push(d[de?0:1]);
   unitStyle=null;return out;}`;
 /* the parts: key = how the app looks a part up (voiceSegs) -> [text as it is said, "calm" for breathing and meditation];
    a part the training also says keeps the training's pace */

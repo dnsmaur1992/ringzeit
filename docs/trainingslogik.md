@@ -103,6 +103,17 @@ eigener Text in der Einheit; man erkennt ihn an den Runden und am Kraftblock (Be
   Schlaghand bzw. Kick). Boxen ohne Kick-Konter, Taekwondo über bevorzugte Techniken (groß: Vorwärtsschritt, Halbkreis,
   Faust; klein: Front-, Seitwärts-, Schiebetritt, Rückwärtsschritt; gleiche Auslage: Schiebetritt, Wechsel, Sichel;
   versetzte Auslage: Halbkreistritt). Bei vielen Schwerpunkten wächst das Ausgleichsfenster mit, damit jeder dran kommt.
+- **Taktik nach Urquidez (Teil 87, 08.12.2026):** zwei weitere taktische Schwerpunkte für Kickboxen und Boxen –
+  *Finte, dann die Kombination* (ab Technikstufe 1) und *Den Weg abschneiden, dann treffen* (ab Beginn). Vor jede
+  Kombination der Einheit kommt „Finte“ bzw. „Weg abschneiden“; das ist kein Schlag: Bewegungsregeln, Länge (Technikstufe)
+  und Seiten sehen die Kombination ohne sie, übernommene Kombinationen anderer Einheiten bekommen die Aktion dieser Einheit
+  (und nie eine fremde). Eigene Vorbereitung (Finten im Stand / Seitschritte, dann mit der Kombination). Sparringsaufgaben
+  (Kickboxen und Boxen): Finten & Täuschen und Zielschießen (ohne Kraft, auch in Tapering-/Erholungs-/Prüfungswochen),
+  Ring abschneiden, Lesen dann treffen und Distanz lesen (ab Stufe 1). Abwehr *Schulterrolle* gegen den Cross ab
+  Fortgeschritten (Antwort Cross oder Jab). Partnersparring: Hinweis „Partner als Ecke“ (er nennt nach jeder Runde, was
+  durchkam; die Lücke dahinter wird in der nächsten Runde geschlossen). Nicht übernommen (veraltet, riskant oder verboten):
+  Abhärtung ohne Schoner, Nackenbrücke auf dem Kopf, Kopfstoß, Gelenk-/Augen-/Kehlentechniken, Einschüchterungs-Tricks,
+  Ernährungs- und Laufregeln des Buchs.
 - **Breite Schwerpunkte in allen Sportarten:** *Beinarbeit* (etwa die Hälfte der Runden nach dem Einstieg sind
   Beinarbeit-Runden) und *Verteidigung & Konter* (Ausweich- und Konterrunden; im Kickboxen mit Partner bekommt jede
   Partnerrunde nach der ersten eine Gegenaktion). Kinder bekommen nur Doppeldeckung, Rausgehen und Block.

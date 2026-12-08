@@ -157,8 +157,10 @@
     // (both shorter levels, 01.12.2026: the beginning keeps the rule and the opening of the theme; a finish theme gets its
     // finish in the whole combination – as the build-up always did)
     const keeps = (p, key) => (!tkd && shortLv ? (!fs.must || fs.must(p)) && (!fs.start || fs.start.every((x, i) => p[i] === x)) : Math.max(...key) < p.length && (!fs.must || fs.must(p)));
-    const partOk = (F) => {
-      const key = pbKey(F, theme, fs);
+    const partOk = (F0) => {
+      // (Teil 87: the beginning is measured without the feint or cut-off in front)
+      const F = noPre(F0),
+        key = pbKey(F, theme, fs);
       for (let l = 1; l <= F.length - 1; l++) {
         const p = F.slice(0, l),
           a = spec.lvl < 2 ? actN(p) : l;
@@ -186,11 +188,22 @@
         for (let t = 0; shortLv && t < 8 && (!c || seen.has(c.join())); t++) c = strip(big(nd, seen));
         if (simple && b > 0 && (!c || seen.has(c.join()))) break;
       }
+      // (Teil 87: a combination of another unit gets the feint or cut-off of this focus in front)
+      if (!m && c) c = withPre(c, theme);
       seen.add(c.join());
       bigs.push({ c, m });
     }
     // the first block of a big combination: its first 3–5 actions (children 2), a clean ending, the theme kept
-    const part = (F) => {
+    // (Teil 87: the beginning of a combination with a feint or cut-off in front is found without it, then gets it back)
+    const part = (F0) => {
+      const p0 = F0 && F0[0];
+      if (F0 && PRE.has(p0)) {
+        const r = part1(F0.slice(1));
+        return r ? [p0, ...noPre(r)] : r;
+      }
+      return part1(F0);
+    };
+    const part1 = (F) => {
       const key = pbKey(F, theme, fs),
         lo = spec.part[0],
         hi = Math.min(spec.part[1], F.length - 1),

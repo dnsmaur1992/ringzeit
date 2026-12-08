@@ -1280,6 +1280,10 @@
    "Abschluss",
    ""
   ],
+  "abschneiden": [
+   "abschneiden",
+   ""
+  ],
   "abtauchen": [
    "Abtauchen",
    ""
@@ -1420,10 +1424,6 @@
    "Ap Chagi",
    ""
   ],
-  "ap chagi – nach jeder zurück in die kampfstellung": [
-   "Ap Chagi – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "ap chagi langsam": [
    "Ap Chagi langsam",
    ""
@@ -1432,24 +1432,24 @@
    "Ap Chagi verbunden",
    ""
   ],
-  "ap joomuk jirugi": [
-   "Ap Joomuk Jirugi",
+  "ap chagi – nach jeder zurück in die kampfstellung": [
+   "Ap Chagi – nach jeder zurück in die Kampfstellung",
    ""
   ],
-  "ap joomuk jirugi – nach jeder zurück in die kampfstellung": [
-   "Ap Joomuk Jirugi – nach jeder zurück in die Kampfstellung",
+  "ap joomuk jirugi": [
+   "Ap Joomuk Jirugi",
    ""
   ],
   "ap joomuk jirugi verbunden": [
    "Ap Joomuk Jirugi verbunden",
    ""
   ],
-  "ap-chagi": [
-   "Ap-chagi",
+  "ap joomuk jirugi – nach jeder zurück in die kampfstellung": [
+   "Ap Joomuk Jirugi – nach jeder zurück in die Kampfstellung",
    ""
   ],
-  "ap-chagi – nach jeder zurück in die kampfstellung": [
-   "Ap-chagi – nach jeder zurück in die Kampfstellung",
+  "ap-chagi": [
+   "Ap-chagi",
    ""
   ],
   "ap-chagi langsam": [
@@ -1462,6 +1462,10 @@
   ],
   "ap-chagi verbunden": [
    "Ap-chagi verbunden",
+   ""
+  ],
+  "ap-chagi – nach jeder zurück in die kampfstellung": [
+   "Ap-chagi – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "arbeit 1 von 5": [
@@ -1564,10 +1568,6 @@
    "Axttritt",
    ""
   ],
-  "axttritt – nach jeder zurück in die kampfstellung": [
-   "Axttritt – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "axttritt hinten": [
    "Axttritt hinten",
    ""
@@ -1578,6 +1578,10 @@
   ],
   "axttritt vorne": [
    "Axttritt vorne",
+   ""
+  ],
+  "axttritt – nach jeder zurück in die kampfstellung": [
+   "Axttritt – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "backkick gedreht körper": [
@@ -1608,12 +1612,12 @@
    "Bandae Dollyo Chagi",
    ""
   ],
-  "bandae dollyo chagi – nach jeder zurück in die kampfstellung": [
-   "Bandae Dollyo Chagi – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "bandae dollyo chagi verbunden": [
    "Bandae Dollyo Chagi verbunden",
+   ""
+  ],
+  "bandae dollyo chagi – nach jeder zurück in die kampfstellung": [
+   "Bandae Dollyo Chagi – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "bandagen-schläge am sack": [
@@ -1622,10 +1626,6 @@
   ],
   "bandal-chagi": [
    "Bandal-chagi",
-   ""
-  ],
-  "bandal-chagi – nach jeder zurück in die kampfstellung": [
-   "Bandal-chagi – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "bandal-chagi langsam": [
@@ -1640,8 +1640,8 @@
    "Bandal-chagi verbunden",
    ""
   ],
-  "bänder-aktivierung": [
-   "Bänder-Aktivierung",
+  "bandal-chagi – nach jeder zurück in die kampfstellung": [
+   "Bandal-chagi – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "bauch-abhärtung": [
@@ -1808,6 +1808,10 @@
    "Burpees",
    ""
   ],
+  "bänder-aktivierung": [
+   "Bänder-Aktivierung",
+   ""
+  ],
   "checken (schienbein-block)": [
    "Checken (Schienbein-Block)",
    ""
@@ -1836,20 +1840,12 @@
    "Cross",
    ""
   ],
-  "cross – nach jeder zurück in die kampfstellung": [
-   "Cross – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "cross hinten": [
    "Cross hinten",
    ""
   ],
   "cross körper": [
    "Cross Körper",
-   ""
-  ],
-  "cross körper – nach jeder zurück in die kampfstellung": [
-   "Cross Körper – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "cross körper hinten": [
@@ -1864,6 +1860,10 @@
    "Cross Körper vorne",
    ""
   ],
+  "cross körper – nach jeder zurück in die kampfstellung": [
+   "Cross Körper – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
   "cross verbunden": [
    "Cross verbunden",
    ""
@@ -1872,12 +1872,20 @@
    "Cross vorne",
    ""
   ],
+  "cross – nach jeder zurück in die kampfstellung": [
+   "Cross – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
   "dabei cross": [
    "dabei Cross",
    ""
   ],
   "dabei cross gegen einen gedachten angriff": [
    "dabei Cross gegen einen gedachten Angriff",
+   ""
+  ],
+  "dabei haken über den jab": [
+   "dabei Haken über den Jab",
    ""
   ],
   "danach heraus aus der distanz": [
@@ -1906,6 +1914,22 @@
   ],
   "dann bal-bakkum": [
    "dann Bal-bakkum",
+   ""
+  ],
+  "dann bal-bakkum verbunden": [
+   "dann Bal-bakkum verbunden",
+   ""
+  ],
+  "dann bal-bakkum – nach jeder zurück in die kampfstellung": [
+   "dann Bal-bakkum – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
+  "dann cross": [
+   "dann Cross",
+   ""
+  ],
+  "dann cross körper": [
+   "dann Cross Körper",
    ""
   ],
   "dann das knie in die ausholstellung für ap chagi heben und kurz halten": [
@@ -1964,12 +1988,36 @@
    "dann Dwi-chagi H",
    ""
   ],
+  "dann frontkick körper": [
+   "dann Frontkick Körper",
+   ""
+  ],
+  "dann haken": [
+   "dann Haken",
+   ""
+  ],
+  "dann high kick kopf": [
+   "dann High Kick Kopf",
+   ""
+  ],
+  "dann jab": [
+   "dann Jab",
+   ""
+  ],
+  "dann jab körper": [
+   "dann Jab Körper",
+   ""
+  ],
   "dann konter": [
    "dann Konter",
    ""
   ],
   "dann kopf": [
    "dann Kopf",
+   ""
+  ],
+  "dann low kick oberschenkel": [
+   "dann Low Kick Oberschenkel",
    ""
   ],
   "dann rechts": [
@@ -1980,8 +2028,16 @@
    "dann Schritte vor",
    ""
   ],
+  "dann sidekick körper": [
+   "dann Sidekick Körper",
+   ""
+  ],
   "dann sofort wieder hinein": [
    "dann sofort wieder hinein",
+   ""
+  ],
+  "dann treffen": [
+   "dann treffen",
    ""
   ],
   "darf jetzt ruhen": [
@@ -2096,9 +2152,17 @@
    "Der Atem fließt ganz von allein",
    "calm"
   ],
+  "der ausweicht": [
+   "der ausweicht",
+   ""
+  ],
   "der boden hält dich": [
    "Der Boden hält dich",
    "calm"
+  ],
+  "der den weg abschneidet": [
+   "der den Weg abschneidet",
+   ""
   ],
   "der mund": [
    "der Mund",
@@ -2115,6 +2179,10 @@
   "die augen": [
    "die Augen",
    "calm"
+  ],
+  "die deckung bleibt oben": [
+   "die Deckung bleibt oben",
+   ""
   ],
   "die distanz schnell zu überbrücken und am körper zu arbeiten": [
    "die Distanz schnell zu überbrücken und am Körper zu arbeiten",
@@ -2176,6 +2244,10 @@
    "Distanz & Ausgang",
    ""
   ],
+  "distanz lesen": [
+   "Distanz lesen",
+   ""
+  ],
   "distanzspiel": [
    "Distanzspiel",
    ""
@@ -2184,20 +2256,16 @@
    "Dollyeo-chagi Eolgul",
    ""
   ],
-  "dollyeo-chagi eolgul – nach jeder zurück in die kampfstellung": [
-   "Dollyeo-chagi Eolgul – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "dollyeo-chagi eolgul verbunden": [
    "Dollyeo-chagi Eolgul verbunden",
    ""
   ],
-  "dollyeo-chagi momtong": [
-   "Dollyeo-chagi Momtong",
+  "dollyeo-chagi eolgul – nach jeder zurück in die kampfstellung": [
+   "Dollyeo-chagi Eolgul – nach jeder zurück in die Kampfstellung",
    ""
   ],
-  "dollyeo-chagi momtong – nach jeder zurück in die kampfstellung": [
-   "Dollyeo-chagi Momtong – nach jeder zurück in die Kampfstellung",
+  "dollyeo-chagi momtong": [
+   "Dollyeo-chagi Momtong",
    ""
   ],
   "dollyeo-chagi momtong h": [
@@ -2216,24 +2284,24 @@
    "Dollyeo-chagi Momtong verbunden",
    ""
   ],
-  "dollyo chagi": [
-   "Dollyo Chagi",
+  "dollyeo-chagi momtong – nach jeder zurück in die kampfstellung": [
+   "Dollyeo-chagi Momtong – nach jeder zurück in die Kampfstellung",
    ""
   ],
-  "dollyo chagi – nach jeder zurück in die kampfstellung": [
-   "Dollyo Chagi – nach jeder zurück in die Kampfstellung",
+  "dollyo chagi": [
+   "Dollyo Chagi",
    ""
   ],
   "dollyo chagi (kopf)": [
    "Dollyo Chagi (Kopf)",
    ""
   ],
-  "dollyo chagi (kopf) – nach jeder zurück in die kampfstellung": [
-   "Dollyo Chagi (Kopf) – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "dollyo chagi (kopf) verbunden": [
    "Dollyo Chagi (Kopf) verbunden",
+   ""
+  ],
+  "dollyo chagi (kopf) – nach jeder zurück in die kampfstellung": [
+   "Dollyo Chagi (Kopf) – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "dollyo chagi langsam": [
@@ -2242,6 +2310,14 @@
   ],
   "dollyo chagi verbunden": [
    "Dollyo Chagi verbunden",
+   ""
+  ],
+  "dollyo chagi – nach jeder zurück in die kampfstellung": [
+   "Dollyo Chagi – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
+  "doppeldeckung": [
+   "Doppeldeckung",
    ""
   ],
   "doppelkick körper–kopf (gleiches bein)": [
@@ -2254,6 +2330,10 @@
   ],
   "doppelkick körper–kopf (gleiches bein) vorne": [
    "Doppelkick Körper–Kopf (gleiches Bein) vorne",
+   ""
+  ],
+  "dora-ditgi": [
+   "Dora-ditgi",
    ""
   ],
   "drehhakentritt": [
@@ -2404,6 +2484,14 @@
    "Dwi-chagi langsam",
    ""
   ],
+  "dwi-chagi verbunden": [
+   "Dwi-chagi verbunden",
+   ""
+  ],
+  "dwi-chagi – nach jeder zurück in die kampfstellung": [
+   "Dwi-chagi – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
   "dwi-huryeo-chagi": [
    "Dwi-huryeo-chagi",
    ""
@@ -2416,8 +2504,24 @@
    "Dwit Chagi langsam",
    ""
   ],
+  "dwit chagi verbunden": [
+   "Dwit Chagi verbunden",
+   ""
+  ],
+  "dwit chagi – nach jeder zurück in die kampfstellung": [
+   "Dwit Chagi – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
   "dynamisches dehnen": [
    "Dynamisches Dehnen",
+   ""
+  ],
+  "ein angedeuteter jab oder haken – kurz und klein": [
+   "ein angedeuteter Jab oder Haken – kurz und klein",
+   ""
+  ],
+  "ein angedeuteter jab oder kick – kurz und klein": [
+   "ein angedeuteter Jab oder Kick – kurz und klein",
    ""
   ],
   "ein knie – drei tritte in zeitlupe": [
@@ -2556,10 +2660,6 @@
    "Faustrücken-Schlag",
    ""
   ],
-  "faustrücken-schlag – nach jeder zurück in die kampfstellung": [
-   "Faustrücken-Schlag – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "faustrücken-schlag hinten": [
    "Faustrücken-Schlag hinten",
    ""
@@ -2570,6 +2670,10 @@
   ],
   "faustrücken-schlag vorne": [
    "Faustrücken-Schlag vorne",
+   ""
+  ],
+  "faustrücken-schlag – nach jeder zurück in die kampfstellung": [
+   "Faustrücken-Schlag – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "faustschluss-kraft": [
@@ -2624,6 +2728,18 @@
    "Fingerstrecken gegen Gummiband",
    ""
   ],
+  "finte": [
+   "Finte",
+   ""
+  ],
+  "finten & täuschen": [
+   "Finten & Täuschen",
+   ""
+  ],
+  "finten im stand": [
+   "Finten im Stand",
+   ""
+  ],
   "freies technisches sparring": [
    "Freies technisches Sparring",
    ""
@@ -2660,6 +2776,10 @@
    "Froschdehnung",
    ""
   ],
+  "fuß anheben": [
+   "Fuß anheben",
+   ""
+  ],
   "fußballen am sack": [
    "Fußballen am Sack",
    ""
@@ -2672,10 +2792,6 @@
    "Fußfeger",
    ""
   ],
-  "fußfeger – nach jeder zurück in die kampfstellung": [
-   "Fußfeger – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "fußfeger hinten": [
    "Fußfeger hinten",
    ""
@@ -2686,6 +2802,18 @@
   ],
   "fußfeger vorne": [
    "Fußfeger vorne",
+   ""
+  ],
+  "fußfeger – nach jeder zurück in die kampfstellung": [
+   "Fußfeger – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
+  "füße nicht kreuzen – dann ein schritt schräg nach vorn": [
+   "Füße nicht kreuzen – dann ein Schritt schräg nach vorn",
+   ""
+  ],
+  "gegen einen gegner": [
+   "Gegen einen Gegner",
    ""
   ],
   "gegen einen größeren gegner": [
@@ -2804,10 +2932,6 @@
    "Haken",
    ""
   ],
-  "haken – nach jeder zurück in die kampfstellung": [
-   "Haken – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "haken hinten": [
    "Haken hinten",
    ""
@@ -2818,6 +2942,10 @@
   ],
   "haken vorne": [
    "Haken vorne",
+   ""
+  ],
+  "haken – nach jeder zurück in die kampfstellung": [
+   "Haken – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "halbdistanz": [
@@ -2888,20 +3016,20 @@
    "Hauptteil",
    ""
   ],
-  "heraus – locker": [
-   "heraus – locker",
+  "heraus": [
+   "heraus",
    ""
   ],
   "heraus und in den winkel": [
    "heraus und in den Winkel",
    ""
   ],
-  "high kick kopf": [
-   "High Kick Kopf",
+  "heraus – locker": [
+   "heraus – locker",
    ""
   ],
-  "high kick kopf – nach jeder zurück in die kampfstellung": [
-   "High Kick Kopf – nach jeder zurück in die Kampfstellung",
+  "high kick kopf": [
+   "High Kick Kopf",
    ""
   ],
   "high kick kopf hinten": [
@@ -2914,6 +3042,10 @@
   ],
   "high kick kopf vorne": [
    "High Kick Kopf vorne",
+   ""
+  ],
+  "high kick kopf – nach jeder zurück in die kampfstellung": [
+   "High Kick Kopf – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "hinein in die nahdistanz – knie": [
@@ -3016,6 +3148,10 @@
    "Ich zähle die ersten Runden mit dir",
    "calm"
   ],
+  "ihm mit seitschritten den weg abzuschneiden": [
+   "ihm mit Seitschritten den Weg abzuschneiden",
+   ""
+  ],
   "ihn mit langen techniken auf distanz zu halten": [
    "ihn mit langen Techniken auf Distanz zu halten",
    ""
@@ -3088,20 +3224,12 @@
    "Jab",
    ""
   ],
-  "jab – nach jeder zurück in die kampfstellung": [
-   "Jab – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "jab hinten": [
    "Jab hinten",
    ""
   ],
   "jab körper": [
    "Jab Körper",
-   ""
-  ],
-  "jab körper – nach jeder zurück in die kampfstellung": [
-   "Jab Körper – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "jab körper hinten": [
@@ -3116,12 +3244,20 @@
    "Jab Körper vorne",
    ""
   ],
+  "jab körper – nach jeder zurück in die kampfstellung": [
+   "Jab Körper – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
   "jab verbunden": [
    "Jab verbunden",
    ""
   ],
   "jab vorne": [
    "Jab vorne",
+   ""
+  ],
+  "jab – nach jeder zurück in die kampfstellung": [
+   "Jab – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "jayu matsogi (leichtkontakt)": [
@@ -3468,10 +3604,6 @@
    "Knie Körper",
    ""
   ],
-  "knie körper – nach jeder zurück in die kampfstellung": [
-   "Knie Körper – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "knie körper hinten": [
    "Knie Körper hinten",
    ""
@@ -3482,6 +3614,10 @@
   ],
   "knie körper vorne": [
    "Knie Körper vorne",
+   ""
+  ],
+  "knie körper – nach jeder zurück in die kampfstellung": [
+   "Knie Körper – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "knöchel-klopfen": [
@@ -3528,16 +3664,24 @@
    "Konzentriert",
    "calm"
   ],
+  "kopf": [
+   "Kopf",
+   ""
+  ],
+  "kurz andehnen": [
+   "Kurz andehnen",
+   ""
+  ],
+  "kurzhantel-drücken": [
+   "Kurzhantel-Drücken",
+   ""
+  ],
   "körper": [
    "Körper",
    ""
   ],
   "körperhaken": [
    "Körperhaken",
-   ""
-  ],
-  "körperhaken – nach jeder zurück in die kampfstellung": [
-   "Körperhaken – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "körperhaken hinten": [
@@ -3552,12 +3696,8 @@
    "Körperhaken vorne",
    ""
   ],
-  "kurz andehnen": [
-   "Kurz andehnen",
-   ""
-  ],
-  "kurzhantel-drücken": [
-   "Kurzhantel-Drücken",
+  "körperhaken – nach jeder zurück in die kampfstellung": [
+   "Körperhaken – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "langsam": [
@@ -3600,10 +3740,6 @@
    "lass sie vorbeiziehen wie Wolken",
    "calm"
   ],
-  "läuft": [
-   "Läuft",
-   ""
-  ],
   "leg dich bequem hin": [
    "Leg dich bequem hin",
    "calm"
@@ -3615,6 +3751,10 @@
   "lenk deine aufmerksamkeit jetzt zu deinen füßen": [
    "Lenk deine Aufmerksamkeit jetzt zu deinen Füßen",
    "calm"
+  ],
+  "lesen": [
+   "Lesen",
+   ""
   ],
   "letzte runde": [
    "Letzte Runde",
@@ -3652,12 +3792,12 @@
    "Low Kick Oberschenkel",
    ""
   ],
-  "low kick oberschenkel – nach jeder zurück in die kampfstellung": [
-   "Low Kick Oberschenkel – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "low kick oberschenkel verbunden": [
    "Low Kick Oberschenkel verbunden",
+   ""
+  ],
+  "low kick oberschenkel – nach jeder zurück in die kampfstellung": [
+   "Low Kick Oberschenkel – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "low kick vorne": [
@@ -3666,6 +3806,10 @@
   ],
   "low-kick-fokus": [
    "Low-Kick-Fokus",
+   ""
+  ],
+  "läuft": [
+   "Läuft",
    ""
   ],
   "mach es dir bequem": [
@@ -3684,16 +3828,16 @@
    "Mireo-chagi",
    ""
   ],
-  "mireo-chagi – nach jeder zurück in die kampfstellung": [
-   "Mireo-chagi – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "mireo-chagi langsam": [
    "Mireo-chagi langsam",
    ""
   ],
   "mireo-chagi verbunden": [
    "Mireo-chagi verbunden",
+   ""
+  ],
+  "mireo-chagi – nach jeder zurück in die kampfstellung": [
+   "Mireo-chagi – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "mit dem zweiten jab nachzusetzen": [
@@ -3740,12 +3884,12 @@
    "Momtong-jireugi",
    ""
   ],
-  "momtong-jireugi – nach jeder zurück in die kampfstellung": [
-   "Momtong-jireugi – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "momtong-jireugi verbunden": [
    "Momtong-jireugi verbunden",
+   ""
+  ],
+  "momtong-jireugi – nach jeder zurück in die kampfstellung": [
+   "Momtong-jireugi – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "mountain climbers": [
@@ -3756,12 +3900,12 @@
    "Mulleo-ditgi",
    ""
   ],
-  "mulleo-ditgi – nach jeder zurück in die kampfstellung": [
-   "Mulleo-ditgi – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "mulleo-ditgi verbunden": [
    "Mulleo-ditgi verbunden",
+   ""
+  ],
+  "mulleo-ditgi – nach jeder zurück in die kampfstellung": [
+   "Mulleo-ditgi – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "nach jeder abwehr sofort zu kontern": [
@@ -3784,16 +3928,16 @@
    "Naeryeo-chagi",
    ""
   ],
-  "naeryeo-chagi – nach jeder zurück in die kampfstellung": [
-   "Naeryeo-chagi – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "naeryeo-chagi langsam": [
    "Naeryeo-chagi langsam",
    ""
   ],
   "naeryeo-chagi verbunden": [
    "Naeryeo-chagi verbunden",
+   ""
+  ],
+  "naeryeo-chagi – nach jeder zurück in die kampfstellung": [
+   "Naeryeo-chagi – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "neben die linie": [
@@ -3856,10 +4000,6 @@
    "Offenes Buch",
    ""
   ],
-  "öffne die augen": [
-   "öffne die Augen",
-   "calm"
-  ],
   "ohne dabei die deckung zu öffnen": [
    "ohne dabei die Deckung zu öffnen",
    ""
@@ -3918,6 +4058,10 @@
   ],
   "ohne frontal stehen zu bleiben": [
    "ohne frontal stehen zu bleiben",
+   ""
+  ],
+  "ohne ihm hinterherzulaufen": [
+   "ohne ihm hinterherzulaufen",
    ""
   ],
   "ohne in seine schlaghand zu laufen": [
@@ -4028,12 +4172,12 @@
    "Richtungswechsel auf Kommando",
    ""
   ],
-  "roundhouse körper": [
-   "Roundhouse Körper",
+  "ring abschneiden": [
+   "Ring abschneiden",
    ""
   ],
-  "roundhouse körper – nach jeder zurück in die kampfstellung": [
-   "Roundhouse Körper – nach jeder zurück in die Kampfstellung",
+  "roundhouse körper": [
+   "Roundhouse Körper",
    ""
   ],
   "roundhouse körper hinten": [
@@ -4048,32 +4192,8 @@
    "Roundhouse Körper vorne",
    ""
   ],
-  "rückschläge gehören dazu": [
-   "Rückschläge gehören dazu",
-   "calm"
-  ],
-  "rückwärtstritt": [
-   "Rückwärtstritt",
-   ""
-  ],
-  "rückwärtstritt (gedreht)": [
-   "Rückwärtstritt (gedreht)",
-   ""
-  ],
-  "rückwärtstritt (gedreht) hinten": [
-   "Rückwärtstritt (gedreht) hinten",
-   ""
-  ],
-  "rückwärtstritt (gedreht) vorne": [
-   "Rückwärtstritt (gedreht) vorne",
-   ""
-  ],
-  "rückwärtstritt hinten": [
-   "Rückwärtstritt hinten",
-   ""
-  ],
-  "rückwärtstritt vorne": [
-   "Rückwärtstritt vorne",
+  "roundhouse körper – nach jeder zurück in die kampfstellung": [
+   "Roundhouse Körper – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "ruhig": [
@@ -4088,12 +4208,12 @@
    "Ruhig ein",
    "calm"
   ],
-  "rumänisches kreuzheben": [
-   "Rumänisches Kreuzheben",
-   ""
-  ],
   "rumpf an den sack": [
    "Rumpf an den Sack",
+   ""
+  ],
+  "rumänisches kreuzheben": [
+   "Rumänisches Kreuzheben",
    ""
   ],
   "rund um die augen wird alles ganz ruhig": [
@@ -4186,6 +4306,34 @@
   ],
   "russian twists": [
    "Russian Twists",
+   ""
+  ],
+  "rückschläge gehören dazu": [
+   "Rückschläge gehören dazu",
+   "calm"
+  ],
+  "rückwärtstritt": [
+   "Rückwärtstritt",
+   ""
+  ],
+  "rückwärtstritt (gedreht)": [
+   "Rückwärtstritt (gedreht)",
+   ""
+  ],
+  "rückwärtstritt (gedreht) hinten": [
+   "Rückwärtstritt (gedreht) hinten",
+   ""
+  ],
+  "rückwärtstritt (gedreht) vorne": [
+   "Rückwärtstritt (gedreht) vorne",
+   ""
+  ],
+  "rückwärtstritt hinten": [
+   "Rückwärtstritt hinten",
+   ""
+  ],
+  "rückwärtstritt vorne": [
+   "Rückwärtstritt vorne",
    ""
   ],
   "sack hand-fuß": [
@@ -4324,10 +4472,6 @@
    "Schiebetritt",
    ""
   ],
-  "schiebetritt – nach jeder zurück in die kampfstellung": [
-   "Schiebetritt – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "schiebetritt hinten": [
    "Schiebetritt hinten",
    ""
@@ -4338,6 +4482,10 @@
   ],
   "schiebetritt vorne": [
    "Schiebetritt vorne",
+   ""
+  ],
+  "schiebetritt – nach jeder zurück in die kampfstellung": [
+   "Schiebetritt – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "schienbein am sandsack": [
@@ -4366,14 +4514,6 @@
   ],
   "schnelle schritte und winkel": [
    "schnelle Schritte und Winkel",
-   ""
-  ],
-  "schön": [
-   "Schön",
-   "calm"
-  ],
-  "schräg hinein": [
-   "schräg hinein",
    ""
   ],
   "schritt für schritt": [
@@ -4420,10 +4560,6 @@
    "Schritt zurück",
    ""
   ],
-  "schritt zurück – nach jeder zurück in die kampfstellung": [
-   "Schritt zurück – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "schritt zurück hinten": [
    "Schritt zurück hinten",
    ""
@@ -4434,6 +4570,10 @@
   ],
   "schritt zurück vorne": [
    "Schritt zurück vorne",
+   ""
+  ],
+  "schritt zurück – nach jeder zurück in die kampfstellung": [
+   "Schritt zurück – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "schritte und ap chagi": [
@@ -4456,6 +4596,10 @@
    "Schritte und Cross",
    ""
   ],
+  "schritte und cross körper": [
+   "Schritte und Cross Körper",
+   ""
+  ],
   "schritte und dollyeo-chagi eolgul": [
    "Schritte und Dollyeo-chagi Eolgul",
    ""
@@ -4470,6 +4614,10 @@
   ],
   "schritte und faustrücken-schlag": [
    "Schritte und Faustrücken-Schlag",
+   ""
+  ],
+  "schritte und frontkick körper": [
+   "Schritte und Frontkick Körper",
    ""
   ],
   "schritte und gleitschritt": [
@@ -4500,6 +4648,10 @@
    "Schritte und Momtong-jireugi",
    ""
   ],
+  "schritte und nae-ditgi": [
+   "Schritte und Nae-ditgi",
+   ""
+  ],
   "schritte und schritt vor": [
    "Schritte und Schritt vor",
    ""
@@ -4512,12 +4664,32 @@
    "Schritte und Yeop-chagi",
    ""
   ],
+  "schritte und yop chagi": [
+   "Schritte und Yop Chagi",
+   ""
+  ],
   "schritte vor": [
    "Schritte vor",
    ""
   ],
+  "schräg hinein": [
+   "schräg hinein",
+   ""
+  ],
+  "schulter": [
+   "Schulter",
+   ""
+  ],
   "schulter & brust": [
    "Schulter & Brust",
+   ""
+  ],
+  "schulter oder einer angedeuteten technik zu finten": [
+   "Schulter oder einer angedeuteten Technik zu finten",
+   ""
+  ],
+  "schulterrolle": [
+   "Schulterrolle",
    ""
   ],
   "schwer und warm": [
@@ -4527,6 +4699,10 @@
   "schwerpunkt heute": [
    "Schwerpunkt heute",
    ""
+  ],
+  "schön": [
+   "Schön",
+   "calm"
   ],
   "seil-intervalle": [
    "Seil-Intervalle",
@@ -4596,10 +4772,6 @@
    "Seitschritt",
    ""
   ],
-  "seitschritt – nach jeder zurück in die kampfstellung": [
-   "Seitschritt – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "seitschritt hinten": [
    "Seitschritt hinten",
    ""
@@ -4610,6 +4782,14 @@
   ],
   "seitschritt vorne": [
    "Seitschritt vorne",
+   ""
+  ],
+  "seitschritt – nach jeder zurück in die kampfstellung": [
+   "Seitschritt – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
+  "seitschritte nach links und rechts": [
+   "Seitschritte nach links und rechts",
    ""
   ],
   "seitwärtstritt": [
@@ -4644,8 +4824,16 @@
    "Sicheltritt hinten",
    ""
   ],
+  "sicheltritt verbunden": [
+   "Sicheltritt verbunden",
+   ""
+  ],
   "sicheltritt vorne": [
    "Sicheltritt vorne",
+   ""
+  ],
+  "sicheltritt – nach jeder zurück in die kampfstellung": [
+   "Sicheltritt – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "sidekick körper": [
@@ -4708,6 +4896,10 @@
    "Slip nach außen gegen einen gedachten Angriff",
    ""
   ],
+  "slip nach innen": [
+   "Slip nach innen",
+   ""
+  ],
   "sofort wieder heraus": [
    "sofort wieder heraus",
    ""
@@ -4724,10 +4916,6 @@
    "Spinning Hook Kick Kopf",
    ""
   ],
-  "spinning hook kick kopf – nach jeder zurück in die kampfstellung": [
-   "Spinning Hook Kick Kopf – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "spinning hook kick kopf hinten": [
    "Spinning Hook Kick Kopf hinten",
    ""
@@ -4740,16 +4928,20 @@
    "Spinning Hook Kick Kopf vorne",
    ""
   ],
+  "spinning hook kick kopf – nach jeder zurück in die kampfstellung": [
+   "Spinning Hook Kick Kopf – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
   "sprints": [
    "Sprints",
    ""
   ],
-  "sprünge mit vierteldrehung": [
-   "Sprünge mit Vierteldrehung",
-   ""
-  ],
   "sprunggelenk an der wand": [
    "Sprunggelenk an der Wand",
+   ""
+  ],
+  "sprünge mit vierteldrehung": [
+   "Sprünge mit Vierteldrehung",
    ""
   ],
   "spür": [
@@ -4824,10 +5016,6 @@
    "Stepping im Rhythmus",
    ""
   ],
-  "stück für stück": [
-   "Stück für Stück",
-   "calm"
-  ],
   "stufe 1": [
    "Stufe 1",
    ""
@@ -4840,16 +5028,16 @@
    "Stufe 3",
    ""
   ],
+  "stück für stück": [
+   "Stück für Stück",
+   "calm"
+  ],
   "such dir eine bequeme position": [
    "Such dir eine bequeme Position",
    "calm"
   ],
   "switch-frontkick körper (gewechseltes bein)": [
    "Switch-Frontkick Körper (gewechseltes Bein)",
-   ""
-  ],
-  "switch-frontkick körper (gewechseltes bein) – nach jeder zurück in die kampfstellung": [
-   "Switch-Frontkick Körper (gewechseltes Bein) – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "switch-frontkick körper (gewechseltes bein) hinten": [
@@ -4862,6 +5050,10 @@
   ],
   "switch-frontkick körper (gewechseltes bein) vorne": [
    "Switch-Frontkick Körper (gewechseltes Bein) vorne",
+   ""
+  ],
+  "switch-frontkick körper (gewechseltes bein) – nach jeder zurück in die kampfstellung": [
+   "Switch-Frontkick Körper (gewechseltes Bein) – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "taube": [
@@ -4900,12 +5092,28 @@
    "Ttwieo-dollyeo-chagi",
    ""
   ],
+  "ttwieo-dollyeo-chagi verbunden": [
+   "Ttwieo-dollyeo-chagi verbunden",
+   ""
+  ],
+  "ttwieo-dollyeo-chagi – nach jeder zurück in die kampfstellung": [
+   "Ttwieo-dollyeo-chagi – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
   "ttwieo-yeop-chagi": [
    "Ttwieo-yeop-chagi",
    ""
   ],
   "twimyo dollyo chagi": [
    "Twimyo Dollyo Chagi",
+   ""
+  ],
+  "twimyo yop chagi": [
+   "Twimyo Yop Chagi",
+   ""
+  ],
+  "um einen gedachten gegner kreisen": [
+   "Um einen gedachten Gegner kreisen",
    ""
   ],
   "und mein bestes ist genug": [
@@ -4932,10 +5140,6 @@
    "Uppercut",
    ""
   ],
-  "uppercut – nach jeder zurück in die kampfstellung": [
-   "Uppercut – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "uppercut hinten": [
    "Uppercut hinten",
    ""
@@ -4946,6 +5150,10 @@
   ],
   "uppercut vorne": [
    "Uppercut vorne",
+   ""
+  ],
+  "uppercut – nach jeder zurück in die kampfstellung": [
+   "Uppercut – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "verbunden": [
@@ -4975,6 +5183,10 @@
   "von zehn bis eins": [
    "von zehn bis eins",
    "calm"
+  ],
+  "vor jeder kombination mit kopf": [
+   "vor jeder Kombination mit Kopf",
+   ""
   ],
   "vorbereitung auf den schwerpunkt": [
    "Vorbereitung auf den Schwerpunkt",
@@ -5015,6 +5227,10 @@
   "was heute war": [
    "was heute war",
    "calm"
+  ],
+  "weg abschneiden": [
+   "Weg abschneiden",
+   ""
   ],
   "wenn du fertig bist": [
    "wenn du fertig bist",
@@ -5080,10 +5296,6 @@
    "Yeop-chagi",
    ""
   ],
-  "yeop-chagi – nach jeder zurück in die kampfstellung": [
-   "Yeop-chagi – nach jeder zurück in die Kampfstellung",
-   ""
-  ],
   "yeop-chagi langsam": [
    "Yeop-chagi langsam",
    ""
@@ -5096,12 +5308,12 @@
    "Yeop-chagi verbunden",
    ""
   ],
-  "yop chagi": [
-   "Yop Chagi",
+  "yeop-chagi – nach jeder zurück in die kampfstellung": [
+   "Yeop-chagi – nach jeder zurück in die Kampfstellung",
    ""
   ],
-  "yop chagi – nach jeder zurück in die kampfstellung": [
-   "Yop Chagi – nach jeder zurück in die Kampfstellung",
+  "yop chagi": [
+   "Yop Chagi",
    ""
   ],
   "yop chagi langsam": [
@@ -5112,12 +5324,16 @@
    "Yop Chagi verbunden",
    ""
   ],
-  "zähl deine atemzüge rückwärts": [
-   "Zähl deine Atemzüge rückwärts",
-   "calm"
+  "yop chagi – nach jeder zurück in die kampfstellung": [
+   "Yop Chagi – nach jeder zurück in die Kampfstellung",
+   ""
   ],
   "zeitlupen-kicks": [
    "Zeitlupen-Kicks",
+   ""
+  ],
+  "zielschießen": [
+   "Zielschießen",
    ""
   ],
   "zurück aus der distanz": [
@@ -5147,6 +5363,14 @@
   "zurückweichen gegen einen gedachten angriff": [
    "Zurückweichen gegen einen gedachten Angriff",
    ""
+  ],
+  "zähl deine atemzüge rückwärts": [
+   "Zähl deine Atemzüge rückwärts",
+   "calm"
+  ],
+  "öffne die augen": [
+   "öffne die Augen",
+   "calm"
   ]
  },
  "en": {
@@ -6474,6 +6698,14 @@
    "90/90 hip switches",
    ""
   ],
+  "a hinted jab or hook – short and small": [
+   "a hinted jab or hook – short and small",
+   ""
+  ],
+  "a hinted jab or kick – short and small": [
+   "a hinted jab or kick – short and small",
+   ""
+  ],
   "a little more tension can go": [
    "a little more tension can go",
    "calm"
@@ -6538,6 +6770,10 @@
    "Against a taller opponent",
    ""
   ],
+  "against an opponent who keeps moving away": [
+   "Against an opponent who keeps moving away",
+   ""
+  ],
   "against the opposite stance": [
    "Against the opposite stance",
    ""
@@ -6578,10 +6814,6 @@
    "Ap Chagi",
    ""
   ],
-  "ap chagi – back into your stance after each": [
-   "Ap Chagi – back into your stance after each",
-   ""
-  ],
   "ap chagi linked": [
    "Ap Chagi linked",
    ""
@@ -6590,24 +6822,24 @@
    "Ap Chagi slowly",
    ""
   ],
-  "ap joomuk jirugi": [
-   "Ap Joomuk Jirugi",
+  "ap chagi – back into your stance after each": [
+   "Ap Chagi – back into your stance after each",
    ""
   ],
-  "ap joomuk jirugi – back into your stance after each": [
-   "Ap Joomuk Jirugi – back into your stance after each",
+  "ap joomuk jirugi": [
+   "Ap Joomuk Jirugi",
    ""
   ],
   "ap joomuk jirugi linked": [
    "Ap Joomuk Jirugi linked",
    ""
   ],
-  "ap-chagi": [
-   "Ap-chagi",
+  "ap joomuk jirugi – back into your stance after each": [
+   "Ap Joomuk Jirugi – back into your stance after each",
    ""
   ],
-  "ap-chagi – back into your stance after each": [
-   "Ap-chagi – back into your stance after each",
+  "ap-chagi": [
+   "Ap-chagi",
    ""
   ],
   "ap-chagi linked": [
@@ -6620,6 +6852,10 @@
   ],
   "ap-chagi v": [
    "Ap-chagi V",
+   ""
+  ],
+  "ap-chagi – back into your stance after each": [
+   "Ap-chagi – back into your stance after each",
    ""
   ],
   "as you breathe out": [
@@ -6654,10 +6890,6 @@
    "Axe kick",
    ""
   ],
-  "axe kick – back into your stance after each": [
-   "Axe kick – back into your stance after each",
-   ""
-  ],
   "axe kick head": [
    "Axe kick head",
    ""
@@ -6680,6 +6912,10 @@
   ],
   "axe kick rear": [
    "Axe kick rear",
+   ""
+  ],
+  "axe kick – back into your stance after each": [
+   "Axe kick – back into your stance after each",
    ""
   ],
   "back and sideways": [
@@ -6730,10 +6966,6 @@
    "Back-fist strike",
    ""
   ],
-  "back-fist strike – back into your stance after each": [
-   "Back-fist strike – back into your stance after each",
-   ""
-  ],
   "back-fist strike lead": [
    "Back-fist strike lead",
    ""
@@ -6744,6 +6976,10 @@
   ],
   "back-fist strike rear": [
    "Back-fist strike rear",
+   ""
+  ],
+  "back-fist strike – back into your stance after each": [
+   "Back-fist strike – back into your stance after each",
    ""
   ],
   "bag": [
@@ -6782,20 +7018,16 @@
    "Bandae Dollyo Chagi",
    ""
   ],
-  "bandae dollyo chagi – back into your stance after each": [
-   "Bandae Dollyo Chagi – back into your stance after each",
-   ""
-  ],
   "bandae dollyo chagi linked": [
    "Bandae Dollyo Chagi linked",
    ""
   ],
-  "bandal-chagi": [
-   "Bandal-chagi",
+  "bandae dollyo chagi – back into your stance after each": [
+   "Bandae Dollyo Chagi – back into your stance after each",
    ""
   ],
-  "bandal-chagi – back into your stance after each": [
-   "Bandal-chagi – back into your stance after each",
+  "bandal-chagi": [
+   "Bandal-chagi",
    ""
   ],
   "bandal-chagi linked": [
@@ -6808,6 +7040,10 @@
   ],
   "bandal-chagi v": [
    "Bandal-chagi V",
+   ""
+  ],
+  "bandal-chagi – back into your stance after each": [
+   "Bandal-chagi – back into your stance after each",
    ""
   ],
   "bare fist on the bag": [
@@ -6918,10 +7154,6 @@
    "Body hook",
    ""
   ],
-  "body hook – back into your stance after each": [
-   "Body hook – back into your stance after each",
-   ""
-  ],
   "body hook lead": [
    "body hook lead",
    ""
@@ -6932,6 +7164,10 @@
   ],
   "body hook rear": [
    "body hook rear",
+   ""
+  ],
+  "body hook – back into your stance after each": [
+   "Body hook – back into your stance after each",
    ""
   ],
   "bounce & burst": [
@@ -7030,6 +7266,10 @@
    "Check (shin block) against an imagined attack",
    ""
   ],
+  "circle an imagined opponent": [
+   "Circle an imagined opponent",
+   ""
+  ],
   "clear and ready": [
    "clear and ready",
    "calm"
@@ -7102,24 +7342,24 @@
    "Crescent kick lead",
    ""
   ],
+  "crescent kick linked": [
+   "Crescent kick linked",
+   ""
+  ],
   "crescent kick rear": [
    "Crescent kick rear",
+   ""
+  ],
+  "crescent kick – back into your stance after each": [
+   "Crescent kick – back into your stance after each",
    ""
   ],
   "cross": [
    "Cross",
    ""
   ],
-  "cross – back into your stance after each": [
-   "Cross – back into your stance after each",
-   ""
-  ],
   "cross body": [
    "Cross body",
-   ""
-  ],
-  "cross body – back into your stance after each": [
-   "Cross body – back into your stance after each",
    ""
   ],
   "cross body lead": [
@@ -7134,6 +7374,10 @@
    "Cross body rear",
    ""
   ],
+  "cross body – back into your stance after each": [
+   "Cross body – back into your stance after each",
+   ""
+  ],
   "cross lead": [
    "Cross lead",
    ""
@@ -7144,6 +7388,22 @@
   ],
   "cross rear": [
    "Cross rear",
+   ""
+  ],
+  "cross – back into your stance after each": [
+   "Cross – back into your stance after each",
+   ""
+  ],
+  "cut off": [
+   "Cut off",
+   ""
+  ],
+  "cut off the way": [
+   "Cut off the way",
+   ""
+  ],
+  "cutting off the ring": [
+   "Cutting off the ring",
    ""
   ],
   "dead bugs": [
@@ -7178,20 +7438,16 @@
    "Dollyeo-chagi Eolgul",
    ""
   ],
-  "dollyeo-chagi eolgul – back into your stance after each": [
-   "Dollyeo-chagi Eolgul – back into your stance after each",
-   ""
-  ],
   "dollyeo-chagi eolgul linked": [
    "Dollyeo-chagi Eolgul linked",
    ""
   ],
-  "dollyeo-chagi momtong": [
-   "Dollyeo-chagi Momtong",
+  "dollyeo-chagi eolgul – back into your stance after each": [
+   "Dollyeo-chagi Eolgul – back into your stance after each",
    ""
   ],
-  "dollyeo-chagi momtong – back into your stance after each": [
-   "Dollyeo-chagi Momtong – back into your stance after each",
+  "dollyeo-chagi momtong": [
+   "Dollyeo-chagi Momtong",
    ""
   ],
   "dollyeo-chagi momtong h": [
@@ -7210,24 +7466,24 @@
    "Dollyeo-chagi Momtong V",
    ""
   ],
-  "dollyo chagi": [
-   "Dollyo Chagi",
+  "dollyeo-chagi momtong – back into your stance after each": [
+   "Dollyeo-chagi Momtong – back into your stance after each",
    ""
   ],
-  "dollyo chagi – back into your stance after each": [
-   "Dollyo Chagi – back into your stance after each",
+  "dollyo chagi": [
+   "Dollyo Chagi",
    ""
   ],
   "dollyo chagi (kopf)": [
    "Dollyo Chagi (Kopf)",
    ""
   ],
-  "dollyo chagi (kopf) – back into your stance after each": [
-   "Dollyo Chagi (Kopf) – back into your stance after each",
-   ""
-  ],
   "dollyo chagi (kopf) linked": [
    "Dollyo Chagi (Kopf) linked",
+   ""
+  ],
+  "dollyo chagi (kopf) – back into your stance after each": [
+   "Dollyo Chagi (Kopf) – back into your stance after each",
    ""
   ],
   "dollyo chagi linked": [
@@ -7238,8 +7494,20 @@
    "Dollyo Chagi slowly",
    ""
   ],
+  "dollyo chagi – back into your stance after each": [
+   "Dollyo Chagi – back into your stance after each",
+   ""
+  ],
   "done": [
    "Done",
+   ""
+  ],
+  "dora-ditgi": [
+   "Dora-ditgi",
+   ""
+  ],
+  "double guard": [
+   "Double guard",
    ""
   ],
   "double kick body–head (same leg)": [
@@ -7270,8 +7538,16 @@
    "Dwi-chagi",
    ""
   ],
+  "dwi-chagi linked": [
+   "Dwi-chagi linked",
+   ""
+  ],
   "dwi-chagi slowly": [
    "Dwi-chagi slowly",
+   ""
+  ],
+  "dwi-chagi – back into your stance after each": [
+   "Dwi-chagi – back into your stance after each",
    ""
   ],
   "dwi-huryeo-chagi": [
@@ -7282,8 +7558,16 @@
    "Dwit Chagi",
    ""
   ],
+  "dwit chagi linked": [
+   "Dwit Chagi linked",
+   ""
+  ],
   "dwit chagi slowly": [
    "Dwit Chagi slowly",
+   ""
+  ],
+  "dwit chagi – back into your stance after each": [
+   "Dwit Chagi – back into your stance after each",
    ""
   ],
   "dynamic stretching": [
@@ -7406,6 +7690,22 @@
    "Feel your toes",
    "calm"
   ],
+  "feet never crossing – then one step forward at an angle that cuts off the way": [
+   "feet never crossing – then one step forward at an angle that cuts off the way",
+   ""
+  ],
+  "feint": [
+   "Feint",
+   ""
+  ],
+  "feints & fakes": [
+   "Feints & fakes",
+   ""
+  ],
+  "feints on the spot": [
+   "Feints on the spot",
+   ""
+  ],
   "fighting stance": [
    "Fighting stance",
    ""
@@ -7502,8 +7802,16 @@
    "Focus on countering right after each defence",
    ""
   ],
+  "focus on cutting off his way with side steps": [
+   "focus on cutting off his way with side steps",
+   ""
+  ],
   "focus on driving the hip into the low kick": [
    "Focus on driving the hip into the low kick",
+   ""
+  ],
+  "focus on feinting before every combination – head": [
+   "Focus on feinting before every combination – head",
    ""
   ],
   "focus on finishing the combination cleanly with the head kick": [
@@ -7594,10 +7902,6 @@
    "Foot sweep",
    ""
   ],
-  "foot sweep – back into your stance after each": [
-   "Foot sweep – back into your stance after each",
-   ""
-  ],
   "foot sweep lead": [
    "Foot sweep lead",
    ""
@@ -7608,6 +7912,10 @@
   ],
   "foot sweep rear": [
    "Foot sweep rear",
+   ""
+  ],
+  "foot sweep – back into your stance after each": [
+   "Foot sweep – back into your stance after each",
    ""
   ],
   "footwork drill": [
@@ -7690,6 +7998,10 @@
    "Gently move your fingers and toes",
    "calm"
   ],
+  "get out": [
+   "get out",
+   ""
+  ],
   "get out – loose": [
    "get out – loose",
    ""
@@ -7726,6 +8038,10 @@
    "Grip strength",
    ""
   ],
+  "guard stays up": [
+   "guard stays up",
+   ""
+  ],
   "guard up": [
    "guard up",
    ""
@@ -7754,6 +8070,10 @@
    "Hands only",
    ""
   ],
+  "head": [
+   "head",
+   ""
+  ],
   "heavy and warm": [
    "Heavy and warm",
    "calm"
@@ -7766,10 +8086,6 @@
    "High kick head",
    ""
   ],
-  "high kick head – back into your stance after each": [
-   "High kick head – back into your stance after each",
-   ""
-  ],
   "high kick head lead": [
    "high kick head lead",
    ""
@@ -7780,6 +8096,10 @@
   ],
   "high kick head rear": [
    "high kick head rear",
+   ""
+  ],
+  "high kick head – back into your stance after each": [
+   "High kick head – back into your stance after each",
    ""
   ],
   "high pace": [
@@ -7806,10 +8126,6 @@
    "Hook",
    ""
   ],
-  "hook – back into your stance after each": [
-   "Hook – back into your stance after each",
-   ""
-  ],
   "hook kick head": [
    "hook kick head",
    ""
@@ -7832,6 +8148,10 @@
   ],
   "hook rear": [
    "Hook rear",
+   ""
+  ],
+  "hook – back into your stance after each": [
+   "Hook – back into your stance after each",
    ""
   ],
   "hosinsul (self-defence": [
@@ -7962,16 +8282,8 @@
    "Jab",
    ""
   ],
-  "jab – back into your stance after each": [
-   "Jab – back into your stance after each",
-   ""
-  ],
   "jab body": [
    "Jab body",
-   ""
-  ],
-  "jab body – back into your stance after each": [
-   "Jab body – back into your stance after each",
    ""
   ],
   "jab body lead": [
@@ -7986,6 +8298,10 @@
    "Jab body rear",
    ""
   ],
+  "jab body – back into your stance after each": [
+   "Jab body – back into your stance after each",
+   ""
+  ],
   "jab lead": [
    "Jab lead",
    ""
@@ -7996,6 +8312,10 @@
   ],
   "jab rear": [
    "Jab rear",
+   ""
+  ],
+  "jab – back into your stance after each": [
+   "Jab – back into your stance after each",
    ""
   ],
   "jayu matsogi (light contact)": [
@@ -8090,10 +8410,6 @@
    "Knee body",
    ""
   ],
-  "knee body – back into your stance after each": [
-   "Knee body – back into your stance after each",
-   ""
-  ],
   "knee body lead": [
    "Knee body lead",
    ""
@@ -8104,6 +8420,10 @@
   ],
   "knee body rear": [
    "Knee body rear",
+   ""
+  ],
+  "knee body – back into your stance after each": [
+   "Knee body – back into your stance after each",
    ""
   ],
   "knee-to-wall ankle": [
@@ -8190,6 +8510,10 @@
    "Lie down comfortably and pull up your blanket",
    "calm"
   ],
+  "lift the foot": [
+   "Lift the foot",
+   ""
+  ],
   "line jumps": [
    "Line jumps",
    ""
@@ -8218,12 +8542,12 @@
    "Low kick thigh",
    ""
   ],
-  "low kick thigh – back into your stance after each": [
-   "Low kick thigh – back into your stance after each",
-   ""
-  ],
   "low kick thigh linked": [
    "Low kick thigh linked",
+   ""
+  ],
+  "low kick thigh – back into your stance after each": [
+   "Low kick thigh – back into your stance after each",
    ""
   ],
   "lunges": [
@@ -8242,10 +8566,6 @@
    "Mireo-chagi",
    ""
   ],
-  "mireo-chagi – back into your stance after each": [
-   "Mireo-chagi – back into your stance after each",
-   ""
-  ],
   "mireo-chagi linked": [
    "Mireo-chagi linked",
    ""
@@ -8254,16 +8574,20 @@
    "Mireo-chagi slowly",
    ""
   ],
+  "mireo-chagi – back into your stance after each": [
+   "Mireo-chagi – back into your stance after each",
+   ""
+  ],
   "momtong-jireugi": [
    "Momtong-jireugi",
    ""
   ],
-  "momtong-jireugi – back into your stance after each": [
-   "Momtong-jireugi – back into your stance after each",
-   ""
-  ],
   "momtong-jireugi linked": [
    "Momtong-jireugi linked",
+   ""
+  ],
+  "momtong-jireugi – back into your stance after each": [
+   "Momtong-jireugi – back into your stance after each",
    ""
   ],
   "mountain climbers": [
@@ -8286,12 +8610,12 @@
    "Mulleo-ditgi",
    ""
   ],
-  "mulleo-ditgi – back into your stance after each": [
-   "Mulleo-ditgi – back into your stance after each",
-   ""
-  ],
   "mulleo-ditgi linked": [
    "Mulleo-ditgi linked",
+   ""
+  ],
+  "mulleo-ditgi – back into your stance after each": [
+   "Mulleo-ditgi – back into your stance after each",
    ""
   ],
   "my breath is my anchor": [
@@ -8306,16 +8630,16 @@
    "Naeryeo-chagi",
    ""
   ],
-  "naeryeo-chagi – back into your stance after each": [
-   "Naeryeo-chagi – back into your stance after each",
-   ""
-  ],
   "naeryeo-chagi linked": [
    "Naeryeo-chagi linked",
    ""
   ],
   "naeryeo-chagi slowly": [
    "Naeryeo-chagi slowly",
+   ""
+  ],
+  "naeryeo-chagi – back into your stance after each": [
+   "Naeryeo-chagi – back into your stance after each",
    ""
   ],
   "neck mobility": [
@@ -8718,10 +9042,6 @@
    "Push kick",
    ""
   ],
-  "push kick – back into your stance after each": [
-   "Push kick – back into your stance after each",
-   ""
-  ],
   "push kick lead": [
    "Push kick lead",
    ""
@@ -8732,6 +9052,10 @@
   ],
   "push kick rear": [
    "Push kick rear",
+   ""
+  ],
+  "push kick – back into your stance after each": [
+   "Push kick – back into your stance after each",
    ""
   ],
   "push-ups": [
@@ -8752,6 +9076,14 @@
   ],
   "range & exit": [
    "Range & exit",
+   ""
+  ],
+  "read": [
+   "Read",
+   ""
+  ],
+  "reading distance": [
+   "Reading distance",
    ""
   ],
   "rest": [
@@ -8866,10 +9198,6 @@
    "Roundhouse body",
    ""
   ],
-  "roundhouse body – back into your stance after each": [
-   "Roundhouse body – back into your stance after each",
-   ""
-  ],
   "roundhouse body lead": [
    "roundhouse body lead",
    ""
@@ -8880,6 +9208,10 @@
   ],
   "roundhouse body rear": [
    "roundhouse body rear",
+   ""
+  ],
+  "roundhouse body – back into your stance after each": [
+   "Roundhouse body – back into your stance after each",
    ""
   ],
   "roundhouse kick head": [
@@ -9046,6 +9378,10 @@
    "Shadowboxing",
    ""
   ],
+  "sharpshooting": [
+   "Sharpshooting",
+   ""
+  ],
   "shin checks": [
    "Shin checks",
    ""
@@ -9062,8 +9398,20 @@
    "Short pre-stretch",
    ""
   ],
+  "shoulder": [
+   "shoulder",
+   ""
+  ],
   "shoulder & chest": [
    "Shoulder & chest",
+   ""
+  ],
+  "shoulder or a hinted technique – without opening your guard": [
+   "shoulder or a hinted technique – without opening your guard",
+   ""
+  ],
+  "shoulder roll": [
+   "Shoulder roll",
    ""
   ],
   "shuffle in and out": [
@@ -9118,10 +9466,6 @@
    "Side step",
    ""
   ],
-  "side step – back into your stance after each": [
-   "Side step – back into your stance after each",
-   ""
-  ],
   "side step (yeop-ditgi)": [
    "Side step (Yeop-ditgi)",
    ""
@@ -9144,6 +9488,14 @@
   ],
   "side step rear": [
    "Side step rear",
+   ""
+  ],
+  "side step – back into your stance after each": [
+   "Side step – back into your stance after each",
+   ""
+  ],
+  "side steps left and right": [
+   "Side steps left and right",
    ""
   ],
   "simply start again": [
@@ -9218,6 +9570,10 @@
    "Slip & counter",
    ""
   ],
+  "slip inside with a hook over the jab": [
+   "Slip inside with a hook over the jab",
+   ""
+  ],
   "slip lead": [
    "Slip lead",
    ""
@@ -9250,12 +9606,12 @@
    "slow and clean",
    ""
   ],
-  "slow-motion kicks": [
-   "Slow-motion kicks",
-   ""
-  ],
   "slow)": [
    "slow)",
+   ""
+  ],
+  "slow-motion kicks": [
+   "Slow-motion kicks",
    ""
   ],
   "slowly come back": [
@@ -9286,10 +9642,6 @@
    "Spinning hook kick head",
    ""
   ],
-  "spinning hook kick head – back into your stance after each": [
-   "Spinning hook kick head – back into your stance after each",
-   ""
-  ],
   "spinning hook kick head lead": [
    "Spinning hook kick head lead",
    ""
@@ -9300,6 +9652,10 @@
   ],
   "spinning hook kick head rear": [
    "Spinning hook kick head rear",
+   ""
+  ],
+  "spinning hook kick head – back into your stance after each": [
+   "Spinning hook kick head – back into your stance after each",
    ""
   ],
   "spinning hook kick lead": [
@@ -9354,10 +9710,6 @@
    "Step back",
    ""
   ],
-  "step back – back into your stance after each": [
-   "Step back – back into your stance after each",
-   ""
-  ],
   "step back (mulleo-ditgi)": [
    "Step back (Mulleo-ditgi)",
    ""
@@ -9380,6 +9732,10 @@
   ],
   "step back rear": [
    "Step back rear",
+   ""
+  ],
+  "step back – back into your stance after each": [
+   "Step back – back into your stance after each",
    ""
   ],
   "step by step": [
@@ -9478,6 +9834,10 @@
    "Steps and Cross",
    ""
   ],
+  "steps and cross body": [
+   "Steps and Cross body",
+   ""
+  ],
   "steps and dollyeo-chagi eolgul": [
    "Steps and Dollyeo-chagi Eolgul",
    ""
@@ -9488,6 +9848,10 @@
   ],
   "steps and dollyo chagi": [
    "Steps and Dollyo Chagi",
+   ""
+  ],
+  "steps and front kick body": [
+   "Steps and Front kick body",
    ""
   ],
   "steps and hook": [
@@ -9514,6 +9878,10 @@
    "Steps and Momtong-jireugi",
    ""
   ],
+  "steps and nae-ditgi": [
+   "Steps and Nae-ditgi",
+   ""
+  ],
   "steps and side kick body": [
    "Steps and Side kick body",
    ""
@@ -9530,8 +9898,12 @@
    "Steps and Yeop-chagi",
    ""
   ],
+  "steps and yop chagi": [
+   "Steps and Yop Chagi",
+   ""
+  ],
   "steps forward": [
-   "Steps forward",
+   "steps forward",
    ""
   ],
   "straight back out": [
@@ -9550,10 +9922,6 @@
    "Switch front kick body (switched leg)",
    ""
   ],
-  "switch front kick body (switched leg) – back into your stance after each": [
-   "Switch front kick body (switched leg) – back into your stance after each",
-   ""
-  ],
   "switch front kick body (switched leg) lead": [
    "Switch front kick body (switched leg) lead",
    ""
@@ -9564,6 +9932,10 @@
   ],
   "switch front kick body (switched leg) rear": [
    "Switch front kick body (switched leg) rear",
+   ""
+  ],
+  "switch front kick body (switched leg) – back into your stance after each": [
+   "Switch front kick body (switched leg) – back into your stance after each",
    ""
   ],
   "switch jumps": [
@@ -9638,8 +10010,24 @@
    "then Bal-bakkum",
    ""
   ],
+  "then bal-bakkum linked": [
+   "then Bal-bakkum linked",
+   ""
+  ],
+  "then bal-bakkum – back into your stance after each": [
+   "then Bal-bakkum – back into your stance after each",
+   ""
+  ],
   "then counter": [
    "then counter",
+   ""
+  ],
+  "then cross": [
+   "then Cross",
+   ""
+  ],
+  "then cross body": [
+   "then Cross body",
    ""
   ],
   "then dollyeo-chagi momtong h": [
@@ -9654,8 +10042,32 @@
    "then Dwi-chagi H",
    ""
   ],
+  "then front kick body": [
+   "then Front kick body",
+   ""
+  ],
   "then head": [
    "then head",
+   ""
+  ],
+  "then high kick head": [
+   "then High kick head",
+   ""
+  ],
+  "then hit": [
+   "then hit",
+   ""
+  ],
+  "then hook": [
+   "then Hook",
+   ""
+  ],
+  "then jab": [
+   "then Jab",
+   ""
+  ],
+  "then jab body": [
+   "then Jab body",
    ""
   ],
   "then lift the knee into the chamber for ap chagi and hold briefly": [
@@ -9702,6 +10114,10 @@
    "then lift the knee into the chamber for Yop Chagi and hold briefly",
    ""
   ],
+  "then low kick thigh": [
+   "then Low kick thigh",
+   ""
+  ],
   "then out at an angle": [
    "then out at an angle",
    ""
@@ -9712,6 +10128,10 @@
   ],
   "then right": [
    "then right",
+   ""
+  ],
+  "then side kick body": [
+   "then Side kick body",
    ""
   ],
   "then steps forward": [
@@ -9802,6 +10222,14 @@
    "Ttwieo-dollyeo-chagi",
    ""
   ],
+  "ttwieo-dollyeo-chagi linked": [
+   "Ttwieo-dollyeo-chagi linked",
+   ""
+  ],
+  "ttwieo-dollyeo-chagi – back into your stance after each": [
+   "Ttwieo-dollyeo-chagi – back into your stance after each",
+   ""
+  ],
   "ttwieo-yeop-chagi": [
    "Ttwieo-yeop-chagi",
    ""
@@ -9838,16 +10266,16 @@
    "Twimyo Dollyo Chagi",
    ""
   ],
+  "twimyo yop chagi": [
+   "Twimyo Yop Chagi",
+   ""
+  ],
   "up next": [
    "Up next",
    ""
   ],
   "uppercut": [
    "Uppercut",
-   ""
-  ],
-  "uppercut – back into your stance after each": [
-   "Uppercut – back into your stance after each",
    ""
   ],
   "uppercut lead": [
@@ -9860,6 +10288,10 @@
   ],
   "uppercut rear": [
    "uppercut rear",
+   ""
+  ],
+  "uppercut – back into your stance after each": [
+   "Uppercut – back into your stance after each",
    ""
   ],
   "warm and whole": [
@@ -9912,6 +10344,10 @@
   ],
   "without backing into the corner": [
    "without backing into the corner",
+   ""
+  ],
+  "without chasing him": [
+   "without chasing him",
    ""
   ],
   "without crossing your feet": [
@@ -10050,10 +10486,6 @@
    "Yeop-chagi",
    ""
   ],
-  "yeop-chagi – back into your stance after each": [
-   "Yeop-chagi – back into your stance after each",
-   ""
-  ],
   "yeop-chagi linked": [
    "Yeop-chagi linked",
    ""
@@ -10066,12 +10498,12 @@
    "Yeop-chagi V",
    ""
   ],
-  "yop chagi": [
-   "Yop Chagi",
+  "yeop-chagi – back into your stance after each": [
+   "Yeop-chagi – back into your stance after each",
    ""
   ],
-  "yop chagi – back into your stance after each": [
-   "Yop Chagi – back into your stance after each",
+  "yop chagi": [
+   "Yop Chagi",
    ""
   ],
   "yop chagi linked": [
@@ -10080,6 +10512,10 @@
   ],
   "yop chagi slowly": [
    "Yop Chagi slowly",
+   ""
+  ],
+  "yop chagi – back into your stance after each": [
+   "Yop Chagi – back into your stance after each",
    ""
   ],
   "you are calm": [

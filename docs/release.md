@@ -261,3 +261,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 04.12. | Eingebaute Stimme für alles: Training (auch „Unterbrechen“), nächste Übung, Atmen (ruhig), Mobility; iPhone-Stimme als Reserve | 376 |
 | 06.12. | Ziel bei Eigengewichtsübungen folgt deiner letzten Leistung (auch über den Bereich, auch in der Entlastungswoche); Ringwaage-Hinweis nicht mehr über laufendem Training | 378 |
 | 07.12. | Geplante Einheiten übernehmen dein letztes Training (Kraftziele werden nach jedem Speichern neu berechnet) | 379 |
+| 08.12. | Taktik: Schwerpunkte Finte und Ring abschneiden, 5 neue Sparringsaufgaben, Schulterrolle, Partner als Ecke, Artikel „Taktik“, neue Tipps | 382 |

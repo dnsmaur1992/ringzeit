@@ -121,6 +121,11 @@
       s: "Wikipedia: Bill Wallace",
     },
     {
+      de: "Benny Urquidez bekam den Spitznamen „The Jet“ bei einem Kampf in New York – Fans gaben ihn ihm wegen seines schnellen Stils. Er gehört zu den Pionieren des Full Contact in den USA.",
+      en: "Benny Urquidez got the nickname “The Jet” at a fight in New York – fans gave it to him for his fast style. He is one of the pioneers of full contact in the USA.",
+      s: "B. Urquidez: Training and Fighting Skills (1981)",
+    },
+    {
       de: "Die Queensberry-Regeln von 1867 machten Handschuhe im Boxen zur Pflicht und führten Runden à 3 Minuten mit 1 Minute Pause ein.",
       en: "The Queensberry Rules of 1867 made gloves mandatory in boxing and introduced 3-minute rounds with a 1-minute break.",
       s: "Wikipedia: Marquess of Queensberry Rules",
@@ -337,6 +342,64 @@
     },
   ];
   const TIPS = [
+    /* Teil 87 (08.12.2026): tactics and training habits after B. Urquidez, Training and Fighting Skills (1981) – in our own
+       words and checked against today's rules and training science */
+    {
+      de: "Wie du trainierst, so reagierst du: Wer im Training nach jeder Technik die Hand sinken lässt, tut es auch im Kampf.",
+      en: "The way you train is the way you react: if you drop your hand after every technique in training, you will in a fight too.",
+    },
+    {
+      de: "Finte als Test: Zuck mit Kopf oder Schulter und schau, was dein Gegner tut. Reagiert er zweimal gleich, reagiert er immer so.",
+      en: "Feint to test: twitch your head or shoulder and watch what your opponent does. If he reacts the same way twice, he always will.",
+    },
+    {
+      k: 1,
+      de: "Nah zuerst die Hände, weit zuerst die Füße: Aus der Distanz eröffnet ein Kick, auf kurzer Distanz die Hand.",
+      en: "Close in, hands first – at range, feet first: from a distance open with a kick, up close with a punch.",
+    },
+    {
+      nt: 1,
+      de: "Erst schnappen, dann durchschlagen: Ein schneller Jab öffnet die Deckung – der Kraftschlag danach geht durch das Ziel.",
+      en: "Snap first, then drive through: a quick jab opens the guard – the power shot after it goes through the target.",
+    },
+    {
+      de: "Nie nur blocken: Wer Block an Block reiht, wird mürbe und gibt die Initiative ab. Nach jeder Abwehr kommt eine Antwort.",
+      en: "Never just block: stacking block on block wears you down and hands over the initiative. Every defence gets an answer.",
+    },
+    {
+      de: "Körper zuerst: Treffer zum Körper machen müde und ziehen die Deckung nach unten – dann ist der Kopf frei.",
+      en: "Body first: shots to the body tire your opponent and pull the guard down – then the head is open.",
+    },
+    {
+      de: "Weicht dein Gegner im Kreis aus, lauf nicht hinterher: Schneide ihm mit einem Seitschritt den Weg ab.",
+      en: "If your opponent circles away, don't chase him: cut off his way with a side step.",
+    },
+    {
+      de: "Federnd vorrücken: Leichtes Wippen beim Vorrücken lenkt den Blick – das Auge folgt dem Auf und Ab, der Abstand schrumpft unbemerkt.",
+      en: "Bounce forward: a slight bounce as you advance draws the eye – it follows the up and down while the gap quietly closes.",
+    },
+    {
+      de: "Sparringspartner mischen: Ein schneller in deiner Größe hält dich flink, ein schwererer zeigt dir, wie sich Wucht anfühlt.",
+      en: "Mix your sparring partners: a quick one your size keeps you sharp, a heavier one shows you what power feels like.",
+    },
+    {
+      k: 1,
+      de: "Tempo für Kicks: Tritt gegen ein aufgehängtes Blatt Papier – es soll zucken, nicht wegfliegen. Das schult Schnelligkeit und Treffgenauigkeit.",
+      en: "Speed for kicks: kick at a hanging sheet of paper – it should flick, not fly away. That trains speed and accuracy.",
+    },
+    {
+      k: 1,
+      de: "Schatten mit Händen und Füßen: Übe beim Schattenboxen Hand und Fuß in einer Kombination, damit beide wie eine Waffe arbeiten.",
+      en: "Shadow with hands and feet: work hand and foot in one combination when shadowboxing, so they work as one weapon.",
+    },
+    {
+      de: "Keine Gewichte an Knöcheln oder Handgelenken beim Techniktraining: Sie verändern Timing und Treffgenauigkeit – und belasten die Gelenke.",
+      en: "No ankle or wrist weights in technique training: they change your timing and accuracy – and load the joints.",
+    },
+    {
+      de: "Laufen wie kämpfen: Bei Intervallen sind die Sprints deine Angriffe und das zügige Gehen die Beinarbeit danach.",
+      en: "Run like you fight: in intervals the sprints are your attacks and the brisk walking is the footwork afterwards.",
+    },
     {
       k: 1,
       de: "Low Kick: Mit dem Schienbein treffen, nicht mit dem Fuß – und die Hüfte ganz durchdrehen.",

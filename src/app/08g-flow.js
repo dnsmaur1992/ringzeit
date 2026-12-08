@@ -253,8 +253,21 @@
     return !!(FT[x] && (FT[x].pow || FT[x].k));
   };
   /* is a combo built by the rules? (own club combos are never checked – they stay as entered) */
-  function flowOk(c, ctx = flowCtx()) {
-    const core = c[c.length - 1] === "step" || c[c.length - 1] === "stepb" ? c.slice(0, -1) : c;
+  /* Teil 87 (08.12.2026, Buch „Training and Fighting Skills“, Betreiber: „alles, was das Training optimiert“): the
+     tactical foci Finte and Ring abschneiden put an action before the combination – a feint (head, shoulder, a hinted
+     kick or punch) or cutting off the opponent's way with side steps. It is no strike: the movement rules, the length
+     and the sides see the combination without it. */
+  const PRE = new Set(["feint", "cut"]);
+  const noPre = (c) => (Array.isArray(c) && PRE.has(c[0]) ? c.slice(1) : c);
+  // (a combination taken over from another round or unit gets the action of this unit's focus – and only that one)
+  const withPre = (c, theme) => {
+    const x = noPre(c),
+      p = theme && !isTkd() ? focusSpec(theme).pre : null;
+    return x && p ? [p, ...x] : x;
+  };
+  function flowOk(c0, ctx = flowCtx()) {
+    const c = noPre(c0),
+      core = c[c.length - 1] === "step" || c[c.length - 1] === "stepb" ? c.slice(0, -1) : c;
     if (!core.length) return false;
     // a kick chain (only kicks: wrist limit on the bag, kick chains) may hold more kicks in a row
     if (!ctx.tkd && core.every((x) => KICKS.has(x))) ctx = { ...ctx, kickOnly: true };
@@ -360,8 +373,9 @@
   const kbLen = () => techSpec().len.slice();
   /* the actions of a combination as the level counts them: the step out at the end does not count, a taekwondo series
      counts with each of its parts */
-  function actN(c) {
-    if (!Array.isArray(c)) return 0;
+  function actN(c0) {
+    if (!Array.isArray(c0)) return 0;
+    const c = noPre(c0);
     const core = c.length && ["step", "stepb"].includes(c[c.length - 1]) ? c.slice(0, -1) : c,
       M = isTkd() ? tkm() : null;
     return core.reduce((n, x) => n + (M && M.SERIES && M.SERIES[x] ? M.SERIES[x].p.length : 1), 0);
@@ -402,6 +416,11 @@
         return { must: (c) => c.some((x) => FT[x] && FT[x].body), exit: true };
       case "shortOpp":
         return { must: (c) => ["jab", "front", "side"].includes(c[0]) && !c.some((x) => FT[x] && FT[x].r === "C"), exit: true };
+      // Teil 87: a feint before the combination; against an opponent who keeps moving away: cut off his way first
+      case "feint":
+        return { pre: "feint" };
+      case "cutRing":
+        return { pre: "cut" };
       default:
         return {};
     }
@@ -462,7 +481,8 @@
       for (const b of s.blocks)
         for (const it of b.items || []) {
           if (it.kind !== "round" || !Array.isArray(it.combo) || it.mine || it.evade || it.dist) continue;
-          const c = ["step", "stepb"].includes(it.combo[it.combo.length - 1]) ? it.combo.slice(0, -1) : it.combo.slice(),
+          const c0 = noPre(it.combo),
+            c = ["step", "stepb"].includes(c0[c0.length - 1]) ? c0.slice(0, -1) : c0.slice(),
             k = c.join();
           if (c.length) cnt.set(k, { c, n: ((cnt.get(k) || {}).n || 0) + 1 });
         }
@@ -471,9 +491,10 @@
   }
   /* does a combination (from another unit) still fit this round: the techniques of the kind, the movement rules, the
      theme, short on time, the mixed group; length as the level says (len = other range) */
-  function comboFits(c0, kind, theme, len = techSpec().len) {
-    if (!Array.isArray(c0) || !c0.length) return false;
-    const c = ["step", "stepb"].includes(c0[c0.length - 1]) ? c0.slice(0, -1) : c0;
+  function comboFits(c1, kind, theme, len = techSpec().len) {
+    if (!Array.isArray(c1) || !c1.length) return false;
+    const c0 = noPre(c1),
+      c = ["step", "stepb"].includes(c0[c0.length - 1]) ? c0.slice(0, -1) : c0;
     if (!c.length) return false;
     const n = actN(c);
     if (n < len[0] || n > len[1]) return false;
@@ -531,14 +552,16 @@
       // a combination of the grading programme as the start – about every third combo
       seed = !o.start && !kickOnly && !handOnly && Math.random() < 0.35 ? examSeed(allowed, len, flowCtx(), st0) : null,
       first = () => (seed && flowGen({ ...spec0, start: seed })) || flowGen(spec0);
+    // Teil 87: the feint or the cut-off before the combination
+    const pre = (x) => (x && fs.pre && x[0] !== fs.pre ? [fs.pre, ...x] : x);
     // strict (partner theme blocks, 28.11.2026): the theme is never dropped – no combo rather than one without it
-    if (o.strict) return toBody(first(), theme);
+    if (o.strict) return pre(toBody(first(), theme));
     const one = () =>
       first() ||
       flowGen({ ...base, must: o.must ? (c) => c.includes(o.must) && (!gOk || gOk(c)) && lOk(c) : (c) => (!gOk || gOk(c)) && lOk(c) }) ||
       flowGen({ ...base, len: [2, Math.max(2, len[1])], must: gOk });
     const c = one();
-    return toBody(c, theme) || (kickOnly ? ["front", "round"] : handOnly || isBox() ? ["jab", "cross"] : ["jab", "cross"]);
+    return pre(toBody(c, theme) || (kickOnly ? ["front", "round"] : handOnly || isBox() ? ["jab", "cross"] : ["jab", "cross"]));
   }
   /* against the taller opponent (30.11.2026): inside, under the long arms – a combo without a body punch gets its last
      cross (or a jab that does not end it) to the body – same side, same distance, so the movement stays right */

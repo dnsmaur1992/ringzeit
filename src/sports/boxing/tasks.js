@@ -43,6 +43,32 @@ export const BOX_TASKS = [
     de: ["Erster Treffer", "Der erste saubere Treffer zählt – kurz trennen, neu beginnen. Leichter Kontakt, wer hat am Ende der Runde mehr?", null],
     en: ["First clean hit", "The first clean hit scores – break, then restart. Light contact, who has more at the end of the round?", null],
   },
+  // Teil 87 (08.12.2026): feints, cutting off, reading the opponent, aiming and distance
+  {
+    id: "bx_feint", sport: "boxing", light: true,
+    de: ["Finten & Täuschen", "Jede Aktion beginnt mit einer Finte – Kopf, Schulter oder ein angedeuteter Schlag. B versucht, nicht darauf hereinzufallen, und merkt sich, worauf er reagiert hat. Nach 3–5 Aktionen tauschen.", "Vor jeder Kombination eine Finte: Kopf oder Schulter zucken, einen Schlag andeuten – dann die echte Technik."],
+    en: ["Feints & fakes", "Every action starts with a feint – head, shoulder or a hinted punch. B tries not to fall for it and notes what he reacted to. Swap every 3–5 exchanges.", "A feint before every combination: twitch your head or shoulder, hint a punch – then the real technique."],
+  },
+  {
+    id: "bx_cutring", sport: "boxing",
+    de: ["Ring abschneiden", "B weicht kreisend aus. A läuft nicht hinterher, sondern schneidet mit Seitschritten den Weg ab und stellt B am Seil – erst dann eine kurze, kontrollierte Kombination. Nach 30–40 s tauschen.", "Stell dir einen Gegner vor, der kreisend ausweicht: nicht hinterherlaufen, mit Seitschritten den Weg abschneiden, dann die Kombination."],
+    en: ["Cutting off the ring", "B circles away. A does not chase but cuts off the way with side steps and traps B at the ropes – only then a short, controlled combination. Swap after 30–40 s.", "Picture an opponent circling away: don't chase, cut off his way with side steps, then the combination."],
+  },
+  {
+    id: "bx_scout", sport: "boxing", lvl: 1,
+    de: ["Lesen, dann treffen", "Erste Rundenhälfte nur testen – Finten und Jab – und merken, wie B reagiert: weicht er zurück, blockt er, kontert er? Zweite Hälfte: genau diese Reaktion ausnutzen. Nächste Runde Rollen tauschen.", "Erste Rundenhälfte nur Finten und Jab, locker und lesend. Zweite Hälfte mit vollen Kombinationen angreifen."],
+    en: ["Read, then hit", "First half of the round only test – feints and jab – and note how B reacts: does he step back, block, counter? Second half: use exactly that reaction. Swap roles next round.", "First half of the round only feints and jab, loose and reading. Second half attack with full combinations."],
+  },
+  {
+    id: "bx_sharp", sport: "boxing", light: true,
+    de: ["Zielschießen", "Ohne Kraft, nur leichter Kontakt. Vor der Runde ein Ziel festlegen – zum Beispiel nur Körper oder nur der Jab zum Kopf. A erzwingt mit Finten und Beinarbeit die Lücke und trifft genau dort. Nach 3–5 Aktionen tauschen.", "Ein Ziel pro Runde festlegen – Körper oder Kopf – und jeden Schlag genau dorthin. Genauigkeit vor Kraft."],
+    en: ["Sharpshooting", "No power, light contact only. Pick one target before the round – e.g. only the body or only the jab to the head. A creates the opening with feints and footwork and hits exactly there. Swap every 3–5 exchanges.", "Pick one target per round – body or head – and put every punch exactly there. Accuracy before power."],
+  },
+  {
+    id: "bx_distance", sport: "boxing", lvl: 1,
+    de: ["Distanz lesen", "B geht während der Aktion von A unerwartet zurück oder kommt entgegen. A passt die laufende Aktion an: Der Abstand wird größer – Schritt und Jab, er wird kleiner – Haken und Uppercut. Nach 3–5 Aktionen tauschen.", "Eine Kombination beginnen und mittendrin die Distanz wechseln: Schritt zurück – Jab, Schritt vor – Haken."],
+    en: ["Reading distance", "B unexpectedly steps back or comes forward during A's action. A adapts what he is doing: the gap grows – step and jab, it shrinks – hooks and uppercut. Swap every 3–5 exchanges.", "Start a combination and change the distance halfway: step back – jab, step in – a hook."],
+  },
   {
     id: "bx_free", sport: "boxing", lvl: 1, gear: true, touch: true,
     de: ["Freies Touch-Sparring", "Frei boxen mit höchstens 30–40 % Schlaghärte, Partner und volle Schutzausrüstung. Freies Sparring nur nach Absprache mit deinem Trainer und unter Aufsicht.", null],

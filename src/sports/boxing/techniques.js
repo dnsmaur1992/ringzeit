@@ -13,6 +13,8 @@ export const BOX_COUNTER = [
   { d: "slipx", att: "cross", c: ["hook", "cross"], lvl: 2 },
   { d: "slip", att: "jab", c: ["cross", "hook", "cross"], lvl: 2 },
   { d: "duck", att: "hook", c: ["upper", "cross", "hook"], lvl: 2 },
+  // Teil 87 (08.12.2026): roll the cross over the shoulder, jab, then the rear hand
+  { d: "roll", att: "cross", c: ["jab", "cross"], lvl: 2 },
 ];
 /* attacks of the partner in boxing rounds (punches only) */
 export const BOX_ATT = new Set(["jab", "cross", "hook", "upper", "hookb", "crossb"]);

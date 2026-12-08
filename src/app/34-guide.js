@@ -634,6 +634,90 @@
         src: "Sleep medicine (AASM recommendations); training theory",
       },
     },
+    /* Teil 87 (08.12.2026): tactics after B. Urquidez, Training and Fighting Skills (1981), in our own words – for every
+       sport (no kick-only or punch-only advice) */
+    {
+      k: "tactic",
+      ico: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/>',
+      de: {
+        t: "Taktik: lesen, testen, treffen",
+        sub: "Finten, Distanz und Ringmitte – womit Kämpfe gewonnen werden",
+        secs: [
+          [
+            "Wie du trainierst, so reagierst du",
+            "Im Kampf bleibt keine Zeit zum Nachdenken – du reagierst so, wie du es unzählige Male geübt hast. Darum zählt jede Wiederholung: Deckung zurück nach der Technik, Antwort nach der Abwehr, zurück in die Stellung.",
+          ],
+          [
+            "Testen statt raten",
+            "Am Anfang zeigt dir dein Gegner, wie er arbeitet. Teste mit Finten und kurzen, schnellen Techniken: Weicht er zurück, blockt er, kontert er? Wer zweimal gleich reagiert, tut es wieder – genau dort setzt du an.",
+          ],
+          [
+            "Finte und Täuschung",
+            "Eine Finte mit Kopf oder Schulter bringt den Gegner zum Zucken, eine Täuschung – eine angedeutete Technik – lockt seine Abwehr an die falsche Stelle. Die echte Technik kommt danach in die Lücke.",
+          ],
+          [
+            "Den Ring abschneiden",
+            "Läuft dein Gegner im Kreis weg, lauf ihm nicht hinterher. Geh mit einem Seitschritt dorthin, wo er hinwill – so wird der Platz kleiner, bis er am Seil oder Mattenrand steht. Weglaufen kostet mehr Kraft als Abschneiden.",
+          ],
+          [
+            "Größer, kleiner, Nahkämpfer",
+            "Gegen Größere geh nach innen und arbeite am Körper, damit ihre Reichweite nichts nützt. Gegen Kleinere bleib außen auf Distanz. Gegen jemanden, der ständig reinkommt: mit langen Techniken auf Abstand halten und rechtzeitig seitlich raus.",
+          ],
+          [
+            "Körper zuerst",
+            "Treffer zum Körper machen müde und ziehen die Deckung nach unten – dann ist der Kopf frei. Wer nur auf den Kopf zielt, trifft auf eine Deckung, die oben bleibt.",
+          ],
+          [
+            "Nie nur blocken",
+            "Wer Block an Block reiht, gibt die Initiative ab und wird mürbe. Nach jeder Abwehr kommt eine Antwort – im Training genauso wie im Sparring.",
+          ],
+          [
+            "Dein Partner als Ecke",
+            "Ein guter Coach sagt dir in der Pause nicht, wie du kämpfen sollst, sondern was bei dir durchkommt. Daraus folgt die Lücke: Kommt immer wieder dieselbe Technik rechts durch, hängt meist die rechte Hand. Deshalb steht im Partnersparring eine Aufgabe für deinen Partner nach jeder Runde.",
+          ],
+        ],
+        src: "B. Urquidez: Training and Fighting Skills (1981); Trainingslehre (allgemeiner Konsens)",
+      },
+      en: {
+        t: "Tactics: read, test, hit",
+        sub: "Feints, distance and the centre of the ring – what wins fights",
+        secs: [
+          [
+            "The way you train is the way you react",
+            "In a fight there is no time to think – you react the way you have practised countless times. That's why every repetition counts: guard back after the technique, an answer after the defence, back into your stance.",
+          ],
+          [
+            "Test instead of guessing",
+            "Early on your opponent shows you how he works. Test with feints and short, quick techniques: does he step back, block, counter? If he reacts the same way twice, he will again – that's where you go to work.",
+          ],
+          [
+            "Feints and fakes",
+            "A feint with head or shoulder makes your opponent flinch, a fake – a hinted technique – draws his defence to the wrong place. The real technique then goes into the gap.",
+          ],
+          [
+            "Cutting off the ring",
+            "If your opponent circles away, don't chase him. Take a side step to where he wants to go – the space gets smaller until he is at the ropes or the mat edge. Running away costs more energy than cutting off.",
+          ],
+          [
+            "Taller, smaller, in-fighter",
+            "Against a taller opponent go inside and work the body so his reach is no use. Against a smaller one stay outside at range. Against someone who keeps coming in: keep him off with long techniques and step out to the side in time.",
+          ],
+          [
+            "Body first",
+            "Shots to the body tire your opponent and pull the guard down – then the head is open. Aim only at the head and you hit a guard that stays up.",
+          ],
+          [
+            "Never just block",
+            "Stacking block on block hands over the initiative and wears you down. Every defence gets an answer – in training just like in sparring.",
+          ],
+          [
+            "Your partner as your corner",
+            "A good coach doesn't tell you in the break how to fight, but what gets through. The gap follows from that: if the same technique keeps landing on your right, your right hand is usually low. That's why partner sparring gives your partner a task after every round.",
+          ],
+        ],
+        src: "B. Urquidez: Training and Fighting Skills (1981); training theory (general consensus)",
+      },
+    },
     {
       k: "gloves",
       only: "k",

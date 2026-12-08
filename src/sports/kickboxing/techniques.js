@@ -30,6 +30,9 @@ export const TECH = {
   slip: ["Abtauchen", "Slip"],
   step: ["Seitschritt", "Side step"],
   block: ["Block", "Block"],
+  // Teil 87 (08.12.2026): what comes before the combination in the tactical foci – no strike, no side
+  feint: ["Finte", "Feint"],
+  cut: ["Weg abschneiden", "Cut off"],
 };
 export const KICKS = new Set([
   "front",

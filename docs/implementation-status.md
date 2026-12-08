@@ -1381,3 +1381,35 @@ Auf Basis Teil 85 (Stand Dev `72b2386`, Prod `a955b3e`). Betreiber: Teil 84 (Sti
 - **Entfernt:** `labor/audio-labor.html` (Testseite aus Teil 78). Der Knopf „Ansage testen“ in der App bleibt.
   `tools/release.py` überspringt `labor/` weiter (schadet nicht).
 - Tests 379 (1 neu), Baseline unverändert.
+
+## Teil 87: Taktik nach Benny Urquidez – Finten, Ring abschneiden, Lesen, Zielschießen (08.12.2026)
+
+Auf Basis Teil 86 (Stand Dev `714cb38`, Prod `f6c915b`). Betreiber: Buch „Benny Urquidez – Training and Fighting Skills“
+(1981) gelesen, „Tu alles, was notwendig ist, um das Training zu optimieren“. Übernommen in eigenen Worten und nach heutigen
+Regeln (WAKO/DBV/WT/ITF), ohne Text oder Bilder des Buchs:
+- **Taktische Schwerpunkte** (Kickboxen und Boxen, `TACTIC`): `feint` „Finte, dann die Kombination“ (ab Stufe 1) und
+  `cutRing` „Den Weg abschneiden, dann treffen“ (ab Beginn). `focusSpec` → `pre`; `flowCombo` setzt „Finte“ bzw. „Weg
+  abschneiden“ (neue Begriffe `feint`, `cut` in `TECH`, keine Schläge, keine Seite) vor jede Kombination. `flowOk`, `actN` und
+  `comboFits` sehen die Kombination ohne sie (`noPre`); `withPre` gibt übernommenen Kombinationen (Wiederholung in Einheit und
+  Woche, Partnerblöcke) die Aktion dieser Einheit und nimmt eine fremde weg. Satz zum Schwerpunkt, Titel, Kraftliste,
+  eigene Vorbereitung (`08d-prep.js`: Finten im Stand bzw. Seitschritte, dann mit der Kombination; Boxen ohne Kick).
+- **Sparringsaufgaben** (Kickboxen `TASKS`, Boxen `BOX_TASKS`): Finten & Täuschen, Ring abschneiden, Lesen dann treffen
+  (Stufe 1), Zielschießen, Distanz lesen (Stufe 1) – jeweils Partner- und Solo-Fassung; Finten und Zielschießen ohne Kraft
+  (`light`, auch Tapering/Erholung/Prüfung).
+- **Abwehr Schulterrolle** gegen den Cross ab Fortgeschritten (`DEFS.roll`, `COUNTER_ATT.cross`, `ANSWER.roll` = Cross/Jab,
+  Boxen `BOX_COUNTER` roll → Jab, Cross); nie für Kinder.
+- **Partner als Ecke:** Hinweis in jeder Partnersparring-Einheit (Kickboxen, Boxen, Taekwondo je mit eigenem Beispiel).
+- **Ratgeber:** Artikel „Taktik: lesen, testen, treffen“ (8 Abschnitte, alle Sportarten, ohne sportartfremde Techniken);
+  13 neue Tipps (u. a. Finte als Test, nie nur blocken, Körper zuerst, Weg abschneiden, Sparringspartner mischen, Papier-Kick,
+  keine Gewichte an Knöcheln, Laufen wie kämpfen) und ein Wissenshappen („The Jet“).
+- **Bewusst nicht übernommen:** Abhärtung ohne Schoner, Nackenbrücke auf dem Kopf, Kopfstoß, Gelenk-/Augen-/Kehlentechniken,
+  Einschüchterungs-Tricks, die Ernährungs- und Laufregeln des Buchs (zwei Mahlzeiten, warmes Trinken, B15, „Sprints reißen
+  die Lunge auf“, 1 Meile je Runde).
+- **Stimme:** `inventory.mjs` nimmt Seitenansagen nur noch für Techniken mit Seite und jede Abwehr mit Namen; frühere Teile
+  bleiben erhalten (Vereinigung); alle drei Stimmen neu gebaut.
+- Tests 382 (3 neu; angepasst: Artikelzahl 11, Schwerpunktlisten, leichte Boxaufgaben, Längenmessung ohne Vorab-Aktion,
+  Wiederholung ohne die breiten Schwerpunkte, der seltene Drehkick-Hinweis wird in bis zu 120 statt 40 Einheiten gesucht –
+  er hängt von der Zufallsfolge ab, Seed 7 fand ihn mit dem größeren Schwerpunktpool in 40 nicht). **Baseline neu geschrieben:** der größere Schwerpunkt- und Aufgabenpool
+  verschiebt die Zufallsfolge (18 von 216 Einheiten mit anderem Schwerpunkt, z. B. Frontkick-Eröffnung → Federn & Antritt,
+  daraus andere Blöcke; andere Kombinationen und Aufgaben), dazu der neue Hinweis „Partner als Ecke“ in den Partnersparring-
+  Einheiten. Keine Regel für bestehende Schwerpunkte geändert.
