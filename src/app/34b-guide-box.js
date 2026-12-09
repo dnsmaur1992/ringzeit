@@ -124,6 +124,7 @@
   // the energy topic with its calculator closes the list in every sport (E37, 18.11.2026)
   const readsFor = () => [
     ...(isTkdMain() ? [...tkdReads(), ...READS.filter((r) => !r.only && r.k !== "mistakes").map(tkdShared)] : isBoxMain() ? [...BOX_READS, ...READS.filter((r) => !r.only)] : READS.filter((r) => r.only !== "b")),
+    gearBuyRead(), // Teil 97: buying equipment, per sport and priority
     ENERGY_READ,
   ];
   const BOX_CARE_SKIP = 2; // shin and foot guards
@@ -137,7 +138,7 @@
           .map(([a, b]) => [a, b.replace(/^Wie Handschuhe: (.)/, (_, c) => c.toUpperCase()).replace(/^Like gloves: (.)/, (_, c) => c.toUpperCase()).replace("Ein Wäschenetz für die Bandagen und ein Beutel für nasse Sachen halten Ordnung.", "Ein Beutel für nasse Sachen hält Ordnung.").replace("A laundry bag for the wraps and a pouch for wet things keep it tidy.", "A pouch for wet things keeps it tidy.")]);
       return G.aidSecs
         .filter((_, i) => i !== 1)
-        .map(([a, b]) => [a, b.replace(/die WAKO-Sperre nach K\.o\. gilt\./, "danach ist eine Pause nötig.").replace(/the WAKO suspension after a KO applies\./, "a break is needed afterwards.")]);
+        .map(([a, b]) => [a, b.replace(/die (WAKO-Sperre|Kampfsperre) nach K\.-?o\. gilt\./, "danach ist eine Pause nötig.").replace(/the (WAKO )?suspension after a KO applies\./, "a break is needed afterwards.")]); // (Teil 97: also the wording of Teil 95)
     }
     if (!isBoxMain()) return kind === "care" ? G.careSecs : G.aidSecs;
     if (kind === "care") return G.careSecs.filter((_, i) => i !== BOX_CARE_SKIP);

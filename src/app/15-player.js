@@ -799,7 +799,10 @@
     if (!phases.length && seconds)
       phases =
         sides === 2
-          ? [phase(seconds, `${W.side} 1/2`), phase(changeSec(name), W.change), phase(seconds, `${W.side} 2/2`)]
+          ? // Teil 97: holds entered left/right (one-leg holds, side plank) say Links/Rechts like the training mode and the set table
+            hold && lrEx(name)
+            ? [phase(seconds, legLabels()[0]), phase(changeSec(name), W.change), phase(seconds, legLabels()[1])]
+            : [phase(seconds, `${W.side} 1/2`), phase(changeSec(name), W.change), phase(seconds, `${W.side} 2/2`)]
           : [phase(seconds)];
     // Teil 91: the set timer of a strength hold is a stopwatch (side change stays a short countdown)
     if (hold) phases = phases.map((p) => (p.label === W.change ? p : holdPhase(p.seconds, p.label)));

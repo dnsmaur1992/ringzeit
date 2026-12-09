@@ -1611,7 +1611,8 @@ test("one-legged exercises say 'pro Bein' in dose, target and timer; two-sided o
   assert.match(a.run(`targetText({n:3,r:8,kg:null,timed:false,reason:'initial'},'${lunge}')`), /Ziel: 3 × 8 pro Bein/);
   a.run(`S.sessions.y={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'str',min:10,sets:'3× 8–12',items:[{id:'${hold}'}]}]};`);
   const labels = a.run("JSON.stringify((exerciseTiming(S.sessions.y,0,0)||{phases:[]}).phases.map(p=>p.label))");
-  if (labels !== "[]") assert.match(labels, /Bein/);
+  // (Teil 97: the timer of a one-leg hold says Links/Rechts like the set table and the training mode)
+  if (labels !== "[]") assert.match(labels, /Links[\s\S]*Rechts/);
 });
 
 test("player: the set rest can be paused and resumed (e.g. a toilet break)", async () => {
@@ -1963,7 +1964,10 @@ test("guide: twelve articles in German and English, each opens and leads to the 
   assert.match(a.run("guideSheetHtml(ui.sheet)"), /Mythen-Check[\s\S]*data-guide="round"/);
   await a.click({ dataset: { guide: "gloves" } });
   // since 18.11.2026 the energy topic closes the list, then it starts again with the myths
-  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Handschuhe erklärt[\s\S]*data-guide="energy"/);
+  // (Teil 97: "Ausrüstung anschaffen" comes before the energy topic)
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Handschuhe erklärt[\s\S]*data-guide="gearbuy"/);
+  await a.click({ dataset: { guide: "gearbuy" } });
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Ausrüstung anschaffen[\s\S]*data-guide="energy"/);
   await a.click({ dataset: { guide: "energy" } });
   assert.match(a.run("guideSheetHtml(ui.sheet)"), /Energiebedarf &amp; Gewichtsklasse[\s\S]*data-guide="myths"/);
   await a.click({ dataset: { guide: "gloves" } });
@@ -4281,8 +4285,9 @@ test("3-D A5: timed one-leg hold = sets of left then right; text says so; no '3 
   assert.doesNotMatch(txt, /2 × 10 s/);
   const labels = JSON.parse(a.run("JSON.stringify(exerciseTiming(S.sessions.y,0,0).phases)"));
   assert.deepEqual(labels.map((p) => p.seconds), [30, 5, 30]);
-  assert.match(labels[0].label, /Bein 1\/2/);
-  assert.match(labels[2].label, /Bein 2\/2/);
+  // (Teil 97: Links/Rechts instead of "Bein 1/2 · Bein 2/2" – like the set table and the training mode)
+  assert.match(labels[0].label, /^Links/);
+  assert.match(labels[2].label, /^Rechts/);
 });
 
 test("3-D A7/A8/A9/A11/A12: kick holds ≈4 min with derived text, mobility header, totals from the timer, rope alternates, sprint sets", () => {
@@ -9118,4 +9123,41 @@ test("Teil 96: side plank and Copenhagen plank in the player run per side – le
   // sides that really change keep "Seitenwechsel"
   assert.ok(rxl("tkEdge").includes(W.change));
   assert.ok(rxl("shintap").includes(W.change));
+});
+
+test("Teil 97: one-leg holds say Links/Rechts in the plan timer; still stretches and holds show a direction arrow; guide article 'buying equipment' per sport by priority", () => {
+  const a = app();
+  a.run("S.profile.lang='de'");
+  // plan-view timer of a one-leg hold and of the side plank: Links – change – Rechts
+  for (const key of ["str.single_leg_kick_hold", "str.side_plank"]) {
+    a.run(`S.sessions.y={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'str',min:10,sets:'3× 8–12',items:[{kind:'ex',id:'${key}'}]}]};`);
+    const l = JSON.parse(a.run("JSON.stringify(exerciseTiming(S.sessions.y,0,0).phases.map(p=>p.label.replace(/ · Ziel.*/,'')))"));
+    assert.deepEqual(l, ["Links", "Seitenwechsel", "Rechts"], key);
+  }
+  // every still sketch (no movement) of a stretch or a hold has an arrow or an arc
+  const still = JSON.parse(a.run("JSON.stringify(Object.entries(SKETCH).filter(([k,v])=>v&&!v.b&&v.hold).map(([k,v])=>[k,!!(v.arrow||v.arc||(v.arrows&&v.arrows.length)||(v.props||[]).some(p=>p[0]==='neck4'))]))"));
+  assert.ok(still.length >= 15);
+  for (const [k, ok] of still) assert.ok(ok, "direction for " + k);
+  assert.match(a.run("sketchSvg('cool.hamstrings')"), /marker-end="url\(#skHead\)"/);
+  assert.equal((a.run("sketchSvg('cool.childs_pose')").match(/marker-end/g) || []).length, 2);
+  // guide: one article per sport, sorted by priority, own words, in both languages, before the energy topic
+  const cases = [["kickboxing", null, /Schienbein- und Spannschützer/], ["boxing", null, /Boxschuhe/], ["taekwondo", "wt", /Unterarm- und Schienbeinschützer/], ["taekwondo", "itf", /Hand- und Fußschützer/]];
+  for (const [sp, st, re] of cases) {
+    a.run(`S.profile.sport='${sp}';S.profile.sports=['${sp}'];${st ? `S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${st}'});` : ""}`);
+    const keys = JSON.parse(a.run("JSON.stringify(readsFor().map(r=>r.k))"));
+    assert.equal(keys[keys.length - 2], "gearbuy", sp);
+    const r = JSON.parse(a.run("JSON.stringify(gearBuyRead())"));
+    assert.equal(r.de.secs.length, r.en.secs.length);
+    const pri = r.de.secs.slice(1, -1).map((x) => +x[0].match(/^Priorität (\d)/)[1]);
+    assert.deepEqual(pri, [...pri].sort(), sp + " sorted by priority");
+    assert.deepEqual([...new Set(pri)], [1, 2, 3], sp);
+    assert.ok(r.de.secs.some((x) => re.test(x[0])), sp + st);
+    const h = a.run("guideSheetHtml({id:'gearbuy'})");
+    assert.match(h, /Ausrüstung anschaffen/);
+    assert.doesNotMatch(h, /undefined|NaN/);
+    if (sp === "taekwondo") assert.doesNotMatch(h, /Handschuh|Bandag|Thai|WAKO/);
+    if (sp === "boxing") assert.doesNotMatch(h, /Schienbein|Thai|Tritt/);
+  }
+  a.run("S.profile.lang='en'");
+  assert.match(a.run("guideSheetHtml({id:'gearbuy'})"), /Buying equipment[\s\S]*Priority 1/);
 });

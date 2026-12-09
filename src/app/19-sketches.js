@@ -1060,7 +1060,7 @@
           .map(skProp)
           .join("")}</g>`;
     // (Teil 89: data-mv – the motion loop moves the joints from a to b in the .fm layer; .fa/.fb stay as the still picture)
-    return `<svg class="sketch${k.b ? " moving" : ""}${fast ? " fast" : ""}${k.slow ? " slow" : ""}"${k.b ? ` data-mv="${esc(name)}"` : ""} viewBox="0 0 240 156" role="img" aria-label="${esc(EX[name] ? (S.profile.lang === "de" ? EX[name].de : EX[name].en) : name)}"><defs><marker id="skHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${SK.BRASS}"/></marker></defs>${skProp(["floor"])}${layer(k.a, k.props, "fa")}${k.b ? layer(b, k.pb || k.props, "fb") + `<g class="fm"></g>` : ""}${k.arrow ? skArrow(...k.arrow) : ""}${k.arc ? skArc(...k.arc) : ""}</svg>`;
+    return `<svg class="sketch${k.b ? " moving" : ""}${fast ? " fast" : ""}${k.slow ? " slow" : ""}"${k.b ? ` data-mv="${esc(name)}"` : ""} viewBox="0 0 240 156" role="img" aria-label="${esc(EX[name] ? (S.profile.lang === "de" ? EX[name].de : EX[name].en) : name)}"><defs><marker id="skHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${SK.BRASS}"/></marker></defs>${skProp(["floor"])}${layer(k.a, k.props, "fa")}${k.b ? layer(b, k.pb || k.props, "fb") + `<g class="fm"></g>` : ""}${k.arrow ? skArrow(...k.arrow) : ""}${(k.arrows || []).map((x) => skArrow(...x)).join("")}${k.arc ? skArc(...k.arc) : ""}</svg>`;
   }
 
   /* ============ Self-defence sketches: you (light) and the attacker (grey), with the key move of the release ============ */
