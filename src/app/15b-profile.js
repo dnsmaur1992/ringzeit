@@ -103,7 +103,7 @@
         if (f) info.push(`${t("cls")[f.cls]} · ${fmtText(f)}`);
         else if (!grade && p.birthYear) info.push(t("noFormat"));
         if (!grade && koLock(c.date)) info.push(t("koComp"));
-        h += `<div class="row" style="flex-wrap:wrap;align-items:center;gap:8px"><span style="flex:1;min-width:0"><b>${esc(fmtDate(c.date))}</b>${badge(d.kind)}<div class="sub">${esc(info.join(" · "))}</div></span>${!grade && dn >= 0 ? `<input class="wc" type="text" inputmode="decimal" data-wc="${c.id}" value="${c.wc ?? ""}" placeholder="${t("wcPh")}" aria-label="${t("wc")}">` : ""}<button type="button" class="btn ghost" data-cdel="${c.id}" aria-label="${t("compClear")}">✕</button></div>`;
+        h += `<div class="row" style="flex-wrap:wrap;align-items:center;gap:8px"><span style="flex:1;min-width:0"><b>${esc(fmtDate(c.date))}</b>${badge(d.kind)}<div class="sub">${esc(info.join(" · "))}</div></span>${!grade && dn >= 0 ? `<input class="wc" type="text" inputmode="decimal" data-wc="${c.id}" value="${c.wc ?? ""}" placeholder="${t("wcPh")}" aria-label="${t("wc")}" title="${t("wc")}"><span class="sub wcu">kg</span>` : ""}<button type="button" class="btn ghost" data-cdel="${c.id}" aria-label="${t("compClear")}">✕</button></div>`;
       }
     }
     const ask = ui.tkdAsk && (tkdOf().exams || []).find((x) => x.id === ui.tkdAsk);

@@ -2269,6 +2269,7 @@
     },
     {
       id: "shinbag",
+      risky: true, // Teil 95: kicks with impact – not with knee/ankle limits ("Kicks locker")
       h: { de: "Je Seite 30 Roundhouse-Kicks mit dem Schienbein mit kräftiger Wucht – nur so fest, wie es ohne Schmerz geht.", en: "30 roundhouse kicks per side with the shin and real impact – only as hard as you can without pain." },
       m: "b",
       adult: true,
@@ -2343,6 +2344,7 @@
     {
       id: "tkBall",
       tkdOnly: true,
+      risky: true,
       m: "b",
       strike: true,
       adult: true,
@@ -2393,7 +2395,7 @@
       if (eq.includes("partner")) modes.unshift("p");
       else if (eq.includes("bag") && loc !== "out") modes.unshift("b");
     }
-    const ok = (x) => modes.includes(x.m) && !(x.adult && yg) && !(soft && x.strike) && !(x.wr && p.limits.includes("wrist")) && (!x.lvl || techniqueLevel() >= x.lvl);
+    const ok = (x) => modes.includes(x.m) && !(x.risky && kneeAnk()) && !(x.adult && yg) && !(soft && x.strike) && !(x.wr && p.limits.includes("wrist")) && (!x.lvl || techniqueLevel() >= x.lvl);
     const byId = (ids) => HARD.filter((x) => ids.includes(x.id) && ok(x));
     const hand = [byId(["fTap"]), byId(["tkEdge"]), byId(["tkTips", "fFinger", "fWring"])].filter((g) => g.length),
       leg = [byId(["shintap", "shinbag"]), byId(["tkFoot", "tkBall"])].filter((g) => g.length);

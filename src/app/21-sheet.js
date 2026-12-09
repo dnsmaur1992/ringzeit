@@ -90,7 +90,7 @@
     } else if (o.kind === "pause") {
       h += `<h3>${t("pauseStart")}</h3><div class="seg">${["ill", "inj", "vac"].map((k) => `<button type="button" data-pw="${k}" aria-pressed="${o.why === k}">${t("pauseWhy")[k]}</button>`).join("")}</div><label class="lab" for="psFrom">${t("pauseFrom")}</label><input id="psFrom" type="date" value="${o.from}"><label class="lab" for="psTo">${t("pauseTo")}</label><input id="psTo" type="date" value="${o.to || ""}"><span class="sub">${t("pauseHint")}</span><div class="acts2">${cancel}${save("pausesave")}</div>`;
     } else if (o.kind === "ko") {
-      h += `<h3>${t("ko")}</h3><span class="sub">${t("koHint")}</span><label class="lab" for="koDate">${t("koDate")}</label><input id="koDate" type="date" max="${iso(today())}" value="${o.date}"><div class="acts2">${cancel}${save("kosave")}</div>`;
+      h += `<h3>${t("ko")}</h3><span class="sub">${t("koHint")()}</span><label class="lab" for="koDate">${t("koDate")}</label><input id="koDate" type="date" max="${iso(today())}" value="${o.date}"><div class="acts2">${cancel}${save("kosave")}</div>`;
     } else if (o.kind === "th") {
       h += `<h3>${esc(examItem(o.id)[S.profile.lang])}</h3>${thSheetHtml(o)}`;
     } else if (o.kind === "sd") {

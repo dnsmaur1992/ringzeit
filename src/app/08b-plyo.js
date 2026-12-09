@@ -173,7 +173,7 @@
     if (!o.fed && !o.land) return "";
     const de = S.profile.lang === "de",
       parts = [];
-    if (o.fed) parts.push(de ? `Federzeit ${fmt(o.fed)} Min.` : `Bounce time ${fmt(o.fed)} min`);
+    if (o.fed) parts.push(o.fed < 60 ? (de ? `Federzeit ${Math.round(o.fed)} s` : `Bounce time ${Math.round(o.fed)} s`) : de ? `Federzeit ${fmt(o.fed)} Min.` : `Bounce time ${fmt(o.fed)} min`); // Teil 95: "20 s", not "0:20 Min."
     if (o.land) parts.push(de ? `${o.land} Landungen (davon ${o.int} einbeinig)` : `${o.land} landings (${o.int} on one leg)`);
     if (o.est) parts.push(de ? `ca. ${o.est} Bodenkontakte geschätzt` : `approx. ${o.est} ground contacts estimated`);
     return (de ? "Federn & Antritt heute: " : "Bounce & burst today: ") + parts.join(" · ");

@@ -108,7 +108,8 @@
       ];
     } else if (c) {
       tpl = [
-        (de) => (de ? `Die Techniken einzeln: ${names(c)} – nach jeder zurück in die Kampfstellung.` : `The techniques one by one: ${names(c)} – back into your stance after each.`),
+        // Teil 95: one by one = each technique once (a combination like jab, jab, cross named jab only once)
+        (de) => (de ? `Die Techniken einzeln: ${names([...new Set(c)])} – nach jeder zurück in die Kampfstellung.` : `The techniques one by one: ${names([...new Set(c)])} – back into your stance after each.`),
         (de) => (de ? `${names(c)} verbunden, kontrolliert.` : `${names(c)} linked, with control.`),
         (de) => (de ? `${names(c)}, danach heraus aus der Distanz.` : `${names(c)}, then out of range.`),
       ];

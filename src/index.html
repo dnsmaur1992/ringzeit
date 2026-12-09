@@ -242,9 +242,12 @@
     padding: 2px;
     flex: none;
   }
+  /* Teil 95: 30 px high like the help button – was 27 px, too small to hit with a thumb */
   .lang button {
     border: 0;
     background: none;
+    min-height: 30px;
+    min-width: 38px;
     padding: 5px 10px;
     border-radius: 999px;
     font-family: var(--mono);
@@ -545,6 +548,8 @@
     color: var(--mist);
     min-width: 0;
     overflow-wrap: anywhere;
+    -webkit-hyphens: auto;
+    hyphens: auto;
   }
   .seg button[aria-pressed="true"] {
     background: var(--panel2);
@@ -681,6 +686,9 @@
     letter-spacing: 0.06em;
     color: var(--mist);
     text-align: right;
+    /* Teil 95: "2 min" no longer breaks into "2 / min" beside a long block name */
+    flex-shrink: 0;
+    max-width: 55%;
   }
   .ex {
     display: flex;
@@ -843,6 +851,15 @@
   .combo span.ser .arr {
     color: var(--ice);
     font-weight: 700;
+  }
+  /* Teil 95: the kicks of a series keep their names on one line; the series wraps as a whole instead
+     (on a phone "Ap-chagi" broke into "Ap- / chagi") */
+  .combo span.ser {
+    flex-wrap: wrap;
+    max-width: 100%;
+  }
+  .combo span.ser > span {
+    white-space: nowrap;
   }
   .combo span.k {
     border-color: #4a2a2e;
@@ -1985,6 +2002,9 @@
     color: var(--mist);
     font-size: 15px;
   }
+  #fcall {
+    margin: 2px 0 10px;
+  }
   .fcur .combo span {
     font-size: 15px;
     padding: 6px 10px;
@@ -2013,6 +2033,34 @@
     font-size: 14px;
     color: var(--mist);
     text-align: center;
+  }
+  /* Teil 95: small phones (iPhone SE, 667 px): a smaller ring, so the combination of the round is not under the controls */
+  @media (max-height: 740px) {
+    .focus {
+      gap: 12px;
+    }
+    .fring {
+      width: min(280px, 72vw, 25vh);
+    }
+    .fring .clk {
+      font-size: clamp(44px, 13vw, 64px);
+    }
+    .fring .ph {
+      font-size: 13px;
+    }
+    .fcur {
+      padding: 12px 16px;
+    }
+    .fcur b {
+      font-size: 20px;
+    }
+    .fcur p {
+      font-size: 14px;
+    }
+    .fcur .combo span {
+      font-size: 14px;
+      padding: 5px 9px;
+    }
   }
   .fnext b {
     color: var(--frost);
@@ -2327,6 +2375,11 @@
     flex: none;
     padding: 8px 10px !important;
   }
+  /* Teil 95: the weight class field shows its unit (a bare "67" next to the tournament was unclear) */
+  .wcu {
+    margin: 0 0 0 -4px;
+    flex: none;
+  }
   .clubbox .sess {
     cursor: default;
   }
@@ -2398,6 +2451,7 @@
   details.vres summary {
     cursor: pointer;
     list-style: none;
+    padding: 16px; /* Teil 95: in line with the fields of the panel (the label stuck to the left edge) */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -2414,7 +2468,7 @@
     transform: rotate(90deg);
   }
   details.vres[open] summary {
-    margin-bottom: 8px;
+    padding-bottom: 0;
   }
   details.block summary {
     cursor: pointer;

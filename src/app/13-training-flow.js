@@ -472,7 +472,7 @@
     const low = lowTime();
     if (low) h += `<div class="field"><span class="sub">${t("life").lowSetup}</span></div>`;
     if (fight)
-      h += `<div class="field"><span class="lab">${t("pbQ")}</span><div class="seg">${(low ? ["bag", "none"] : ["bag", "partner", "group", "none"]).map((k) => `<button type="button" data-pb="${k}" aria-pressed="${k === "none" ? !has("partner") && !has("bag") : k === "partner" ? has(k) && !has("group") : has(k)}">${t("pb")[k]}</button>`).join("")}</div>${has("group") && !low ? `<span class="sub">${t("grpHint")}</span>` : ""}</div>`;
+      h += `<div class="field"><span class="lab">${t("pbQ")}</span><div class="seg${low ? "" : " g2"}">${(low ? ["bag", "none"] : ["bag", "partner", "group", "none"]).map((k) => `<button type="button" data-pb="${k}" aria-pressed="${k === "none" ? !has("partner") && !has("bag") : k === "partner" ? has(k) && !has("group") : has(k)}">${t("pb")[k]}</button>`).join("")}</div>${has("group") && !low ? `<span class="sub">${t("grpHint")}</span>` : ""}</div>`;
     // conditioning (29.11.2026): basic endurance or intervals (with the kind), outdoors also the free run
     if (ty === "K" && !low) {
       const es = setup.run === "free" ? "free" : setup.end === "base" ? "base" : "iv",
@@ -520,6 +520,15 @@
     }
     return `<div class="panel clubbox" style="--tc:var(--c-V)"><div class="sess"><span class="code V${simpleView() ? " ico" : ""}" aria-hidden="true">${codeOf("V")}</span><span class="lbl"><b>${t("club")}</b><div class="sub">${esc(body)}</div></span></div><div class="minirow" style="padding:0 12px 10px;justify-content:flex-end">${acts}</div></div>`;
   }
+  /* Teil 95: a form with a knee or ankle limit – jumps only hinted, stances a little higher (Taegeuk 8 and several Tul
+     have jumping kicks; the limit says "keine Sprünge") */
+  const taskDesc = (x, m) => {
+    const tx = x[S.profile.lang],
+      d = m === "p" ? tx[1] : tx[2] || tx[1];
+    return x.tul && kneeAnk() ? d + (S.profile.lang === "de" ? " Wegen Knie/Sprunggelenk: Sprünge nur andeuten, Stellungen etwas höher." : " Because of knee/ankle: only hint at jumps, stances a little higher.") : d;
+  };
+  /* Teil 95: the form rounds of WT are Poomsae, not Tul */
+  const sparModeLbl = (it) => (it.m === "t" && /^tk_form_/.test(it.id) ? "Poomsae" : t("sparMode")[it.m]);
   function renderSession() {
     const ds = ui.sel || nextTrainingDate();
     ui.sel = ds;
@@ -672,8 +681,8 @@ ${setupFields(setup, ty)}
       } else if (it.k === "task") {
         const x = TASKS.find((q) => q.id === it.id) || TASKS[0],
           tx = x[S.profile.lang],
-          d = it.m === "p" ? tx[1] : tx[2] || tx[1];
-        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><span class="last">${t("sparMode")[it.m]}</span><br><b>${esc(tx[0])}</b><div>${esc(d)}</div></div></div>`;
+          d = taskDesc(x, it.m);
+        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><span class="last">${sparModeLbl(it)}</span><br><b>${esc(tx[0])}</b><div>${esc(d)}</div></div></div>`;
       } else if (it.kind === "exam") {
         const x = examItem(it.id);
         if (x)

@@ -75,7 +75,7 @@
     clipLoad(); // the built-in voice (Teil 80/84): loaded once, then cached by the service worker
     render();
     prepLoader("loadingApp");
-    openLoader(3500).then(() => {
+    openLoader(2000).then(() => { // Teil 95: 2 s instead of 3.5 s at every start (a tap still closes it earlier)
       if (!ui.onb && !S.profile.ackSafe && !S.profile.example) {
         resumeReady = true;
         ui.onb = { ack: {}, ackOnly: true };

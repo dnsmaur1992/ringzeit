@@ -8337,8 +8337,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Jab, High Kick Kopf, Cross – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Jab, High kick head, Cross – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, High Kick Kopf, Cross – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, High kick head, Cross – back into your stance after each."
            },
            {
             "t": "link",
@@ -11815,8 +11815,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Jab, High Kick Kopf, Cross – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Jab, High kick head, Cross – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, High Kick Kopf, Cross – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, High kick head, Cross – back into your stance after each."
            },
            {
             "t": "link",
@@ -14267,8 +14267,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Cross, Uppercut, Cross, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Cross, Uppercut, Cross, High kick head – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, Uppercut, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, Uppercut, High kick head – back into your stance after each."
            },
            {
             "t": "link",
@@ -17531,8 +17531,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Cross, Uppercut, Cross, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Cross, Uppercut, Cross, High kick head – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, Uppercut, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, Uppercut, High kick head – back into your stance after each."
            },
            {
             "t": "link",
@@ -20241,8 +20241,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Jab, Cross Körper, Körperhaken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Jab, Cross body, Body hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross Körper, Körperhaken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross body, Body hook – back into your stance after each."
            },
            {
             "t": "link",
@@ -21714,8 +21714,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Jab, Cross, Körperhaken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Jab, Cross, Body hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross, Körperhaken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross, Body hook – back into your stance after each."
            },
            {
             "t": "link",
@@ -23796,8 +23796,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Jab, Cross Körper, Körperhaken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Jab, Cross body, Body hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross Körper, Körperhaken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross body, Body hook – back into your stance after each."
            },
            {
             "t": "link",
@@ -25174,8 +25174,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Jab, Cross, Körperhaken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Jab, Cross, Body hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross, Körperhaken – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross, Body hook – back into your stance after each."
            },
            {
             "t": "link",
@@ -27798,7 +27798,7 @@
          },
          {
           "kind": "hard",
-          "id": "shinbag",
+          "id": "bodybag",
           "h": 1
          }
         ],
@@ -28008,7 +28008,12 @@
        },
        {
         "dose": null,
-        "timer": null
+        "timer": {
+         "phases": 11,
+         "seconds": 145,
+         "choices": [],
+         "perSet": 0
+        }
        }
       ],
       [
@@ -28508,8 +28513,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Frontkick Körper, Cross Körper, High Kick Kopf, Cross Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Front kick body, Cross body, High kick head, Cross body – back into your stance after each."
+            "de": "Die Techniken einzeln: Frontkick Körper, Cross Körper, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Front kick body, Cross body, High kick head – back into your stance after each."
            },
            {
             "t": "link",
@@ -31129,8 +31134,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Frontkick Körper, Cross Körper, High Kick Kopf, Cross Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Front kick body, Cross body, High kick head, Cross body – back into your stance after each."
+            "de": "Die Techniken einzeln: Frontkick Körper, Cross Körper, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Front kick body, Cross body, High kick head – back into your stance after each."
            },
            {
             "t": "link",
@@ -31272,7 +31277,7 @@
          },
          {
           "kind": "hard",
-          "id": "shinbag",
+          "id": "bodybag",
           "h": 1
          }
         ],
@@ -31469,7 +31474,12 @@
        },
        {
         "dose": null,
-        "timer": null
+        "timer": {
+         "phases": 11,
+         "seconds": 145,
+         "choices": [],
+         "perSet": 0
+        }
        }
       ],
       [
@@ -31952,8 +31962,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Frontkick Körper, Cross Körper, High Kick Kopf, Cross Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Front kick body, Cross body, High kick head, Cross body – back into your stance after each."
+            "de": "Die Techniken einzeln: Frontkick Körper, Cross Körper, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Front kick body, Cross body, High kick head – back into your stance after each."
            },
            {
             "t": "link",
@@ -40141,8 +40151,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Cross, Uppercut, Cross, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Cross, Uppercut, Cross, High kick head – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, Uppercut, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, Uppercut, High kick head – back into your stance after each."
            },
            {
             "t": "link",
@@ -43581,8 +43591,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Cross, Uppercut, Cross, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Cross, Uppercut, Cross, High kick head – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, Uppercut, High Kick Kopf – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, Uppercut, High kick head – back into your stance after each."
            },
            {
             "t": "link",
@@ -47623,8 +47633,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Jab, Cross, Roundhouse Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Jab, Cross, Roundhouse body – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross, Roundhouse Körper – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross, Roundhouse body – back into your stance after each."
            },
            {
             "t": "link",
@@ -51082,8 +51092,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Jab, Jab, Cross, Roundhouse Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Jab, Jab, Cross, Roundhouse body – back into your stance after each."
+            "de": "Die Techniken einzeln: Jab, Cross, Roundhouse Körper – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Jab, Cross, Roundhouse body – back into your stance after each."
            },
            {
             "t": "link",
@@ -53060,8 +53070,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Roundhouse Körper, High Kick Kopf, Low Kick Oberschenkel, Roundhouse Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Roundhouse body, High kick head, Low kick thigh, Roundhouse body – back into your stance after each."
+            "de": "Die Techniken einzeln: Roundhouse Körper, High Kick Kopf, Low Kick Oberschenkel – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Roundhouse body, High kick head, Low kick thigh – back into your stance after each."
            },
            {
             "t": "link",
@@ -56507,8 +56517,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Roundhouse Körper, High Kick Kopf, Low Kick Oberschenkel, Roundhouse Körper – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Roundhouse body, High kick head, Low kick thigh, Roundhouse body – back into your stance after each."
+            "de": "Die Techniken einzeln: Roundhouse Körper, High Kick Kopf, Low Kick Oberschenkel – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Roundhouse body, High kick head, Low kick thigh – back into your stance after each."
            },
            {
             "t": "link",
@@ -65171,8 +65181,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Cross, Haken, Roundhouse Körper, Haken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Cross, Hook, Roundhouse body, Hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, Haken, Roundhouse Körper – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, Hook, Roundhouse body – back into your stance after each."
            },
            {
             "t": "link",
@@ -68667,8 +68677,8 @@
            {
             "t": "slow",
             "f": 0,
-            "de": "Die Techniken einzeln: Cross, Haken, Roundhouse Körper, Haken – nach jeder zurück in die Kampfstellung.",
-            "en": "The techniques one by one: Cross, Hook, Roundhouse body, Hook – back into your stance after each."
+            "de": "Die Techniken einzeln: Cross, Haken, Roundhouse Körper – nach jeder zurück in die Kampfstellung.",
+            "en": "The techniques one by one: Cross, Hook, Roundhouse body – back into your stance after each."
            },
            {
             "t": "link",

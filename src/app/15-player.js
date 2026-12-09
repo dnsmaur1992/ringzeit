@@ -1092,14 +1092,17 @@
       R = 78,
       ang = (i) => -Math.PI / 2 + (i * 2 * Math.PI) / 5,
       pt = (i, v) => [cx + (Math.cos(ang(i)) * R * v) / 5, cy + (Math.sin(ang(i)) * R * v) / 5];
-    let s = `<svg viewBox="-34 0 288 214" role="img" aria-label="${t("testLast")}">`;
+    // Teil 95: the side labels start/end beside the outer ring instead of being centred on it (long words like
+    // "Schnelligkeit" covered the corner of the chart)
+    let s = `<svg viewBox="-66 0 352 214" role="img" aria-label="${t("testLast")}">`;
     for (let r = 1; r <= 5; r++)
       s += `<polygon points="${TCATS.map((_, i) => pt(i, r).join(",")).join(" ")}" fill="none" stroke="var(--line)" stroke-width="${r === 5 ? 1.4 : 1}"/>`;
     TCATS.forEach((k, i) => {
       const [x, y] = pt(i, 5);
       s += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)"/>`;
-      const [lx, ly] = pt(i, 6.15);
-      s += `<text x="${lx}" y="${ly + 4}" font-size="10.5" font-family="DM Mono,monospace" text-anchor="middle" fill="var(--mist)">${t("cats")[k]}</text>`;
+      const side = Math.cos(ang(i)) > 0.8 ? "start" : Math.cos(ang(i)) < -0.8 ? "end" : "middle",
+        [lx, ly] = pt(i, side === "middle" ? 6.15 : 5.75);
+      s += `<text x="${lx}" y="${ly + 4}" font-size="10.5" font-family="DM Mono,monospace" text-anchor="${side}" fill="var(--mist)">${t("cats")[k]}</text>`;
     });
     const poly = (sc, st) => `<polygon points="${TCATS.map((k, i) => pt(i, sc[k] || 0).join(",")).join(" ")}" ${st}/>`;
     if (prev) s += poly(prev.scores, 'fill="none" stroke="var(--mist)" stroke-width="1.4" stroke-dasharray="4 3"');
@@ -1481,7 +1484,7 @@
       )
       .join(
         "",
-      )}<div class="field"><span class="lab">${t("ko")}</span>${S.ko ? `<span class="sub">${esc(koLock(iso(today())) ? t("koActive")(fmtDate(iso(koUntil)), daysBetween(today(), koUntil) + 1) : t("koPast")(fmtDate(S.ko)))}</span><button type="button" class="btn ghost" data-kodel="1" style="align-self:flex-start">${t("del")}</button>` : `<span class="sub">${t("koHint")}</span><button type="button" class="btn sec" data-konew="1">${t("koAdd")}</button>`}</div></div>`;
+      )}<div class="field"><span class="lab">${t("ko")}</span>${S.ko ? `<span class="sub">${esc(koLock(iso(today())) ? t("koActive")(fmtDate(iso(koUntil)), daysBetween(today(), koUntil) + 1) : t("koPast")(fmtDate(S.ko)))}</span><button type="button" class="btn ghost" data-kodel="1" style="align-self:flex-start">${t("del")}</button>` : `<span class="sub">${t("koHint")()}</span><button type="button" class="btn sec" data-konew="1">${t("koAdd")}</button>`}</div></div>`;
     {
       const hj = hijri(today()),
         F = t("fast");

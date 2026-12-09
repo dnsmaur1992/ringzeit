@@ -186,7 +186,7 @@
         lowSets: "2 schwere Sätze: die schwerste Variante, die du sauber schaffst – 1–2 Wiederholungen vor Schluss aufhören",
         lowSetup: "Wenig-Zeit-Modus: nur Körpergewicht, Sandsack oder Klimmzugstange – ohne Partner.",
         lowChip: "Wenig Zeit",
-        lowChipS: "Alle Einheiten höchstens 30 Minuten – bis du es wieder ausschaltest.",
+        lowChipS: "Antippen, wenn es gerade knapp ist: dann alle Einheiten höchstens 30 Minuten – bis du es wieder ausschaltest.", // Teil 95: read like a state before
         lowChipOn: "Wenig Zeit: an",
         lowChipOnS: "Einheiten höchstens 30 Minuten. Tippen zum Ausschalten – auch im Profil.",
         lowEnt: (d) => `Alle Einheiten höchstens 30 Minuten${d ? ` (seit ${d})` : ""} – bleibt an, bis du ihn ausschaltest.`,
@@ -282,7 +282,7 @@
           ],
           [
             "Sofort aufhören und zum Arzt",
-            "Nach einem Kopftreffer mit Kopfschmerzen, Übelkeit, Schwindel, Sehstörungen oder Verwirrtheit – das kann eine Gehirnerschütterung sein; die WAKO-Sperre nach K.o. gilt. Bei Verdacht auf einen Bruch (starker Schmerz, Fehlstellung, Knacken), bei Schwellungen, die nicht zurückgehen, und bei Schmerzen, die nach 2–3 Tagen nicht besser werden.",
+            "Nach einem Kopftreffer mit Kopfschmerzen, Übelkeit, Schwindel, Sehstörungen oder Verwirrtheit – das kann eine Gehirnerschütterung sein; die Kampfsperre nach K.-o. gilt. Bei Verdacht auf einen Bruch (starker Schmerz, Fehlstellung, Knacken), bei Schwellungen, die nicht zurückgehen, und bei Schmerzen, die nach 2–3 Tagen nicht besser werden.",
           ],
         ],
         aidNote: "Diese Tipps ersetzen keinen Arzt. Im Notfall: 112.",
@@ -789,7 +789,7 @@
       tour: {
         intro: [
           "Willkommen bei Ringzeit",
-          "Ringzeit ergänzt dein Vereinstraining: Es plant eigene Einheiten nach WAKO-Regeln, protokolliert alles und passt die Belastung an. Diese kurze Tour zeigt dir, wo du was findest.",
+          "Ringzeit ergänzt dein Vereinstraining: Es plant eigene Einheiten nach den Regeln deines Verbands, protokolliert alles und passt die Belastung an. Diese kurze Tour zeigt dir, wo du was findest.",
         ],
         today: [
           "Heute",
@@ -882,8 +882,12 @@
       niceHoliday: "Schönen Urlaub!",
       rampNote: (n) => `Wiedereinstieg nach der Pause: weniger Runden und niedrigere Intensität (noch ${n} Tage).`,
       ko: "K.-o. oder Abbruch durch Kopftreffer",
-      koHint:
-        "Nach einem K.-o. oder einem Kampfabbruch durch Kopftreffer darf man laut WAKO-Regelwerk mindestens 4 Wochen nicht kämpfen. So lange nimmt die App Sparring und Partnertreffer aus dem Plan. Lass dich in jedem Fall ärztlich untersuchen.",
+      // Teil 95: the WAKO rule only names kickboxing; boxing and taekwondo get the same 4-week pause with their own association's rules
+      koHint: () =>
+        (mainSport() === "kickboxing"
+          ? "Nach einem K.-o. oder einem Kampfabbruch durch Kopftreffer darf man laut WAKO-Regelwerk mindestens 4 Wochen nicht kämpfen."
+          : "Nach einem K.-o. oder einem Kampfabbruch durch Kopftreffer gilt eine Kampfpause – die genaue Frist legt dein Verband fest; Ringzeit rechnet mit mindestens 4 Wochen (wie im Kickboxen bei der WAKO).") +
+        " So lange nimmt die App Sparring und Partnertreffer aus dem Plan. Lass dich in jedem Fall ärztlich untersuchen.",
       koAdd: "Eintragen",
       koDate: "Datum",
       koActive: (d, n) => `Sperre nach K.-o. bis ${d} (noch ${n} Tage): kein Sparring, keine Partnertreffer.`,
@@ -1869,7 +1873,7 @@
         lowSets: "2 hard sets: the hardest variation you can do cleanly – stop 1–2 reps short of failure",
         lowSetup: "Short-on-time mode: body weight only, a bag or a pull-up bar – no partner.",
         lowChip: "Short on time",
-        lowChipS: "All units 30 minutes at most – until you switch it off again.",
+        lowChipS: "Tap when time is tight: then all units 30 minutes at most – until you switch it off again.",
         lowChipOn: "Short on time: on",
         lowChipOnS: "Units 30 minutes at most. Tap to switch off – also in the profile.",
         lowEnt: (d) => `All units 30 minutes at most${d ? ` (since ${d})` : ""} – stays on until you switch it off.`,
@@ -1962,7 +1966,7 @@
           ],
           [
             "Stop at once and see a doctor",
-            "After a blow to the head with headache, nausea, dizziness, blurred vision or confusion – it may be a concussion; the WAKO suspension after a KO applies. If you suspect a fracture (severe pain, deformity, cracking), with swelling that doesn't go down, and with pain that isn't better after 2–3 days.",
+            "After a blow to the head with headache, nausea, dizziness, blurred vision or confusion – it may be a concussion; the suspension after a KO applies. If you suspect a fracture (severe pain, deformity, cracking), with swelling that doesn't go down, and with pain that isn't better after 2–3 days.",
           ],
         ],
         aidNote: "These tips don't replace a doctor. In an emergency call 112.",
@@ -2456,7 +2460,7 @@
       tour: {
         intro: [
           "Welcome to Ringzeit",
-          "Ringzeit complements your club training: it plans your own sessions under WAKO rules, logs everything and adjusts the load. This short tour shows you where to find what.",
+          "Ringzeit complements your club training: it plans your own sessions under your federation's rules, logs everything and adjusts the load. This short tour shows you where to find what.",
         ],
         today: [
           "Today",
@@ -2545,8 +2549,11 @@
       niceHoliday: "Enjoy your holiday!",
       rampNote: (n) => `Returning after a break: fewer rounds and lower intensity (${n} more days).`,
       ko: "KO or stoppage by head blows",
-      koHint:
-        "After a KO or a stoppage by head blows, WAKO rules bar you from competing for at least 4 weeks. During that time the app removes sparring and partner contact from the plan. Always get checked by a doctor.",
+      koHint: () =>
+        (mainSport() === "kickboxing"
+          ? "After a KO or a stoppage by head blows, WAKO rules bar you from competing for at least 4 weeks."
+          : "After a KO or a stoppage by head blows a fighting break applies – your association sets the exact period; Ringzeit counts at least 4 weeks (as WAKO does in kickboxing).") +
+        " During that time the app removes sparring and partner contact from the plan. Always get checked by a doctor.",
       koAdd: "Add",
       koDate: "Date",
       koActive: (d, n) => `Suspension after a KO until ${d} (${n} more days): no sparring, no partner contact.`,

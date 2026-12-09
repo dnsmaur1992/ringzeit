@@ -9032,3 +9032,42 @@ test("Teil 94: strength in the progress with small bars like the hold times – 
   assert.match(part, /title="[^"]*: 18 Wdh\."/);
   assert.match(part, /kg →/);
 });
+
+test("Teil 95: review – Poomsae label, techniques one by one once, no impact hardening with knee limits, short bounce time in seconds, KO note by sport, combination above the text in the player", () => {
+  const a = app();
+  a.run("S.profile.sport='taekwondo';S.profile.lang='de';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'wt'})");
+  // WT form rounds are Poomsae, ITF ones stay Tul
+  assert.equal(a.run("sparModeLbl({k:'task',m:'t',id:'tk_form_3'})"), "Poomsae");
+  assert.equal(a.run("sparModeLbl({k:'task',m:'t',id:'it_tul_k6'})"), "Tul");
+  assert.equal(a.run("sparModeLbl({k:'task',m:'s',id:'tk_form_3'})"), "Schatten-Sparring");
+  // the first preparation step names each technique once
+  a.run("S.profile.sport='kickboxing'");
+  const st = JSON.parse(a.run(`JSON.stringify(prepSteps({type:'T',sport:'kickboxing',blocks:[{key:'main',rounds:true,items:[{kind:'round',k:'shadow',combo:['jab','jab','cross']}]}]},3))`));
+  assert.match(st[0].de, /einzeln: Jab, Cross –/);
+  assert.match(st[1].de, /^Jab, Jab, Cross verbunden/);
+  // knee/ankle limit: no kicks with impact in the hardening block (shins on the bag, ball of the foot on the bag)
+  a.run("S.profile.birthYear=1990;S.profile.birth='1990-05-05';S.profile.limits=['knee']");
+  for (let i = 0; i < 40; i++) {
+    a.run("S.profile.sport='taekwondo'");
+    assert.doesNotMatch(a.run("JSON.stringify(hardBlock(['bag'],'gym',false))"), /shinbag|tkBall/);
+    a.run("S.profile.sport='kickboxing'");
+    assert.doesNotMatch(a.run("JSON.stringify(hardBlock(['bag'],'gym',false))"), /shinbag/);
+  }
+  // a form with a knee limit: jumps only hinted
+  a.run("S.profile.sport='taekwondo'");
+  assert.match(a.run("taskDesc(TASKS.find(x=>x.id==='tk_form_8'),'t')"), /Sprünge nur andeuten/);
+  a.run("S.profile.limits=[]");
+  assert.doesNotMatch(a.run("taskDesc(TASKS.find(x=>x.id==='tk_form_8'),'t')"), /andeuten/);
+  // bounce time under a minute in seconds ("20 s", not "0:20 Min.")
+  assert.match(a.run("plyoLine({blocks:[{key:'prep',items:[{id:'pre.focus_prep',s:40,steps:[{f:0.5}]}]}]})"), /Federzeit 20 s$/);
+  // KO note: WAKO only for kickboxing
+  a.run("S.profile.sport='kickboxing'");
+  assert.match(a.run("t('koHint')()"), /laut WAKO-Regelwerk/);
+  a.run("S.profile.sport='boxing'");
+  assert.match(a.run("t('koHint')()"), /dein Verband/);
+  // player: the combination comes right under the title, the description after it
+  const src = readFileSync(new URL("../src/app/37-training-mode.js", import.meta.url), "utf8");
+  assert.ok(src.indexOf('<div id="fcall">') < src.indexOf("<p>${esc(info.desc)}</p>"));
+  // radar: side labels beside the chart, not centred on its corners
+  assert.match(a.run("radar({scores:{str:3,spd:5,end:5,flx:5,tec:4}})"), /text-anchor="start"[^>]*>[^<]+<\/text>/);
+});

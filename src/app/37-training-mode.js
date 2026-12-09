@@ -31,11 +31,12 @@
         desc: it.fight > 1 && it.r === 1 ? t("simD2") : t("simD1"),
       };
     if (it.k === "task") {
-      const x = (TASKS.find((q) => q.id === it.id) || TASKS[0])[S.profile.lang];
+      const q = TASKS.find((q) => q.id === it.id) || TASKS[0],
+        x = q[S.profile.lang];
       return {
         title: x[0],
-        desc: it.m === "p" ? x[1] : x[2] || x[1],
-        label: t("sparMode")[it.m],
+        desc: taskDesc(q, it.m),
+        label: sparModeLbl(it),
       };
     }
     const r = rtOf(it) || ["", "", "", ""];
@@ -92,7 +93,8 @@
       h += `<div class="fring"><svg viewBox="0 0 280 280"><circle cx="140" cy="140" r="130" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="10"/><circle id="farc" class="arc" cx="140" cy="140" r="130" fill="none" stroke="var(--tc)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}"/><g class="fknob" id="fknob"><circle cx="270" cy="140" r="9" fill="var(--tc)" stroke="#0a0b0d" stroke-width="4"/></g></svg>
    <div class="mid"><span class="ph" id="fph"></span><span class="clk" id="fclock">${fmt(tm.left)}</span><span class="sub">${(rb.pblk ? t("pBlk").of : t("roundOf"))(Math.min(tm.round, tm.total), tm.total)}</span></div></div>`;
       const lbl = rest ? t("nextLbl") : info.label || t("roundOf")(Math.min(tm.round, tm.total), tm.total);
-      h += `<div class="fcur${sk ? (big ? " skb" : " sks") : ""}">${sk && big ? `<div class="fsk">${sketchSvg(EX[show.id].key, true)}</div>` : ""}<div class="fct"><small>${esc(lbl)}</small><b>${esc(info.title)}</b><p>${esc(info.desc)}</p>${info.combo ? `<div id="fcall">${info.item ? reactHtml(info.item) : comboHtml(info.combo)}</div>` : ""}${!rest && cmdOf(show) ? `<div class="ftcall cmdcall" id="cmdcall" aria-live="polite">${tm.phase === "work" && tm.running ? esc(tm.cmdTxt || "") : ""}</div>` : ""}</div>${sk && !big ? `<div class="fsk">${sketchSvg(EX[show.id].key, true)}</div>` : ""}</div>`;
+      // Teil 95: the combination right under the title – the description below it (on a small phone the chips were under the controls)
+      h += `<div class="fcur${sk ? (big ? " skb" : " sks") : ""}">${sk && big ? `<div class="fsk">${sketchSvg(EX[show.id].key, true)}</div>` : ""}<div class="fct"><small>${esc(lbl)}</small><b>${esc(info.title)}</b>${info.combo ? `<div id="fcall">${info.item ? reactHtml(info.item) : comboHtml(info.combo)}</div>` : ""}<p>${esc(info.desc)}</p>${!rest && cmdOf(show) ? `<div class="ftcall cmdcall" id="cmdcall" aria-live="polite">${tm.phase === "work" && tm.running ? esc(tm.cmdTxt || "") : ""}</div>` : ""}</div>${sk && !big ? `<div class="fsk">${sketchSvg(EX[show.id].key, true)}</div>` : ""}</div>`;
       h += `<div class="fnext">${nxt ? `${t(rest ? "afterLbl" : "nextLbl")}: <b>${esc(roundInfo(nxt).title)}</b>` : t("lastRound")}</div>`;
       h += `<div class="fctl"><button type="button" class="s" data-fx="prev" aria-label="${flowText().previous}" ${tm.round <= 1 ? "disabled" : ""}>${ICO.prev}</button><button type="button" class="m" data-fx="go" id="fgo"></button><button type="button" class="s" data-fx="next" aria-label="${flowText().nextRound}" ${tm.round >= tm.total ? "disabled" : ""}>${ICO.next}</button></div>`;
     }

@@ -152,7 +152,7 @@
   /* Builds the session of day d from the settings form */
   async function rebuildFromSetup(d) {
     const ty = ui.setup.type;
-    await loading("loadingSess");
+    await loading("loadingSess", 2500); // Teil 95: the unit is ready at once – 2.5 s instead of 3.8 s (a tap still closes it)
     S.sessions[d] = buildSession(d, ty, ui.setup.loc, ui.setup.eq.slice(), {
       run: ui.setup.run === "free" ? false : ui.setup.run,
       end: ui.setup.end,
