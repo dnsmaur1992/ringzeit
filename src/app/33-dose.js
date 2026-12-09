@@ -93,6 +93,12 @@
     "plyo.single_line_jumps",
     "str.single_leg_rdl",
   ]);
+  /* Teil 96 (Betreiber 09.12.2026): holds done once per side (side plank, Copenhagen plank) run like the one-leg exercises:
+     side 1 → change → side 2, both entered (left/right), the weaker side counts. The change gets 10 s – you have to lie
+     down on the other side; one-leg holds keep 5 s. */
+  const SIDE_HOLD = new Set(["str.side_plank", "str.copenhagen_plank"]),
+    lrEx = (key) => DOSE_LEG.has(key) || SIDE_HOLD.has(key),
+    changeSec = (key) => (SIDE_HOLD.has(key) ? 10 : 5);
   /* sprint-type items that state their own count: a block with several sets repeats it ("3 × 4 Sprints") */
   const DOSE_REPEAT = new Set(["cond.sprints", "cond.hill_sprints", "cond.strides", "cond.shuttle_runs"]);
   const isExplSets = (sets) => /explosiv/i.test(sets || "");

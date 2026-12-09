@@ -8802,7 +8802,8 @@ test("Teil 91: strength holds run as a stopwatch – counts up with the goal, go
     `ui.sel='x';ui.tab='session';const id=exKey(e=>e.key==='str.side_plank');S.sessions.x={date:'2026-11-02',type:'S',eq:[],blocks:[{key:'str',min:10,sets:'3× 8–12',items:[{id,target:{r:20}}]}]};ui.workout={ds:'x',block:0};S.sessions.x.flow={block:0};exerciseTimerAction('start',{key:'0.0',setIndex:'0'});`,
   );
   const ph = JSON.parse(a.run("JSON.stringify(ui.exerciseTimer.phases.map(p=>[!!p.up,p.seconds,p.cap||0]))"));
-  assert.deepEqual(ph, [[true, 20, 120], [false, 5, 0], [true, 20, 120]]);
+  // (Teil 96: the side plank gets a 10 s change – lying down on the other side; one-leg holds keep 5 s)
+  assert.deepEqual(ph, [[true, 20, 120], [false, 10, 0], [true, 20, 120]]);
   assert.match(a.run("ui.exerciseTimer.phases[0].label"), /Ziel 0:20/);
   a.advance(12000);
   assert.equal(a.run("Math.floor(holdElapsed(ui.exerciseTimer)/1000)"), 12, "counts up");
@@ -8817,10 +8818,12 @@ test("Teil 91: strength holds run as a stopwatch – counts up with the goal, go
   assert.equal(a.run("S.sessions.x.perf['0.0'][0].r"), null, "nothing entered before both sides");
   a.run("exerciseTimerAction('holdstop')"); // pressed during the change: ignored
   assert.equal(a.run("ui.exerciseTimer.index"), 1);
-  a.advance(5000 + 18000);
+  a.advance(10000 + 18000);
   a.run("exerciseTimerAction('holdstop')");
   assert.equal(a.run("ui.exerciseTimer.done"), true);
   assert.equal(a.run("S.sessions.x.perf['0.0'][0].r"), 18, "the weaker side counts");
+  // (Teil 96: both sides are entered, left and right)
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify([S.sessions.x.perf['0.0'][0].rL,S.sessions.x.perf['0.0'][0].rR])")), [25, 18]);
   // the cap of a forgotten stopwatch: 3 × goal, at least 2 and at most 5 minutes
   assert.deepEqual(JSON.parse(a.run("JSON.stringify([holdCap(20),holdCap(60),holdCap(150)])")), [120, 180, 300]);
   // English
@@ -9070,4 +9073,49 @@ test("Teil 95: review – Poomsae label, techniques one by one once, no impact h
   assert.ok(src.indexOf('<div id="fcall">') < src.indexOf("<p>${esc(info.desc)}</p>"));
   // radar: side labels beside the chart, not centred on its corners
   assert.match(a.run("radar({scores:{str:3,spd:5,end:5,flx:5,tec:4}})"), /text-anchor="start"[^>]*>[^<]+<\/text>/);
+});
+
+test("Teil 96: side plank and Copenhagen plank in the player run per side – left, 10 s change, right, then on; both sides entered; breaks between hardening sets are no change of sides", () => {
+  const a = app();
+  a.run("S.profile.lang='de'");
+  for (const key of ["str.side_plank", "str.copenhagen_plank"]) {
+    a.run(
+      `ui.exerciseTimer=null;var sid=exKey(e=>e.key==='${key}');S.sessions.p={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'str',min:10,sets:'2× 8–12',items:[{id:sid,target:{r:20}}]}]};ui.sel='p';ui.workout=null;startWorkout();playerStartSets();`,
+    );
+    const ph = JSON.parse(a.run("JSON.stringify(ui.exerciseTimer.phases.map(p=>[p.label.replace(/ · Ziel.*/,''),p.seconds,p.leg||'']))"));
+    assert.deepEqual(
+      ph.slice(1).map((p) => p[0]),
+      ["Satz 1/2 · Links", "Seitenwechsel", "Satz 1/2 · Rechts", "Pause", "Satz 2/2 · Links", "Seitenwechsel", "Satz 2/2 · Rechts"],
+      key,
+    );
+    assert.equal(ph[2][1], 10, "10 s to lie down on the other side");
+    assert.match(a.run("workoutHtml()"), /links halten, Seitenwechsel, rechts halten/);
+    // left 25 s, right 18 s – the set waits for both sides, the weaker one counts
+    a.advance(a.run("PREP_S") * 1000 + 25000);
+    a.run("exerciseTimerAction('holdstop')");
+    assert.equal(a.run("S.sessions.p.perf['0.0'][0].r"), null, "one side is not a set yet");
+    assert.equal(a.run("ui.exerciseTimer.done"), false);
+    a.advance(10000 + 18000);
+    a.run("exerciseTimerAction('holdstop')");
+    assert.deepEqual(JSON.parse(a.run("JSON.stringify(S.sessions.p.perf['0.0'][0])")), { r: 18, kg: null, rL: 25, rR: 18 });
+    // the set table shows left and right
+    assert.match(a.run("workoutHtml()"), /data-f="rL"[\s\S]*data-f="rR"/);
+  }
+  // one-leg holds keep their 5 s change
+  a.run(
+    `ui.exerciseTimer=null;const lid=exKey(e=>e.key==='str.single_leg_kick_hold');S.sessions.q={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'str',min:10,sets:'1× 8–12',items:[{id:lid,target:{r:10}}]}]};ui.sel='q';ui.workout=null;startWorkout();playerStartSets();`,
+  );
+  assert.equal(a.run("ui.exerciseTimer.phases[2].seconds"), 5);
+  // hardening sets and neck directions: "Pause" / "Positionswechsel" between them, not "Seitenwechsel"
+  const W = JSON.parse(a.run("JSON.stringify(workoutText())"));
+  const rxl = (key) => JSON.parse(a.run(`JSON.stringify(rxPlan(rxOf('${key}',false)).phases.map(p=>rxLabel(p,rxOf('${key}',false),workoutText())))`));
+  for (const k of ["fGlove", "abs", "fPlank", "tkTips"]) {
+    const l = rxl(k);
+    assert.ok(!l.includes(W.change), k);
+    assert.ok(l.includes("Pause"), k);
+  }
+  assert.deepEqual(rxl("neck").filter((x, i) => i % 2), ["Positionswechsel", "Positionswechsel", "Positionswechsel"]);
+  // sides that really change keep "Seitenwechsel"
+  assert.ok(rxl("tkEdge").includes(W.change));
+  assert.ok(rxl("shintap").includes(W.change));
 });

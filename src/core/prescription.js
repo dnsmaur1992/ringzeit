@@ -208,7 +208,8 @@ export function rxPlan(rx, opts = {}) {
       const { choices, seconds } = pick(rx.s, true);
       const phases = Array.from({ length: rx.n }, (_, i) => [
         ph(seconds, "set", { i: i + 1, n: rx.n }),
-        ...(i < rx.n - 1 ? [change()] : []),
+        // Teil 96: between two sets it is a short break, not a change of sides
+        ...(i < rx.n - 1 ? [ph(CHANGE, "pause")] : []),
       ]).flat();
       return { phases, choices, seconds, sides: 1 };
     }
@@ -224,7 +225,8 @@ export function rxPlan(rx, opts = {}) {
       const s = opts.seconds || rx.s;
       const phases = Array.from({ length: rx.n }, (_, i) => [
         ph(s, "dir", { i: i + 1, n: rx.n, name: rx.names ? rx.names.map((l) => l[i]) : null }),
-        ...(i < rx.n - 1 ? [change()] : []),
+        // Teil 96: forehead → back of head → left → right: a change of position, not of sides
+        ...(i < rx.n - 1 ? [ph(CHANGE, "turn")] : []),
       ]).flat();
       return { phases, choices: [], seconds: opts.seconds || 0, sides: 1 };
     }

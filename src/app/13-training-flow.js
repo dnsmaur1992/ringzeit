@@ -302,7 +302,7 @@
       ][doseLevel(b)] || [30, 45],
       ph = timed ? String(hold[0]) : ((b.sets || "").match(/(\d+)[–-](\d+)/) || [, "10"])[1];
     let h = timed ? `<div class="last" style="margin-top:6px">${t("holdTarget")(rows.length, hold)}</div>` : "";
-    const leg = DOSE_LEG.has(EX[id]?.key),
+    const leg = lrEx(EX[id]?.key),
       LR = legLabels();
     h += leg
       ? `<div class="sets leg ${kg ? "" : "nokg"}"><span></span><span class="hd">${LR[0]} · ${timed ? t("secs") : t("reps")}</span><span class="hd">${LR[1]}</span>${kg ? `<span class="hd">${t("kg")}</span>` : ""}<span></span>`

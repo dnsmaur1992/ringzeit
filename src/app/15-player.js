@@ -25,6 +25,7 @@
           setsDone: "Alle Sätze eingetragen",
           enter: "Satz machen, Wiederholungen eintragen, ✓ tippen – dann läuft die Satzpause.",
           enterTime: "▶ startet alle Sätze: Halten, Pause, nächster Satz – mit Gong, wie bei den Runden. Die Sekunden werden eingetragen; du kannst sie ändern.",
+          enterTimeLR: "▶ startet alle Sätze: links halten, Seitenwechsel, rechts halten, Pause, nächster Satz – mit Gong. Die Sekunden werden je Seite eingetragen; du kannst sie ändern.",
           rest: "Satzpause 1:00",
           setTimer: (n) => `Satz ${n} mit Timer`,
           rounds: "Runden",
@@ -64,6 +65,7 @@
           setsDone: "All sets entered",
           enter: "Do the set, enter your reps, tap ✓ – the set rest starts.",
           enterTime: "▶ runs all sets: hold, rest, next set – with gong, like rounds. The seconds are filled in; you can change them.",
+          enterTimeLR: "▶ runs all sets: hold left, change sides, hold right, rest, next set – with gong. The seconds are filled in per side; you can change them.",
           rest: "Set rest 1:00",
           setTimer: (n) => `Set ${n} with timer`,
           rounds: "Rounds",
@@ -343,12 +345,14 @@
     const P = playerText(),
       W = workoutText(),
       phases = [{ seconds: PREP_S, label: P.ready, prep: true }];
-    const leg = DOSE_LEG.has(EX[b.items[st.ni].id]?.key),
+    const exKey = EX[b.items[st.ni].id]?.key,
+      leg = lrEx(exKey),
       LR = legLabels();
     todo.forEach((i, k) => {
       if (leg) {
+        // Teil 96: side plank and Copenhagen plank too (before only one-leg holds) – one hold per side, then the next
         phases.push(holdPhase(plan.seconds, `${W.set} ${i + 1}/${rows.length} · ${LR[0]}`, { set: i, leg: "rL" }));
-        phases.push({ seconds: 5, label: W.change });
+        phases.push({ seconds: changeSec(exKey), label: W.change });
         phases.push(holdPhase(plan.seconds, `${W.set} ${i + 1}/${rows.length} · ${LR[1]}`, { set: i, leg: "rR" }));
       } else if (EX[b.items[st.ni].id]?.key === "str.neck_iso_hold")
         // neck isometrics stay a fixed countdown – never held to the limit
@@ -508,14 +512,14 @@
       P = playerText(),
       timed = TIMED.has(it.id),
       kg = hasKg(it.id);
-    let h = `<p class="sub">${timed ? P.enterTime : P.enter}</p>`;
+    let h = `<p class="sub">${timed ? (lrEx(EX[it.id]?.key) ? P.enterTimeLR : P.enterTime) : P.enter}</p>`;
     if (st.lap == null) h += setsHtml(sess, st.bi, st.ni, b, it.id, false);
     else {
       // circuit: only this lap's set
       const rows = perfRows(sess, key, b),
         r = rows[st.lap] || {},
         ph = it.target ? it.target.r : ((b.sets || "").match(/(\d+)[–-](\d+)/) || [, "10"])[1];
-      const leg = DOSE_LEG.has(EX[it.id]?.key),
+      const leg = lrEx(EX[it.id]?.key),
         LR = legLabels(),
         goal = `${S.profile.lang === "de" ? "Ziel" : "Goal"} ${ph}`;
       h += `<div class="sets lap${leg ? " leg" : ""} ${kg ? "" : "nokg"}"><span></span><span class="hd">${leg ? LR[0] + " · " : ""}${timed ? t("secs") : t("reps")}</span>${leg ? `<span class="hd">${LR[1]}</span>` : ""}${kg ? `<span class="hd">${t("kg")}</span>` : ""}<span class="sl${r.r != null ? " ok" : ""}" data-sl="${key}.${st.lap}">${t("setL")} ${st.lap + 1}</span>${leg ? legInputs(key, st.lap, r, goal, timed) : `<input class="si${r.r != null ? " ok" : ""}" type="text" inputmode="numeric" data-k="${key}" data-i="${st.lap}" data-f="r" value="${r.r ?? ""}" placeholder="${goal}" aria-label="${t("setL")} ${st.lap + 1}">`}${kg ? `<input class="si" type="text" inputmode="decimal" data-k="${key}" data-i="${st.lap}" data-f="kg" value="${r.kg ?? ""}" placeholder="kg" aria-label="${t("setL")} ${st.lap + 1} kg">` : ""}</div>`;
@@ -694,6 +698,10 @@
     switch (p.role) {
       case "change":
         return W.change;
+      case "pause":
+        return W.rest;
+      case "turn":
+        return de ? "Positionswechsel" : "Change position";
       case "run":
         return W.run;
       case "side":
@@ -791,7 +799,7 @@
     if (!phases.length && seconds)
       phases =
         sides === 2
-          ? [phase(seconds, `${W.side} 1/2`), phase(5, W.change), phase(seconds, `${W.side} 2/2`)]
+          ? [phase(seconds, `${W.side} 1/2`), phase(changeSec(name), W.change), phase(seconds, `${W.side} 2/2`)]
           : [phase(seconds)];
     // Teil 91: the set timer of a strength hold is a stopwatch (side change stays a short countdown)
     if (hold) phases = phases.map((p) => (p.label === W.change ? p : holdPhase(p.seconds, p.label)));
@@ -948,7 +956,7 @@
           row = rows[tm.setIndex];
         // the single-set timer already covers both legs (side 1 / side 2); a stopwatch hold enters what was held –
         // with two sides the weaker one counts for the set
-        if (DOSE_LEG.has(EX[b.items[tm.ni].id]?.key)) {
+        if (lrEx(EX[b.items[tm.ni].id]?.key)) {
           row.rL = got[0];
           row.rR = got[1] ?? got[0];
           row.r = Math.min(row.rL, row.rR);

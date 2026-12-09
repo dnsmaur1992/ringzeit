@@ -7335,7 +7335,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -10881,7 +10881,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -14149,7 +14149,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -17413,7 +17413,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -20604,7 +20604,7 @@
         "dose": "45–60 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 95,
+         "seconds": 100,
          "choices": [
           45,
           60
@@ -24160,7 +24160,7 @@
         "dose": "45–60 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 95,
+         "seconds": 100,
          "choices": [
           45,
           60
@@ -34283,7 +34283,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -37176,7 +37176,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -40033,7 +40033,7 @@
         "dose": "30–45 s per side hold",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -43473,7 +43473,7 @@
         "dose": "30–45 s per side hold",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -46661,7 +46661,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -50165,7 +50165,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -50975,7 +50975,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -53461,7 +53461,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -54311,7 +54311,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -56903,7 +56903,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -65063,7 +65063,7 @@
         "dose": "45–60 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 95,
+         "seconds": 100,
          "choices": [
           45,
           60
@@ -68559,7 +68559,7 @@
         "dose": "45–60 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 95,
+         "seconds": 100,
          "choices": [
           45,
           60
@@ -71808,7 +71808,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
@@ -75250,7 +75250,7 @@
         "dose": "30–45 s je Seite halten",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 70,
          "choices": [
           30,
           45
