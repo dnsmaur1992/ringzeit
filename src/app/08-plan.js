@@ -967,6 +967,13 @@
       "Stell dir einen Angriff vor, weiche aus und kontere sofort mit der Kombination. Kopf bewegen, Hände oben.",
       "Picture an attack, evade it and counter straight away with the combination. Move your head, hands up.",
     ],
+    // Teil 104: angle & step patterns (L-step, pivot, slip & step …) – the card shows the pattern (angHtml)
+    angle: [
+      "Winkelarbeit",
+      "Angle work",
+      "Ein Schritt- und Winkelmuster: raus aus seiner Linie, aus dem Winkel treffen.",
+      "A step and angle pattern: out of his line, hit from the angle.",
+    ],
     // kickboxing range & exit round (Grundabdeckung, 17.11.2026): the card adds entry and exit (distTxt)
     dist: [
       "Distanz & Ausgang",
@@ -1702,6 +1709,7 @@
   /* Partner rounds with a counter action: who does what, in order, as framed groups – A (attacker, light blue)
      and B (partner, yellow). Inside the frames the usual technique chips; a defence is a plain chip. */
   function reactHtml(it) {
+    if (it.ang) return angHtml(it);
     let h = reactHtml0(it);
     if (it.lk && h) h += `<div class="last lkalt">${esc(t("grpLk"))}</div>`;
     if (it.spinOn && h) h += `<div class="last lkalt">${esc(t("spinOn"))}</div>`;
@@ -1753,7 +1761,7 @@
   // round text; the heavy bag reads differently in Full Contact (impact) and Leichtkontakt (speed)
   /* taekwondo rounds carry sp: "t" and read their own texts */
   const rtOf = (it) => (it.sp === "t" && tkm().RT[it.k]) || RT[it.k];
-  const roundDesc = (it, lg) => (it.pow ? t("wtPow") + " " : "") + (it.dist ? distTxt(it, lg) + " " : "") + ((it.k === "bag" && it.sp !== "t" && t("bagDisc")[discOf()]) || (rtOf(it) || [])[lg + 2] || "");
+  const roundDesc = (it, lg) => it.ang ? angDesc(it, lg) : (it.pow ? t("wtPow") + " " : "") + (it.dist ? distTxt(it, lg) + " " : "") + ((it.k === "bag" && it.sp !== "t" && t("bagDisc")[discOf()]) || (rtOf(it) || [])[lg + 2] || "");
   /* rough difficulty of a combo: length, kicks, head kicks and advanced techniques */
   const comboLevel = (c) =>
     c.length + 0.5 * c.filter((x) => KICKS.has(x)).length + c.filter((x) => HIGHK.has(x)).length + 1.5 * c.filter((x) => ADV.has(x)).length;
@@ -1790,12 +1798,15 @@
       kinds.push(k);
     }
     focusKinds(kinds, theme, easy);
+    angFromFoot(kinds, "t");
+    const usedAng = new Set();
     const M = tkm(),
       counters = M.COUNTER.filter((c) => c.lvl <= lvl && c.c.every((x) => M.allowed(x, ctx)) && (!kid || (M.KID_DEFS.has(c.d) && c.c.length <= 2)));
     const used = new Set(),
       warm = Math.max(1, easy);
     const out = kinds.map((k, i) => {
       const r = { kind: "round", k, sp: "t" };
+      if (k === "angle") Object.assign(r, { ang: angPick(angPool("t"), usedAng) }, partner ? { pt: 1 } : {});
       if (k === "shadow" || k === "bag" || k === "partner") r.combo = tkdCombo(k === "partner" ? "pads" : k, i < warm, theme);
       if (k === "evade") {
         const fresh = counters.filter((c) => !used.has(c.d + c.att)),
@@ -1844,10 +1855,13 @@
       kinds.push(k);
     }
     focusKinds(kinds, theme, easy);
+    angFromFoot(kinds, "b");
+    const usedAng = new Set();
     const counters = BOXT.BOX_COUNTER.filter((c) => c.lvl <= lvl && (!kid || ["parry", "step", "block"].includes(c.d)) && (!kid || c.c.length <= 2));
     const used = new Set();
     const out = kinds.map((k) => {
       const r = { kind: "round", k };
+      if (k === "angle") Object.assign(r, { ang: angPick(angPool("b"), usedAng) }, partner ? { pt: 1 } : {});
       if (k === "shadow" || k === "bag" || k === "partner") r.combo = combo(k === "partner" ? "pads" : k, theme);
       if (k === "evade") {
         const fresh = counters.filter((c) => !used.has(c.d + c.att)),
@@ -1922,6 +1936,14 @@
     // (30.11.2026: no 6-kick round any more – Full Contact trains power and effect instead, see the tone of the unit)
     // Grundabdeckung (E10/E11/E17–E19, 17.11.2026): a range & exit round and a defence round in every technique unit
     const cover = coverSlots(kinds, type, theme, easy, partner);
+    // Teil 104: angle work – footwork rounds of a focus carry it, otherwise one round of a technique unit from 5 rounds
+    if (kinds.includes("foot")) angFromFoot(kinds, "k");
+    // (not at Grundlagen festigen: there the unit keeps to its familiar combinations; angle work comes with the footwork focus)
+    else if (type === "T" && n >= 5 && !repOn()) {
+      const ai = angSlot(kinds, cover, easy);
+      if (ai >= 0) kinds[ai] = "angle";
+    }
+    const usedAng = new Set();
     const lvlK = techniqueLevel() || 0,
       kbCounters = KB_COUNTER.filter((c) => c.lvl <= lvlK && !(c.low && (ka || !EXTRA[discOf()] || grpLk())) && !(ageGroup() === "kids" && (c.lvl > 0 || c.c.length > 2))),
       usedC = new Set();
@@ -1930,6 +1952,10 @@
       gotMine = false;
     const out = kinds.map((k, ki) => {
       const r = { kind: "round", k };
+      if (k === "angle") {
+        Object.assign(r, { ang: angPick(angPool("k"), usedAng) }, partner ? { pt: 1 } : {});
+        return r;
+      }
       if (k === "evade") {
         const list = theme && theme.counters && theme.counters.length ? theme.counters : kbCounters,
           fresh = list.filter((c) => !usedC.has(c.d + c.att)),

@@ -114,6 +114,11 @@
           ...TERM_BASIC.filter((b) => !(box && b[4])).map((b) => [de ? b[0] : b[2], de ? b[1] : b[3]]),
           ...tech.map((x) => [nm(x), line(TERM_TECH[x])]),
           ...defs.map((d) => [`${de ? "Abwehr" : "Defence"}: ${DEFS[d][de ? 0 : 1]}`, line(TERM_DEF[d])]),
+          // (Teil 104) the angle and step patterns
+          ...ANG.filter((p) => p.sp === "bk" || (p.sp === "k" && !box)).map((p) => [
+            `${de ? "Winkelmuster" : "Angle pattern"}: ${p.nm[de ? 0 : 1]}`,
+            `${p.how[de ? 0 : 1].join(" ")} ${de ? "Typischer Fehler" : "Typical mistake"}: ${p.err[de ? 0 : 1]} ${de ? "Bringt" : "Brings"}: ${p.gain[de ? 0 : 1]}`,
+          ]),
         ],
         src: de ? "Allgemeine Trainingspraxis in eigenen Worten. Tippe in einer Einheit auf eine Kombination: Die Animation zeigt die Bewegung, darunter steht die Erklärung." : "General training practice in our own words. Tap a combination in a unit: the animation shows the movement, the explanation is below it.",
       };

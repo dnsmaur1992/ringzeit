@@ -4544,7 +4544,8 @@ test("4a-U: evasion rounds always name the defence and leave the opponent open; 
     const s = boxSess(a, "T", ["bag"], { min: 60 });
     const rr = boxItems(s).filter((it) => it.kind === "round" && it.bk === "main");
     total += rr.length;
-    foot += rr.filter((r) => r.k === "foot").length;
+    // (Teil 104: an angle round is a footwork round with a set pattern – it counts as footwork)
+    foot += rr.filter((r) => r.k === "foot" || r.k === "angle").length;
     for (const r of rr.filter((x) => x.k === "evade")) {
       evade++;
       assert.ok(r.evade && r.evade.d && !r.react, "defence named, the opponent's action stays open");
@@ -5568,7 +5569,8 @@ test("14.11.2026 technique focus: always one, not shown as extra text, balanced 
     force("foot");
     let s = sess7(a, sp, "T", { eq: ["bag"] }),
       it = blk(s, (b) => b.key === "main").items;
-    assert.ok(it.filter((r) => r.k === "foot").length >= Math.floor((it.length - 1) / 2), sp + " foot " + it.map((r) => r.k));
+    // (Teil 104: every second footwork round carries an angle pattern – still footwork)
+    assert.ok(it.filter((r) => r.k === "foot" || r.k === "angle").length >= Math.floor((it.length - 1) / 2), sp + " foot " + it.map((r) => r.k));
     assert.ok(blk(s, (b) => b.key === "str")?.items.every((x) => ["str.single_leg_calf_raises", "pow.lateral_bounds", "str.bulgarian_split_squats", "str.lunges"].includes(x.id)) ?? true);
     force("def");
     s = sess7(a, sp, "T", { eq: ["bag"] });
@@ -9515,4 +9517,64 @@ test("Teil 103 (14.12.2026): the switch jump also out of the lead front kick and
   // the animation highlight walks the technique chips, inside the group as well
   const src = a.run("String(mvFrame)");
   assert.match(src, /\.combo > span:not\(\.kch\), \.combo > \.kch > span/);
+});
+
+test("Teil 104 (14.12.2026): angle and step patterns – a curated list with steps, mistake and gain; staggered by level, filtered by limits and children; boxing and taekwondo footwork rounds and one round of a kickboxing technique unit carry them; shown, said and kept safe in a backup", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  seedRandom(a, 10416);
+  a.run("S.profile.lang='de';S.profile.limits=[];S.profile.birthYear=1992;S.log=[];S.sessions={};");
+  // the list: unique, every cue shown by the animation, every part known, the animation stays on the picture
+  const chk = JSON.parse(a.run(`JSON.stringify((()=>{const bad=[];const ids=new Set();
+    for(const p of ANG){if(ids.has(p.id))bad.push('dup '+p.id);ids.add(p.id);
+      if(p.how[0].length!==p.how[1].length)bad.push('lang '+p.id);
+      const ss=new Set(p.fr.map(f=>f[0]));for(let i=0;i<p.how[0].length;i++)if(!ss.has(i))bad.push('cue '+p.id+i);
+      for(const x of p.parts){if(x[0]==='@'){if(!ANG_ST[x.slice(1)])bad.push('step '+x);}else{const id=x.split(':')[0];if(p.sp==='t'?!(TKDT.TECH[id]&&ITFT.TECH[id]):!TECH[id])bad.push('tech '+id);}}
+      if(p.opp&&!ANG_OPP[p.opp])bad.push('opp '+p.id);
+      for(let t=0;t<12;t+=0.13){const r=angAt(p,t);for(const f of [r.a,r.b])for(const v of [f.x,f.y,f.lf[0],f.lf[1],f.rf[0],f.rf[1]])if(!Number.isFinite(v)||v<0||v>240)bad.push('pos '+p.id+' '+t.toFixed(2));}}
+    return {bad:bad.slice(0,8),n:ANG.length};})())`));
+  assert.deepEqual(chk.bad, []);
+  assert.ok(chk.n >= 15);
+  // the pool: level, children, limits, sport
+  const pool = (sp, lv, lim = "[]", by = 1992, disc = "lc") => JSON.parse(a.run(`S.profile.sport='${sp === "b" ? "boxing" : sp === "t" ? "taekwondo" : "kickboxing"}';S.profile.disc='${disc}';S.profile.level=${lv};S.profile.limits=${lim};S.profile.birthYear=${by};JSON.stringify(angPool('${sp}').map(p=>p.id))`));
+  assert.deepEqual(pool("b", 0).sort(), ["circle", "pivot"]);
+  assert.ok(pool("b", 2).includes("roll") && pool("b", 2).includes("shift") && !pool("b", 2).includes("sideround"));
+  assert.ok(pool("k", 1).includes("sideround") && !pool("k", 1).includes("shiftkick"));
+  for (const id of ["pivot", "checkhook", "shift", "shuffle", "roll", "shiftkick"]) assert.ok(!pool("k", 2, "['knee']").includes(id), id);
+  assert.ok(!pool("b", 2, "['back']").includes("pull") && !pool("b", 2, "['back']").includes("roll"));
+  assert.deepEqual(pool("b", 2, "[]", 2016).sort(), ["circle", "pivot"]);
+  assert.ok(pool("t", 1).every((id) => id[0] === "t") && pool("t", 1).length >= 3);
+  a.run("S.profile.limits=[];S.profile.birthYear=1992");
+  // the units
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{const o={};
+    for(const [sp,disc,st] of [['kickboxing','lc'],['kickboxing','k1'],['boxing',null],['taekwondo','wt','wt']]){S.profile.sport=sp;S.profile.disc=disc;S.profile.level=1;S.profile.tkd=Object.assign(S.profile.tkd||{},{style:st||'wt'});
+      const k=sp+(disc||'');o[k]={T:0,Ta:0,C:0,Ca:0,foot:0,same:0};
+      for(let i=0;i<10;i++){for(const ty of ['T','C']){const ds='2026-11-'+String(2+i).padStart(2,'0');const s=buildSession(ds,ty,'gym',['bag'],{sport:sp,disc,min:60,...(st?{tstyle:st}:{})});
+        const its=s.blocks.flatMap(b=>b.items),an=its.filter(x=>x.k==='angle');o[k][ty]++;if(an.length)o[k][ty+'a']++;if(an.some(x=>!ANG_BY[x.ang]))o[k].bad=1;
+        if(new Set(an.map(x=>x.ang)).size<an.length)o[k].same++;o[k].foot+=its.filter(x=>x.k==='foot').length;}}
+      S.sessions={};}
+    return o;})())`));
+  assert.equal(r.kickboxinglc.Ta, 10, JSON.stringify(r));
+  assert.equal(r.kickboxingk1.Ta, 10);
+  assert.ok(r.boxing.Ta >= 9 && r.taekwondowt.Ta >= 9, JSON.stringify(r));
+  for (const k in r) assert.ok(!r[k].bad && r[k].same === 0, k);
+  // shown, explained, said
+  a.run("S.profile.sport='boxing';S.profile.level=2;S.profile.lang='de'");
+  const h = a.run("reactHtml({kind:'round',k:'angle',ang:'lstep'})");
+  assert.match(h, /data-ang="lstep"><span class="angn">L-Step<\/span><span class="dfn">Er drängt nach<\/span><span class="st">Hinterer Fuß zurück<\/span>/);
+  assert.match(a.run("roundDesc({kind:'round',k:'angle',ang:'lstep',pt:1},0)"), /Mit Partner/);
+  const sh = a.run("angSheetHtml('slipstep')");
+  assert.match(sh, /data-ang="slipstep"/);
+  assert.equal((sh.match(/<li>/g) || []).length, 4);
+  assert.match(sh, /Typischer Fehler.*Bringt/);
+  assert.match(a.run("termsRead().de.secs.map(x=>x[0]).join('|')"), /Winkelmuster: L-Step/);
+  assert.match(a.run("termsRead().en.secs.map(x=>x[1]).join('|')"), /Typical mistake/);
+  // said at the start of the round
+  a.run(`globalThis.Q=[];queueTimerSpeech=(x)=>Q.push(x);window.speechSynthesis={};globalThis.SpeechSynthesisUtterance=function(){};S.profile.voice=true;
+    ui.sel='x';S.sessions.x={date:'2026-11-02',type:'T',sport:'boxing',min:30,eq:[],blocks:[{key:'main',rounds:true,w:60,b:30,items:[{kind:'round',k:'angle',ang:'pivot'}]}]};ui.timer=newTimer('x');ui.timer.phase='prep';ui.timer.round=1;ui.timer.called=0;callTick(ui.timer);`);
+  const said = a.run("Q.join('|')");
+  assert.match(said, /Winkelarbeit\. Pivot raus\./);
+  // a backup: an unknown pattern is dropped, the round stays
+  const san = JSON.parse(a.run(`JSON.stringify((()=>{const s={type:'T',blocks:[{key:'main',rounds:true,items:[{kind:'round',k:'angle',ang:'zzz'},{kind:'round',k:'angle',ang:'roll',pt:1}]}]};const c={bad:0};const o=sanSession(s,'2026-11-03',c);return o.blocks[0].items;})())`));
+  assert.deepEqual(san, [{ kind: "round", k: "angle" }, { kind: "round", k: "angle", ang: "roll", pt: 1 }]);
 });

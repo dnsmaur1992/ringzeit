@@ -322,7 +322,8 @@
     MV.raf = 0;
     if (typeof document === "undefined" || !document.querySelectorAll) return;
     // (Teil 101: + the self-defence items, svg[data-sda])
-    const els = document.querySelectorAll("svg[data-mv],svg[data-cmb],svg[data-sda]");
+    // (Teil 104: + the angle patterns from above, svg[data-ang])
+    const els = document.querySelectorAll("svg[data-mv],svg[data-cmb],svg[data-sda],svg[data-ang]");
     if (!els.length) return;
     MV.raf = requestAnimationFrame(mvFrame);
     if (now - MV.last < 32) return;
@@ -331,6 +332,10 @@
     els.forEach((el) => {
       const g = el.querySelector(".fm");
       if (!g || (el.closest && el.closest(".is-paused"))) return;
+      if (el.dataset.ang) {
+        if (!reduce) angDraw(el, now);
+        return;
+      }
       if (el.dataset.sda) {
         if (!reduce) sdaDraw(el, now);
         return;

@@ -267,6 +267,9 @@
         }
         for (const f of ["combo", "chain"]) if (it[f] != null) it[f] = sanArr(it[f]).filter((x) => typeof x === "string" && /^[a-z0-9_]{1,20}$/.test(x));
         if (it.k != null && !sanKey(it.k)) delete it.k;
+        // (Teil 104) an angle pattern this version doesn't know: the round stays, without the pattern
+        if (it.ang != null && !angKnown(it.ang)) delete it.ang;
+        if (it.pt != null && it.pt !== 1) delete it.pt;
         // (01.12.2026: marks set by the planner – an own longer combination, a repeated partner block)
         if (it.mineLong != null && it.mineLong !== 1) delete it.mineLong;
         if (it.pb && sanObj(it.pb) && it.pb.rep != null && it.pb.rep !== 1) delete it.pb.rep;

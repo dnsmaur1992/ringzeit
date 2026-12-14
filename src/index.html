@@ -869,6 +869,39 @@
   .combo span.ser > span {
     white-space: nowrap;
   }
+  /* Teil 104: angle patterns – the name, the steps dashed, arrows between the parts */
+  .combo.angc {
+    align-items: center;
+  }
+  .combo span.angn {
+    border: 0;
+    background: none;
+    padding: 3px 2px;
+    font-weight: 700;
+    color: var(--ice);
+  }
+  .combo span.st {
+    border: 1px dashed var(--ice);
+    color: var(--ice);
+    background: transparent;
+    white-space: nowrap;
+  }
+  .combo .arr {
+    color: var(--mist);
+    font-weight: 700;
+    align-self: center;
+  }
+  .combo[data-ang] {
+    cursor: pointer;
+  }
+  .angcues li.now {
+    color: var(--ice);
+    font-weight: 700;
+  }
+  .angterms dt {
+    font-weight: 700;
+    margin-top: 6px;
+  }
   /* Teil 103: kicks in a row as one group (orange frame); with a switch jump violet */
   .combo span.kch {
     display: inline-flex;

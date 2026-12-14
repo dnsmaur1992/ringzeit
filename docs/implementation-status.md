@@ -1702,8 +1702,9 @@ LC/FC (kein Schalter), alle vier Technik-Vorschläge, alle vier Übungs-Vorschl�
   Nachstellschritt- und Beinarbeit-Drill.
 - **Stimme:** 27 neue deutsche und 25 englische Ansageteile (Technik-Namen, Leitsätze, Abwehr). `build_voice.py` hat dafür
   einen Modus `--missing`: vorhandene Aufnahmen bleiben Byte für Byte, nur fehlende Teile werden aufgenommen und angehängt.
-- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 104
-  (Teil 100: Begriffe erklärt, Teil 101: Selbstverteidigung animiert, Teil 102: Savate-Kickfolgen, Teil 103: Wechselsprung-Kicks).
+- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 105
+  (Teil 100: Begriffe erklärt, Teil 101: Selbstverteidigung animiert, Teil 102: Savate-Kickfolgen, Teil 103: Wechselsprung-Kicks,
+  Teil 104: Winkel- und Schrittmuster).
 
 ## Teil 100: Techniken, Abwehren und Begriffe erklärt (14.12.2026)
 
@@ -1799,3 +1800,38 @@ funktionieren. Und bitte passend darstellen (gruppiert und farbig eingefasst).�
   Die Markierung der gerade animierten Technik findet die Kicks auch innerhalb des Rahmens.
 - **Baseline unverändert** (24 Profile × 9 Einheiten identisch).
 - Tests 401 (2 neu; angepasst: Teil-103-Test kennt die weiteren Absprung-Kicks und den allgemeinen Hinweistext).
+
+## Teil 104: Winkel- und Schrittmuster – „Winkelarbeit“ (14.12.2026)
+
+Auf Basis Teil 103. Betreiber: Schrittfolgen „wie im Boxen, die man als Spielerei macht – L-Step, Winkelarbeit, in den
+Winkel rollen“; Entscheidung: Bausteine wie Techniken (Name, Erklärung, Animation, Ansage), die Muster als feste Liste
+(nicht über den Kombinationsbau – sie funktionieren nur in einer Reihenfolge). „Mach alles, was nötig ist, und erkläre die
+Bewegungen.“
+
+- **Neue Datei `src/app/20i-angles.js`:** 15 Muster mit Bausteinen (`ANG_ST`), Gegneraktion (`ANG_OPP`), Ablauf in
+  Schritten (DE/EN), typischem Fehler und Nutzen.
+  - Boxen und Kickboxen: Kreisen zur Führhand-Seite, Pivot raus (Grundlage); L-Step, Pull-Counter, Slip & Step außen,
+    Ali-Shuffle (ab „Kurze Kombinationen sicher“); Roll in den Winkel, Check-Hook, Shift (ab „Längere Kombinationen sicher“).
+  - Nur Kickboxen: Seitschritt mit Kick in den Winkel (Stufe 1), Shift in den Kick (Stufe 2).
+  - Taekwondo (WT und ITF, eigene Schritt-Techniken als Bausteine): Auslagenwechsel mit Tritt, Rückzug mit Konter-Tritt,
+    Heranrutschen mit Schiebetritt (Grundlage), Seitschritt mit Tritt in den Winkel (Stufe 1).
+  - Filter: Kinder nur die einfachen Muster; bei Knie-/Sprunggelenk-Einschränkung keine Drehmuster (Pivot, Check-Hook,
+    Shift, Shift-Kick) und kein Ali-Shuffle; Roll nicht bei Knie oder Rücken, Pull-Counter nicht bei Rücken; die
+    Techniken eines Musters müssen in der Disziplin erlaubt sein.
+- **Neue Rundenart `angle` („Winkelarbeit“):** Boxen und Taekwondo – eine Beinarbeit-Runde wird zur Winkel-Runde (bei
+  mehreren jede zweite); Kickboxen – in Technik-Einheiten ab 5 Runden die letzte Solo-Runde (nicht die Einstiegsrunde,
+  nicht die feste Distanz- bzw. Abwehrrunde; Partnerrunden bleiben Partnerdrills; nicht bei „Grundlagen festigen“, dort
+  bleiben die vertrauten Kombinationen); Beinarbeit-Schwerpunkt: jede zweite Beinarbeit-Runde. Auswahl: das am wenigsten
+  genutzte passende Muster, keins doppelt in der Einheit. Partner-Teamtraining (Themenblöcke) unverändert.
+- **Anzeige:** Name, Gegneraktion kursiv, Schritte gestrichelt, Techniken wie gewohnt, Pfeile dazwischen; Antippen öffnet
+  die Animation von oben (beide Figuren umrandet, Fußabdrücke der eigenen Schritte, gestrichelt seine Angriffslinie,
+  Trefferring nur bei eigenen Treffern) mit dem Ablauf, der gerade gezeigte Schritt markiert; dazu typischer Fehler und
+  Nutzen. Reduzierte Bewegung: Standbild. Im Wissen unter „Begriffe“ alle Muster (Kickboxen/Boxen).
+- **Ansage:** „Runde n. Winkelarbeit. <Muster>.“ (Musternamen im Sprachpaket, `--missing`, bestehende Clips unverändert).
+- **Sicherung:** ein unbekanntes Muster wird entfernt, die Runde bleibt.
+- **Baseline geändert:** In den Technik-Einheiten ab Stufe 1 wird die letzte Solo-Runde zur Winkel-Runde (bzw. beim
+  Beinarbeit-Schwerpunkt eine Beinarbeit-Runde); dadurch anderer Zufallsverlauf in diesen Profilen. Stufe 0, andere
+  Einheitentypen und die Abläufe unverändert. Wochen-Wiederholung „Grundlagen festigen“ über 30 Startwerte: 18 statt 19
+  erfüllt (Rauschen).
+- Tests 402 (1 neu; angepasst mit Begründung: Boxen-Anteil Beinarbeit + Ausweichen und der Beinarbeit-Schwerpunkt zählen
+  die Winkel-Runde als Beinarbeit-Runde).
