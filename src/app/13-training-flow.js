@@ -335,6 +335,9 @@
     skside: "L",
     skround: "L",
     skroundh: "L",
+    // Teil 103: the switch jump kicks with the rear leg
+    jround: "R",
+    jfront: "R",
   };
   const DEF = {
     hook: "L",
@@ -376,6 +379,8 @@
     "skside",
     "skround",
     "skroundh",
+    "jround",
+    "jfront",
   ]);
   /* the side of every strike (straight punches too) – the movement rules of the combo builder use it (08g-flow.js) */
   function rawSides(c) {
@@ -413,10 +418,31 @@
     return TECH[x][lg];
   }
   const isKickId = (x) => KICKS.has(x) || TKDT.KICKS.has(x);
+  /* Teil 103 (Betreiber 14.12.2026): kicks in a row (kickboxing) as one framed group – an arrow between them,
+     a switch jump marked with its own arrow and colour; taekwondo keeps its series bracket */
+  const SWJ_IDS = new Set(["jround", "jfront"]);
+  const kbKickId = (x) => KICKS.has(x) && !tkm().TECH[x];
+  function chipRun(c, sd, from = 0, to = c.length) {
+    let h = "",
+      i = from;
+    while (i < to) {
+      let j = i;
+      while (j < to && kbKickId(c[j])) j++;
+      if (j - i >= 2) {
+        const jump = c.slice(i + 1, j).some((x) => SWJ_IDS.has(x));
+        h += `<span class="kch${jump ? " j" : ""}">${c
+          .slice(i, j)
+          .map((x, k) => (k ? `<b class="arr">${SWJ_IDS.has(x) ? "⤴" : "›"}</b>` : "") + techChip(x, sd[i + k]))
+          .join("")}</span>`;
+        i = j;
+      } else h += techChip(c[i], sd[i++]);
+    }
+    return h;
+  }
   function comboHtml(c) {
     const sd = sides(c);
     // (Teil 89: a tap opens the combination as an animation – kickboxing and boxing)
-    return `<div class="combo"${cbAttr(c)}>${c.map((x, i) => techChip(x, sd[i])).join("")}</div>`;
+    return `<div class="combo"${cbAttr(c)}>${chipRun(c, sd)}</div>`;
   }
   /* Settings form of an existing session; "dirty" = the form was changed but the session not rebuilt yet */
   const setupOf = (sess, ds) => ({

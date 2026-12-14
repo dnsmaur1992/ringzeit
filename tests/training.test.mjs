@@ -7806,8 +7806,10 @@ test("30.11.2026: Light and Full Contact combinations have content – a change 
         if(c.includes('dblk'))dbl++;round+=c.filter(x=>x==='round').length;
         // (01.12.2026: Grundlagen festigen – 2–3 actions; the unit carries height change and kicks, not every combination)
         if(c.length>=3&&lv>0&&!lcfcOk(c,flowCtx()))bad.push(disc+lv+' rules '+c);
-        // (Teil 99: the skip side kick sets the rear head kick up like the side kick)
-        if(c.some((x,j)=>j>0&&KICKS.has(x)&&KICKS.has(c[j-1])&&!((c[j-1]==='side'||c[j-1]==='skside')&&(x==='round'||x==='roundh'))&&!(['roundh','brazil'].includes(c[j-1])&&['back','shook','jback','jshook','tornado'].includes(x))))bad.push('kick on kick '+c);
+        // (Teil 99: the skip side kick sets the rear head kick up like the side kick; Teil 102: the savate kick chains –
+        // lead roundhouse or front kick into the rear roundhouse, rear head kick into the lead hook kick)
+        const sdk=rawSides(c);
+        if(c.some((x,j)=>j>0&&KICKS.has(x)&&KICKS.has(c[j-1])&&!((c[j-1]==='side'||c[j-1]==='skside')&&(x==='round'||x==='roundh'))&&!SAVATE_STEP.has(c[j-1]+sdk[j-1]+'>'+x+sdk[j])&&!(['roundh','brazil'].includes(c[j-1])&&['back','shook','jback','jshook','tornado'].includes(x))))bad.push('kick on kick '+c);
         if(c.some((x,j)=>KICKS.has(x)&&c.indexOf(x)!==j))bad.push('same kick '+c);}
       buildDisc=null;}
     S.profile.disc='kl';buildDisc='kl';let kl=0;for(let i=0;i<200;i++)if(flowCombo('pads',null).includes('dblk'))kl++;buildDisc=null;
@@ -7853,7 +7855,8 @@ test("30.11.2026: after a rear kick to the head only the cross, a spinning kick 
     for(const disc of ['lc','kl','fc','k1'])for(const lv of [0,1,2]){S.profile.disc=disc;S.profile.level=lv;buildDisc=disc;
       for(let i=0;i<200;i++){const c=flowCombo('pads',null),sd=rawSides(c);
         c.forEach((x,j)=>{if((x==='roundh'||x==='brazil')&&sd[j]==='R'){rear++;const n=c[j+1]||'(Ende)';next[n]=(next[n]||0)+1;
-          if(!['cross','crossb','back','shook','jback','jshook','tornado','step','stepb','(Ende)'].includes(n))bad.push(disc+lv+' '+c.join('-'));}});
+          // (Teil 102, Betreiber 14.12.2026: in LC/FC the hook kick carries the turn on – Savate chain 4)
+          if(!['cross','crossb','back','shook','jback','jshook','tornado','step','stepb','(Ende)'].includes(n)&&!(n==='hookk'&&(disc==='lc'||disc==='fc')))bad.push(disc+lv+' '+c.join('-'));}});
         c.forEach((x,j)=>{if(['jback','jshook'].includes(x)&&!(['roundh','brazil'].includes(c[j-1])&&sd[j-1]==='R'))bad.push('jump spin without the turn '+c.join('-'));});}
       buildDisc=null;}
     S.profile.disc='kl';S.profile.level=2;buildDisc='kl';const cx={...flowCtx(),lvl:2};const ok=[flowW(['jab','cross','hook','roundh'],'back',cx),flowW(['jab','cross','hook','roundh'],'cross',cx),flowW(['jab','cross','hook','roundh'],'hook',cx),flowW(['cross','hook'],'cross',cx)];buildDisc=null;
@@ -9255,7 +9258,8 @@ test("Teil 99 (14.12.2026, Savate influences, kickboxing names only): skip-step 
   // they come up in Light/Full Contact combinations, open them (only fluent steps) and the rear hand follows
   const st = JSON.parse(a.run(`JSON.stringify((()=>{const o={n:0,sk:0,bad:[]};for(const disc of ['lc','fc'])for(const lv of [1,2]){S.profile.disc=disc;S.profile.level=lv;buildDisc=disc;
     for(let i=0;i<150;i++){const c=flowCombo('pads',null).filter(x=>FT[x]);o.n++;const j=c.findIndex(x=>${JSON.stringify(SK)}.includes(x));if(j<0)continue;o.sk++;
-      if(j!==0)o.bad.push('not first '+c);const sd=rawSides(c);for(let k=1;k<c.length;k++)if(!fluentW(c[k-1],sd[k-1],c[k],sd[k]))o.bad.push('step '+c);}
+      // (Teil 102: or right after the jab – jab and lead-leg roundhouse, same side)
+      if(j!==0&&!(j===1&&c[0]==='jab'&&c[1]!=='skside'))o.bad.push('not first '+c);const sd=rawSides(c);for(let k=1;k<c.length;k++)if(!fluentW(c[k-1],sd[k-1],c[k],sd[k]))o.bad.push('step '+c);}
     buildDisc=null;}return o;})())`));
   assert.deepEqual(st.bad, []);
   assert.ok(st.sk > st.n * 0.04 && st.sk < st.n * 0.4, "now and then " + JSON.stringify(st));
@@ -9423,4 +9427,92 @@ test("Teil 101 (14.12.2026): the self-defence of the kickboxing grading moves st
   const n = (x) => (x.match(/<polyline/g) || []).length;
   assert.equal(n(a.run("skFigure(STAND,null,null,false,true)")), 2 * n(a.run("skFigure(STAND)")));
   assert.match(a.run("sdaLayer(sdaFrames('1.sd.0')[2])"), /stroke="#15171c" stroke-width="15"/);
+});
+
+test("Teil 102 (14.12.2026): typical savate kick chains in Light and Full Contact – lead roundhouse → rear head kick, front kick → rear roundhouse, jab → lead-leg roundhouse, rear head kick → lead hook kick; never in Kick Light/K1", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  seedRandom(a, 10214);
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.limits=[];S.profile.birthYear=1992;S.profile.techLevels={};S.log=[];");
+  const PAIRS = ["roundL>roundhR", "skroundL>roundhR", "frontL>roundR", "frontL>roundhR", "jabL>skroundL", "jabL>skroundhL", "roundhR>hookkL"];
+  const count = (disc, lvl, n = 400) =>
+    JSON.parse(a.run(`JSON.stringify((()=>{S.profile.disc='${disc}';S.profile.level=${lvl};buildDisc='${disc}';const o={};
+      for(let i=0;i<${n};i++){const c=flowCombo('pads',null).filter(x=>FT[x]),sd=rawSides(c);for(let k=1;k<c.length;k++){const p=c[k-1]+sd[k-1]+'>'+c[k]+sd[k];if(${JSON.stringify(PAIRS)}.includes(p))o[p]=(o[p]||0)+1;}}
+      buildDisc=null;return o;})())`));
+  const lc = {};
+  for (const d of ["lc", "fc"]) for (const l of [1, 2]) for (const [k, v] of Object.entries(count(d, l))) lc[k] = (lc[k] || 0) + v;
+  for (const p of PAIRS) assert.ok(lc[p] > 0, p + " comes in Light/Full Contact " + JSON.stringify(lc));
+  for (const d of ["kl", "k1"]) assert.deepEqual(count(d, 2), {}, d + " keeps its combinations");
+  // the hook kick after the rear head kick only from Längere Kombinationen sicher (the hook kick's level)
+  assert.ok(!count("lc", 1)["roundhR>hookkL"]);
+  // the step rules: kick on kick only these; the same-side jab–roundhouse is a real double
+  a.run("S.profile.disc='lc';buildDisc='lc'");
+  const cx = "({...flowCtx(),lvl:2})";
+  assert.ok(a.run(`flowW(['cross','round'],'roundh',${cx})>0&&flowW(['front'],'round',${cx})>0&&flowW(['jab'],'skround',${cx})>0&&flowW(['cross','hook','roundh'],'hookk',${cx})>0`));
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(rawSides(['jab','skround','cross']))")), ["L", "L", "R"]);
+  a.run("S.profile.disc='kl';buildDisc='kl'");
+  assert.equal(a.run(`flowW(['cross','round'],'roundh',({...flowCtx(),lvl:2}))`), 0);
+  a.run("buildDisc=null");
+  // the cue: the kicking leg comes back before the lead hook kick
+  assert.match(a.run("reactHtml({k:'bag',combo:['jab','cross','hook','roundh','hookk'],hookOn:1})"), /Kick-Bein zurück in die Auslage/);
+  a.run("S.profile.lang='en'");
+  assert.match(a.run("t('hookOn')"), /lead hook kick/);
+});
+
+test("Teil 103 (14.12.2026): the jumping switch roundhouse – out of the lead roundhouse the rear leg kicks to the head in the air, then the cross; Light and Full Contact from Längere Kombinationen sicher, not for children or with knee/ankle limits", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  seedRandom(a, 10314);
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.limits=[];S.profile.birthYear=1992;S.profile.techLevels={};S.log=[];");
+  assert.equal(a.run("TECH.jround[0]"), "Roundhouse gesprungen Kopf (Wechselsprung)");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(rawSides(['cross','round','jround','cross']))")), ["R", "L", "R", "R"]);
+  const allowed = (d, l, lim = "[]", by = 1992) => a.run(`S.profile.disc='${d}';S.profile.level=${l};S.profile.limits=${lim};S.profile.birthYear=${by};[...kbAllowed()].includes('jround')`);
+  assert.ok(allowed("lc", 2) && allowed("fc", 2));
+  for (const [d, l, lim, by] of [["lc", 1, "[]", 1992], ["kl", 2, "[]", 1992], ["k1", 2, "[]", 1992], ["fc", 2, "['knee']", 1992], ["lc", 2, "[]", 2016]]) assert.equal(allowed(d, l, lim, by), false, d + l + lim + by);
+  a.run("S.profile.limits=[];S.profile.birthYear=1992");
+  // it comes, always right after the lead roundhouse, and only the cross (or the end) after it
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{const o={n:0,j:0,bad:[]};for(const d of ['lc','fc']){S.profile.disc=d;S.profile.level=2;buildDisc=d;
+    for(let i=0;i<1500;i++){const c=flowCombo('pads',null).filter(x=>FT[x]);o.n++;const k=c.indexOf('jround');if(k<0)continue;o.j++;
+      if(!['round','skround','roundh','front'].includes(c[k-1]))o.bad.push('before '+c);if(c[k+1]&&!['cross','crossb'].includes(c[k+1]))o.bad.push('after '+c);}
+    buildDisc=null;}return o;})())`));
+  assert.deepEqual(r.bad, []);
+  assert.ok(r.j > 10, "it comes " + JSON.stringify(r));
+  // the cue, the explanation, the animation with the jump
+  assert.match(a.run("reactHtml({k:'bag',combo:['cross','round','jround','cross'],jumpOn:1})"), /Wechselsprung: den Fuß des Kicks vorne absetzen/);
+  assert.match(a.run("cbSheetHtml(['cross','round','jround'])"), /Roundhouse mit Wechselsprung/);
+  assert.ok(a.run("cbFrames('jround','R').every(f=>f.hop>0)"));
+  assert.equal(a.run("LOWER.jround"), "roundh");
+});
+
+test("Teil 103 (14.12.2026): the switch jump also out of the lead front kick and the lead head kick, and as a jumping front kick to the body; kicks in a row shown as one framed group (violet with a switch jump), the animation highlight still finds every technique", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  seedRandom(a, 10315);
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.limits=[];S.profile.birthYear=1992;S.profile.techLevels={};S.log=[];");
+  assert.equal(a.run("TECH.jfront[0]"), "Frontkick gesprungen Körper (Wechselsprung)");
+  const allowed = (d, l, lim = "[]", by = 1992) => a.run(`S.profile.disc='${d}';S.profile.level=${l};S.profile.limits=${lim};S.profile.birthYear=${by};[...kbAllowed()].includes('jfront')`);
+  assert.ok(allowed("lc", 2) && allowed("fc", 2));
+  for (const [d, l, lim, by] of [["lc", 1, "[]", 1992], ["kl", 2, "[]", 1992], ["k1", 2, "[]", 1992], ["fc", 2, "['knee']", 1992], ["lc", 2, "['ankle']", 1992], ["lc", 2, "[]", 2016]]) assert.equal(allowed(d, l, lim, by), false, d + l + lim + by);
+  a.run("S.profile.limits=[];S.profile.birthYear=1992");
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{const o={pairs:{},bad:[]};for(const d of ['lc','fc']){S.profile.disc=d;S.profile.level=2;buildDisc=d;
+    for(let i=0;i<3000;i++){const c=flowCombo('pads',null).filter(x=>FT[x]);c.forEach((x,k)=>{if(x!=='jround'&&x!=='jfront')return;const p=c[k-1]+'>'+x;o.pairs[p]=(o.pairs[p]||0)+1;
+      if(!['round','skround','roundh','front'].includes(c[k-1])||(x==='jfront'&&c[k-1]!=='front'))o.bad.push('before '+c);if(c[k+1]&&!['cross','crossb'].includes(c[k+1]))o.bad.push('after '+c);
+      if(rawSides(c)[k-1]!=='L'||rawSides(c)[k]!=='R')o.bad.push('sides '+c);});}
+    buildDisc=null;}return o;})())`));
+  assert.deepEqual(r.bad, []);
+  for (const p of ["round>jround", "front>jfront", "front>jround", "roundh>jround"]) assert.ok(r.pairs[p] > 0, p + " " + JSON.stringify(r.pairs));
+  // the display: kicks in a row framed, a switch jump violet with its own arrow; single kicks and punches stay plain
+  const h = a.run("comboHtml(['cross','front','jfront','cross'])");
+  assert.match(h, /<span class="">Cross<\/span><span class="kch j"><span class="k">Frontkick[^<]*<i>V<\/i><\/span><b class="arr">⤴<\/b><span class="k">Frontkick gesprungen[^<]*<i>H<\/i><\/span><\/span><span class="">Cross/);
+  assert.match(a.run("comboHtml(['cross','round','roundh','cross'])"), /<span class="kch"><span class="k">[^<]*<i>V<\/i><\/span><b class="arr">›<\/b>/);
+  assert.doesNotMatch(a.run("comboHtml(['jab','cross','round'])"), /kch/);
+  assert.doesNotMatch(a.run("comboHtml(['ap','dol'])"), /kch/);
+  assert.match(a.run("reactHtml({k:'partner',combo:['cross','round','roundh','cross'],react:{pre:{a:'jab',d:'parry'}}})"), /class="pg a">.*<span class="kch">/);
+  assert.match(a.run("reactHtml({k:'evade',combo:['cross','round','jround'],evade:{d:'slip'}})"), /<span class="kch j">/);
+  assert.match(a.run("reactHtml({k:'bag',combo:['cross','front','jfront','cross'],jumpOn:1})"), /Wechselsprung: den Fuß des Kicks vorne absetzen/);
+  assert.match(a.run("cbSheetHtml(['front','jfront'])"), /Frontkick mit Wechselsprung/);
+  assert.ok(a.run("cbFrames('jfront','R').every(f=>f.hop>0)"));
+  // the animation highlight walks the technique chips, inside the group as well
+  const src = a.run("String(mvFrame)");
+  assert.match(src, /\.combo > span:not\(\.kch\), \.combo > \.kch > span/);
 });

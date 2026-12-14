@@ -19,6 +19,8 @@
       "skside",
       "skround",
       "skroundh",
+      "jround",
+      "jfront",
       "sweep",
       "lowk",
       "knee",
@@ -28,7 +30,7 @@
   };
   /* techniques the discipline allows: low kicks only in kick light and K1, knees only in K1 */
   const discOk = (x, disc = S.profile.disc) =>
-    x === "lowk" ? disc === "kl" || disc === "k1" : x === "knee" || x === "jknee" ? disc === "k1" : x === "dblk" || x === "skside" || x === "skround" || x === "skroundh" ? disc === "lc" || disc === "fc" : true;
+    x === "lowk" ? disc === "kl" || disc === "k1" : x === "knee" || x === "jknee" ? disc === "k1" : x === "dblk" || x === "skside" || x === "skround" || x === "skroundh" || x === "jround" || x === "jfront" ? disc === "lc" || disc === "fc" : true;
   function myCombos(kind) {
     const p = S.profile,
       ka = kneeAnk();

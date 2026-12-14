@@ -117,7 +117,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - **Weitere Kicks (Kickboxen):** Brazilian Kick, Spinning Hook Kick, Tornado Kick und gesprungenes Knie; Axe-Kick ab Fortgeschritten
 - **Selbstverteidigung der Kickbox-Prüfung animiert:** jeder Punkt und jeder genannte Angriff (z. B. Stock von oben, innen, außen, Stich) läuft mit beiden Figuren Schritt für Schritt ab, der gezeigte Schritt ist markiert
 - **Begriffe erklärt (Kickboxen, Boxen):** Kombination antippen → unter der Animation steht zu jeder Technik und Abwehr, wie sie geht und der typische Fehler; im Wissen die Seite „Begriffe“ mit Grundbegriffen, Techniken und Abwehren
-- **Lange Distanz im Leicht- und Vollkontakt** (Einflüsse aus dem Savate, nur erlaubte Techniken über dem Gürtel): Sidekick und Roundhouse mit Nachstellschritt, Stopp-Sidekick als Konter, „Kick landet, sofort die Hand“; dazu Nachstellschritt-Fußarbeit, Sidekick gegen Band und Schattenkampf auf langer Distanz
+- **Lange Distanz im Leicht- und Vollkontakt** (Einflüsse aus dem Savate, nur erlaubte Techniken über dem Gürtel): Sidekick und Roundhouse mit Nachstellschritt, Stopp-Sidekick als Konter, „Kick landet, sofort die Hand“, typische Kickfolgen (Roundhouse vorne → hinten Kopf, Frontkick → Roundhouse, Jab → Roundhouse vorne, hoher Kick hinten → Hook-Kick); dazu Nachstellschritt-Fußarbeit, Sidekick gegen Band und Schattenkampf auf langer Distanz
 - **Full Contact und K1 Style erst ab 15 Jahren** (Altersgrenze der WAKO)
 - **Klare Dosierung** bei jeder Übung: Wiederholungen, Sekunden, Strecke oder Minuten
 - **Sicherer Einstieg:** Aufwärmen mit kurzem Andehnen, Einstiegsrunden ohne Kopftritte
@@ -247,7 +247,7 @@ Die ausführliche Anleitung mit QR-Code (auch zum Ausdrucken für die Halle): **
 
 ## Entwicklung und Prüfungen
 
-Stand Teil 101 (14.12.2026): **398 automatisierte Tests**, **152 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
+Stand Teil 103 (14.12.2026): **401 automatisierte Tests**, **152 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
 
 ```bash
 npm ci                           # esbuild (Build-Werkzeug, keine Laufzeitabhängigkeit der App)

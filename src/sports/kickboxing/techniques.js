@@ -40,6 +40,9 @@ export const TECH = {
   skside: ["Sidekick mit Nachstellschritt Körper", "Skip side kick body"],
   skround: ["Roundhouse mit Nachstellschritt Körper", "Skip roundhouse body"],
   skroundh: ["Roundhouse mit Nachstellschritt Kopf", "Skip roundhouse head"],
+  // Teil 103 (Betreiber 14.12.2026): out of the lead roundhouse a switch jump – the rear leg kicks to the head in the air
+  jround: ["Roundhouse gesprungen Kopf (Wechselsprung)", "Jumping switch roundhouse head"],
+  jfront: ["Frontkick gesprungen Körper (Wechselsprung)", "Jumping switch front kick body"],
 };
 export const KICKS = new Set([
   "front",
@@ -63,12 +66,14 @@ export const KICKS = new Set([
   "skside",
   "skround",
   "skroundh",
+  "jround",
+  "jfront",
 ]);
 export const STRIKE = new Set(["jab", "cross", "jabb", "crossb", "hook", "hookb", "upper", ...KICKS]);
 /* (Teil 99: the skip step is a small hop on the standing leg – not with a knee or ankle limit) */
-export const RISKY = new Set(["back", "hookk", "brazil", "shook", "tornado", "dblk", "jback", "jshook", "sweep", "lowk", "knee", "jknee", "skside", "skround", "skroundh"]);
+export const RISKY = new Set(["back", "hookk", "brazil", "shook", "tornado", "dblk", "jback", "jshook", "sweep", "lowk", "knee", "jknee", "skside", "skround", "skroundh", "jround", "jfront"]);
 /* demanding spinning and jumping techniques – not in kids mode */
-export const ADV = new Set(["brazil", "shook", "tornado", "jknee", "dblk", "jback", "jshook"]);
+export const ADV = new Set(["brazil", "shook", "tornado", "jknee", "dblk", "jback", "jshook", "jround", "jfront"]);
 /* the disciplines with leg kicks (low kick; K1 also knees) – the combos themselves come from the movement builder
    (src/app/08g-flow.js, Teil 43) */
 export const EXTRA = { kl: true, k1: true };

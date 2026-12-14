@@ -1402,7 +1402,9 @@
       grpTag: "Gruppe (mit und ohne Low Kicks)",
       grpLk: "Ohne Low Kicks: statt Low Kick ein Rundkick zum Körper, gleiche Seite.",
       crossOn: "Cross nach dem hohen Kick hinten: den Schwung aus dem Zurückziehen des Kick-Beins in den Cross mitnehmen.",
+      jumpOn: "Wechselsprung: den Fuß des Kicks vorne absetzen und sofort abspringen – das hintere Bein tritt in der Luft.",
       spinOn: "Nach dem hohen Kick hinten: beim Zurückziehen des Kick-Beins kleiner Schritt nach vorne, dann aus der Drehung weiter.",
+      hookOn: "Nach dem hohen Kick hinten: das Kick-Bein zurück in die Auslage ziehen, dann sofort der Hook-Kick mit dem vorderen Bein.",
       mineLong: "Deine eigene Vereinskombination – länger als deine Technikstufe vorsieht, bleibt aber so, wie du sie eingetragen hast.",
       grpSpar: "Gemischte Gruppe: Sparringspaare nach einer Regel – entweder beide mit Low Kicks oder beide ohne.",
       sparMode: {
@@ -3074,7 +3076,9 @@
       grpTag: "Group (with and without low kicks)",
       grpLk: "Without low kicks: a roundhouse kick to the body instead of the low kick, same side.",
       crossOn: "Cross after the rear head kick: take the swing of pulling the kicking leg back into the cross.",
+      jumpOn: "Switch jump: put the foot of the lead kick down and take off at once – the rear leg kicks in the air.",
       spinOn: "After the rear head kick: a small step forward as the kicking leg comes back, then on out of the turn.",
+      hookOn: "After the rear head kick: pull the kicking leg back into your stance, then the lead hook kick at once.",
       mineLong: "Your own club combination – longer than your technique level suggests, but kept exactly as you entered it.",
       grpSpar: "Mixed group: sparring pairs under one rule – both with low kicks or both without.",
       sparMode: {

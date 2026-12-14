@@ -869,6 +869,31 @@
   .combo span.ser > span {
     white-space: nowrap;
   }
+  /* Teil 103: kicks in a row as one group (orange frame); with a switch jump violet */
+  .combo span.kch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    max-width: 100%;
+    border: 1.5px solid #e0904a;
+    border-radius: 9px;
+    padding: 3px 5px;
+    background: transparent;
+  }
+  .combo span.kch.j {
+    border-color: #b98af0;
+  }
+  .combo span.kch > span {
+    white-space: nowrap;
+  }
+  .combo span.kch .arr {
+    color: #e0904a;
+    font-weight: 700;
+  }
+  .combo span.kch.j .arr {
+    color: #b98af0;
+  }
   .combo span.k {
     border-color: #4a2a2e;
     color: #e08a90;
@@ -5632,7 +5657,8 @@
     min-height: 24px;
     color: var(--ice);
   }
-  .cbanim .combo > span.now {
+  .cbanim .combo > span.now,
+  .cbanim .combo > .kch > span.now {
     outline: 2px solid var(--ice);
     outline-offset: 1px;
   }

@@ -50,14 +50,18 @@
     skside: { r: "L", k: 1, push: 1, open: 1.5 },
     skround: { r: "M", k: 1, body: 1, open: 1.2 },
     skroundh: { r: "M", k: 1, head: 1, open: 0.5 },
+    // Teil 103: the switch jump out of the lead roundhouse, the rear leg to the head
+    jround: { r: "M", k: 1, pow: 1, head: 1, jump: 1 },
+    jfront: { r: "L", k: 1, push: 1, jump: 1 },
   };
   // the same side twice: only these real doubles (also in the V/H labels)
-  const FLOW_DBL = new Set(["jab>jab", "jab>jabb", "jabb>jab", "jab>hook", "hookb>hook", "hook>hookb", "roundh>cross", "brazil>cross", "roundh>back", "roundh>shook", "brazil>back", "brazil>shook", "roundh>jback", "roundh>jshook", "brazil>jback", "brazil>jshook", "roundh>tornado", "brazil>tornado", "dblk>cross"]);
+  const FLOW_DBL = new Set(["jround>cross", "jfront>cross", "jab>skround", "jab>skroundh", "jab>jab", "jab>jabb", "jabb>jab", "jab>hook", "hookb>hook", "hook>hookb", "roundh>cross", "brazil>cross", "roundh>back", "roundh>shook", "brazil>back", "brazil>shook", "roundh>jback", "roundh>jshook", "brazil>jback", "brazil>jshook", "roundh>tornado", "brazil>tornado", "dblk>cross"]);
   /* after a rear kick to the head (Betreiber 30.11.2026) hip and shoulder are far forward – a hook with the lead side
      would first have to bring them back. What goes on: the cross, a spinning kick that carries the turn on (land forward,
      spin on – spinning back kick or spinning hook kick with the leg that is behind then), or out (the step, or the end
      of the combo) */
-  const REAR_HIGH = new Set(["roundh", "brazil"]);
+  // (Teil 103: the jumping switch roundhouse lands forward like the rear head kick)
+  const REAR_HIGH = new Set(["roundh", "brazil", "jround"]);
   /* Only fluent transitions (Betreiber 30.11.2026: "lieber kürzer, dafür gesichert flüssig"): a kickboxing combination
      only takes steps from this list – technique and side (L lead, R rear) → technique and side, with a weight. Checked
      with the operator; body versions count like the head version (jab body like jab …). Openers: jab, front kick, side
@@ -83,7 +87,17 @@
     // Teil 99 (Betreiber 14.12.2026, long range like the savate): the lead leg lands forward out of the skip step and the
     // rear hand follows at once; the skip side kick sets the rear head kick up like the side kick does
     "sksideL>crossR": 2, "sksideL>roundhR": 1, "skroundL>crossR": 2, "skroundhL>crossR": 1.5,
+    // Teil 102 (Betreiber 14.12.2026: typical savate kick chains, Light and Full Contact only – SAVATE_STEP): the lead
+    // roundhouse to the body, then the rear one to the head; push with the lead front kick, then the rear roundhouse; the
+    // jab and the lead-leg roundhouse out of the skip step (same side); after the rear head kick the leg comes back and the
+    // lead hook kick follows (and the cross after it, when the foot has landed); the hook kick weighs more here because it
+    // is rare (FREQ) and the combination still needs its body shot – otherwise it would hardly ever come
+    "roundL>roundhR": 1, "skroundL>roundhR": 0.8, "frontL>roundR": 1, "frontL>roundhR": 0.8, "jabL>skroundL": 1, "jabL>skroundhL": 0.5, "roundhR>hookkL": 6, "hookkL>crossR": 1.5,
+    // Teil 103 (Betreiber 14.12.2026): a lead kick, then the switch jump – the foot comes down, the rear leg kicks in the air
+    // (roundhouse to the head or front kick to the body); it lands forward, the cross follows
+    "roundL>jroundR": 1.2, "skroundL>jroundR": 1, "roundhL>jroundR": 0.8, "frontL>jroundR": 0.8, "frontL>jfrontR": 1.2, "jroundR>crossR": 2, "jfrontR>crossR": 2,
   };
+  const SAVATE_STEP = new Set(["roundL>roundhR", "skroundL>roundhR", "frontL>roundR", "frontL>roundhR", "jabL>skroundL", "jabL>skroundhL", "roundhR>hookkL", "hookkL>crossR", "roundL>jroundR", "skroundL>jroundR", "roundhL>jroundR", "frontL>jroundR", "frontL>jfrontR", "jroundR>crossR", "jfrontR>crossR"]);
   const FLUENT_OPEN = new Set(["jab", "jabb", "front", "side", "lowk", "skside", "skround", "skroundh"]);
   // (against the opposite stance the cross leads – only as the theme's own start)
   const FLUENT_OPEN_OK = new Set([...FLUENT_OPEN, "cross"]);
@@ -106,6 +120,8 @@
   // (also jumping out of the turn – jumping spinning back or hook kick, tornado; a small step when the kicking leg comes
   // back, shown with the combo)
   const AFTER_REAR_HIGH = new Set(["cross", "crossb", "back", "shook", "jback", "jshook", "tornado", "step", "stepb"]);
+  // (Teil 102: Light and Full Contact – the savate chains; elsewhere everything stays as it was)
+  const lcfcDisc = (ctx) => !ctx.box && !ctx.tkd && (ctx.d === "lc" || ctx.d === "fc");
   const ONLY_AFTER_REAR_HIGH = new Set(["jback", "jshook"]);
   // a step that loads the next technique especially well (weight 3); everything else allowed weighs 1
   const FLOW_GOOD = new Set([
@@ -114,13 +130,13 @@
     "hookb>roundh", "jab>round", "jab>roundh", "jab>lowk", "front>cross", "side>cross", "jab>knee", "hook>knee",
     "knee>hook", "cross>round", "side>back", "hook>shook", "round>side", "front>round",
   ]);
-  const FREQ = { skside: 0.9, skround: 0.8, skroundh: 0.4, dblk: 0.6, jback: 0.5, jshook: 0.4, jab: 3, cross: 3, hook: 2.5, round: 2, lowk: 2, knee: 1.5, roundh: 1.2, front: 1.2, upper: 1.2, side: 1, jabb: 1, crossb: 1, hookb: 1, axe: 0.4, back: 0.4, sweep: 0.3, brazil: 0.3, hookk: 0.3, jknee: 0.3, shook: 0.25, tornado: 0.15 };
+  const FREQ = { jround: 0.6, jfront: 0.5, skside: 0.9, skround: 0.8, skroundh: 0.4, dblk: 0.6, jback: 0.5, jshook: 0.4, jab: 3, cross: 3, hook: 2.5, round: 2, lowk: 2, knee: 1.5, roundh: 1.2, front: 1.2, upper: 1.2, side: 1, jabb: 1, crossb: 1, hookb: 1, axe: 0.4, back: 0.4, sweep: 0.3, brazil: 0.3, hookk: 0.3, jknee: 0.3, shook: 0.25, tornado: 0.15 };
   const FK_FREQ = { dol: 3, ap: 1.5, dolh: 1.5, yeop: 1.2, jir: 1.2, mireo: 0.8, nae: 0.7, ban: 0.6, dwi: 0.6, dhu: 0.35, ttdol: 0.25, ttyeop: 0.25, dung: 0.8, stepf: 1, slide: 1, swch: 0.6, turn: 0.5 };
   // "more boxing" / "more kicks" in the profile: the preferred side comes up clearly more often; ITF is hand-foot
   // (30.11.2026: a little stronger – the fluent list leaves fewer ways to a kick)
   const kbFreq = (x, ctx) => (FREQ[x] || 1) * (ctx.focus === "kick" ? (KICKS.has(x) ? 2.3 : 0.55) : ctx.focus === "box" ? (KICKS.has(x) ? 0.55 : 1.6) : 1);
   const fkFreq = (x, ctx) => (isSerId(x) ? 0.3 : FK_FREQ[x] || 1) * (x === "jir" || x === "dung" ? (ctx.itf ? 8 : 0.6) : 1);
-  const SPECIAL = new Set(["back", "shook", "tornado", "jknee", "axe", "hookk", "sweep", "brazil", "dblk", "jback", "jshook"]);
+  const SPECIAL = new Set(["back", "shook", "tornado", "jknee", "axe", "hookk", "sweep", "brazil", "dblk", "jback", "jshook", "jround", "jfront"]);
   const FLOW_SPIN_FROM = new Set(["jab", "side", "hook", "round", "roundh", "front"]);
   const REAR_PUNCH = new Set(["cross", "crossb", "upper"]);
   /* taekwondo: kicks, two hand techniques (ITF back fist), steps and series */
@@ -178,9 +194,12 @@
     // the fluent list decides (kickboxing): no entry, no step
     // (jab → rear roundhouse "darf kommen, aber seltener": short combinations reach it more easily – there it weighs less,
     // 01.12.2026)
+    // (Teil 102: the savate kick chains only in Light and Full Contact)
+    if (fluentOn(ctx) && SAVATE_STEP.has(a + sa + ">" + b + sb) && !lcfcDisc(ctx)) return 0;
     const fw = fluentOn(ctx) ? fluentW(a, sa, b, sb) * ((a === "jab" || a === "jabb") && (b === "round" || b === "roundh") && sb === "R" && ctx.lvl < 2 && !ctx.kid ? (ctx.lvl === 0 ? 0.25 : 0.4) : 1) : 1;
     if (!fw) return 0;
-    if (rearHigh && !AFTER_REAR_HIGH.has(b)) return 0;
+    // (Teil 102: in Light and Full Contact the lead hook kick may follow – the kicking leg comes back first)
+    if (rearHigh && !AFTER_REAR_HIGH.has(b) && !(b === "hookk" && lcfcDisc(ctx))) return 0;
     if (ONLY_AFTER_REAR_HIGH.has(b) && !rearHigh) return 0;
     // (the cross after a rear head kick only out of it – not out of anything else on the right)
     if (sa && sb && sa === sb && !(FLOW_DBL.has(a + ">" + b) && (!REAR_HIGH.has(a) || rearHigh))) return 0;
@@ -198,7 +217,8 @@
     // (28.11.2026) out of an uppercut or a knee no head kick – too close, the partner's glove is under the chin
     if ((a === "upper" || a === "knee") && B.k && B.head) return 0;
     if (B.spin && !(rearHigh && !A.spin) && (A.spin || sa !== "L" || !FLOW_SPIN_FROM.has(a) || (b === "back" && a === "hook"))) return 0;
-    if (B.jump && !A.h && !rearHigh) return 0;
+    // (Teil 103: the switch jump comes out of the lead roundhouse)
+    if (B.jump && !A.h && !rearHigh && !(SWITCH_J.has(b) && SWITCH_FROM.has(a))) return 0;
     if (b === "sweep" && sa !== "R") return 0;
     // (the switch front kick is the way out of this: switch first, then the leg that went back – 30.11.2026)
     if (REAR_PUNCH.has(a) && sb === "L" && b !== "swfront" && (B.push || b === "hookk" || b === "axe")) return 0;
@@ -206,7 +226,8 @@
        only as side kick → roundhouse (the same-leg double is one technique, dblk), the same kick never twice, the
        roundhouse to the body no filler */
     if (lcfc(ctx)) {
-      if (A.k && B.k && !((a === "side" || a === "skside") && (b === "round" || b === "roundh")) && !(rearHigh && B.spin)) return 0;
+      // (Teil 102: + the savate chains – lead roundhouse or front kick into the rear roundhouse, rear head kick into the lead hook kick)
+      if (A.k && B.k && !((a === "side" || a === "skside") && (b === "round" || b === "roundh")) && !(rearHigh && (B.spin || b === "hookk")) && !SAVATE_STEP.has(a + sa + ">" + b + sb)) return 0;
       if (B.k && c.includes(b)) return 0;
     }
     // kicks in a row: Grundlage one, then two
@@ -338,11 +359,14 @@
     // (Teil 99: the skip-step kicks from Kurze Kombinationen sicher on – step and kick have to be coordinated, and
     // Grundlagen festigen keeps its few familiar combinations that come back during the week)
     ["upper", "axe", "sweep", "brazil", "shook", "skside", "skround", "skroundh"],
-    ["back", "hookk", "tornado", "jknee", "jback", "jshook"],
+    ["back", "hookk", "tornado", "jknee", "jback", "jshook", "jround", "jfront"],
   ];
   const BOX_SET = ["jab", "jabb", "cross", "crossb", "hook", "hookb", "upper"];
   // Teil 99: the lead-leg kicks out of the skip step – Light and Full Contact only
   const SKIP_K = new Set(["skside", "skround", "skroundh"]);
+  // Teil 103: the switch jumps and the lead kicks they come out of
+  const SWITCH_J = new Set(["jround", "jfront"]),
+    SWITCH_FROM = new Set(["round", "skround", "roundh", "front"]);
   function kbAllowed(o = {}) {
     const lvl = techniqueLevel() || 0,
       d = discOf(),
@@ -351,7 +375,7 @@
     let s = KB_LVL.slice(0, lvl + 1).flat();
     if (isBox()) s = BOX_SET.filter((x) => x !== "upper" || lvl >= 1 || o.must === "upper");
     // the discipline: low kicks in Kick Light and K1, knees only in K1 (WAKO), no sweeps in K1
-    s = s.filter((x) => (x !== "lowk" || d === "kl" || d === "k1") && (!["knee", "jknee"].includes(x) || d === "k1") && (x !== "sweep" || d !== "k1") && (x !== "dblk" || d === "lc" || d === "fc") && (!SKIP_K.has(x) || d === "lc" || d === "fc"));
+    s = s.filter((x) => (x !== "lowk" || d === "kl" || d === "k1") && (!["knee", "jknee"].includes(x) || d === "k1") && (x !== "sweep" || d !== "k1") && (x !== "dblk" || d === "lc" || d === "fc") && (!SKIP_K.has(x) || d === "lc" || d === "fc") && (!SWITCH_J.has(x) || d === "lc" || d === "fc"));
     if (ka) s = s.filter((x) => !RISKY.has(x));
     if (young()) s = s.filter((x) => x !== "back");
     if (kid) s = s.filter((x) => !ADV.has(x) && x !== "back");

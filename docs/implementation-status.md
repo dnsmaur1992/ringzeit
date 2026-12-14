@@ -1702,8 +1702,8 @@ LC/FC (kein Schalter), alle vier Technik-Vorschläge, alle vier Übungs-Vorschl�
   Nachstellschritt- und Beinarbeit-Drill.
 - **Stimme:** 27 neue deutsche und 25 englische Ansageteile (Technik-Namen, Leitsätze, Abwehr). `build_voice.py` hat dafür
   einen Modus `--missing`: vorhandene Aufnahmen bleiben Byte für Byte, nur fehlende Teile werden aufgenommen und angehängt.
-- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 102
-  (Teil 100: Begriffe erklärt, Teil 101: Selbstverteidigung animiert).
+- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 104
+  (Teil 100: Begriffe erklärt, Teil 101: Selbstverteidigung animiert, Teil 102: Savate-Kickfolgen, Teil 103: Wechselsprung-Kicks).
 
 ## Teil 100: Techniken, Abwehren und Begriffe erklärt (14.12.2026)
 
@@ -1752,3 +1752,50 @@ ausstatten; Teile aus dem ITF-Buch (Choi, Condensed Encyclopedia 1999) dürfen h
   schaffen (steht schon so in den Vorschlägen). Kopfstöße, Daumen in den Hals und Haare ziehen sind bewusst nicht
   übernommen. Die übrigen Kapitel (Tritte gegen das Schienbein, Bein fangen) sind im Leicht-/Vollkontakt verboten.
 - Planung unverändert: Baseline gleich, keine neuen Ansagen. Tests 398 (1 neu).
+
+## Teil 102: Typische Savate-Kickfolgen im Leicht- und Vollkontakt (14.12.2026)
+
+Auf Basis Teil 101. Betreiber: „Sind typische Savate-Kickfolgen mit drin?“ – teilweise (Nachstellschritt-Kick → Cross,
+Sidekick → Kopfkick hinten, Doppelkick gleiches Bein, Fuß–Faust–Fuß, Kick antäuschen). Entscheidung: alle vier
+vorgeschlagenen Folgen aufnehmen.
+
+- **Neue flüssige Übergänge** (`08g-flow.js` FLUENT, nur LC/FC über `SAVATE_STEP` – Kick Light und K1 bauen genau wie vorher):
+  Roundhouse vorne Körper (auch mit Nachstellschritt) → Roundhouse hinten Kopf; Frontkick vorne → Roundhouse hinten Körper
+  oder Kopf; Jab → Roundhouse mit Nachstellschritt vorne (Körper/Kopf, gleiche Seite – als echtes Doppel in `FLOW_DBL`,
+  der Nachstellschritt-Kick ist immer vorne); Roundhouse hinten Kopf → Hook-Kick vorne (das Kick-Bein kommt zurück) und
+  danach der Cross. Die Regel „Kick auf Kick nur mit Zweck“ für LC/FC kennt diese Folgen; nach dem hohen Kick hinten ist
+  der Hook-Kick erlaubt (`AFTER_REAR_HIGH`).
+- **Stufen:** Kick auf Kick gibt es erst ab „Kurze Kombinationen sicher“ (Grundlagen festigen: ein Kick in Folge, wie
+  bisher); der Hook-Kick ab „Längere Kombinationen sicher“ (seine Stufe). Die Wochen-Wiederholung bei Grundlagen festigen
+  ist über 30 Startwerte unverändert.
+- **Hinweis an der Runde** (wie bei Cross bzw. Drehkick nach dem hohen Kick): „Nach dem hohen Kick hinten: das Kick-Bein
+  zurück in die Auslage ziehen, dann sofort der Hook-Kick mit dem vorderen Bein.“ (`hookOn`, DE/EN).
+- **Baseline geändert:** Die Leicht-/Vollkontakt-Profile ab Stufe 1 bekommen andere Kombinationen (neue Übergänge, damit
+  anderer Zufallsverlauf); Kick Light, K1, Abläufe und andere Sportarten unverändert.
+- Tests 399 (1 neu; angepasst: der LC/FC-Inhaltstest kennt die neuen Kick-auf-Kick-Folgen, der Teil-99-Test erlaubt den
+  Nachstellschritt-Roundhouse direkt nach dem Jab; der Test „nach dem hohen Kick hinten nur Cross, Drehkick oder Ende“
+  erlaubt im Leicht-/Vollkontakt zusätzlich den Hook-Kick – genau die beauftragte Folge 4).
+
+## Teil 103: Kickfolgen mit Wechselsprung, Kickfolgen gruppiert dargestellt (14.12.2026)
+
+Auf Basis Teil 102. Betreiber: „Gibt es auch Kickfolgen mit Sprung? z. B. Roundhouse vorne Körper → Roundhouse hinten Kopf
+mit einem Wechselsprung“, dann: „Die Kickfolge war nur ein Beispiel, bitte übertragen auf andere Kombis, die
+funktionieren. Und bitte passend darstellen (gruppiert und farbig eingefasst).“
+
+- **Zwei neue Techniken** (nur Leicht-/Vollkontakt, ab „Längere Kombinationen sicher“, nicht für Kinder, nicht bei Knie-
+  oder Sprunggelenk-Einschränkung – wie alle Sprungtechniken über `RISKY`):
+  „Roundhouse gesprungen Kopf (Wechselsprung)“ (`jround`) und „Frontkick gesprungen Körper (Wechselsprung)“ (`jfront`).
+  Ablauf: der Fuß des Kicks vorne wird abgesetzt, sofort Absprung, in der Luft wechseln die Beine, das hintere Bein tritt.
+- **Folgen** (`08g-flow.js`, über `SAVATE_STEP` nur LC/FC): Roundhouse vorne Körper (auch mit Nachstellschritt) bzw.
+  Roundhouse vorne Kopf bzw. Frontkick vorne → Roundhouse gesprungen Kopf; Frontkick vorne → Frontkick gesprungen Körper;
+  danach nur der Cross oder Ende. Ein Wechselsprung pro Kombination (`SPECIAL`), seltener als normale Kicks (`FREQ`).
+  Kick Light und K1 bauen genau wie vorher.
+- **Hinweis an der Runde:** „Wechselsprung: den Fuß des Kicks vorne absetzen und sofort abspringen – das hintere Bein tritt
+  in der Luft.“ (`jumpOn`, DE/EN); Erklärung unter der Animation (`TERM_TECH`), Animation mit Hüpfer, Ansage (16 neue
+  Sätze, `--missing`, bestehende Clips unverändert).
+- **Darstellung:** Kicks direkt hintereinander (Kickboxen) stehen in einem orange eingefassten Rahmen mit „›“ dazwischen;
+  enthält die Folge einen Wechselsprung, ist der Rahmen violett und der Sprung mit „⤴“ markiert. Gilt für normale Runden,
+  Partnerrunden (innerhalb der A/B-Gruppen) und Ausweichrunden. Taekwondo behält seine Serien-Klammer (gestrichelt).
+  Die Markierung der gerade animierten Technik findet die Kicks auch innerhalb des Rahmens.
+- **Baseline unverändert** (24 Profile × 9 Einheiten identisch).
+- Tests 401 (2 neu; angepasst: Teil-103-Test kennt die weiteren Absprung-Kicks und den allgemeinen Hinweistext).

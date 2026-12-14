@@ -1420,8 +1420,9 @@
     return out;
   }
   /* head-height kicks: they need warm hips, so never in the opening round(s) */
-  const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk", "jshook", "skroundh"]);
+  const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk", "jshook", "skroundh", "jround"]);
   const LOWER = {
+    jround: "roundh",
     skroundh: "skround",
     roundh: "round",
     axe: "front",
@@ -1705,6 +1706,8 @@
     if (it.lk && h) h += `<div class="last lkalt">${esc(t("grpLk"))}</div>`;
     if (it.spinOn && h) h += `<div class="last lkalt">${esc(t("spinOn"))}</div>`;
     if (it.crossOn && h) h += `<div class="last lkalt">${esc(t("crossOn"))}</div>`;
+    if (it.hookOn && h) h += `<div class="last lkalt">${esc(t("hookOn"))}</div>`;
+    if (it.jumpOn && h) h += `<div class="last lkalt">${esc(t("jumpOn"))}</div>`;
     if (it.mineLong && h) h += `<div class="last lkalt">${esc(t("mineLong"))}</div>`;
     return h;
   }
@@ -1725,12 +1728,12 @@
     // boxing evasion round: the defence, then the counter – nothing is said about the opponent
     if (it.evade && c) {
       const sd0 = sides(c);
-      return `<div class="combo pseq"${cbAttr(c, { d: [it.evade.d] })}><span class="dfn">${esc(DEFS[it.evade.d][S.profile.lang === "de" ? 0 : 1])}</span>${c.map((x, i) => techChip(x, sd0[i])).join("")}</div>`;
+      return `<div class="combo pseq"${cbAttr(c, { d: [it.evade.d] })}><span class="dfn">${esc(DEFS[it.evade.d][S.profile.lang === "de" ? 0 : 1])}</span>${chipRun(c, sd0)}</div>`;
     }
     if (!R) return c ? comboHtml(c) : "";
     const sd = sides(c),
       lg = S.profile.lang === "de" ? 0 : 1,
-      chips = (from, to) => c.slice(from, to).map((x, i) => techChip(x, sd[from + i])).join(""),
+      chips = (from, to) => chipRun(c, sd, from, to === undefined ? c.length : to),
       def = (x) => `<span class="dfn">${esc(DEFS[x.d][lg])}</span>`,
       att = (x) => techChip(x.a, oneSide(x.a)),
       grp = (who, inner) => `<span class="pg ${who}"><b class="pgw">${who.toUpperCase()}</b>${inner}</span>`;
@@ -2553,10 +2556,14 @@
         s.blocks.forEach((b) => b.items.forEach((it) => {
           if (!Array.isArray(it.combo)) return;
           const sd = rawSides(it.combo);
-          const after = (set) => it.combo.some((x, i) => i > 0 && set.includes(x) && ["roundh", "brazil"].includes(it.combo[i - 1]) && sd[i - 1] === "R");
+          const after = (set) => it.combo.some((x, i) => i > 0 && set.includes(x) && ["roundh", "brazil", "jround"].includes(it.combo[i - 1]) && sd[i - 1] === "R");
           if (after(["back", "shook", "jback", "jshook", "tornado"])) it.spinOn = 1;
           // the cross after it: its swing comes from pulling the kicking leg back
           if (after(["cross", "crossb"])) it.crossOn = 1;
+          // (Teil 102) the lead hook kick after it: the kicking leg comes back first
+          if (after(["hookk"])) it.hookOn = 1;
+          // (Teil 103) the switch jump out of the lead roundhouse
+          if (it.combo.some((x, i) => (x === "jround" || x === "jfront") && ["round", "skround", "roundh", "front"].includes(it.combo[i - 1]))) it.jumpOn = 1;
         }));
       // Light and Full Contact feel different (30.11.2026): every combo item carries the tone of the discipline –
       // Light Contact control and points, Full Contact power and effect

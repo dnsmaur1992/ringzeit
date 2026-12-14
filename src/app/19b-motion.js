@@ -144,6 +144,11 @@
           kick = cbFrames(x === "skside" ? "side" : x === "skround" ? "round" : "roundh", "L");
         return [{ q: { ...up, s: [118, 66], h: [122, 45] }, d: 0.2, hop: 5 }, ...kick.map((fr) => ({ ...fr, q: { ...up, ...fr.q } }))];
       }
+      // Teil 103: the switch jump – the lead foot comes down, the rear leg kicks to the head in the air
+      case "jround":
+        return [{ q: { F: [128, 138], KA: [1, -0.6], f: [112, 136], s: [118, 64], h: [122, 44] }, d: 0.18, hop: 8 }, ...cbFrames("roundh", "R").map((f) => ({ ...f, hop: 14 }))];
+      case "jfront":
+        return [{ q: { F: [128, 138], KA: [1, -0.6], f: [112, 136], s: [118, 64], h: [122, 44] }, d: 0.18, hop: 8 }, ...cbFrames("front", "R").map((f) => ({ ...f, hop: 14 }))];
       case "side":
         return [
           { q: { [Ft]: [132, 104], [K]: [1, -0.7], s: [106, 70], h: [97, 56] }, d: 0.28 },
@@ -355,7 +360,7 @@
         el._i = at.i;
         const box = el.closest(".cbanim");
         if (box) {
-          box.querySelectorAll(".combo > span").forEach((sp, k) => sp.classList.toggle("now", k === at.i));
+          box.querySelectorAll(".combo > span:not(.kch), .combo > .kch > span").forEach((sp, k) => sp.classList.toggle("now", k === at.i));
           const now2 = box.querySelector(".cbnow"),
             x = el._c[at.i];
           // (Teil 93: the names as the sheet was built – in the unit's sport and style)
