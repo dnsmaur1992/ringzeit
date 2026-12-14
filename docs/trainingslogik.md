@@ -4,14 +4,15 @@ Kurz und nur das, was die App heute tut. Die Herleitung steht in `data-load-conc
 
 ## Belastung
 - Belastung eines Eintrags = **Dauer in Minuten × Anstrengung (1–10)**. Eigenes Training, Vereinstraining und Freie Läufe zählen gleich, alle Sportarten gemeinsam. Eine abgebrochene Einheit zählt mit der angegebenen Dauer.
+- Einträge ohne Dauer oder Anstrengung zählen für diese Auslöser mit den geplanten Werten (eigene Einheit: Mitte der Grund-Zielanstrengung und geplante Dauer, Verein: 6 und die Vereinsdauer); als „zu hart“ zählen sie nie (Teil 112).
 - Geplante, ausgelassene oder verfallene Einheiten sind keine Einträge und haben keine Belastung. Jede Woche beginnt mit derselben festen Vorlage (Tage und Art).
 - Die Strecke eines Freien Laufs wird nur angezeigt (Tempo), sie ändert die Belastung nicht.
 
 ## Wann die App „etwas leichter“ plant
-1. Geplante Entlastungswoche (jede 5. Planwoche).
+1. Geplante Entlastungswoche spätestens in der 26. Woche (ein halbes Jahr) ab Planstart bzw. ab der Woche nach dem letzten Turnier – die Erholungswoche nach dem Turnier ist dort die Entlastung (Teil 112, Betreiber 14.12.2026; vorher jede 5. Planwoche).
 2. Die Woche davor war deutlich zu hart (mindestens zwei Einheiten klar über dem Ziel).
-3. Die Vorwoche lag mehr als 30 % über dem Mittel der drei Wochen davor (und über 600).
-4. Die laufende Woche wird mit dem, was schon war und noch geplant ist, mehr als 30 % über das Mittel der drei Vorwochen steigen (und über 600). Dann werden nur die noch nicht begonnenen Einheiten leichter; Trainingstage und Art bleiben.
+3. Die Vorwoche lag mehr als 30 % über dem Mittel der drei Wochen davor (und über 600) – in einer Vorbereitung (Turnier, Gürtelprüfung) schon ab 20 %.
+4. Die laufende Woche wird mit dem, was schon war und noch geplant ist, mehr als 30 % (in einer Vorbereitung 20 %) über das Mittel der drei Vorwochen steigen (und über 600). Dann werden nur die noch nicht begonnenen Einheiten leichter; Trainingstage und Art bleiben.
 - Nicht in Tapering, Erholungswoche und beim Wiedereinstieg nach einer Pause.
 - Das Verhältnis akut/chronisch ist **keine Verletzungsprognose**, sondern nur ein einfacher Auslöser (Quelle T2).
 

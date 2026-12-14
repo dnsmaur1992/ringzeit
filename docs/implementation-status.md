@@ -1936,3 +1936,130 @@ Gong zur Halbzeit bei Mobility je Seite. Audio-Architektur unverändert (kein Fe
 
 - **Baseline geändert:** nur die Timer-Phasen der Mobility-/Aufwärmübungen „je Seite“ (eine Phase → drei); Pläne identisch.
 - Tests 405 (1 neu; angepasst mit Begründung: der Test „timed strength“ erwartete, dass die Obergrenze eingetragen wird).
+
+## Teil 108: Einschränkungsfilter über alle Bereiche (14.12.2026)
+
+Qualitätsauftrag ab Teil 98, Abschnitt 7 (Betreiber 14.12.2026: „ja“; Copenhagen Plank bei Knie: „kurze Variante“).
+Geprüft mit einem Probelauf über 2 268 Einheiten (7 Einschränkungen × Kickboxen LK/K1/VK, Boxen, Taekwondo WT/ITF ×
+3 Stufen × 6 Einheitentypen × 3 Ausrüstungen): Übungen, eigene Kombinationen und Antworten, Sandsack-Runden, Abhärtung,
+Prüfungsvorbereitung, Winkelmuster. Vorhandene Schutzmechanismen wurden nicht abgeschwächt. Keine medizinische Freigabe –
+der Hinweis unter den Einschränkungen bleibt.
+
+**Lücken gefunden und geschlossen:**
+- **Hüfte und Ellbogen fehlten** (der Auftrag nennt beide): zwei neue Einschränkungen (`AV.hip = "h"`, `AV.elbow = "e"`),
+  in Profil und Ersteinrichtung wählbar, in der Sicherung erhalten.
+  - Hüfte: 27 Übungen mit Endpositionen der Hüfte, Kick-Halten und Kick-Drills, tiefen Ausfallschritten, seitlichen
+    Sprüngen; Kickboxen ohne Kopf-, Dreh- und Sprungkicks (`HIP_OUT`), kein Pflicht-Kopfkick in der Einheit, kein Thema
+    „Abschluss mit dem Kopfkick“, Sicherheitsnetz wie bei „wenig Zeit“ (auch eigene Kombinationen); Taekwondo ohne
+    Halbkreistritt Kopf, Axttritt und die Dreh-/Sprungtritte (`high`/`risky` in `allowed`); Formen: „Tritte nur bis
+    Hüfthöhe“; Hinweis in der Einheit.
+  - Ellbogen: 22 Übungen (Liegestütz- und Drückvarianten, Hängen und Ziehen, Sandsack- und Schattenboxen-Vollgas, Burpees,
+    Farmer's Walk); am Sandsack nur Kicks (Boxen: keine Sandsack-Runden), keine Faust-Liegestütze/-Stütz und kein
+    Handgelenkbeugen in der Abhärtung; Hinweis „Schläge nicht ganz durchstrecken“; Schwerpunkt „Mehr Wirkung“ nicht.
+- **Gürtelprüfung Kickboxen ignorierte Einschränkungen** (bestätigter Fehler): Fallschule wird bei jeder Einschränkung
+  außer dem Sprunggelenk nicht mehr eingeplant, Sprung- und Drehtritte nicht bei Knie/Sprunggelenk/Hüfte, Axt-, Haken- und
+  Außenristtritt nicht bei Hüfte, der Fußfeger nicht beim Sprunggelenk, Selbstverteidigung am Boden nicht beim Rücken
+  (`examLimited`).
+- **Fußfeger in Partner-Gegenaktionen bei Knie-Einschränkung** (bestätigter Fehler): nur das Sprunggelenk war
+  ausgeschlossen – jetzt wie überall (`kneeAnk`).
+- **Boxen-Handgelenkblock bei Ellbogen**: Faust-Stütz, Faust-Liegestütze und Handgelenkbeugen nicht mehr.
+- **Copenhagen Plank bei Knie:** nicht mehr ausgeschlossen, sondern als kurze Variante beschrieben (Knie des oberen Beins
+  auf der Bank) – das Bild zeigt weiter die lange Variante.
+
+- **Baseline geändert:** nur das Knie-Profil (`k1-l2-adult-knee`, mit Verlauf): die Copenhagen Plank ist dort jetzt möglich,
+  dadurch andere Übungsauswahl; alle anderen Profile identisch.
+- Tests 406 (1 neu).
+
+## Teil 109: Animationen und Richtungspfeile geprüft (14.12.2026)
+
+Qualitätsauftrag ab Teil 98, Abschnitt 6 (Betreiber 14.12.2026: „ja“). Reine Prüfung, kein Code geändert.
+
+- **Richtungspfeile (Teil 97):** alle Halte- und Dehnbilder als Raster durchgesehen. Die Pfeile zeigen in die Richtung, in
+  die gedehnt bzw. gedrückt wird (Hüfte vor, Brust zur Wand, Fersen runter, Schultern weg von den Ohren usw.), liegen
+  neben den Gelenken, sind in hell und dunkel lesbar und skalieren mit dem Bild. Einzige Halteübung ohne Pfeil ist die
+  isometrische Nackenübung – bewusst, dort bewegt sich nichts. Die Texte sagen „sanft bis zum Ziehen“, kein Erzwingen.
+- **Kampfsportanimationen:** die Spitzenbilder aller Kickbox- und Taekwondo-Techniken als Raster geprüft (Standbein,
+  Auslage, vordere/hintere Seite, Deckung der freien Hand, Rückkehr in die Kampfstellung). Keine Unstimmigkeit gefunden.
+  Die Animation richtet sich nach der Sportart der Einheit, nicht nach dem Hauptsport im Profil.
+- **Technik zur externen Trainerprüfung vorgemerkt:** gedrehter Hook-Kick, Wechselsprung-Kicks, die Winkelmuster Shift und
+  Roll sowie die SV-Hebel – die Figuren sind schematisch, die Feinheiten (Hüftöffnung, Drehpunkt) lassen sich darin nicht
+  abschließend beurteilen.
+- **Leistung:** eine einzige Animationsschleife (`requestAnimationFrame`), gezeichnet wird nur, was sichtbar ist; bei
+  „Bewegung reduzieren“ stehen die Bilder still; Blätter schließen die Schleife beim Schließen.
+
+## Teil 110: Taekwondo-Inhalte geprüft (14.12.2026)
+
+Qualitätsauftrag ab Teil 98, Abschnitt 9 (Betreiber 14.12.2026: „ja“). Reine Prüfung, kein Code geändert.
+
+- WT und ITF sind getrennt: Poomsae nur bei WT, Tul nur bei ITF; Wettkampfregeln, Punkte und Schutzausrüstung je Verband.
+- Formen nur in Technik- bzw. Formeinheiten (und beim Schwerpunkt „Saubere Formen“).
+- Gürtel und Prüfungsinhalte verweisen bei Unklarem auf die Prüfungsordnung des Verbands und den Verein.
+- KO: Die Sperrzeit legt der Verband fest, die App nennt keine eigene Freigabe; der Hinweis zum Arzt bleibt.
+- Koreanische Bezeichnungen: einheitlich; Koreanisch nur dort, wo die ITF-Prüfung den Begriff verlangt (`namesNote`),
+  sonst deutsche Namen – bewusst so gelassen.
+- Theorie der Kraft (ITF) in eigenen Worten, ohne Lehrbuchauszüge.
+
+## Teil 111: Bedienbarkeit, Wartbarkeit, Sprachpakete (14.12.2026)
+
+Qualitätsauftrag ab Teil 98, Abschnitte 11, 12 und 13 (Betreiber 14.12.2026: „ja“).
+
+- **Sprachpakete gingen bei jedem Update verloren (bestätigter Fehler):** Der Service Worker löschte beim Aktivieren alle
+  alten Caches, auch die etwa 27 MB Ansagen. Nach jedem Update mussten sie neu geladen werden; offline fehlten sie dann
+  ganz, und Datei-Index und Tondatei konnten kurz aus verschiedenen Ständen stammen.
+  - Eigener Cache `voice-<Prüfsumme>` (`VCACHE`), berechnet vom Build aus `voice/*.json` und `voice/*.bin`. Er bleibt bei
+    App-Updates erhalten und wird nur ersetzt, wenn sich die Ansagen wirklich ändern.
+  - Die App fragt die Pakete mit dieser Prüfsumme an (`voice/de.json?v=…`), Index und Ton passen immer zusammen.
+  - Ansagen werden 8 Sekunden nach dem Start im Hintergrund geladen, wenn online und Ansagen eingeschaltet – nicht erst im
+    ersten Training (Beispielprofil ausgenommen).
+- **Tastatur und Bildschirmleser:** Kombinationen und Winkelmuster sind Schaltflächen mit Namen („Animation: Jab, Cross“),
+  mit Enter/Leertaste zu öffnen.
+- **Aufgeräumt:** fünf nicht mehr verwendete Hilfsfunktionen entfernt (`kickShare`, `boxCombo`, `pbWindows`,
+  `normalizeExerciseKind`, `kbLen`).
+- **Geprüft, in Ordnung:** keine Namenskollisionen im gemeinsamen Gültigkeitsbereich (keine doppelten Funktions- oder
+  Konstantennamen über alle `src/app/*.js`; doppelte Funktionen würden still überschreiben), dynamische Texte laufen über `esc()`, importierte Daten
+  über die Bereinigung aus Teil 98, keine externen Abhängigkeiten zur Laufzeit, Dev und Prod mit getrennten Cache-Namen.
+- **Vorschlag GitHub Actions:** [ci-vorschlag.md](ci-vorschlag.md) – nur ein Vorschlag, nichts eingerichtet.
+- **Für später (Modularität, kein Umbau jetzt):** `08-plan.js` (über 3 000 Zeilen) schrittweise in Planbausteine teilen,
+  i18n-Texte je Bereich in eigene Dateien, gemeinsame Hilfen (Zufall, Datum) in `src/core/`.
+
+- Baseline unverändert. Tests 407 (1 neu; der Test aus Teil 104 prüft das Winkelmuster jetzt mit den neuen Attributen).
+- **Trennungsprüfung angepasst (`isolation.e2e.mjs`, Begründung):** Sie erwartete nach einem Dev-Update genau zwei
+  Caches. Der neue Sprach-Cache bleibt absichtlich erhalten; er wird jetzt getrennt geprüft – er muss das Update
+  überstehen und den richtigen Namen tragen (`ringzeit-dev-voice-…` bzw. `ringzeit-voice-…`).
+
+## Teil 112: Belastungssteuerung – Bericht und zwei Änderungen (14.12.2026)
+
+Qualitätsauftrag ab Teil 98, Abschnitt 8 („erst Bericht“, Betreiber 14.12.2026). Vorgelegt wurden vier Vorschläge:
+
+| Vorschlag | Entscheidung |
+|---|---|
+| Automatischer Wiedereinstieg nach 10 Tagen ohne Eintrag (bisher nur nach einer eingetragenen Pause) | nein |
+| Einträge ohne Anstrengung oder Dauer zählen mit den geplanten Werten statt mit 0 | ja |
+| Geplante Entlastungswoche nicht direkt nach einem Wiedereinstieg | geändert: „Entlastung nach 6 Monaten oder nach Turnieren, Vorbereitungen zählen stärker“ |
+| Zusätzlich 14 Tage vor dem Turnier keine harten Intervalle, wenn das Gewicht noch > 3 % über der Klasse liegt | nein – die Taper-Woche reicht |
+
+**Ringwaage:** Für die Kopplung muss Ringwaage nicht geändert werden – Ringzeit kennt Gewichte (kommen beim Abgleich),
+Gewichtsklasse und Turnierdatum schon; die letzte Woche vor dem Turnier ist ohnehin halbiert und ohne harte Intervalle.
+
+**Umgesetzt:**
+- **Geplante Entlastungswoche** spätestens in der 26. Woche (ein halbes Jahr) statt in jeder 5. Woche. Gezählt wird ab
+  Planstart bzw. ab der Woche nach dem letzten Turnier (die Erholungswoche nach dem Turnier ist dort die Entlastung).
+  In einer Vorbereitung (Aufbau, Wettkampfnähe, Gürtelprüfung) bremsen die automatischen Auslöser früher: Sprung in der
+  Wochenbelastung ab 20 % statt 30 %. Die Auslöser „zu harte Einheiten“ und „Sprung“ bleiben sonst unverändert.
+- **Progressionswelle:** Die fünfte Woche jeder 5-Wochen-Welle war bisher die Entlastungswoche und damit ohne Steigerung.
+  Sie bleibt ohne Steigerung (hält das Niveau, `waveHold`), ist aber nicht mehr leichter – sonst würde die Progression
+  ohne Pause steigen.
+- **Fehlende Anstrengung:** Einträge ohne Dauer oder Anstrengung zählen für die Auslöser mit den geplanten Werten (eigene
+  Einheit: Grund-Zielanstrengung und geplante Dauer, Verein: 6 und die Vereinsdauer), als „zu hart“ zählen sie nie. Die
+  gespeicherten Einträge bleiben unverändert.
+
+- **Tests angepasst, mit Begründung:** Der Kern-Test der Entlastungsregeln prüft jetzt die 26. Woche, die 20-%-Schwelle
+  und geschätzte Einträge. Sieben Tests zu anderen Themen (Rundenzahlen, Intervalle, Federn & Antritt, Entlastung von
+  Hand, Kraftprogression über 40 Wochen) setzten voraus, dass der 2.11.2026 die 5. Planwoche und damit Entlastung ist;
+  sie behalten diesen Takt als Testaufbau (`app({ every: 5 })`), geprüft wird dort weiter dasselbe. Ein Test zur
+  Gewichtsübernahme schaltet neben der Entlastung auch die fünfte Wellenwoche ab.
+  Drei Kraft-Tests, die den Entlastungstag schon bisher abschalteten, schalten auch die fünfte Wellenwoche ab.
+  Tests 408 (1 neu).
+- **Baseline geändert:** nur das Profil mit dem 6-Wochen-Beweglichkeitsblock (mit und ohne Verlauf): die Woche ab
+  26.10.2026 war dort bisher Entlastung (5. Planwoche) und fehlte deshalb in der Liste der geplanten Progressionstage;
+  jetzt steht sie drin. Inhalt der Einheiten unverändert, alle anderen Profile identisch.
