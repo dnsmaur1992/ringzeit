@@ -1702,9 +1702,9 @@ LC/FC (kein Schalter), alle vier Technik-Vorschläge, alle vier Übungs-Vorschl�
   Nachstellschritt- und Beinarbeit-Drill.
 - **Stimme:** 27 neue deutsche und 25 englische Ansageteile (Technik-Namen, Leitsätze, Abwehr). `build_voice.py` hat dafür
   einen Modus `--missing`: vorhandene Aufnahmen bleiben Byte für Byte, nur fehlende Teile werden aufgenommen und angehängt.
-- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 105
+- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 106
   (Teil 100: Begriffe erklärt, Teil 101: Selbstverteidigung animiert, Teil 102: Savate-Kickfolgen, Teil 103: Wechselsprung-Kicks,
-  Teil 104: Winkel- und Schrittmuster).
+  Teil 104: Winkel- und Schrittmuster, Teil 105: selbst gewählter Schwerpunkt).
 
 ## Teil 100: Techniken, Abwehren und Begriffe erklärt (14.12.2026)
 
@@ -1835,3 +1835,37 @@ Bewegungen.“
   erfüllt (Rauschen).
 - Tests 402 (1 neu; angepasst mit Begründung: Boxen-Anteil Beinarbeit + Ausweichen und der Beinarbeit-Schwerpunkt zählen
   die Winkel-Runde als Beinarbeit-Runde).
+
+## Teil 105: Selbst gewählter Schwerpunkt (14.12.2026)
+
+Auf Basis Teil 104. Betreiber: allgemeine Schwerpunkte zum Selbst-Wählen („besseres Headmovement, höhere Kicks, längere
+Kombinationen, Distanzmanagement, mehr Struktur …“), 4 Wochen, danach Abfrage „beibehalten oder Automatisch“.
+Entscheidungen: alle drei Gruppen (Technik & Taktik, Athletik, Sportartspezifisch); der Schalter „Mehr Boxen / Mehr Kicks“
+geht in der Auswahl auf; Wirkung „deutlich mehr“ (etwa zwei von drei Technik-Einheiten); Athletik bleibt der 6-Wochen-Block
+(drei vollständige Stufen).
+
+- **Neue Datei `src/app/30b-sfocus.js`:** Katalog `SF`, Auswahl je Sportart/Disziplin/Stufe/Alter/Einschränkung (`sfAvail`),
+  Zustand (`sfState`, 28 Tage), Wirkung im Plan (`sfOn`, `sfChoose`, `sfBuild`), Profilfeld, Auswahl-Blatt, Abfrage auf
+  „Heute“, Migration.
+  - Technik & Taktik (4 Wochen): Besseres Headmovement (Kickboxen, Boxen), Höhere Kicks (Kickboxen, Taekwondo; nicht bei
+    Hüft-Einschränkung), Längere Kombinationen, Distanzmanagement, Strukturierte Offensive, Strukturierte Defensive.
+  - Sportartspezifisch (4 Wochen): Mehr Kicks / Mehr Boxen (Kickboxen ab Stufe 1 – der bisherige Schalter), Schwache Seite
+    (Kickboxen, Taekwondo ab Stufe 1, nicht Kinder), Mehr Wirkung (Vollkontakt, K1, Boxen; nicht Kinder, nicht bei Schulter-
+    oder Handgelenk-Einschränkung), Saubere Formen (Taekwondo).
+  - Athletik: Explosiver Antritt, Kondition, Beweglichkeit = die bisherigen 6-Wochen-Blöcke (Start über deren Blatt).
+- **Wirkung:** In etwa zwei von drei Technik-Einheiten (nach zwei tragenden Einheiten ist die dritte frei, nach Datum)
+  kommt das Thema der Einheit aus der Liste des Schwerpunkts (`chooseFocus`), die Einheit trägt `sfoc`. Zusätzlich:
+  Headmovement – Abwehren mit Kopfbewegung in den Ausweich-Runden, Winkelmuster Slip & Step, Roll, Pull, Check-Hook;
+  Distanzmanagement – Winkelmuster Kreisen, L-Step, Pivot, Seitschritt; Höhere Kicks – Kopfkicks doppelt so häufig;
+  Längere Kombinationen – die volle Länge der Stufe (`techSpec`); Schwache Seite – jede zweite Solo-Runde in der anderen
+  Auslage (Hinweis an der Runde); Mehr Wirkung – Kraftrunden am Sandsack (Hinweis); Saubere Formen – zwei Form-Runden;
+  Mehr Kicks/Mehr Boxen – das Verhältnis wie bisher der Schalter (`handFoot`). Umfang, Belastung, Erholung und alle
+  Schutzregeln unverändert.
+- **Ein Schwerpunkt zur Zeit:** ein gewählter beendet einen laufenden Athletik-Block und umgekehrt.
+- **Nach 4 Wochen:** im Plan wieder automatisch; auf „Heute“ die Frage „4 Wochen weiter“ / „Zurück auf Automatisch“.
+- **Profil:** Feld „Schwerpunkt“ unter Training (statt des Schalters bei Kickboxen); der Block-Bereich zeigt nur noch einen
+  laufenden Block und den Verlauf.
+- **Migration:** „Mehr Kicks“/„Mehr Boxen“ im gespeicherten Profil wird einmal zum gleichnamigen Schwerpunkt ab dem Tag
+  des Updates (danach 4 Wochen); `focus` wird „bal“. Sicherung: unbekannte Schwerpunkte fallen weg.
+- **Baseline unverändert** (die Vergleichsprofile haben keinen Schwerpunkt).
+- Tests 403 (1 neu).

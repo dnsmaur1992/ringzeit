@@ -9578,3 +9578,66 @@ test("Teil 104 (14.12.2026): angle and step patterns – a curated list with ste
   const san = JSON.parse(a.run(`JSON.stringify((()=>{const s={type:'T',blocks:[{key:'main',rounds:true,items:[{kind:'round',k:'angle',ang:'zzz'},{kind:'round',k:'angle',ang:'roll',pt:1}]}]};const c={bad:0};const o=sanSession(s,'2026-11-03',c);return o.blocks[0].items;})())`));
   assert.deepEqual(san, [{ kind: "round", k: "angle" }, { kind: "round", k: "angle", ang: "roll", pt: 1 }]);
 });
+
+test("Teil 105 (14.12.2026): a focus chosen for 4 weeks – about two of three technique units carry it, its touches on the rounds, the question after 4 weeks, athletics as the 6-week block, „more kicks / more boxing“ moved into the choice", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  seedRandom(a, 10517);
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.level=1;S.profile.limits=[];S.profile.birthYear=1992;S.log=[];S.sessions={};S.profile.block=null;");
+  // the choice: what fits sport, level, discipline, age and limits
+  const av = (lim = "[]", by = 1992, disc = "lc", lv = 1, sp = "kickboxing") => JSON.parse(a.run(`S.profile.sport='${sp}';S.profile.disc='${disc}';S.profile.level=${lv};S.profile.limits=${lim};S.profile.birthYear=${by};JSON.stringify(sfAvail('${sp}').map(x=>x.k))`));
+  assert.deepEqual(av(), ["head", "highk", "long", "dist", "off", "def", "kicks", "hands", "weak", "pow", "end", "mob"]);
+  assert.ok(av("[]", 1992, "fc").includes("power") && !av("['shoulder']", 1992, "fc").includes("power"));
+  assert.ok(!av("['hip']").includes("highk"));
+  assert.ok(!av("[]", 1992, "lc", 0).includes("kicks") && !av("[]", 2016).includes("weak"));
+  assert.ok(av("[]", 1992, "lc", 1, "taekwondo").includes("forms") && !av("[]", 1992, "lc", 1, "boxing").includes("highk"));
+  a.run("S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.level=1;S.profile.limits=[];S.profile.birthYear=1992;");
+  // two of three technique units carry it; its focus comes from its list
+  const run = (k, sp = "kickboxing", disc = "lc") =>
+    JSON.parse(a.run(`JSON.stringify((()=>{S.profile.sport='${sp}';S.profile.disc='${disc}';S.sessions={};S.profile.sfoc={k:'${k}',start:'2026-11-01'};const o={n:0,carry:0,th:[],sw:0,pw:0,len:[],task:0};
+      for(let i=0;i<9;i++){const ds='2026-11-'+String(2+i*2).padStart(2,'0');const s=buildSession(ds,'T','gym',['bag'],{sport:'${sp}',disc:${JSON.stringify(disc)},min:60,${sp === "taekwondo" ? "tstyle:'wt'," : ""}});s.date=ds;s.created=1000+i;S.sessions[ds]=s;o.n++;
+        if(s.sfoc){o.carry++;o.th.push(s.theme);for(const b of s.blocks)for(const it of b.items){if(it.sw)o.sw++;if(it.pw)o.pw++;if(it.k==='task')o.task++;if(it.kind==='round'&&['shadow','bag'].includes(it.k)&&Array.isArray(it.combo)&&!it.ease&&!it.mine)o.len.push(actN(it.combo));}}}
+      return o;})())`));
+  const hd = run("head");
+  assert.equal(hd.carry, 6, JSON.stringify(hd));
+  assert.ok(hd.th.every((x) => ["def", "punchVsKick"].includes(x)), JSON.stringify(hd.th));
+  const lg = run("long");
+  assert.ok(lg.len.length && lg.len.every((n) => n === 5), JSON.stringify(lg.len));
+  assert.ok(run("weak").sw >= 6);
+  assert.ok(run("power", "kickboxing", "k1").pw >= 6);
+  const fo = run("forms", "taekwondo", null);
+  assert.ok(fo.task >= 2 * fo.carry - 1, JSON.stringify(fo));
+  // after 4 weeks: off in the plan, the question on today
+  a.setDate("2026-12-02");
+  a.run("S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.sfoc={k:'head',start:'2026-11-04'};");
+  assert.equal(a.run("sfOn('2026-12-02')"), null);
+  assert.equal(a.run("sfState().s"), "done");
+  assert.match(a.run("sfHtml()"), /4 Wochen „Besseres Headmovement“ sind um.*data-sf="keep".*data-sf="auto"/);
+  a.run("sfAction('keep')");
+  assert.equal(a.run("S.profile.sfoc.start"), "2026-12-02");
+  assert.equal(a.run("sfHtml()"), "");
+  a.run("sfAction('auto')");
+  assert.equal(a.run("S.profile.sfoc"), null);
+  assert.equal(a.run("S.profile.sfocHist.length"), 2);
+  // athletics: the block; one focus at a time
+  a.run("sfAction('pick:dist')");
+  assert.equal(a.run("S.profile.sfoc.k"), "dist");
+  a.run("blockStart('pow')");
+  assert.equal(a.run("S.profile.sfoc"), null);
+  assert.equal(a.run("S.profile.block.k"), "pow");
+  a.run("sfAction('pick:off')");
+  assert.equal(a.run("S.profile.block"), null);
+  assert.match(a.run("sfSheetHtml()"), /Technik &amp; Taktik · 4 Wochen.*Sportartspezifisch · 4 Wochen.*Athletik · 6-Wochen-Block.*data-sf="blk:pow"/);
+  // the profile: no „more kicks“ switch any more, the focus field instead
+  a.run("ui.tab='profile';ui.profSec='train';draft=JSON.parse(JSON.stringify(S.profile))");
+  const prof = a.run("renderProfile()");
+  assert.match(prof, /data-sf="open"/);
+  assert.doesNotMatch(prof, /data-p="focus"/);
+  // an older profile with „more kicks“ keeps it as the goal of the same name; a backup keeps known goals only
+  const m = JSON.parse(a.run("JSON.stringify((()=>{const p={focus:'kick'};sfMigrate(p);return p;})())"));
+  assert.equal(m.sfoc.k, "kicks");
+  assert.equal(m.focus, "bal");
+  const san = JSON.parse(a.run("JSON.stringify((()=>{const p={...S.profile,sfoc:{k:'zzz',start:'2026-11-01'},sfocHist:[{k:'head',start:'2026-10-01',end:'2026-10-29'},{k:'pow',start:'2026-10-01',end:'2026-10-29'}]};const c={bad:0,drop:0};sanProfile(p,c);return {f:p.sfoc,h:p.sfocHist};})())"));
+  assert.equal(san.f, null);
+  assert.deepEqual(san.h.map((x) => x.k), ["head"]);
+});

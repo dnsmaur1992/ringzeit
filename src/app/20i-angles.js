@@ -530,8 +530,11 @@
     const cnt = {};
     for (const s of Object.values(S.sessions || {}))
       for (const b of (s && s.blocks) || []) for (const it of (b && b.items) || []) if (it && it.ang) cnt[it.ang] = (cnt[it.ang] || 0) + 1;
-    const fresh = pool.filter((p) => !used.has(p.id)),
-      list = fresh.length ? fresh : pool,
+    // (Teil 105) head movement and range management prefer their patterns
+    const pref = sfBuild && SF_BY[sfBuild] && SF_BY[sfBuild].ang ? pool.filter((p) => SF_BY[sfBuild].ang.includes(p.id)) : [],
+      pool1 = pref.length ? pref : pool,
+      fresh = pool1.filter((p) => !used.has(p.id)),
+      list = fresh.length ? fresh : pool1,
       min = Math.min(...list.map((p) => cnt[p.id] || 0)),
       p = rnd(list.filter((q) => (cnt[q.id] || 0) === min));
     used.add(p.id);

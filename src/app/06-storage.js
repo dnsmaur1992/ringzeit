@@ -83,6 +83,7 @@
     if (!p.planStart && p.arcStart) p.planStart = p.arcStart;
     delete p.arcStart;
     if (!p.focus) p.focus = "bal";
+    sfMigrate(p); // (Teil 105) „more kicks / more boxing“ becomes the goal of the same name
     if (!["lc", "fc", "kl", "k1"].includes(p.disc)) p.disc = "lc";
     // taekwondo grades per style (6a): only known grade codes survive, the lists are bounded
     const T = p.tkd && typeof p.tkd === "object" ? p.tkd : {};

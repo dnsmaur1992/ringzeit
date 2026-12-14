@@ -1,0 +1,248 @@
+  /* ============ Teil 105 (Betreiber 14.12.2026): selbst gewählter Schwerpunkt ============
+     One place in the profile: a goal for the next weeks instead of a single technique. Technique & tactics and the
+     sport-specific goals run 4 weeks, then the app asks: keep it (another 4 weeks) or back to automatic. The athletic
+     goals are the 6-week blocks (30-focus-blocks.js) – their three stages stay complete. The old switch „more boxing /
+     balanced / more kicks“ is part of the list now ("hands", "kicks").
+     Effect („deutlich mehr“): about two of every three technique units carry the goal – the focus of the unit comes from
+     its list, some goals add their own touch (longer combinations, the other stance, power rounds, more forms, angle
+     patterns, head movement defences). Volume, load, recovery and all protective rules stay as they are.
+     S.profile.sfoc = { k, start } · S.profile.sfocHist = [{ k, start, end }] */
+  const SF_DAYS = 28;
+  const SF = [
+    // technique & tactics
+    { k: "head", g: "tech", sp: ["kickboxing", "boxing"], nm: ["Besseres Headmovement", "Better head movement"], d: ["Mehr Ausweichen und Kontern, Abwehren mit Kopfbewegung (Slip, Abtauchen, Rollen), Winkelmuster aus dem Ausweichen, Nacken- und Rumpfkraft.", "More slip & counter rounds, defences with head movement (slip, duck, roll), angle patterns out of the evasion, neck and trunk strength."], th: { kickboxing: ["def", "punchVsKick"], boxing: ["def"] }, ang: ["slipstep", "roll", "pull", "checkhook"] },
+    { k: "highk", g: "tech", sp: ["kickboxing", "taekwondo"], lim: ["hip"], nm: ["Höhere Kicks", "Higher kicks"], d: ["Kopfkick-Themen, Kopfkicks häufiger in den Kombinationen, Kraft und aktive Beweglichkeit für Hüfte und Standbein.", "Head kick themes, head kicks more often in the combinations, strength and active flexibility for the hip and the standing leg."], th: { kickboxing: ["headFinish", "punchVsKick", "kickFake"], taekwondo: ["k_nae", "k_dol", "openStance"] } },
+    { k: "long", g: "tech", sp: ["kickboxing", "boxing", "taekwondo"], nm: ["Längere Kombinationen", "Longer combinations"], d: ["Die Kombinationen haben die volle Länge deiner Stufe – deine Stufe selbst bleibt, mehr Hand–Fuß–Hand-Folgen.", "The combinations take the full length of your level – the level itself stays – more hand–foot–hand chains."], th: { kickboxing: ["bodyHead", "kickPunch", "headFinish", "hookFinish"], boxing: ["bodyHead", "hookFinish", "upperFinish"], taekwondo: ["k_dol", "k_ap", "k_ban"] } },
+    { k: "dist", g: "tech", sp: ["kickboxing", "boxing", "taekwondo"], nm: ["Distanzmanagement", "Range management"], d: ["Mehr Beinarbeit und Winkelarbeit (Kreisen, L-Step, Pivot, Seitschritt), gegen Größere und Kleinere, den Weg abschneiden.", "More footwork and angle work (circling, L-step, pivot, side step), against taller and smaller opponents, cutting off the ring."], th: { kickboxing: ["foot", "tallOpp", "shortOpp", "cutRing"], boxing: ["foot", "tallOpp", "shortOpp", "cutRing"], taekwondo: ["foot", "tallOpp", "shortOpp"] }, ang: ["circle", "lstep", "pivot", "sideround", "tside", "tretreat", "tslide"] },
+    { k: "off", g: "tech", sp: ["kickboxing", "boxing", "taekwondo"], nm: ["Strukturierte Offensive", "Structured offence"], d: ["Angriffe mit Plan: eröffnen (Jab, Finte, Frontkick), treffen, rausgehen – Finten, Kick antäuschen, Körper–Kopf.", "Attacks with a plan: open (jab, feint, front kick), score, get out – feints, faking a kick, body–head."], th: { kickboxing: ["startJab", "feint", "kickFake", "frontStart", "bodyHead", "skipOpener", "sideOpener"], boxing: ["startJab", "doubleJab", "feint", "bodyHead"], taekwondo: ["sameStance", "openStance", "k_ap", "k_mireo"] } },
+    { k: "def", g: "tech", sp: ["kickboxing", "boxing", "taekwondo"], nm: ["Strukturierte Defensive", "Structured defence"], d: ["Nach jeder Abwehr eine Antwort: Abwehr & Konter, Kick blocken und mit der Hand antworten, Schlag ausweichen und kicken, mit dem Sidekick stoppen.", "An answer after every defence: defence & counter, block the kick and answer with the hands, slip the punch and kick, stop with the side kick."], th: { kickboxing: ["def", "kickVsPunch", "punchVsKick", "stopKick"], boxing: ["def"], taekwondo: ["def", "shortOpp"] } },
+    // sport-specific
+    { k: "kicks", g: "sport", sp: ["kickboxing"], lvl: 1, nm: ["Mehr Kicks", "More kicks"], d: ["Kicks kommen deutlich häufiger, die Kick-Themen öfter (bisher der Schalter „Mehr Kicks“).", "Kicks come up clearly more often, the kick themes more often (until now the switch „More kicks“)."], tag: "kick" },
+    { k: "hands", g: "sport", sp: ["kickboxing"], lvl: 1, nm: ["Mehr Boxen", "More boxing"], d: ["Die Hände kommen deutlich häufiger, die Hand-Themen öfter (bisher der Schalter „Mehr Boxen“).", "The hands come up clearly more often, the hand themes more often (until now the switch „More boxing“)."], tag: "hand" },
+    { k: "weak", g: "sport", sp: ["kickboxing", "taekwondo"], lvl: 1, nm: ["Schwache Seite", "Weak side"], d: ["Etwa jede zweite Solo-Runde in der anderen Auslage – das schwächere Bein und die schwächere Hand führen.", "About every second solo round in the other stance – the weaker leg and hand lead."], th: { kickboxing: ["sameStance", "openStance", "sideOpener"], taekwondo: ["sameStance", "openStance"] } },
+    { k: "power", g: "sport", sp: ["kickboxing", "boxing"], disc: ["fc", "k1"], adult: 1, lim: ["shoulder", "wrist"], nm: ["Mehr Wirkung", "More power"], d: ["Kraftrunden am Sandsack mit voller Hüftdrehung, Körper–Kopf-Kraftpaare, Rotationskraft im Kraftteil.", "Power rounds on the bag with a full hip turn, body–head power pairs, rotational strength in the strength part."], th: { kickboxing: ["bodyHead", "lowFinish", "kickPunch", "kneeFinish"], boxing: ["bodyHead", "hookFinish", "upperFinish"] } },
+    { k: "forms", g: "sport", sp: ["taekwondo"], nm: ["Saubere Formen", "Clean forms"], d: ["Zwei Form-Runden (Poomsae bzw. Tul) pro Technik-Einheit statt einer, Stand und Gleichgewicht.", "Two form rounds (poomsae or tul) per technique unit instead of one, stance and balance."], th: { taekwondo: ["k_ap", "k_yeop", "k_dol"] } },
+    // athletics: the 6-week blocks
+    { k: "pow", g: "ath", blk: "pow", nm: ["Explosiver Antritt", "Explosive burst"], d: ["6-Wochen-Block Schnellkraft in 3 Stufen, mit Fitnesstest-Vergleich am Ende.", "6-week power block in 3 stages, with a fitness test comparison at the end."] },
+    { k: "end", g: "ath", blk: "end", nm: ["Kondition für die letzten Runden", "Stamina for the last rounds"], d: ["6-Wochen-Block Kampfausdauer in 3 Stufen, mit Fitnesstest-Vergleich am Ende.", "6-week fight endurance block in 3 stages, with a fitness test comparison at the end."] },
+    { k: "mob", g: "ath", blk: "mob", nm: ["Beweglichkeit", "Flexibility"], d: ["6-Wochen-Block Beweglichkeit in 3 Stufen, mit Fitnesstest-Vergleich am Ende.", "6-week flexibility block in 3 stages, with a fitness test comparison at the end."] },
+  ];
+  const SF_BY = Object.fromEntries(SF.map((x) => [x.k, x]));
+  // the defences that move the head (head movement goal)
+  const SF_HEAD_D = new Set(["slip", "slipx", "slipin", "duck", "roll", "lean"]);
+  const sfKnown = (k) => typeof k === "string" && !!SF_BY[k] && !SF_BY[k].blk;
+  const sfL = () => (S.profile.lang === "de" ? 0 : 1);
+  const SF_T = {
+    de: {
+      lab: "Schwerpunkt",
+      auto: "Automatisch",
+      autoS: "Die App wechselt die Themen der Einheiten selbst und verteilt alles gleichmäßig.",
+      choose: "Schwerpunkt wählen",
+      change: "Ändern",
+      title: "Schwerpunkt wählen",
+      intro: "Ein Ziel für die nächsten Wochen. Etwa zwei von drei Technik-Einheiten tragen es; Umfang, Belastung und Schutzregeln bleiben gleich. Ein Schwerpunkt zur Zeit – ein laufender wird beendet.",
+      grp: { tech: "Technik & Taktik · 4 Wochen", sport: "Sportartspezifisch · 4 Wochen", ath: "Athletik · 6-Wochen-Block" },
+      week: (w) => `Woche ${w} von 4`,
+      until: (d) => `bis ${d}`,
+      none: "Für deine Sportart, Stufe oder Einschränkungen passt gerade nichts aus dieser Gruppe.",
+      doneT: (n) => `4 Wochen „${n}“ sind um`,
+      doneS: "Soll der Schwerpunkt bleiben oder wieder Automatisch?",
+      keep: "4 Wochen weiter",
+      back: "Zurück auf Automatisch",
+      set: (n) => `Schwerpunkt: ${n}`,
+      autoT: "Schwerpunkt: Automatisch",
+      runChip: "Schwerpunkt",
+      blkNote: "Ein Athletik-Block läuft – er ist dein Schwerpunkt.",
+      swOn: "Schwache Seite: diese Runde in der anderen Auslage – das schwächere Bein und die schwächere Hand führen.",
+      pwOn: "Mehr Wirkung: jede Technik mit voller Hüftdrehung durch das Ziel, danach sofort Deckung.",
+    },
+    en: {
+      lab: "Focus",
+      auto: "Automatic",
+      autoS: "The app changes the themes of the units itself and spreads everything evenly.",
+      choose: "Choose a focus",
+      change: "Change",
+      title: "Choose a focus",
+      intro: "A goal for the next weeks. About two of three technique units carry it; volume, load and the protective rules stay the same. One focus at a time – a running one ends.",
+      grp: { tech: "Technique & tactics · 4 weeks", sport: "Sport-specific · 4 weeks", ath: "Athletics · 6-week block" },
+      week: (w) => `Week ${w} of 4`,
+      until: (d) => `until ${d}`,
+      none: "Nothing in this group fits your sport, level or limits right now.",
+      doneT: (n) => `4 weeks of “${n}” are over`,
+      doneS: "Keep the focus or back to automatic?",
+      keep: "4 more weeks",
+      back: "Back to automatic",
+      set: (n) => `Focus: ${n}`,
+      autoT: "Focus: automatic",
+      runChip: "Focus",
+      blkNote: "An athletics block is running – it is your focus.",
+      swOn: "Weak side: this round in the other stance – the weaker leg and hand lead.",
+      pwOn: "More power: every technique with a full hip turn through the target, then straight back into your guard.",
+    },
+  };
+  const sfT = () => SF_T[S.profile.lang === "de" ? "de" : "en"];
+  /* which goals fit: sport, discipline, level, age and limits (the athletic blocks fit everyone) */
+  function sfAvail(sp = mainSport()) {
+    const lim = S.profile.limits || [],
+      lvl = techniqueLevel(sp) || 0,
+      kid = ageGroup() === "kids";
+    return SF.filter(
+      (x) =>
+        x.blk ||
+        ((x.sp || []).includes(sp) &&
+          !(x.lvl && lvl < x.lvl) &&
+          !(x.disc && sp === "kickboxing" && !x.disc.includes(S.profile.disc)) &&
+          !((x.adult || x.lvl) && kid) &&
+          !(x.lim && x.lim.some((l) => lim.includes(l)))),
+    );
+  }
+  /* the running goal (technique/sport-specific): week, and done after 4 weeks */
+  function sfState(ds) {
+    const f = S.profile.sfoc;
+    if (!f || !sfKnown(f.k) || !f.start) return null;
+    const d = ds || iso(today()),
+      days = daysBetween(parse(f.start), parse(d));
+    if (days < 0) return null;
+    return { k: f.k, days, wk: Math.min(4, Math.floor(days / 7) + 1), s: days >= SF_DAYS ? "done" : "run" };
+  }
+  /* the goal that shapes a unit of this sport on this date (null outside its 4 weeks or for another sport) */
+  function sfOn(ds) {
+    const st = sfState(ds);
+    if (!st || st.s !== "run") return null;
+    const x = SF_BY[st.k],
+      sp = typeof sportNow === "function" ? sportNow() : mainSport();
+    return x.sp.includes(sp) ? st.k : null;
+  }
+  /* "more boxing / more kicks": the goal, else what an older profile still has stored */
+  function handFoot() {
+    const k = sfOn(buildDate || iso(today()));
+    return k === "kicks" ? "kick" : k === "hands" ? "box" : S.profile.focus === "kick" || S.profile.focus === "box" ? S.profile.focus : "bal";
+  }
+  /* the goal carried by the unit being built (set by chooseFocus, read by the builders) */
+  let sfBuild = null;
+  /* about two of three technique units carry it: after two carrying units in a row the third one is free */
+  function sfTurn(k) {
+    const f = S.profile.sfoc,
+      sp = sportNow(),
+      d = buildDate || iso(today()),
+      // the two technique units of this sport before this date (the plan is built ahead, so by date, not by creation)
+      last = Object.keys(S.sessions)
+        .filter((ds) => ds >= f.start && ds < d && S.sessions[ds] && S.sessions[ds].type === "T" && (S.sessions[ds].sport || mainSport()) === sp)
+        .sort()
+        .slice(-2)
+        .map((ds) => S.sessions[ds]);
+    return !(last.length === 2 && last.every((s) => s.sfoc === k));
+  }
+  /* chooseFocus: the focus of a carrying unit comes from the goal's list (in turn); null = the usual rotation */
+  function sfChoose(ok) {
+    sfBuild = null;
+    const k = sfOn(buildDate || iso(today()));
+    if (!k || !sfTurn(k)) return null;
+    const x = SF_BY[k],
+      sp = sportNow(),
+      ids = (x.th && x.th[sp]) || null,
+      pool = ids ? ok.filter((th) => ids.includes(th.id)) : x.tag ? ok.filter((th) => th.tag === x.tag) : [];
+    sfBuild = k;
+    return pool.length ? rotatePick(pool, focusWeight) : null;
+  }
+  /* ---- setting and ending ---- */
+  function sfSync() {
+    if (draft) {
+      draft.sfoc = S.profile.sfoc;
+      draft.sfocHist = S.profile.sfocHist;
+    }
+    dropOpenSessions(iso(today()));
+    ui.setup = null;
+    loadCache = {};
+    store.save();
+  }
+  function sfEnd() {
+    const f = S.profile.sfoc;
+    if (!f) return;
+    S.profile.sfocHist = [...(S.profile.sfocHist || []), { k: f.k, start: f.start, end: iso(today()) }].slice(-20);
+    S.profile.sfoc = null;
+  }
+  function sfSet(k) {
+    sfEnd();
+    // one goal at a time: a running athletic block ends
+    if (S.profile.block) blockFinish();
+    if (k) S.profile.sfoc = { k, start: iso(today()) };
+    sfSync();
+  }
+  /* an older profile with „more kicks / more boxing“: the switch becomes the goal of the same name (once) */
+  function sfMigrate(p) {
+    if (p.sfocMig) return;
+    p.sfocMig = 1;
+    if ((p.focus === "kick" || p.focus === "box") && !p.sfoc) p.sfoc = { k: p.focus === "kick" ? "kicks" : "hands", start: iso(today()) };
+    p.focus = "bal";
+  }
+  /* ---- the profile: what runs, and the button to choose ---- */
+  function sfProfHtml() {
+    const T = sfT(),
+      L = sfL(),
+      st = sfState(),
+      bs = blockState();
+    let h = `<div class="panel"><div class="field"><span class="lab">${T.lab}</span>`;
+    if (bs) h += `<b>${esc(t("blk").names[bs.k])}</b><span class="sub">${esc(T.blkNote)}</span>`;
+    else if (st) h += `<b>${esc(SF_BY[st.k].nm[L])}</b><span class="sub">${esc(st.s === "done" ? T.doneS : T.week(st.wk) + " · " + T.until(fmtDate(iso(addDays(parse(S.profile.sfoc.start), SF_DAYS - 1)))))}</span>`;
+    else h += `<b>${esc(T.auto)}</b><span class="sub">${esc(T.autoS)}</span>`;
+    h += `<button type="button" class="btn sec" data-sf="open" style="align-self:flex-start">${esc(st || bs ? T.change : T.choose)}</button></div></div>`;
+    return h;
+  }
+  /* the sheet: grouped, every goal with what it does; automatic on top */
+  function sfSheetHtml() {
+    const T = sfT(),
+      L = sfL(),
+      cur = (sfState() || {}).k || (S.profile.block && S.profile.block.k) || "",
+      av = new Set(sfAvail().map((x) => x.k));
+    const item = (x) =>
+      `<button type="button" class="sfopt" data-sf="${x.blk ? "blk:" + x.blk : "pick:" + x.k}" aria-pressed="${cur === (x.blk || x.k)}"><b>${esc(x.nm[L])}</b><span class="sub">${esc(x.d[L])}</span></button>`;
+    let h = `<p class="sub">${esc(T.intro)}</p><button type="button" class="sfopt" data-sf="auto" aria-pressed="${!cur}"><b>${esc(T.auto)}</b><span class="sub">${esc(T.autoS)}</span></button>`;
+    for (const g of ["tech", "sport", "ath"]) {
+      const xs = SF.filter((x) => x.g === g && av.has(x.k));
+      h += `<div class="lab sfgrp">${esc(T.grp[g])}</div>${xs.length ? xs.map(item).join("") : `<span class="sub">${esc(T.none)}</span>`}`;
+    }
+    return `<div class="sfsheet">${h}</div>`;
+  }
+  /* today: the question after 4 weeks (while it runs, the profile shows it) */
+  function sfHtml() {
+    const st = sfState();
+    if (!st || st.s !== "done") return "";
+    const T = sfT(),
+      n = SF_BY[st.k].nm[sfL()];
+    return `<div class="blks sfdone" style="--bc:#7fb7f2"><div class="bsrow"><span class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><b>${esc(T.doneT(n))}</b><span class="sub">${esc(T.doneS)}</span></div></div><div class="acts2"><button type="button" class="btn" data-sf="keep">${esc(T.keep)}</button><button type="button" class="btn sec" data-sf="auto">${esc(T.back)}</button></div></div>`;
+  }
+  function sfAction(a) {
+    const [cmd, arg] = a.split(":"),
+      T = sfT();
+    if (cmd === "open") return openSheet({ kind: "show", title: T.title, html: sfSheetHtml() });
+    if (cmd === "blk") {
+      closeSheet();
+      return openBlockSheet(arg);
+    }
+    if (cmd === "pick" && sfKnown(arg)) {
+      sfSet(arg);
+      closeSheet();
+      render();
+      return toast(T.set(SF_BY[arg].nm[sfL()]));
+    }
+    if (cmd === "keep" && S.profile.sfoc) {
+      const k = S.profile.sfoc.k;
+      sfSet(k);
+      render();
+      return toast(T.set(SF_BY[k].nm[sfL()]));
+    }
+    if (cmd === "auto") {
+      sfEnd();
+      if (S.profile.block) blockFinish();
+      sfSync();
+      closeSheet();
+      render();
+      return toast(T.autoT);
+    }
+  }
+  if (typeof document !== "undefined" && document.addEventListener)
+    document.addEventListener("click", (ev) => {
+      const b = ev.target && ev.target.closest && ev.target.closest("[data-sf]");
+      if (b) sfAction(b.dataset.sf);
+    });

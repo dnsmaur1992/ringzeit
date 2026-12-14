@@ -307,7 +307,7 @@
       blockAsk = bh.includes('data-blk="later'),
       simple = simpleView(),
       pr = promptsList();
-    cards.push(blockAsk ? bh : "", packCardHtml(), weekCheckHtml(), ...pr.list);
+    cards.push(blockAsk ? bh : "", sfHtml(), packCardHtml(), weekCheckHtml(), ...pr.list);
     if (ph.phase !== "base") {
       let extra = "";
       if (isPrep(ph)) {

@@ -215,7 +215,7 @@
   }
   /* weight of a focus in the rotation: More boxing/kicks and the own build */
   function focusWeight(th) {
-    const focus = techniqueLevel() === 0 || isTkd() ? "bal" : S.profile.focus;
+    const focus = techniqueLevel() === 0 || isTkd() ? "bal" : handFoot();
     let w = 1;
     if ((focus === "box" && th.tag === "hand") || (focus === "kick" && th.tag === "kick")) w *= 1.5;
     if ((focus === "box" && th.tag === "kick") || (focus === "kick" && th.tag === "hand")) w /= 1.5;

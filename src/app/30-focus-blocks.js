@@ -138,6 +138,8 @@
       draft.block = S.profile.block;
       draft.blockHist = S.profile.blockHist;
       draft.blkSeen = S.profile.blkSeen;
+      draft.sfoc = S.profile.sfoc;
+      draft.sfocHist = S.profile.sfocHist;
     }
     // planned sessions from today on are rebuilt with the new block content
     const td = iso(today());
@@ -148,6 +150,8 @@
   function blockStart(k, when) {
     const start = when === "mon" ? iso(addDays(monday(today()), 7)) : iso(today()),
       sg = blockSuggest();
+    // (Teil 105) one focus at a time: a chosen technique goal ends
+    if (S.profile.sfoc) sfEnd();
     S.profile.block = { k, start, paused: null };
     if (sg) S.profile.blkSeen = sg.test.id;
     blockSync();
@@ -229,9 +233,11 @@
     const B = t("blk"),
       bs = blockState(),
       b = S.profile.block;
+    // (Teil 105) the choice is in „Schwerpunkt“ above – here only a running block and the history
+    const hist0 = (S.profile.blockHist || []).length;
+    if (!bs && !hist0) return "";
     let h = `<div class="panel"><div class="field"><span class="lab">${B.prof}</span>`;
-    if (!bs)
-      h += `<span class="sub">${B.profHint}</span><button type="button" class="btn sec" data-blk="view">${B.choose}</button>`;
+    if (!bs) h += `<span class="sub">${B.profHint}</span>`;
     else {
       const info =
         bs.s === "soon"

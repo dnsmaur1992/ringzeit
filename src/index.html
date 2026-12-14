@@ -869,6 +869,31 @@
   .combo span.ser > span {
     white-space: nowrap;
   }
+  /* Teil 105: the focus choice – one button per goal, the chosen one framed */
+  .sfsheet {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .sfopt {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-align: left;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--night);
+    color: var(--frost);
+    font: inherit;
+  }
+  .sfopt[aria-pressed="true"] {
+    border-color: var(--ice);
+    box-shadow: inset 0 0 0 1px var(--ice);
+  }
+  .sfgrp {
+    margin-top: 8px;
+  }
   /* Teil 104: angle patterns – the name, the steps dashed, arrows between the parts */
   .combo.angc {
     align-items: center;

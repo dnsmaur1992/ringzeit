@@ -776,6 +776,10 @@
     }
     // technique units also get the tactical foci; conditioning/sparring in taekwondo keep a kick (no kinds changed)
     const ok = noBroad ? base : [...base, ...tacticFoci(), ...BROAD.filter((th) => th.id !== "bounce" || !kneeAnk())];
+    // (Teil 105) a chosen goal: about two of three technique units take their focus from its list
+    sfBuild = null;
+    const sf = noBroad ? null : sfChoose(ok);
+    if (sf) return sf;
     // in turn (rotatePick): the one that waited longest, no extra penalty for the broad foci (E3, 17.11.2026)
     return rotatePick(ok, focusWeight);
   }
@@ -1385,9 +1389,11 @@
   function formRound(items, ds, st, examCode, theme) {
     // the rounds of the focus stay (a footwork focus keeps its footwork rounds); shadow rounds go first
     const keep = theme && theme.kinds ? String(theme.kinds) : "",
-      cand = ["shadow", "foot"].filter((k) => k !== keep);
+      // (Teil 105: the goal „clean forms“ may also take a bag round for its second form)
+      cand = ["shadow", "foot", ...(sfBuild === "forms" && !examCode ? ["bag"] : [])].filter((k) => k !== keep);
     const ids = [...new Set((examCode ? [examCode] : formCodes(st)).map((c) => formTask(st, c)).filter(Boolean))],
-      n = examCode ? 2 : 1;
+      // (Teil 105) the goal „clean forms“: two form rounds
+      n = examCode || sfBuild === "forms" ? 2 : 1;
     if (!ids.length || items.length < 4) return;
     const day = Math.round(new Date(ds + "T12:00:00").getTime() / 864e5);
     let placed = 0;
@@ -1716,6 +1722,9 @@
     if (it.crossOn && h) h += `<div class="last lkalt">${esc(t("crossOn"))}</div>`;
     if (it.hookOn && h) h += `<div class="last lkalt">${esc(t("hookOn"))}</div>`;
     if (it.jumpOn && h) h += `<div class="last lkalt">${esc(t("jumpOn"))}</div>`;
+    // (Teil 105) the goal's touches: the other stance, power
+    if (it.sw && h) h += `<div class="last lkalt">${esc(sfT().swOn)}</div>`;
+    if (it.pw && h) h += `<div class="last lkalt">${esc(sfT().pwOn)}</div>`;
     if (it.mineLong && h) h += `<div class="last lkalt">${esc(t("mineLong"))}</div>`;
     return h;
   }
@@ -1857,7 +1866,10 @@
     focusKinds(kinds, theme, easy);
     angFromFoot(kinds, "b");
     const usedAng = new Set();
-    const counters = BOXT.BOX_COUNTER.filter((c) => c.lvl <= lvl && (!kid || ["parry", "step", "block"].includes(c.d)) && (!kid || c.c.length <= 2));
+    const counters0 = BOXT.BOX_COUNTER.filter((c) => c.lvl <= lvl && (!kid || ["parry", "step", "block"].includes(c.d)) && (!kid || c.c.length <= 2)),
+      // (Teil 105) head movement: the defences that move the head first
+      hmc = sfBuild === "head" ? counters0.filter((c) => SF_HEAD_D.has(c.d)) : [],
+      counters = hmc.length ? hmc : counters0;
     const used = new Set();
     const out = kinds.map((k) => {
       const r = { kind: "round", k };
@@ -1957,7 +1969,9 @@
         return r;
       }
       if (k === "evade") {
-        const list = theme && theme.counters && theme.counters.length ? theme.counters : kbCounters,
+        const list0 = theme && theme.counters && theme.counters.length ? theme.counters : kbCounters,
+          hm = sfBuild === "head" ? list0.filter((c) => SF_HEAD_D.has(c.d)) : [],
+          list = hm.length ? hm : list0,
           fresh = list.filter((c) => !usedC.has(c.d + c.att)),
           c = rnd(fresh.length ? fresh : list);
         usedC.add(c.d + c.att);
@@ -2574,9 +2588,22 @@
     buildDisc = buildSport === "kickboxing" ? opts.disc || null : null;
     unitStyle = buildSport === "taekwondo" ? opts.tstyle || null : null;
     buildGrp = (eqIn || []).includes("group") && (eqIn || []).includes("partner") && !lowTime() && !koLock(dateStr);
+    sfBuild = null;
     let s;
     try {
       s = buildSessionCore(dateStr, type, loc, eqIn, opts);
+      // (Teil 105) the unit carries the chosen goal: marked (for the two-of-three turn), its touches on the rounds
+      if (sfBuild) {
+        s.sfoc = sfBuild;
+        const solo = s.blocks.flatMap((b) => (b.rounds ? b.items : [])).filter((it) => it.kind === "round" && Array.isArray(it.combo) && ["shadow", "bag"].includes(it.k) && !it.ease && !it.mine);
+        // the other stance: every second solo round
+        if (sfBuild === "weak") solo.forEach((it, i) => i % 2 === 0 && (it.sw = 1));
+        // power rounds: the bag rounds, without a bag every second shadow round
+        if (sfBuild === "power") {
+          const bag = solo.filter((it) => it.k === "bag");
+          (bag.length ? bag : solo.filter((it, i) => i % 2 === 0)).forEach((it) => (it.pw = 1));
+        }
+      }
       // a spinning kick out of the turn of a rear head kick: the small step when the kicking leg comes back (30.11.2026)
       if (buildSport === "kickboxing")
         s.blocks.forEach((b) => b.items.forEach((it) => {
@@ -2618,6 +2645,7 @@
       s.blocks.forEach(b => { b.fitnessLevel = s.fitnessLevel; });
     } finally {
       repPool = null;
+      sfBuild = null;
       buildSport = null;
       buildDisc = null;
       unitStyle = null;

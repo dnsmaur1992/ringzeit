@@ -134,8 +134,9 @@
   const FK_FREQ = { dol: 3, ap: 1.5, dolh: 1.5, yeop: 1.2, jir: 1.2, mireo: 0.8, nae: 0.7, ban: 0.6, dwi: 0.6, dhu: 0.35, ttdol: 0.25, ttyeop: 0.25, dung: 0.8, stepf: 1, slide: 1, swch: 0.6, turn: 0.5 };
   // "more boxing" / "more kicks" in the profile: the preferred side comes up clearly more often; ITF is hand-foot
   // (30.11.2026: a little stronger – the fluent list leaves fewer ways to a kick)
-  const kbFreq = (x, ctx) => (FREQ[x] || 1) * (ctx.focus === "kick" ? (KICKS.has(x) ? 2.3 : 0.55) : ctx.focus === "box" ? (KICKS.has(x) ? 0.55 : 1.6) : 1);
-  const fkFreq = (x, ctx) => (isSerId(x) ? 0.3 : FK_FREQ[x] || 1) * (x === "jir" || x === "dung" ? (ctx.itf ? 8 : 0.6) : 1);
+  // (Teil 105) the goal „higher kicks“: head kicks clearly more often in the units that carry it
+  const kbFreq = (x, ctx) => (FREQ[x] || 1) * (ctx.focus === "kick" ? (KICKS.has(x) ? 2.3 : 0.55) : ctx.focus === "box" ? (KICKS.has(x) ? 0.55 : 1.6) : 1) * (sfBuild === "highk" && HIGHK.has(x) ? 2 : 1);
+  const fkFreq = (x, ctx) => (isSerId(x) ? 0.3 : FK_FREQ[x] || 1) * (x === "jir" || x === "dung" ? (ctx.itf ? 8 : 0.6) : 1) * (sfBuild === "highk" && ["dolh", "nae", "dhu"].includes(x) ? 2 : 1);
   const SPECIAL = new Set(["back", "shook", "tornado", "jknee", "axe", "hookk", "sweep", "brazil", "dblk", "jback", "jshook", "jround", "jfront"]);
   const FLOW_SPIN_FROM = new Set(["jab", "side", "hook", "round", "roundh", "front"]);
   const REAR_PUNCH = new Set(["cross", "crossb", "upper"]);
@@ -311,7 +312,7 @@
   const flowOkG = (c, ctx) => flowOk(c, ctx) && (!grpLk() || !c.includes("lowk") || flowOk(lkSub(c), ctx));
   function flowCtx(extra = {}) {
     const lvl = techniqueLevel() || 0;
-    return { lvl, kid: ageGroup() === "kids", d: discOf(), tkd: isTkd(), box: isBox(), itf: isTkd() && tkm() === ITFT, focus: lvl === 0 || isBox() || isTkd() ? "bal" : S.profile.focus, ...extra };
+    return { lvl, kid: ageGroup() === "kids", d: discOf(), tkd: isTkd(), box: isBox(), itf: isTkd() && tkm() === ITFT, focus: lvl === 0 || isBox() || isTkd() ? "bal" : handFoot(), ...extra };
   }
   const wPick = (list) => {
     let r = Math.random() * list.reduce((s, x) => s + x.w, 0);
@@ -397,6 +398,11 @@
        their longer combinations (partner big 6–8, short 3–5).
      Children keep their own rule (2–3 actions, no build-up). */
   function techSpec(lvl = techniqueLevel() || 0) {
+    const sp = techSpec0(lvl);
+    // (Teil 105) the goal „longer combinations“: the full length of the level, the level itself stays
+    return sfBuild === "long" ? { ...sp, len: [sp.len[1], sp.len[1]] } : sp;
+  }
+  function techSpec0(lvl) {
     if (ageGroup() === "kids") return { lvl: 0, kid: true, len: [2, 3], big: [3, 3], part: [2, 2], short: [2, 3], build: false };
     const long = isBox() || isTkd();
     return [

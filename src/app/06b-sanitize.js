@@ -112,6 +112,14 @@
       if (r.height === "" || (+r.height >= 120 && +r.height <= 230)) o.height = r.height === "" ? "" : String(+r.height);
       p.rwSync = o;
     }
+    // (Teil 105) the chosen goal and its history
+    if (p.sfoc != null) p.sfoc = sanObj(p.sfoc) && sfKnown(p.sfoc.k) && sanDate(p.sfoc.start) ? { k: p.sfoc.k, start: p.sfoc.start } : null;
+    if (p.sfocHist != null)
+      p.sfocHist = sanArr(p.sfocHist)
+        .filter((x) => sanObj(x) && sfKnown(x.k) && sanDate(x.start) && sanDate(x.end))
+        .map((x) => ({ k: x.k, start: x.start, end: x.end }))
+        .slice(-20);
+    if (p.sfocMig != null && p.sfocMig !== 1) delete p.sfocMig;
     // 6-week focus block (Prüfung 03.12.2026: was not checked – a wrong kind or date crashed the today page)
     if (p.block != null) {
       const b = p.block;
@@ -236,6 +244,7 @@
     // (Prüfung 03.12.2026) type null is no older shape (those lack the field) and can't be drawn – left out
     if (!sanObj(s) || s.type === null || (s.type != null && !TYPES_OK.includes(s.type)) || !Array.isArray(s.blocks)) return undefined;
     if (s.date != null && s.date !== ds && !sanDate(s.date)) delete s.date;
+    if (s.sfoc != null && !sfKnown(s.sfoc)) delete s.sfoc; // (Teil 105) the goal the unit carried
     if (s.min != null) {
       const m = sanNum(s.min, 5, 300);
       if (m === undefined) delete s.min;
@@ -270,6 +279,7 @@
         // (Teil 104) an angle pattern this version doesn't know: the round stays, without the pattern
         if (it.ang != null && !angKnown(it.ang)) delete it.ang;
         if (it.pt != null && it.pt !== 1) delete it.pt;
+        for (const f of ["sw", "pw"]) if (it[f] != null && it[f] !== 1) delete it[f];
         // (01.12.2026: marks set by the planner – an own longer combination, a repeated partner block)
         if (it.mineLong != null && it.mineLong !== 1) delete it.mineLong;
         if (it.pb && sanObj(it.pb) && it.pb.rep != null && it.pb.rep !== 1) delete it.pb.rep;
