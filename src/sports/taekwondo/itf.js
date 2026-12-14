@@ -55,8 +55,8 @@ const REQ = {
   slide: { basic: true },
   turn: { lvl: 1 },
   swch: { lvl: 1 },
-  dolh: { lvl: 1 },
-  nae: { lvl: 1 },
+  dolh: { lvl: 1, high: true },
+  nae: { lvl: 1, high: true },
   ban: { lvl: 1 },
   dwi: { lvl: 1, kup: 4, noYoung: true, risky: true },
   dhu: { lvl: 1, kup: 4, noYoung: true, risky: true },
@@ -74,6 +74,8 @@ export function allowed(id, ctx) {
   } else if (!lvlOk) return false;
   if (r.noYoung && ctx.young) return false;
   if (r.risky && ctx.risky) return false;
+  // (Teil 108) hip limit: no head kicks, no spinning or jumping kicks
+  if (ctx.hip && (r.high || r.risky)) return false;
   return true;
 }
 
