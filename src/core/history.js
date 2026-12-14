@@ -23,29 +23,34 @@ const weekAt = (mon, off) => iso(addDays(mon, off));
 
 /* ---------- deload triggers ----------
    in = { log, mon: Date (Monday), phase: "base"|…, ramp: boolean, planStart: ISO|"", projected?: number }
-   Existing rules unchanged: planned 5th week · clearly-too-hard sessions · acute:chronic jump of more than 30 %
-   (a simple, explainable trigger for "a bit lighter", not an injury forecast – source T2).
+   Rules: planned deload in the 26th week after planStart (Teil 112, Betreiber 14.12.2026: "spätestens nach 6 Monaten";
+   the app passes the Monday after the last tournament as planStart when it is later – the recovery week after a
+   tournament is the deload there) · clearly-too-hard sessions · acute:chronic jump of more than 30 %, in a
+   preparation (build/peak/grade) of more than 20 % (a simple, explainable trigger for "a bit lighter", not an injury
+   forecast – source T2). Entries with an estimated effort (est, Teil 112) count for the load, never as "too hard".
    projected = expected total of the CURRENT week (done + planned); compared with the 3 weeks before it. */
-export function deloadFor({ log, mon, phase, ramp, planStart, projected }) {
+export const PLAN_WEEKS = 26;
+export function deloadFor({ log, mon, phase, ramp, planStart, projected, every = PLAN_WEEKS }) {
   if (phase === "taper" || phase === "recover") return { deload: false };
   if (ramp) return { deload: false };
   if (planStart) {
     const start = parse(planStart);
     const w = Math.round((mon - start) / (7 * 864e5));
-    if (w > 0 && (w + 1) % 5 === 0) return { deload: true, why: "plan" };
+    if (w > 0 && (w + 1) % every === 0) return { deload: true, why: "plan" };
   }
-  const prev = inWeek(log, weekAt(mon, -7)).filter((e) => e.tHi);
+  const jump = phase === "build" || phase === "peak" || phase === "grade" ? 1.2 : 1.3;
+  const prev = inWeek(log, weekAt(mon, -7)).filter((e) => e.tHi && !e.est);
   const over = prev.filter((e) => e.rpe >= e.tHi + 2).length;
   const avgOver = prev.length ? prev.reduce((a, e) => a + (e.rpe - e.tHi), 0) / prev.length : 0;
   if (prev.length >= 2 && (over >= 2 || avgOver > 1)) return { deload: true, why: "rpe" };
   const last = weekLoadSum(log, weekAt(mon, -7)),
     base = [14, 21, 28].map((d) => weekLoadSum(log, weekAt(mon, -d))),
     avg = base.reduce((a, b) => a + b, 0) / 3;
-  if (base.filter((x) => x > 0).length >= 2 && last > 600 && last > avg * 1.3) return { deload: true, why: "acwr" };
+  if (base.filter((x) => x > 0).length >= 2 && last > 600 && last > avg * jump) return { deload: true, why: "acwr" };
   if (projected != null) {
     const c = [7, 14, 21].map((d) => weekLoadSum(log, weekAt(mon, -d))),
       cavg = c.reduce((a, b) => a + b, 0) / 3;
-    if (c.filter((x) => x > 0).length >= 2 && projected > 600 && projected > cavg * 1.3) return { deload: true, why: "proj" };
+    if (c.filter((x) => x > 0).length >= 2 && projected > 600 && projected > cavg * jump) return { deload: true, why: "proj" };
   }
   return { deload: false };
 }
