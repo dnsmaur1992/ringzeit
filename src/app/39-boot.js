@@ -135,6 +135,13 @@
       document.addEventListener("visibilitychange", () => !document.hidden && later());
     }
     updInit(); // update on request and the quiet check when the app comes back (21.11.2026)
+    // (Teil 111) the voice pack of the chosen language is loaded once in the background while online, so the calls also
+    // work offline later (it stays in the service worker's voice cache across app updates)
+    setTimeout(() => {
+      try {
+        if (S.profile.voice !== false && !S.profile.example && (typeof navigator === "undefined" || navigator.onLine !== false)) clipLoad();
+      } catch (e) {}
+    }, 8000);
     store.init().then(async () => {
       if (await store.loadCloud()) {
         if (!S.profile.planStart) S.profile.planStart = iso(today());

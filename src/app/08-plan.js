@@ -367,16 +367,45 @@
   }
   /* The rules live in core/history.js (explicit inputs); this only gathers the inputs from the app state.
      For the current week the expected total (entries so far + sessions still to come) is passed along too. */
+  /* Teil 112 (Betreiber 14.12.2026): entries without effort or minutes count with the planned values for the load
+     (own: middle of the base target, club: 6 – like the sessions still to come); marked est, never "too hard" */
+  function loadLog(ds) {
+    const from = iso(addDays(parse(ds), -35)),
+      to = iso(addDays(parse(ds), 6));
+    return S.log.map((e) => {
+      if (!e || e.date < from || e.date > to || entryComplete(e)) return e;
+      const club = e.src === "club",
+        minutes = +e.minutes > 0 ? +e.minutes : club ? (clubOn(e.date) || {}).min || 90 : sessDur(e.date, e.type || "T"),
+        rpe = +e.rpe > 0 ? +e.rpe : club ? 6 : e.type === "M" ? 3 : Math.round(baseRpe(e.type || "T", e.date) * 10) / 10;
+      return { ...e, minutes, rpe, est: true };
+    });
+  }
+  /* Teil 112: the planned deload counts from the plan start or, when later, from the week after the last tournament
+     (the recovery week after it is the deload) */
+  function loadAnchor(ds) {
+    const ps = S.profile.planStart ? iso(monday(parse(S.profile.planStart))) : "",
+      last = (S.profile.comps || [])
+        .filter((c) => (c.kind || "comp") === "comp" && c.date && c.date < ds)
+        .map((c) => c.date)
+        .sort()
+        .pop(),
+      after = last ? iso(monday(addDays(parse(last), 7))) : "";
+    return after > ps ? after : ps;
+  }
+  // weeks to the planned deload (core PLAN_WEEKS = 26); tests of other topics may set the old 5 as a fixture
+  let DELOAD_EVERY = 26;
   function computeLoad(mon) {
     const ds = iso(mon),
-      cur = ds === iso(monday(today()));
+      cur = ds === iso(monday(today())),
+      log = loadLog(ds);
     const r = deloadFor({
-      log: S.log,
+      log,
       mon,
       phase: phaseInfo(ds).phase,
       ramp: !!(rampOn(ds) || rampOn(iso(addDays(mon, 3)))),
-      planStart: S.profile.planStart ? iso(monday(parse(S.profile.planStart))) : "",
-      projected: cur ? projectWeek({ log: S.log, monISO: ds, plannedDays: plannedAhead(mon) }) : null,
+      planStart: loadAnchor(ds),
+      every: DELOAD_EVERY,
+      projected: cur ? projectWeek({ log, monISO: ds, plannedDays: plannedAhead(mon) }) : null,
     });
     // set aside by hand for this week (29.11.2026): the week trains normally, the reason stays known for the undo
     return r.deload && (S.profile.dlSkip || []).includes(ds) ? { deload: false, skipped: r.why } : r;
@@ -575,11 +604,13 @@
     return out.map((e) => ({ kind: "ex", id: e.id }));
   }
   const FOCUS_POW = 3; // weight of "more boxing/kicks" in combo picks; in the focus order: focusWeight (08b-plyo.js)
-  const kickShare = (c) => {
-    const s = c.filter((x) => STRIKE.has(x));
-    return s.length ? s.filter((x) => KICKS.has(x)).length / s.length : 0;
-  };
   const kneeAnk = () => S.profile.limits.some((l) => l === "knee" || l === "ankle");
+  // (Teil 108) hip: no high, spinning or jumping kicks; elbow: no full-impact punching (bag), no presses/hangs (catalogue)
+  const hipLim = () => S.profile.limits.includes("hip"),
+    elbLim = () => S.profile.limits.includes("elbow");
+  const HIP_OUT = new Set(["back", "jback", "jfront", "shook", "jshook", "tornado", "brazil", "hookk", "axe", "dblk", "jround"]),
+    HIP_LOW = { back: "side", jback: "side", jfront: "front", shook: "round", jshook: "round", tornado: "round", brazil: "round", hookk: "round", axe: "front", dblk: "round", jround: "round" },
+    TKD_HIP = { dolh: "dol", nae: "ap", dhu: "dol", ttdol: "dol", ttyeop: "yeop", dwi: "yeop" };
   function chooseTheme() {
     if (isTkd()) return null; // taekwondo has no hidden themes yet
     if (isBox()) {
@@ -593,7 +624,7 @@
       (th) =>
         (!th.disc || th.disc.includes(discOf())) &&
         (!th.lvl || techniqueLevel() >= th.lvl) &&
-        !(ka && th.risky) &&
+        !(ka && th.risky) && !(hipLim() && (th.risky || th.id === "headFinish")) &&
         !(th.id === "sweepFinish" && p.limits.includes("ankle")) &&
         !(th.id === "lowFinish" && grpLk()),
     );
@@ -771,7 +802,7 @@
       const p = S.profile,
         ka = kneeAnk();
       base = THEMES.filter(
-        (th) => (!th.disc || th.disc.includes(discOf())) && (!th.lvl || techniqueLevel() >= th.lvl) && !(ka && th.risky) && !(th.id === "sweepFinish" && p.limits.includes("ankle")) && !(th.id === "lowFinish" && grpLk()),
+        (th) => (!th.disc || th.disc.includes(discOf())) && (!th.lvl || techniqueLevel() >= th.lvl) && !(ka && th.risky) && !(hipLim() && (th.risky || th.id === "headFinish")) && !(th.id === "sweepFinish" && p.limits.includes("ankle")) && !(th.id === "lowFinish" && grpLk()),
       );
     }
     // technique units also get the tactical foci; conditioning/sparring in taekwondo keep a kick (no kinds changed)
@@ -886,10 +917,6 @@
     }
     // (Teil 87: the feint or the cut-off of this unit's focus in front – a combination of another unit never brings its own)
     return withPre(P.list[P.i++ % P.list.length].slice(), theme);
-  }
-  /* boxing: punches only; with a wrist or shoulder limit short light work instead of bag and pad load */
-  function boxCombo(kind, theme) {
-    return flowCombo(kind, theme);
   }
   /* a defence needs a reason: the generated own combos (shadow, bag, partner, coach) hold no slip or block at all –
      defending happens only against a real counter action of the partner; a side step only as the exit at the end.
@@ -1583,7 +1610,8 @@
       if (box) return BOXT.BOX_ATT.has(a) && (kid ? a === "jab" || a === "cross" : lvl >= x.lvl);
       if (kid) return a === "jab" || a === "cross";
       if (x.low) return lowOk;
-      if (x.sweep) return lvl >= x.lvl && !p.limits.includes("ankle");
+      // (Teil 108: the sweep is in RISKY – not with a knee limit either, like everywhere else)
+      if (x.sweep) return lvl >= x.lvl && !kneeAnk();
       if (x.k1) return discOf() === "k1" && lvl >= x.lvl;
       return lvl >= x.lvl;
     });
@@ -1737,7 +1765,8 @@
       d = ex && ex.d && ex.d.length ? ` data-cbd="${esc(ex.d.join(","))}"` : "",
       a = ex && ex.a && ex.a.length ? ` data-cba="${esc(ex.a.join(","))}"` : "",
       tt = ex && ex.t && ex.t.length ? ` data-cbt="${esc(ex.t.join(","))}"` : "";
-    return ` data-cb="${esc(c.join(","))}" data-cbu="${u.sport}${u.tstyle ? ":" + u.tstyle : ""}"${d}${a}${tt}`;
+    // (Teil 111: reachable with the keyboard and named for screen readers – a tap opens the animation)
+    return ` data-cb="${esc(c.join(","))}" data-cbu="${u.sport}${u.tstyle ? ":" + u.tstyle : ""}"${d}${a}${tt} role="button" tabindex="0" aria-label="${esc("Animation: " + c.map((x) => techNm(x)).join(", "))}"`;
   };
   function reactHtml0(it) {
     const R = it.react,
@@ -1855,7 +1884,7 @@
       ka = kneeAnk(),
       lvl = techniqueLevel() || 0,
       kid = ageGroup() === "kids",
-      bag = eq.includes("bag") && loc !== "out" && !p.limits.includes("wrist") && !p.limits.includes("shoulder"),
+      bag = eq.includes("bag") && loc !== "out" && !p.limits.includes("wrist") && !p.limits.includes("shoulder") && !elbLim(),
       cyc = partner ? ["partner", "foot", "partner", "evade"] : bag ? ["shadow", "foot", "bag", "evade"] : ["shadow", "foot", "evade"],
       kinds = [];
     for (let i = 0; i < n; i++) {
@@ -2019,9 +2048,10 @@
         r.k !== "sixkick" &&
         r.k !== "evade" &&
         !r.mine &&
-        !(r.k === "bag" && (ka || p.limits.includes("wrist") || p.limits.includes("shoulder"))),
+        !(r.k === "bag" && (ka || p.limits.includes("wrist") || p.limits.includes("shoulder") || elbLim())),
     );
-    const need = ["roundh"];
+    // (Teil 108: with a hip limit no head kick is needed)
+    const need = hipLim() ? [] : ["roundh"];
     // K1 knees – except when the focus keeps it long against a smaller opponent (no close range, 17.11.2026)
     if (EXTRA[discOf()] && !ka) need.push(...(discOf() === "k1" && !(theme && theme.id === "shortOpp") ? ["lowk", "knee"] : ["lowk"]));
     need.forEach((tech, j) => {
@@ -2487,7 +2517,7 @@
       if (eq.includes("partner")) modes.unshift("p");
       else if (eq.includes("bag") && loc !== "out") modes.unshift("b");
     }
-    const ok = (x) => modes.includes(x.m) && !(x.risky && kneeAnk()) && !(x.adult && yg) && !(soft && x.strike) && !(x.wr && p.limits.includes("wrist")) && (!x.lvl || techniqueLevel() >= x.lvl);
+    const ok = (x) => modes.includes(x.m) && !(x.risky && kneeAnk()) && !(x.adult && yg) && !(soft && x.strike) && !(x.wr && (p.limits.includes("wrist") || elbLim())) && (!x.lvl || techniqueLevel() >= x.lvl);
     const byId = (ids) => HARD.filter((x) => ids.includes(x.id) && ok(x));
     const hand = [byId(["fTap"]), byId(["tkEdge"]), byId(["tkTips", "fFinger", "fWring"])].filter((g) => g.length),
       leg = [byId(["shintap", "shinbag"]), byId(["tkFoot", "tkBall"])].filter((g) => g.length);
@@ -2511,7 +2541,8 @@
     const p = S.profile,
       kid = ageGroup() === "kids",
       yg = young(),
-      lim = p.limits.includes("wrist"),
+      // (Teil 108: the elbow too – fist planks and push-ups, wrist curls load it)
+      lim = p.limits.includes("wrist") || elbLim(),
       base = ["fWring", "fFinger"],
       more = [];
     if (!soft && !kid) {
@@ -2555,7 +2586,7 @@
         !(soft && x.strike),
     );
     // the fist is always covered (with the equipment at hand first), plus one other body area
-    const fists = ok.filter((x) => x.fist && (!x.lvl || techniqueLevel() >= x.lvl) && !(x.wr && p.limits.includes("wrist"))),
+    const fists = ok.filter((x) => x.fist && (!x.lvl || techniqueLevel() >= x.lvl) && !(x.wr && (p.limits.includes("wrist") || elbLim()))),
       fistPick = shuffle(fists.filter((x) => x.m !== "s"))[0] || shuffle(fists)[0];
     const others = ok.filter((x) => !x.fist),
       // full contact (FC, K1): the area the discipline takes the hits on comes first – body in FC, shins in K1
@@ -2636,6 +2667,9 @@
         const TKD_LOW = { dolh: "dol", nae: "ap", dhu: "dwi" };
         s.blocks.forEach((b) => b.items.forEach((it) => ["combo", "chain"].forEach((f) => Array.isArray(it[f]) && (it[f] = it[f].map((x) => LOWER[x] || TKD_LOW[x] || x)))));
       }
+      // (Teil 108) a hip limit: the same safety net – no head, spinning or jumping kick anywhere (also own combos)
+      if (hipLim())
+        s.blocks.forEach((b) => b.items.forEach((it) => ["combo", "chain"].forEach((f) => Array.isArray(it[f]) && (it[f] = it[f].map((x) => (buildSport === "taekwondo" ? TKD_HIP[x] : LOWER[x] || HIP_LOW[x]) || x)))));
       // an own club combination longer than the level stays as entered – it is marked (Betreiber 01.12.2026)
       {
         const sp = techSpec();
@@ -3323,6 +3357,8 @@
     // the hidden theme notes concern kickboxing/boxing combos only (taekwondo focus kicks are no such theme)
     if (p.limits.includes("wrist") && theme && !isTkd()) notes.push(t("wrNote"));
     if (kneeAnk()) notes.push(t("knNote"));
+    if (hipLim() && theme) notes.push(t("hipNote"));
+    if (elbLim() && theme && !isTkd()) notes.push(t("elbNote"));
     if (kneeAnk() && EXTRA[discOf()] && theme && !isTkd()) notes.push(t("noLowNote")(discOf()));
     return progressSession({
       date: dateStr,

@@ -144,11 +144,6 @@
       .sort()
       .join(",");
   }
-  function normalizeExerciseKind(kind, id) {
-    const parts = String(kind || "").split(":");
-    if (parts.length >= 9) parts[parts.length - 4] = relevantEquipment(id, parts[parts.length - 4].split(","));
-    return parts.join(":");
-  }
   // Repeated basic movements provide comparable logs; remaining slots retain the existing exercise variety.
   function strengthBasics(n, loc, eq, used, prefer) {
     const groups = loc === "studio" ? studioBasics() : [
@@ -558,7 +553,11 @@
   const taskDesc = (x, m) => {
     const tx = x[S.profile.lang],
       d = m === "p" ? tx[1] : tx[2] || tx[1];
-    return x.tul && kneeAnk() ? d + (S.profile.lang === "de" ? " Wegen Knie/Sprunggelenk: Sprünge nur andeuten, Stellungen etwas höher." : " Because of knee/ankle: only hint at jumps, stances a little higher.") : d;
+    const de = S.profile.lang === "de",
+      kn = x.tul && kneeAnk() ? (de ? " Wegen Knie/Sprunggelenk: Sprünge nur andeuten, Stellungen etwas höher." : " Because of knee/ankle: only hint at jumps, stances a little higher.") : "",
+      // (Teil 108) hip: the kicks of the form only to hip height
+      hp = x.tul && hipLim() ? (de ? " Wegen der Hüfte: Tritte nur bis Hüfthöhe, Sprung- und Drehtritte nur andeuten." : " Because of the hip: kicks only to hip height, only hint at jumping and spinning kicks.") : "";
+    return d + kn + hp;
   };
   /* Teil 95: the form rounds of WT are Poomsae, not Tul */
   const sparModeLbl = (it) => (it.m === "t" && /^tk_form_/.test(it.id) ? "Poomsae" : t("sparMode")[it.m]);

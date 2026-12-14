@@ -403,6 +403,16 @@
   function exText(id) {
     const e = EX[id],
       lg = S.profile.lang;
+    // (Teil 108, Betreiber 14.12.2026) Copenhagen plank with a knee limit: the short variant – the knee lies on the bench,
+    // the long lever over the inner knee falls away (the picture shows the long variant)
+    if (e.key === "str.copenhagen_plank" && (S.profile.limits || []).includes("knee"))
+      return {
+        name: lg === "de" ? e.de : e.en,
+        desc:
+          lg === "de"
+            ? "Kurze Variante wegen deines Knies: Seitstütz auf dem Unterarm, das Knie des oberen Beins liegt auf der Bank (nicht der Fuß), Hüfte hoch – das Bild zeigt die lange Variante."
+            : "Short variant because of your knee: side plank on the forearm, the knee of the top leg rests on the bench (not the foot), hips up – the picture shows the long variant.",
+      };
     return {
       name: lg === "de" ? e.de : e.en,
       desc: lg === "de" ? e.dde : e.den,

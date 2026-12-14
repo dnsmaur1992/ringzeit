@@ -293,6 +293,17 @@
   }
   /* Drill items for a session in grading prep: weighted towards new and not yet solid items.
      Self-defence, defence and model sparring only with a partner; falls only in a hall (mats). */
+  function examLimited(x) {
+    const lim = S.profile.limits || [],
+      has = (l) => lim.includes(l),
+      de = x.de || "";
+    if (x.b === "fa" && lim.some((l) => l !== "ankle")) return true;
+    if (x.b === "ft" && /Sprung|Drehung/.test(de) && (has("knee") || has("ankle") || has("hip"))) return true;
+    if (x.b === "ft" && /Axttritt|Hakentritt|Außenristtritt/.test(de) && has("hip")) return true;
+    if (x.b === "ft" && /Fußfeger/.test(de) && has("ankle")) return true;
+    if (x.b === "sd" && /am Boden/.test(de) && has("back")) return true;
+    return false;
+  }
   function examPick(n, loc, eq) {
     const s = targetStage();
     if (!s) return [];
@@ -300,6 +311,10 @@
       pool = EXAM_ITEMS.filter((x) => {
         const need = EXAM_NEED[x.b];
         if (x.s > s || need === "none") return false;
+        // (Teil 108, Qualitätsauftrag 7: the grading prep ignored the limits) parts the limit loads are not planned –
+        // falls with any limit but the ankle, jumping and spinning kicks with knee/ankle/hip, axe and hook kicks with the
+        // hip, the sweep with the ankle, self-defence on the ground with the back
+        if (examLimited(x)) return false;
         if (need === "partner" && !partner) return false;
         if (need === "mat" && loc !== "gym") return false;
         return true;

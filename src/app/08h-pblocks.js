@@ -50,19 +50,6 @@
   function pbRescale(items, w) {
     for (const it of items) if (it.pb) it.pb.st = pbStages(w, it.pb.st[2] ? it.pb.st[2][0] : null);
   }
-  /* the windows of the full combination that keep the theme: key = indices that must stay in */
-  function pbWindows(F, key, ctx, minL = 2) {
-    const L = F.length,
-      lo = Math.min(...key),
-      hi = Math.max(...key),
-      ok = [];
-    for (let i = 0; i <= lo; i++)
-      for (let j = hi; j < L; j++) {
-        const w = F.slice(i, j + 1);
-        if (w.length >= minL && (w.length === L || flowOk(w, ctx))) ok.push({ i, j, c: w });
-      }
-    return ok;
-  }
   /* the key of the theme in the full combination */
   function pbKey(F, theme, fs) {
     const L = F.length;

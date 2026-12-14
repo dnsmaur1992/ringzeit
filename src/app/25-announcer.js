@@ -177,14 +177,17 @@
       .map((x) => x.replace(/\s+/g, " ").trim().toLowerCase())
       .filter(Boolean);
   const clipPack = {};
+  /* (Teil 111) the version of the voice packs (a hash of their files, set by tools/build_pwa.py): the files are asked for
+     with it, so the service worker keeps them across app updates and never pairs a new index with an old .bin */
+  const VOICE_V = "dev";
   // the pack of the current language; German with a male (Thorsten) or female voice (Kerstin, Teil 83)
   const clipLang = () => (S.profile.lang === "de" ? (S.profile.callVoice === "f" ? "de-f" : "de") : "en");
   function clipLoad(lg = clipLang()) {
     if (clipPack[lg] !== undefined || typeof fetch !== "function") return;
     clipPack[lg] = "loading";
     Promise.all([
-      fetch(`voice/${lg}.json`).then((r) => (r.ok ? r.json() : Promise.reject())),
-      fetch(`voice/${lg}.bin`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())),
+      fetch(`voice/${lg}.json?v=${VOICE_V}`).then((r) => (r.ok ? r.json() : Promise.reject())),
+      fetch(`voice/${lg}.bin?v=${VOICE_V}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())),
     ])
       .then(([idx, bin]) => {
         clipPack[lg] = { idx: idx.clips || idx, bin, dec: new Map() };

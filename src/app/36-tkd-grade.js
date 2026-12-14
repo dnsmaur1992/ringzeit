@@ -36,7 +36,7 @@
     return g ? (g[0] === "k" ? +g.slice(1) : 0) : null;
   };
   /* context of the technique release (sports/taekwondo/techniques.js allowed()) */
-  const tkdCtx = () => ({ level: techniqueLevel("taekwondo"), kup: tkdKup(), kid: ageGroup() === "kids", young: young(), risky: kneeAnk() });
+  const tkdCtx = () => ({ level: techniqueLevel("taekwondo"), kup: tkdKup(), kid: ageGroup() === "kids", young: young(), risky: kneeAnk(), hip: hipLim() });
   const tkdAge = (p = S.profile) => (ageAt(today(), p) != null ? ageAt(today(), p) : null);
 
   function tkdHistPush(e) {

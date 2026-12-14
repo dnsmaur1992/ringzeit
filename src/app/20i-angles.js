@@ -710,7 +710,7 @@
     const p = ANG_BY[it.ang];
     if (!p) return "";
     const lg = angLg();
-    return `<div class="combo angc" data-ang="${esc(p.id)}"><span class="angn">${esc(p.nm[lg])}</span>${p.opp ? `<span class="dfn">${esc(ANG_OPP[p.opp][lg])}</span>` : ""}${angChips(p)}</div>`;
+    return `<div class="combo angc" data-ang="${esc(p.id)}" role="button" tabindex="0" aria-label="${esc("Animation: " + p.nm[lg])}"><span class="angn">${esc(p.nm[lg])}</span>${p.opp ? `<span class="dfn">${esc(ANG_OPP[p.opp][lg])}</span>` : ""}${angChips(p)}</div>`;
   }
   // the round text: what the round is about, with a partner how he helps
   function angDesc(it, lg) {
@@ -738,6 +738,15 @@
         : "From above: you light, the opponent grey. Dashed his line of attack, the light prints are your steps."
     }</span><div class="combo">${p.opp ? `<span class="dfn">${esc(ANG_OPP[p.opp][lg])}</span>` : ""}${angChips(p)}</div><div class="lab">${L ? "Ablauf" : "Steps"}</div><ol class="cues angcues">${p.how[lg].map((c) => `<li>${esc(c)}</li>`).join("")}</ol><dl class="cbterms angterms"><dt>${L ? "Typischer Fehler" : "Typical mistake"}</dt><dd>${esc(p.err[lg])}</dd><dt>${L ? "Bringt" : "Brings"}</dt><dd>${esc(p.gain[lg])}</dd></dl></div>`;
   }
+  // (Teil 111) Enter or space on a combination or a pattern opens it like a tap
+  if (typeof document !== "undefined" && document.addEventListener)
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      const el = ev.target && ev.target.closest && ev.target.closest(".combo[data-ang],.combo[data-cb]");
+      if (!el || el !== ev.target) return;
+      ev.preventDefault();
+      el.click();
+    });
   if (typeof document !== "undefined" && document.addEventListener)
     document.addEventListener("click", (ev) => {
       const el = ev.target && ev.target.closest && ev.target.closest(".combo[data-ang]");

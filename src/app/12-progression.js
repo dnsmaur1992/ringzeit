@@ -175,7 +175,12 @@
       btn.textContent = done ? trainingText().ready : trainingText().complete;
     }
   }
-  // A five-week wave reuses the existing fifth-week deload. Focus blocks retain their six-week stages.
+  // A five-week wave: four weeks may step up, the fifth holds (Teil 112: since the planned deload comes only after
+  // half a year, the fifth wave week is no longer lighter – it only keeps the level). Focus blocks retain their stages.
+  function waveHold(ds) {
+    const c = progressionCycle(ds);
+    return c.weeks === 5 && c.week === 5;
+  }
   function progressionCycle(ds) {
     const bi = blockInfo(ds);
     if (bi) {
@@ -209,6 +214,7 @@
       !young() &&
       phaseInfo(ds).phase === "base" &&
       !weekLoad(ds).deload &&
+      !waveHold(ds) &&
       !rampOn(ds) &&
       !koLock(ds) &&
       !ramadanOn(ds) &&
@@ -556,6 +562,7 @@
       protectedDay =
         young() ||
         weekLoad(ds).deload ||
+        waveHold(ds) ||
         rampOn(ds) ||
         koLock(ds) ||
         ramadanOn(ds) ||

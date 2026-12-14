@@ -378,6 +378,8 @@
     // the discipline: low kicks in Kick Light and K1, knees only in K1 (WAKO), no sweeps in K1
     s = s.filter((x) => (x !== "lowk" || d === "kl" || d === "k1") && (!["knee", "jknee"].includes(x) || d === "k1") && (x !== "sweep" || d !== "k1") && (x !== "dblk" || d === "lc" || d === "fc") && (!SKIP_K.has(x) || d === "lc" || d === "fc") && (!SWITCH_J.has(x) || d === "lc" || d === "fc"));
     if (ka) s = s.filter((x) => !RISKY.has(x));
+    // (Teil 108) hip: no head kicks, no spinning or jumping kicks
+    if (hipLim()) s = s.filter((x) => !HIGHK.has(x) && !HIP_OUT.has(x));
     if (young()) s = s.filter((x) => x !== "back");
     if (kid) s = s.filter((x) => !ADV.has(x) && x !== "back");
     if (o.kickOnly) s = s.filter((x) => KICKS.has(x));
@@ -411,8 +413,6 @@
       { lvl: 2, len: COMBO_LEN.slice(), big: long ? [6, 8] : [4, 6], part: [3, 5], short: long ? [3, 5] : [3, 4], build: true },
     ][Math.max(0, Math.min(2, lvl))];
   }
-  // (01.12.2026: the generators follow it – Längere Kombinationen sicher stays exactly as before)
-  const kbLen = () => techSpec().len.slice();
   /* the actions of a combination as the level counts them: the step out at the end does not count, a taekwondo series
      counts with each of its parts */
   function actN(c0) {
@@ -509,7 +509,7 @@
   function kindLimits(kind) {
     const lim = S.profile.limits,
       ka = kneeAnk(),
-      kickOnly = !isBox() && ((kind === "bag" && lim.includes("wrist")) || (lim.includes("shoulder") && (kind === "bag" || kind === "pads"))),
+      kickOnly = !isBox() && ((kind === "bag" && (lim.includes("wrist") || lim.includes("elbow"))) || (lim.includes("shoulder") && (kind === "bag" || kind === "pads"))),
       handOnly = !isBox() && !kickOnly && ka && kind === "bag";
     return { kickOnly, handOnly };
   }
@@ -551,7 +551,7 @@
     if (isTkd()) {
       const M = tkm(),
         ctx = tkdCtx();
-      if (!c.every((x) => M.allowed(x, ctx)) || ((lowTime() || S.profile.limits.includes("shoulder") || S.profile.limits.includes("wrist")) && c.some((x) => M.HEAD.has(x) || (M.HANDS && M.HANDS.has(x)))))
+      if (!c.every((x) => M.allowed(x, ctx)) || ((lowTime() || S.profile.limits.includes("shoulder") || S.profile.limits.includes("wrist") || S.profile.limits.includes("elbow")) && c.some((x) => M.HEAD.has(x) || (M.HANDS && M.HANDS.has(x)))))
         return false;
       return flowOk(c) && (!theme || !theme.kick || hasKick(c, theme.kick, M));
     }

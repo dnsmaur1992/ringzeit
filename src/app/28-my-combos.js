@@ -44,7 +44,7 @@
           !(young() && c.includes("back")) &&
           !(
             kind === "bag" &&
-            (p.limits.includes("wrist") || p.limits.includes("shoulder")) &&
+            (p.limits.includes("wrist") || p.limits.includes("shoulder") || p.limits.includes("elbow")) &&
             c.some((x) => !KICKS.has(x) && STRIKE.has(x))
           ),
       );
