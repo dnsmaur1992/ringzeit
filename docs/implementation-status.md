@@ -1702,7 +1702,7 @@ LC/FC (kein Schalter), alle vier Technik-Vorschläge, alle vier Übungs-Vorschl�
   Nachstellschritt- und Beinarbeit-Drill.
 - **Stimme:** 27 neue deutsche und 25 englische Ansageteile (Technik-Namen, Leitsätze, Abwehr). `build_voice.py` hat dafür
   einen Modus `--missing`: vorhandene Aufnahmen bleiben Byte für Byte, nur fehlende Teile werden aufgenommen und angehängt.
-- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 107
+- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) ist Teil 107
   (Teil 100: Begriffe erklärt, Teil 101: Selbstverteidigung animiert, Teil 102: Savate-Kickfolgen, Teil 103: Wechselsprung-Kicks,
   Teil 104: Winkel- und Schrittmuster, Teil 105: selbst gewählter Schwerpunkt, Teil 106: Grundlagenausdauer und Infight).
 
@@ -1905,3 +1905,34 @@ Kick“ und „die Varianten mit Abtauchen oder Parieren des Jabs“.
   alles andere identisch.
 - Tests 404 (1 neu; angepasst: der Teil-104-Test kennt „Hinein hinter dem Jab“ in den Grundlagen-/Kinder-Mustern, der
   Teil-105-Test die neuen Schwerpunkte, der „Was ist neu“-Test den neuen Text mit zehn Punkten).
+
+## Teil 107: Halteübungen, Progression und Timer gegengeprüft (14.12.2026)
+
+Qualitätsauftrag ab Teil 98, Abschnitte 4 und 5 (Betreiber 14.12.2026: „ja, als nächstes“), dazu Dead Hang „aktiv“ und der
+Gong zur Halbzeit bei Mobility je Seite. Audio-Architektur unverändert (kein Fehler nachgewiesen).
+
+**Geprüft und unverändert in Ordnung** (mit den bestehenden Tests plus Probeläufen):
+- Alle Uhren rechnen mit Endzeitpunkten (`Date.now`), verzögerte Browser-Ticks und Hintergrund holen die Phasen nach;
+  Gong und 3 · 2 · 1 nur, wenn sie rechtzeitig kommen (< 1 s spät), je Zahl/Phase einmal (`tm.cd`, `goalHit`).
+- Pause/Fortsetzen behalten die gehaltene Zeit; Neuladen setzt pausiert fort (Snapshot mit `goalHit`, kein zweiter Gong).
+- Beide Seiten werden gespeichert (`rL`/`rR`), die schwächere zählt (`legSync`), eine fehlende Seite ergibt keinen Wert;
+  manuelle Korrekturen laufen über `legSync`; alte Einträge ohne Seitenwerte nutzen `r` weiter.
+- Progression der Halteübungen bleibt im Bereich der Stufe (20–60 s), Eigengewicht folgt nur vollständigen,
+  bestätigten Einheiten ohne „zu schwer“ (Teil 85); keine doppelte Erfassung (eine Leistung je Einheit).
+- Dauer: 574 Kraft-/Rumpf-Blöcke aus allen Sportarten, Stufen und Einheitentypen durchgerechnet – mit beiden Seiten,
+  Seitenwechsel und Satzpausen überschreitet keiner mit Seitstütz/Copenhagen Plank die geplante Zeit um mehr als 15 %.
+
+**Behoben:**
+- **Vergessene Haltung (bestätigter Fehler):** lief eine Stoppuhr ohne „Stopp“ bis zur Obergrenze (3 × Ziel, 2–5 Min.),
+  wurde die Obergrenze als gehaltene Zeit eingetragen – unrealistisch im Verlauf. Jetzt wird nichts eingetragen, der Satz
+  bleibt offen, Hinweis „Zeitlimit erreicht – bitte die gehaltene Zeit selbst eintragen“; die andere Seite bleibt erhalten.
+- **Seite doppelt (Verbesserung):** war bei Seitstütz/Copenhagen/einbeinigen Haltungen eine Seite schon eingetragen
+  (z. B. nach Neuladen), lief im geführten Training der ganze Satz erneut – jetzt nur noch die fehlende Seite.
+- **Mobility/Aufwärmen „je Seite“** (z. B. „je Seite 8 · ca. 4 Min.“): Gong und Ansage „Seitenwechsel“ zur Halbzeit
+  (Seite 1/2 · 5 s Seitenwechsel · Seite 2/2, gleiche Minuten); Übungen, die von selbst abwechseln (Cossack Squats,
+  World's Greatest Stretch), behalten eine Uhr.
+- **Dead Hang:** Beschreibung und Technikhinweis einheitlich „aktiv hängen“ (Arme gestreckt, Schultern leicht nach unten,
+  weg von den Ohren), passend zum Pfeil im Bild.
+
+- **Baseline geändert:** nur die Timer-Phasen der Mobility-/Aufwärmübungen „je Seite“ (eine Phase → drei); Pläne identisch.
+- Tests 405 (1 neu; angepasst mit Begründung: der Test „timed strength“ erwartete, dass die Obergrenze eingetragen wird).

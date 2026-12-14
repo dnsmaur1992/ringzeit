@@ -1575,10 +1575,11 @@ test("player: timed strength runs set → rest → set with gong like rounds, fi
   a.advance(60000 + 12000);
   a.run("exerciseTimerAction('holdstop')");
   assert.equal(a.run("S.sessions.x.perf['0.0'][1].r"), 12);
-  // the cap ends a forgotten hold and enters it
+  // the cap ends a forgotten hold – (Teil 107, Qualitätsauftrag Abschnitt 4: a time not actually held is no performance;
+  // before, the cap of 2–5 min was entered as held) nothing is entered, the set stays open to fill in
   a.advance(60000 + a.run("ui.exerciseTimer.phases[5].cap") * 1000 + 50);
-  assert.equal(a.run("S.sessions.x.perf['0.0'][2].r"), a.run("ui.exerciseTimer.phases[5].cap"));
-  assert.equal(a.run("itemDone(S.sessions.x,0,0)"), true);
+  assert.equal(a.run("S.sessions.x.perf['0.0'][2].r"), null);
+  assert.equal(a.run("itemDone(S.sessions.x,0,0)"), false);
   a.advance(1500);
   assert.equal(a.run("playerStep().kind"), "timed");
 });
@@ -9690,4 +9691,46 @@ test("Teil 106 (14.12.2026): the athletic focus „Grundlagenausdauer“ – a 6
   assert.ok(far.ang.every((x) => ["circle", "pull", "sideround", "lstep"].includes(x)), JSON.stringify(far.ang));
   assert.ok(!a.run("SF_BY.dist.th.kickboxing.includes('shortOpp')"));
   assert.ok(a.run("sfAvail('taekwondo').some(x=>x.k==='far') && sfAvail('boxing').some(x=>x.k==='far')"));
+});
+
+test("Teil 107 (14.12.2026): holds and timers – a hold that runs into its cap enters nothing, a side already entered is not held again, a per-side mobility exercise gets a gong and „Seitenwechsel“ at half time, the goal gong survives a reload, Dead Hang is an active hang", async () => {
+  const a = app();
+  // single-set timer of a side hold: side 1 stopped, side 2 forgotten – the set stays open, the side held is kept
+  a.run(`ui.sel='x';ui.tab='session';const id=EX.find(e=>e.key==='str.side_plank').id;S.sessions.x={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'core',min:10,sets:'2× 8–12',items:[{id}]}]};S.sessions.x.perf={'0.0':[{r:null},{r:null}]};startWorkout();ui.workout.player=false;ui.workout.list=true;`);
+  a.run("exerciseTimerAction('start',{key:'0.0',seconds:'30',setIndex:'0'})");
+  assert.ok(a.run("ui.exerciseTimer.phases.filter(p=>p.up).length===2"));
+  a.advance(25000);
+  a.run("exerciseTimerAction('holdstop')");
+  a.advance(10000 + a.run("ui.exerciseTimer.phases[2].cap") * 1000 + 100);
+  const row = JSON.parse(a.run("JSON.stringify(S.sessions.x.perf['0.0'][0])"));
+  assert.equal(row.rL, 25);
+  assert.ok(row.rR == null && row.r == null, JSON.stringify(row));
+  assert.equal(a.run("ui.exerciseTimer.capHit"), true);
+  // the guided chain: a set with the left side entered only holds the right side
+  const b = app();
+  b.run(`ui.sel='x';ui.tab='session';const id=EX.find(e=>e.key==='str.side_plank').id;S.sessions.x={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'core',min:10,sets:'2× 8–12',items:[{id}]}]};startWorkout();`);
+  b.run("perfRows(S.sessions.x,'0.0',S.sessions.x.blocks[0])[0].rL=30;");
+  await b.click({ dataset: { player: "toggle" } });
+  const legs = JSON.parse(b.run("JSON.stringify(ui.exerciseTimer.phases.filter(p=>p.up).map(p=>p.set+':'+p.leg))"));
+  assert.deepEqual(legs, ["0:rR", "1:rL", "1:rR"]);
+  // mobility per side: half, change (said), half – the minutes stay; alternating ones and holds keep one clock
+  const c = app();
+  const r = JSON.parse(c.run(`JSON.stringify((()=>{const k=(x)=>EX.find(e=>e.key===x).id;const s={date:'2026-11-02',type:'M',min:30,eq:[],blocks:[{key:'mob',min:12,items:[{id:k('mob.open_book_rotation')},{id:k('mob.cossack_squats')},{id:k('mob.frog_stretch')}]}]};S.sessions.y=s;
+    return [0,1,2].map(i=>exerciseTiming(s,0,i).phases.map(p=>[p.seconds,p.label,!!p.call]));})())`));
+  assert.deepEqual(r[0].map((p) => p[1]), ["Seite 1/2", "Seitenwechsel", "Seite 2/2"]);
+  assert.equal(r[0].reduce((n, p) => n + p[0], 0), 240);
+  assert.ok(r[0][1][2]);
+  assert.equal(r[1].length, 1);
+  assert.ok(r[2].length === 1);
+  c.run(`ui.sel='y';ui.tab='session';startWorkout();ui.workout.player=false;ui.workout.list=true;globalThis.said=[];say=(x)=>said.push(x);exerciseTimerAction('start',{key:'0.0',setIndex:'0'})`);
+  c.advance(117600);
+  assert.ok(c.run("said.includes('Seitenwechsel')"), c.run("said.join('|')"));
+  // the goal gong of a running stopwatch is kept in the resume snapshot (no second gong after a reload)
+  const d = app();
+  d.run(`ui.sel='x';ui.tab='session';const id=exKey(e=>e.de==='Unterarmstütz');S.sessions.x={date:'2026-11-02',type:'S',min:30,eq:[],blocks:[{key:'str',min:10,sets:'2× 8–12',items:[{id}]}]};startWorkout();resumeReady=true;`);
+  await d.click({ dataset: { player: "toggle" } });
+  d.advance(10000 + d.run("ui.exerciseTimer.phases[1].seconds") * 1000 + 1200);
+  assert.ok(d.run("JSON.stringify(resumeSnapshot().ex.goalHit)").includes("true"));
+  // Dead Hang: one goal – active hang, the arrow pulls the shoulders down
+  assert.match(d.run("EX.find(e=>e.key==='str.dead_hang').de_desc||exText(EX.find(e=>e.key==='str.dead_hang').id).desc"), /Aktiv hängen.*weg von den Ohren/);
 });

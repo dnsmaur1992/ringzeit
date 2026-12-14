@@ -321,6 +321,14 @@
   function holdRecord(tm, ph, secs) {
     const sess = S.sessions[tm.ds];
     if (!sess) return;
+    // (Teil 107) secs null: the hold ran into its cap without „Stopp“ – nothing is entered (the cap is no real
+    // performance); the field stays open for the real time
+    if (secs == null) {
+      if (tm.tracked && !tm.chainSets) (tm.got ||= []).push(null);
+      tm.capHit = true;
+      if (timerVisible()) toast(S.profile.lang === "de" ? "Zeitlimit erreicht – bitte die gehaltene Zeit selbst eintragen." : "Time limit reached – please enter the time you held.");
+      return;
+    }
     if (tm.chainSets && ph.set != null) {
       const row = sess.perf?.[tm.key]?.[ph.set];
       if (!row) return;
@@ -352,9 +360,13 @@
     todo.forEach((i, k) => {
       if (leg) {
         // Teil 96: side plank and Copenhagen plank too (before only one-leg holds) – one hold per side, then the next
-        phases.push(holdPhase(plan.seconds, `${W.set} ${i + 1}/${rows.length} · ${LR[0]}`, { set: i, leg: "rL" }));
-        phases.push({ seconds: changeSec(exKey), label: W.change });
-        phases.push(holdPhase(plan.seconds, `${W.set} ${i + 1}/${rows.length} · ${LR[1]}`, { set: i, leg: "rR" }));
+        // (Teil 107: a side already entered – stopped, then the app closed or reloaded – is not held a second time)
+        const has = (v) => v != null && v !== "",
+          needL = !has(rows[i].rL),
+          needR = !has(rows[i].rR);
+        if (needL) phases.push(holdPhase(plan.seconds, `${W.set} ${i + 1}/${rows.length} · ${LR[0]}`, { set: i, leg: "rL" }));
+        if (needL && needR) phases.push({ seconds: changeSec(exKey), label: W.change });
+        if (needR) phases.push(holdPhase(plan.seconds, `${W.set} ${i + 1}/${rows.length} · ${LR[1]}`, { set: i, leg: "rR" }));
       } else if (EX[b.items[st.ni].id]?.key === "str.neck_iso_hold")
         // neck isometrics stay a fixed countdown – never held to the limit
         phases.push({ seconds: plan.seconds, label: `${W.set} ${i + 1}/${rows.length}`, set: i });
@@ -734,6 +746,9 @@
     const d = doseTxt(id, b) || "";
     return /Wdh\.|\breps\b/.test(d) && !/\d\s*(s|Sek|Min\.|min)\b/.test(d);
   };
+  // (Teil 107) mobility/warm-up done side by side („je Seite 8“) – not the ones that alternate by nature
+  const MOB_ALT = new Set(["mob.cossack_squats", "mob.worlds_greatest_stretch"]),
+    perSideMob = (name) => !!name && !RX[name] && !MOB_ALT.has(name) && Array.isArray(DOSE_FIX[name]) && /^je Seite/.test(DOSE_FIX[name][0]);
   function exerciseTiming(sess, bi, ni, choice, setIndex) {
     const b = sess.blocks[bi],
       it = b.items[ni],
@@ -797,6 +812,10 @@
         seconds = Math.max(2, Math.round(b.min / Math.max(1, b.items.length))) * 60;
       }
     }
+    // (Teil 107, Betreiber 14.12.2026) a mobility or warm-up exercise done per side over a few minutes (8 je Seite · ca.
+    // 4 Min.): a gong and „Seitenwechsel“ at half time – the minutes stay the same
+    if (!phases.length && seconds >= 60 && sides === 1 && !hold && ["mob", "warm"].includes(b.key) && perSideMob(name))
+      phases = [phase((seconds - 5) / 2, `${W.side} 1/2`), { seconds: 5, label: W.change, call: true }, phase((seconds - 5) / 2, `${W.side} 2/2`)];
     if (!phases.length && seconds)
       phases =
         sides === 2
@@ -958,6 +977,16 @@
       if (rows[tm.setIndex] && rows[tm.setIndex].r == null) {
         const got = tm.got?.length ? tm.got : [tm.seconds],
           row = rows[tm.setIndex];
+        // (Teil 107) a side that ran into the cap is not known: that side (and so the set) stays open to enter
+        if (got.some((v) => v == null)) {
+          if (lrEx(EX[b.items[tm.ni].id]?.key)) {
+            if (got[0] != null) row.rL = got[0];
+            if (got[1] != null) row.rR = got[1];
+            legSync(row);
+          }
+          store.save();
+          return;
+        }
         // the single-set timer already covers both legs (side 1 / side 2); a stopwatch hold enters what was held –
         // with two sides the weaker one counts for the set
         if (lrEx(EX[b.items[tm.ni].id]?.key)) {
@@ -981,7 +1010,8 @@
       const ended = tm.phases[tm.index];
       tm.index++;
       changed = true;
-      if (ended?.up) holdRecord(tm, ended, ended.cap); // the cap ends the hold
+      // the cap ends the hold – without „Stopp“ nothing is entered (Teil 107: before, the cap was entered as held)
+      if (ended?.up) holdRecord(tm, ended, ended.gl ? ended.cap : null);
       else if (tm.chainSets && ended && ended.set != null) {
         const sess = S.sessions[tm.ds],
           rows = sess?.perf?.[tm.key];
@@ -1011,6 +1041,8 @@
         if (now < tm.endAt && now - (tm.endAt - phMs(tm.phases[tm.index])) < 1000) {
           bell(1);
           musicFx("go", tm.phases[tm.index].label || t("win").go);
+          // (Teil 107) the change at half time of a per-side mobility exercise is said
+          if (tm.phases[tm.index].call) say(tm.phases[tm.index].label, 0.95);
         }
       }
     }

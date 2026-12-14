@@ -492,7 +492,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -948,7 +948,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -1336,7 +1336,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -1825,7 +1825,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -3381,7 +3381,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -3390,7 +3390,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -3438,7 +3438,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -3447,7 +3447,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -3470,7 +3470,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -3479,7 +3479,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -3488,7 +3488,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -3980,7 +3980,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -4407,7 +4407,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -4776,7 +4776,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -5252,7 +5252,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -6646,7 +6646,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -6655,7 +6655,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -6703,7 +6703,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -6712,7 +6712,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -6735,7 +6735,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -6744,7 +6744,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -6753,7 +6753,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -7252,7 +7252,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -7711,7 +7711,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -8102,7 +8102,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -8594,7 +8594,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -10191,7 +10191,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -10200,7 +10200,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -10248,7 +10248,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -10257,7 +10257,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -10280,7 +10280,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -10289,7 +10289,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -10298,7 +10298,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -10793,7 +10793,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -11217,7 +11217,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -11594,7 +11594,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -12075,7 +12075,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -13495,7 +13495,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -13504,7 +13504,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -13552,7 +13552,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -13561,7 +13561,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -13584,7 +13584,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -13593,7 +13593,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -13602,7 +13602,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -16787,7 +16787,7 @@
        {
         "dose": "je Seite 10 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -16814,7 +16814,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -19918,7 +19918,7 @@
        {
         "dose": "je Seite 10 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -19945,7 +19945,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -20517,7 +20517,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -21032,7 +21032,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -21465,7 +21465,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -21975,7 +21975,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -23461,7 +23461,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -23470,7 +23470,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -23518,7 +23518,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -23527,7 +23527,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -23550,7 +23550,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -23559,7 +23559,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -23568,7 +23568,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -24099,7 +24099,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -24559,7 +24559,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -24959,7 +24959,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -25460,7 +25460,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -26883,7 +26883,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -26892,7 +26892,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -26940,7 +26940,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -26949,7 +26949,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -26972,7 +26972,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -26981,7 +26981,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -26990,7 +26990,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -30447,7 +30447,7 @@
        {
         "dose": "je Seite 10 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -30456,7 +30456,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -30474,7 +30474,7 @@
        {
         "dose": "je Seite 10 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -30483,7 +30483,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -33773,7 +33773,7 @@
        {
         "dose": "je Seite 10 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -33782,7 +33782,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -33800,7 +33800,7 @@
        {
         "dose": "je Seite 10 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -33809,7 +33809,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -34261,7 +34261,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -34626,7 +34626,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -34975,7 +34975,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -35393,7 +35393,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -36660,7 +36660,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -36669,7 +36669,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -36717,7 +36717,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -36726,7 +36726,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -36749,7 +36749,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -36758,7 +36758,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -36767,7 +36767,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -37211,7 +37211,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -37558,7 +37558,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -37888,7 +37888,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -38302,7 +38302,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -39533,7 +39533,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -39542,7 +39542,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -39590,7 +39590,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -39599,7 +39599,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -39622,7 +39622,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -39631,7 +39631,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -39640,7 +39640,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -42999,7 +42999,7 @@
        {
         "dose": "10 per side · about 4 min in total",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -43026,7 +43026,7 @@
        {
         "dose": "8 per side · about 4 min in total",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -46166,7 +46166,7 @@
        {
         "dose": "10 per side · about 4 min in total",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -46193,7 +46193,7 @@
        {
         "dose": "8 per side · about 4 min in total",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -46743,7 +46743,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -47190,7 +47190,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -47581,7 +47581,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -48044,7 +48044,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -49648,7 +49648,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -49657,7 +49657,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -49705,7 +49705,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -49714,7 +49714,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -49737,7 +49737,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -49746,7 +49746,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -49755,7 +49755,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -50259,7 +50259,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -50679,7 +50679,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -51051,7 +51051,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -51502,7 +51502,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -52940,7 +52940,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -52949,7 +52949,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -52997,7 +52997,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -53006,7 +53006,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -53029,7 +53029,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -53038,7 +53038,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -53047,7 +53047,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -56423,7 +56423,7 @@
        {
         "dose": "je Seite 10 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -56432,7 +56432,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -56453,7 +56453,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -59644,7 +59644,7 @@
        {
         "dose": "je Seite 10 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -59653,7 +59653,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -59674,7 +59674,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -60056,7 +60056,7 @@
        {
         "dose": "3 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -60357,7 +60357,7 @@
        {
         "dose": "3 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -60663,7 +60663,7 @@
        {
         "dose": "3 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -60963,7 +60963,7 @@
        {
         "dose": "3 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -62148,7 +62148,7 @@
        {
         "dose": "3 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -62157,7 +62157,7 @@
        {
         "dose": "3 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -62194,7 +62194,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -62203,7 +62203,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -62214,7 +62214,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -62223,7 +62223,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -62567,7 +62567,7 @@
        {
         "dose": "3 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -62863,7 +62863,7 @@
        {
         "dose": "3 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -63164,7 +63164,7 @@
        {
         "dose": "3 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -63471,7 +63471,7 @@
        {
         "dose": "3 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -64625,7 +64625,7 @@
        {
         "dose": "3 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -64634,7 +64634,7 @@
        {
         "dose": "3 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 180,
          "choices": [],
          "perSet": 180
@@ -64671,7 +64671,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -64680,7 +64680,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -64691,7 +64691,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -64700,7 +64700,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -68126,7 +68126,7 @@
        {
         "dose": "je Seite 10 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -68153,7 +68153,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -71368,7 +71368,7 @@
        {
         "dose": "je Seite 10 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -71395,7 +71395,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -71923,7 +71923,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -72371,7 +72371,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -72778,7 +72778,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -73278,7 +73278,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -74780,7 +74780,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -74789,7 +74789,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -74837,7 +74837,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -74846,7 +74846,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -74869,7 +74869,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -74878,7 +74878,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -74887,7 +74887,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -75374,7 +75374,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -75808,7 +75808,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -76191,7 +76191,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -76676,7 +76676,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -78114,7 +78114,7 @@
        {
         "dose": "2 Min. · je Seite 10",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -78123,7 +78123,7 @@
        {
         "dose": "2 Min. · je Seite 6 Kreise",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 120,
          "choices": [],
          "perSet": 120
@@ -78171,7 +78171,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -78180,7 +78180,7 @@
        {
         "dose": "je Seite 8 · insgesamt ca. 4 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 240,
          "choices": [],
          "perSet": 240
@@ -78203,7 +78203,7 @@
        {
         "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -78212,7 +78212,7 @@
        {
         "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300
@@ -78221,7 +78221,7 @@
        {
         "dose": "je Seite 5 · insgesamt ca. 5 Min.",
         "timer": {
-         "phases": 1,
+         "phases": 3,
          "seconds": 300,
          "choices": [],
          "perSet": 300

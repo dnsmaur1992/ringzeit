@@ -987,8 +987,8 @@
       "Using momentum instead of abs",
     ],
     "str.dead_hang": [
-      ["Schulterbreit greifen", "Schultern leicht aktiv halten", "Ruhig weiteratmen"],
-      ["Shoulder-width grip", "Keep shoulders slightly engaged", "Keep breathing calmly"],
+      ["Schulterbreit greifen", "Schultern leicht nach unten ziehen, weg von den Ohren – die Arme bleiben gestreckt", "Ruhig weiteratmen"],
+      ["Shoulder-width grip", "Draw the shoulders slightly down, away from the ears – the arms stay straight", "Keep breathing calmly"],
       "Schultern ganz bis zu den Ohren hochziehen lassen",
       "Letting shoulders creep up to the ears",
     ],
