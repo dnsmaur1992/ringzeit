@@ -1644,4 +1644,65 @@ export const EX = X.map((r, i) => ({
 }));
 for (const row of EX) EX[row.key] = row;
 if (EX.length !== EX_KEYS.length) throw new Error("catalogue and id table differ in length");
-export const AV = { knee: "k", shoulder: "s", wrist: "w", back: "b", ankle: "a" };
+/* Teil 108 (Qualitätsauftrag 7, Betreiber 14.12.2026): two more limits – hip "h" (end-range hip positions, kick holds and
+   kick drills, deep split squats, lateral jumps) and elbow "e" (push-ups and presses, hanging and pulling, punching with
+   full extension or impact) – and the Copenhagen plank stays with a knee limit as the short variant (knee on the bench,
+   exText). Kept apart from the rows so the row layout and the ids stay as they are. */
+const AV_PLUS = {
+  h: [
+    "mob.90_90_hip_switches",
+    "mob.cossack_squats",
+    "mob.frog_stretch",
+    "mob.pigeon_stretch",
+    "mob.deep_squat_hold",
+    "cool.adductors_and_splits",
+    "mob.adductor_rockbacks",
+    "mob.kick_holds",
+    "mob.slow_motion_kicks",
+    "mob.chamber_holds",
+    "mob.one_chamber_kicks",
+    "mob.controlled_leg_swings",
+    "mob.active_leg_raises",
+    "mob.wall_side_leg_raise",
+    "str.copenhagen_plank",
+    "str.single_leg_kick_hold",
+    "str.band_side_kick",
+    "cond.kick_intervals",
+    "str.bulgarian_split_squats",
+    "cond.skater_jumps",
+    "pow.lateral_bounds",
+    "plyo.hop_kick",
+    "plyo.takeoff",
+    "plyo.hop_chamber",
+    "cool.glutes_figure4",
+    "cond.high_knees",
+    "str.barbell_back_squat",
+  ],
+  e: [
+    "str.push_ups",
+    "pow.clap_push_ups",
+    "pow.explosive_push_ups",
+    "str.pike_push_ups",
+    "str.bench_press",
+    "str.dumbbell_press",
+    "str.chest_press_machine",
+    "str.seated_dumbbell_shoulder_press",
+    "str.machine_shoulder_press",
+    "str.pull_ups",
+    "str.negative_pull_ups",
+    "str.dead_hang",
+    "str.hanging_knee_raises",
+    "cond.burpees",
+    "cond.bag_sprints",
+    "cond.iv_bag",
+    "cond.iv_bag_max",
+    "cond.band_punches",
+    "cond.shadow_sprints",
+    "cond.iv_shadow_max",
+    "str.farmers_carry",
+    "str.lat_pulldown",
+  ],
+};
+for (const [c, keys] of Object.entries(AV_PLUS)) for (const k of keys) EX[k].avoid = (EX[k].avoid || "") + c;
+EX["str.copenhagen_plank"].avoid = EX["str.copenhagen_plank"].avoid.replace("k", "");
+export const AV = { knee: "k", shoulder: "s", wrist: "w", back: "b", ankle: "a", hip: "h", elbow: "e" };
