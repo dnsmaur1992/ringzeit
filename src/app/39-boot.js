@@ -45,10 +45,35 @@
     } catch (e) {}
     return null;
   }
+  /* Teil 98 (Auftrag Abschnitt 10, protect the stored data): data that cannot be read at start (damaged storage, a
+     version mix-up) no longer stops the app – and is never overwritten silently: a copy is kept on the device
+     (<app id>.v1.rescue), then the readable part is used (everything without the planned units, at worst the start
+     state). Returns the state and whether something had to be set aside. */
+  function hydrateLocal(local) {
+    try {
+      return { st: hydrate(local), rescued: false };
+    } catch (e) {
+      try {
+        localStorage.setItem(LS + ".rescue", JSON.stringify(local));
+      } catch (x) {}
+      try {
+        return { st: hydrate({ ...local, sessions: {} }), rescued: true };
+      } catch (e2) {
+        return { st: null, rescued: true };
+      }
+    }
+  }
   (function boot() {
-    const local = store.readLocal();
-    if (local) S = hydrate(local);
-    else {
+    let local = store.readLocal(),
+      rescued = false;
+    if (local) {
+      const h = hydrateLocal(local);
+      rescued = h.rescued;
+      if (h.st) S = h.st;
+      else local = null;
+    }
+    if (rescued) setTimeout(() => toast(t("rescued")), 1500);
+    if (!local) {
       try {
         if (!/^de\b/i.test(navigator.language || "de")) S.profile.lang = "en";
       } catch (e) {}

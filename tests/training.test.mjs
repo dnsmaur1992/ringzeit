@@ -288,7 +288,7 @@ test("exercise checks, legacy rounds and entered sets survive backup round trip"
 test("partial finish prompts, keeps form values and logs load without progression success; duplicate save ignored", async () => {
   const a = app();
   a.run(
-    `S.sessions.x={date:'2026-11-02',type:'T',min:60,tHi:7,blocks:[{key:'warm',items:[{}]}]}; ui.sel='x'; openSheet=o=>ui.sheet=o; closeSheet=()=>ui.sheet=null;`,
+    `S.sessions.x={date:'2026-11-02',type:'T',min:60,tHi:7,blocks:[{key:'warm',items:[{id:'warm.joint_mobility'}]}]}; ui.sel='x'; openSheet=o=>ui.sheet=o; closeSheet=()=>ui.sheet=null;`,
   );
   a.node("fMin").value = "25";
   a.node("fDurationConfirmed").checked = true;
@@ -587,7 +587,7 @@ test("old backups load, preserve logs and exercise values, and do not fabricate 
 test("manual exercise and round checks use the production event handler and persist", async () => {
   const a = app();
   a.run(
-    `S.sessions.x={date:'2026-11-02',blocks:[{key:'warm',items:[{}]},{key:'main',rounds:true,items:[{}]}]}; ui.sel='x';`,
+    `S.sessions.x={date:'2026-11-02',blocks:[{key:'warm',items:[{id:'warm.joint_mobility'}]},{key:'main',rounds:true,items:[{}]}]}; ui.sel='x';`,
   );
   await a.click({ dataset: { check: "0.0" } });
   assert.equal(a.run(`S.sessions.x.checked['0.0']`), true);
@@ -898,7 +898,7 @@ test("the first-session explanation stays pending after setup, whether skipped o
 test("finishing requires a deliberate effort and a valid duration; the suggested duration needs no extra tick", async () => {
   const a = app();
   a.run(
-    `ui.sel='2026-11-02';S.sessions[ui.sel]={date:ui.sel,type:'T',min:60,tHi:7,blocks:[{key:'warm',items:[{}]}]};`,
+    `ui.sel='2026-11-02';S.sessions[ui.sel]={date:ui.sel,type:'T',min:60,tHi:7,blocks:[{key:'warm',items:[{id:'warm.joint_mobility'}]}]};`,
   );
   a.node("fMin").value = "60";
   a.node("fRpe").value = "";
@@ -1357,7 +1357,7 @@ test("empty set fields show the target as a hint, and single timed exercises are
 test("an early finish with the untouched planned duration asks about the duration in the question", async () => {
   const a = app();
   a.run(
-    `ui.sel='2026-11-02';S.sessions[ui.sel]={date:ui.sel,type:'T',min:60,tHi:7,blocks:[{key:'warm',items:[{},{}]}]};`,
+    `ui.sel='2026-11-02';S.sessions[ui.sel]={date:ui.sel,type:'T',min:60,tHi:7,blocks:[{key:'warm',items:[{id:'warm.joint_mobility'},{id:'warm.jumping_jacks'}]}]};`,
   );
   a.node("fMin").value = "60";
   await a.click({ dataset: { effort: "5" } });
@@ -7322,7 +7322,8 @@ test("security 25.11.2026: a crafted backup cannot put code into the page – nu
   a.run("globalThis.CRAFT=" + JSON.stringify(xssData(day)));
   a.run("S=hydrate(JSON.parse(JSON.stringify(CRAFT)));ui.sel=iso(today())");
   const S = JSON.parse(a.run("JSON.stringify(S)"));
-  assert.ok(+a.run("sanDropped") >= 10, "broken entries are counted: " + a.run("sanDropped"));
+  // (Teil 98: entries kept in place as placeholders are counted apart – sanBad)
+  assert.ok(+a.run("sanDropped") + +a.run("sanBad") >= 10, "broken entries are counted: " + a.run("sanDropped") + "+" + a.run("sanBad"));
   // numbers
   assert.equal(S.profile.minutes, 75);
   assert.equal(S.profile.height, undefined);
@@ -7346,7 +7347,11 @@ test("security 25.11.2026: a crafted backup cannot put code into the page – nu
   assert.equal(a.run("({}).polluted"), undefined, "no prototype taken over");
   assert.deepEqual(S.pauses.map((x) => x.why), ["ill"]);
   const sess = S.sessions[day(0)];
-  assert.deepEqual(sess.blocks[0].items.map((x) => x.id), ["warm.joint_mobility", "fWraps"], "unknown exercise out, hardening ids stay");
+  // (Teil 98, Auftrag Abschnitt 10: an unknown exercise is no longer left out – ticks and sets hang on the position. It stays
+  // in place as a "not available" placeholder, is counted, never drawn with its id and never started.)
+  assert.deepEqual(sess.blocks[0].items.map((x) => x.id), ["warm.joint_mobility", undefined, "fWraps"], "unknown exercise kept in place (an id that is no plain key is not kept), hardening ids stay");
+  assert.equal(a.run(`itemBad(S.sessions['${day(0)}'].blocks[0].items[1])`), true);
+  assert.ok(+a.run("sanBad") >= 1, "kept placeholders are counted: " + a.run("sanBad"));
   assert.deepEqual(sess.blocks[1].items[0].combo, ["jab"]);
   assert.deepEqual(sess.perf, { "2.0": [{ r: null, kg: 20, rL: 5 }] });
   assert.equal(S.profile.comps.length, 2);
@@ -7799,7 +7804,8 @@ test("30.11.2026: Light and Full Contact combinations have content – a change 
         if(c.includes('dblk'))dbl++;round+=c.filter(x=>x==='round').length;
         // (01.12.2026: Grundlagen festigen – 2–3 actions; the unit carries height change and kicks, not every combination)
         if(c.length>=3&&lv>0&&!lcfcOk(c,flowCtx()))bad.push(disc+lv+' rules '+c);
-        if(c.some((x,j)=>j>0&&KICKS.has(x)&&KICKS.has(c[j-1])&&!(c[j-1]==='side'&&(x==='round'||x==='roundh'))&&!(['roundh','brazil'].includes(c[j-1])&&['back','shook','jback','jshook','tornado'].includes(x))))bad.push('kick on kick '+c);
+        // (Teil 99: the skip side kick sets the rear head kick up like the side kick)
+        if(c.some((x,j)=>j>0&&KICKS.has(x)&&KICKS.has(c[j-1])&&!((c[j-1]==='side'||c[j-1]==='skside')&&(x==='round'||x==='roundh'))&&!(['roundh','brazil'].includes(c[j-1])&&['back','shook','jback','jshook','tornado'].includes(x))))bad.push('kick on kick '+c);
         if(c.some((x,j)=>KICKS.has(x)&&c.indexOf(x)!==j))bad.push('same kick '+c);}
       buildDisc=null;}
     S.profile.disc='kl';buildDisc='kl';let kl=0;for(let i=0;i<200;i++)if(flowCombo('pads',null).includes('dblk'))kl++;buildDisc=null;
@@ -7883,7 +7889,8 @@ test("30.11.2026: kickboxing combinations only take fluent steps (the operator's
         // (01.12.2026: a combination counts once per unit – Grundlagen festigen repeats familiar ones on purpose)
         const once=new Set();
         for(const b of s.blocks)for(const it of b.items){if(!Array.isArray(it.combo)||it.mine||it.evade)continue;const c=it.combo.filter(x=>FT[x]);if(c.length<2||once.has(c.join()))continue;once.add(c.join());n++;const sd=rawSides(c);
-          if(!['jab','jabb','front','side','lowk','cross'].includes(c[0]))bad.push('open '+c.join('-'));
+          // (Teil 99: Light and Full Contact also open with the lead leg out of the skip step – only there)
+          if(!['jab','jabb','front','side','lowk','cross',...(['lc','fc'].includes(disc)?['skside','skround','skroundh']:[])].includes(c[0]))bad.push('open '+c.join('-'));
           for(let j=1;j<c.length;j++){if(!fluentW(c[j-1],sd[j-1],c[j],sd[j]))bad.push(disc+lv+' step '+c[j-1]+sd[j-1]+'>'+c[j]+sd[j]+' in '+c.join('-'));
             if(c[j]==='swfront'){sw++;if(c[j-1]!=='cross'&&c[j-1]!=='crossb')bad.push('switch '+c.join('-'));}
             if(c[j-1]==='jab'&&(c[j]==='round'||c[j]==='roundh'))jr++;if(c[j-1]==='jab'&&c[j]==='cross')jc++;}}
@@ -8355,12 +8362,16 @@ test("Sicherung (Prüfung 03.12.2026): broken units and moves from a damaged bac
   assert.equal(chk("(s) => { s.type = 'zz'; }").s, null);
   // equipment null becomes an empty list
   assert.deepEqual(chk("(s) => { s.eq = null; }").s.eq, []);
-  // items with an unknown kind, a round without its kind (k) – left out, the rest stays
+  // items with an unknown kind, a round without its kind (k) – (Teil 98: no longer left out, they stay in place as
+  // placeholders, so the ticks and entered sets after them keep their exercise; counted as "bad", not as "dropped")
   const n0 = ok.s.blocks.reduce((n, b) => n + b.items.length, 0);
-  for (const m of ["(s) => { s.blocks[0].items[0].kind = 'zz'; }", "(s) => { roundBlock(s).items[0].k = 'x<b>'; }"]) {
-    const r = chk(m);
-    assert.equal(r.dropped, 1, m);
-    assert.equal(r.s.blocks.reduce((n, b) => n + b.items.length, 0), n0 - 1, m);
+  const chkB = (mut) => JSON.parse(a.run(`(() => { const s = JSON.parse(JSON.stringify(good)); (${mut})(s); const d = sanitizeData({ profile: { lang: 'de', days: [1] }, sessions: { '2026-11-02': s }, log: [], weights: [], tests: [] }); return JSON.stringify({ dropped: d.dropped, bad: d.bad, s: d.data.sessions['2026-11-02'] || null }); })()`));
+  for (const [m, where] of [["(s) => { s.blocks[0].items[0].kind = 'zz'; }", "s.blocks[0].items[0]"], ["(s) => { roundBlock(s).items[0].k = 'x<b>'; }", "roundBlock(s).items[0]"]]) {
+    const r = chkB(m);
+    assert.equal(r.dropped, 0, m);
+    assert.equal(r.bad, 1, m);
+    assert.equal(r.s.blocks.reduce((n, b) => n + b.items.length, 0), n0, m);
+    assert.equal(a.run(`((s) => itemBad(${where}))(${JSON.stringify(r.s)})`), true, m);
   }
   // a moved day without the day it moved to is left out
   const cov = JSON.parse(a.run(`JSON.stringify(sanitizeData({ profile: { lang: 'de', days: [1] }, cov: { '2026-11-02': { off: 'moved', to: 'x<b>' }, '2026-11-03': { off: 'moved', to: '2026-11-04' } }, log: [], weights: [], tests: [] }).data.cov)`));
@@ -9160,4 +9171,152 @@ test("Teil 97: one-leg holds say Links/Rechts in the plan timer; still stretches
   }
   a.run("S.profile.lang='en'");
   assert.match(a.run("guideSheetHtml({id:'gearbuy'})"), /Buying equipment[\s\S]*Priority 1/);
+});
+
+test("Teil 98: broken or unknown exercises from a backup stay in place as 'not available' – positions, ticks and sets keep their exercise, nothing crashes, the placeholder cannot be started; broken blocks, unknown history entries, impossible values, broken timer data, unreadable storage", () => {
+  const a = app();
+  a.run("S.profile.lang='de'");
+  const BAD = ["{}", "{kind:'ex',id:null}", "{id:'str.gibtsnicht'}", "{id:'x<b>'}", "{kind:'zzz'}", "null", "'text'", "{id:12345678}", "{kind:'hard',id:'nope'}"];
+  for (const bad of BAD) {
+    const r = JSON.parse(
+      a.run(`(()=>{
+        const ds='2026-11-03'; const s=buildSession(ds,'S','gym',['dumbbells','bands','bar'],{min:60});
+        const bi=s.blocks.findIndex(b=>b.key==='str'); const ids=s.blocks[bi].items.map(i=>i.id);
+        s.blocks[bi].items.splice(1,0,${bad});
+        s.perf={[bi+'.0']:[{r:10,kg:5}],[bi+'.2']:[{r:12,kg:null}]}; s.checked={[bi+'.2']:true};
+        const st=hydrate(JSON.parse(JSON.stringify({profile:{lang:'de',days:[1,3]},sessions:{[ds]:s},log:[],weights:[],tests:[]})));
+        S=st; ui.sel=ds; ui.tab='session'; ui.setup=null; ui.workout=null; const pf=JSON.stringify(S.sessions[ds].perf);
+        const b=S.sessions[ds].blocks[bi], h=sessionBlockHtml(S.sessions[ds],bi);
+        const row=h.split('data-item="'+bi+'.1"')[1].split('data-item=')[0];
+        const steps=playerSteps(S.sessions[ds]);
+        return JSON.stringify({n:b.items.length, n0:ids.length, second:b.items[2].id===ids[1], bad:itemBad(b.items[1]), cnt:sanBad,
+          perf:pf, bi, checked:S.sessions[ds].checked, na:/Übung nicht verfügbar/.test(row), timer:/data-exercise-timer|data-check|data-exinfo|data-swap/.test(row),
+          steps:steps.some(x=>x.bi===bi&&x.ni===1), total:sessionCompletion(S.sessions[ds]).total, perfOut:(collectPerf(S.sessions[ds])||[]).map(p=>p.id).filter(x=>!EX[x])});
+      })()`),
+    );
+    assert.equal(r.n, r.n0 + 1, bad + ": nothing left out");
+    assert.ok(r.second, bad + ": the next exercise keeps its place");
+    assert.ok(r.bad && r.cnt >= 1, bad + ": marked and counted");
+    assert.deepEqual(JSON.parse(r.perf), { [r.bi + ".0"]: [{ r: 10, kg: 5 }], [r.bi + ".2"]: [{ r: 12, kg: null }] }, bad + ": sets stay on their keys");
+    assert.deepEqual(r.checked, { [r.bi + ".2"]: true }, bad + ": ticks stay on their keys");
+    assert.ok(r.na && !r.timer, bad + ": placeholder, no timer, no tick, no swap");
+    assert.ok(!r.steps, bad + ": the player skips it");
+    assert.deepEqual(r.perfOut, [], bad + ": nothing unknown logged from it");
+  }
+  // a broken round stays a round (the round timer runs it as a free round)
+  const rd = JSON.parse(a.run(`(()=>{ const ds='2026-11-04'; const s=buildSession(ds,'T','gym',['bag'],{min:45}); const bi=s.blocks.findIndex(b=>b.rounds); const n=s.blocks[bi].items.length; s.blocks[bi].items.splice(1,0,{kind:'round',k:'ex',id:'nope'});
+    S=hydrate(JSON.parse(JSON.stringify({profile:{lang:'de',days:[1,3]},sessions:{[ds]:s},log:[],weights:[],tests:[]}))); ui.sel=ds;
+    const it=S.sessions[ds].blocks[bi].items[1]; return JSON.stringify({n:S.sessions[ds].blocks[bi].items.length-n, info:roundInfo(it).title, check:/data-check="\\d+\\.1"/.test(sessionBlockHtml(S.sessions[ds],bi)), total:newTimer(ds).total===n+1}); })()`));
+  assert.deepEqual(rd, { n: 1, info: "Übung nicht verfügbar", check: true, total: true });
+  // a broken block keeps its place – the later blocks keep their ticks
+  const bl = JSON.parse(a.run(`(()=>{ const ds='2026-11-05'; const s=buildSession(ds,'S','gym',['dumbbells'],{min:45}); const nb=s.blocks.length; s.blocks.splice(1,0,null); s.checked={[(nb)+'.0']:true};
+    S=hydrate(JSON.parse(JSON.stringify({profile:{lang:'de',days:[1,3]},sessions:{[ds]:s},log:[],weights:[],tests:[]}))); ui.sel=ds; ui.tab='session'; ui.setup=null; render();
+    return JSON.stringify({nb:S.sessions[ds].blocks.length-nb, b1:S.sessions[ds].blocks[1], html:/Übung nicht verfügbar/.test(sessionBlockHtml(S.sessions[ds],1)), last:itemDone(S.sessions[ds],nb,0)}); })()`));
+  assert.deepEqual(bl, { nb: 1, b1: { items: [], na: 1 }, html: true, last: true });
+  // history: the sets of an unknown exercise are kept (a newer version may know it), an id that is no plain key is not
+  const lg = JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de'},log:[{id:'l',date:'2026-11-01',src:'own',type:'S',perf:[{id:'str.neu_in_v2',sets:[{r:10,kg:null}]},{id:'<b>x</b>',sets:[]},{id:'str.push_ups',sets:[{r:12,kg:null}]}]}]}).data.log[0].perf.map(p=>p.id))`));
+  assert.deepEqual(lg, ["str.neu_in_v2", "str.push_ups"]);
+  assert.doesNotMatch(a.run("(S.log=[{id:'l',date:'2026-11-01',src:'own',type:'S',minutes:30,rpe:5,perf:[{id:'str.neu_in_v2',sets:[{r:10,kg:20}]}]}],renderLog()+progressHtml()+prsHtml())"), /undefined|NaN/);
+  // impossible values count as not entered – stored and typed
+  const rows = JSON.parse(a.run(`JSON.stringify(sanitizeData({profile:{lang:'de'},log:[{id:'l',date:'2026-11-01',src:'own',type:'S',perf:[{id:'str.push_ups',sets:[{r:100000,kg:null},{r:-1,kg:2},{r:12,kg:999},{r:3600,kg:500},{r:0,kg:0}]}]}]}).data.log[0].perf[0].sets)`));
+  assert.deepEqual(rows, [{ r: null, kg: null }, { r: null, kg: 2 }, { r: 12, kg: null }, { r: 3600, kg: 500 }, { r: 0, kg: 0 }]);
+  // broken timer data from the last session is not offered to continue
+  const res = JSON.parse(a.run(`(()=>{ const ds=iso(today()); const s=buildSession(ds,'T','gym',['bag'],{min:30}); S.sessions[ds]=s;
+    const base={v:1,at:Date.now()-1000,ds,flowStart:0,type:s.type,nb:s.blocks.length};
+    const ok={...base,timer:{...newTimer(ds),phase:'work',running:false}};
+    return JSON.stringify([resumeValid(ok), resumeValid({...base,timer:{...ok.timer,phase:'boom'}}), resumeValid({...base,timer:{...ok.timer,left:NaN}}), resumeValid({...base,workout:{step:0},ex:{phases:[{seconds:'x',label:1}],index:0,bi:0,ni:0}}), resumeValid({...base,at:'gestern'})]); })()`));
+  assert.deepEqual(res, [true, false, false, false, false]);
+  // storage that cannot be read at start: a copy is kept, the readable part is used
+  const rs = JSON.parse(a.run(`(()=>{ const orig=hydrate; localStorage.removeItem(LS+'.rescue');
+    hydrate=(d)=>{ if (d && d.sessions && Object.keys(d.sessions).length) throw new Error('kaputt'); return orig(d); };
+    const r=hydrateLocal({profile:{lang:'de',days:[2]},sessions:{'2026-11-02':{blocks:[]}},log:[{id:'k',date:'2026-11-01',src:'club',minutes:60,rpe:6}]});
+    hydrate=orig; return JSON.stringify({rescued:r.rescued, log:r.st.log.length, days:r.st.profile.days, copy:!!localStorage.getItem(LS+'.rescue')}); })()`));
+  assert.deepEqual(rs, { rescued: true, log: 1, days: [2], copy: true });
+});
+
+test("Teil 99 (14.12.2026, Savate influences, kickboxing names only): skip-step kicks, lead-leg and kick–hand foci, the stop kick and three exercises – Light and Full Contact only", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  seedRandom(a, 9914);
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.limits=[];S.profile.birthYear=1992;S.profile.birth='1992-05-01';S.profile.techLevels={};S.profile.myc=[];S.log=[];globalThis._cf=chooseFocus;");
+  const SK = ["skside", "skround", "skroundh"];
+  // names: kickboxing words only, no French terms; the lead leg is fixed, so the side is not spoken
+  for (const x of SK) for (const lg of [0, 1]) assert.doesNotMatch(a.run(`TECH.${x}[${lg}]`), /chass|fouett|savate|revers/i, x);
+  assert.equal(a.run("comboWords(['skside','cross'])"), "Sidekick mit Nachstellschritt Körper, Cross");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(rawSides(['skround','cross','hook']))")), ["L", "R", "L"]);
+  // allowed: Light and Full Contact from Kurze Kombinationen sicher on; never Kick Light/K1, Grundlagen festigen, knee/ankle limits
+  const allowed = (disc, lvl, lim = "[]") => JSON.parse(a.run(`S.profile.disc='${disc}';S.profile.level=${lvl};S.profile.limits=${lim};JSON.stringify([...kbAllowed()].filter(x=>${JSON.stringify(SK)}.includes(x)))`));
+  assert.deepEqual(allowed("lc", 1), ["skside", "skround", "skroundh"]);
+  assert.deepEqual(allowed("fc", 2), ["skside", "skround", "skroundh"]);
+  for (const [d, l, lim] of [["lc", 0, "[]"], ["kl", 2, "[]"], ["k1", 2, "[]"], ["lc", 2, "['knee']"], ["fc", 2, "['ankle']"]]) assert.deepEqual(allowed(d, l, lim), [], d + l + lim);
+  a.run("S.profile.limits=[]");
+  // they come up in Light/Full Contact combinations, open them (only fluent steps) and the rear hand follows
+  const st = JSON.parse(a.run(`JSON.stringify((()=>{const o={n:0,sk:0,bad:[]};for(const disc of ['lc','fc'])for(const lv of [1,2]){S.profile.disc=disc;S.profile.level=lv;buildDisc=disc;
+    for(let i=0;i<150;i++){const c=flowCombo('pads',null).filter(x=>FT[x]);o.n++;const j=c.findIndex(x=>${JSON.stringify(SK)}.includes(x));if(j<0)continue;o.sk++;
+      if(j!==0)o.bad.push('not first '+c);const sd=rawSides(c);for(let k=1;k<c.length;k++)if(!fluentW(c[k-1],sd[k-1],c[k],sd[k]))o.bad.push('step '+c);}
+    buildDisc=null;}return o;})())`));
+  assert.deepEqual(st.bad, []);
+  assert.ok(st.sk > st.n * 0.04 && st.sk < st.n * 0.4, "now and then " + JSON.stringify(st));
+  // the foci: in the rotation of Light and Full Contact from level 1 – not in Kick Light, not on level 0
+  const foci = (disc, lvl) => JSON.parse(a.run(`S.profile.disc='${disc}';S.profile.level=${lvl};JSON.stringify(THEMES.filter(th=>(!th.disc||th.disc.includes(discOf()))&&(!th.lvl||techniqueLevel()>=th.lvl)).map(x=>x.id).concat(tacticFoci().map(x=>x.id)))`));
+  for (const d of ["lc", "fc"]) for (const id of ["skipOpener", "kickPunch", "stopKick"]) assert.ok(foci(d, 1).includes(id), d + id);
+  for (const [d, l] of [["lc", 0], ["kl", 2], ["k1", 2]]) for (const id of ["skipOpener", "kickPunch", "stopKick"]) assert.ok(!foci(d, l).includes(id), d + l + id);
+  for (const id of ["skipOpener", "kickPunch", "stopKick"]) {
+    assert.ok(a.run(`(FOCUS_STR['${id}']||[]).length>=3`), id);
+    for (const lg of ["de", "en"]) assert.ok(a.run(`S.profile.lang='${lg}';t('cues')['${id}'].length>40&&!!t('pBlk').titles['${id}']`), id + lg);
+  }
+  a.run("S.profile.lang='de'");
+  // the focus shapes the combinations of the unit
+  for (const [id, test] of [["skipOpener", "c=>['skside','skround','skroundh'].includes(c[0])"], ["kickPunch", "c=>c.some((x,i)=>i>0&&FT[x]&&FT[x].h&&FT[c[i-1]]&&FT[c[i-1]].k)"]]) {
+    const r = JSON.parse(a.run(`(()=>{S.profile.disc='lc';S.profile.level=1;chooseFocus=()=>focusOf('${id}');const s=buildSession('2026-11-26','T','gym',['bag'],{sport:'kickboxing',disc:'lc',min:60});chooseFocus=_cf;
+      const cs=s.blocks.flatMap(b=>b.items).filter(it=>Array.isArray(it.combo)&&!it.mine&&!it.evade&&!it.dist&&['shadow','bag'].includes(it.k)).map(it=>noPre(it.combo).filter(x=>FT[x]));
+      return JSON.stringify({theme:s.theme,n:cs.length,ok:cs.filter(${test}).length,cs:cs.map(c=>c.join('-'))});})()`));
+    assert.equal(r.theme, id);
+    assert.ok(r.n >= 2 && r.ok >= r.n - 1, id + " " + JSON.stringify(r));
+  }
+  // the stop kick: solo evade rounds and the partner's attack, stopped with the lead side kick; the answer uses the rear side
+  assert.equal(a.run("DEFS.stopk[0]"), "Mit dem Sidekick vorne stoppen");
+  assert.equal(a.run("DEFS.stopk[1]"), "Stop it with the lead side kick");
+  for (const eq of [["bag"], ["partner", "pads"]]) {
+    const s = JSON.parse(a.run(`(()=>{S.profile.disc='fc';S.profile.level=2;chooseFocus=()=>tacticFoci().find(x=>x.id==='stopKick');const s=buildSession('2026-11-27','T','gym',${JSON.stringify(eq)},{sport:'kickboxing',disc:'fc',min:60});chooseFocus=_cf;return JSON.stringify(s)})()`));
+    const its = s.blocks.flatMap((b) => b.items),
+      ds = [...its.filter((it) => it.evade).map((it) => it.evade.d), ...its.filter((it) => it.react).flatMap((it) => ["pre", "mid", "post"].map((k) => it.react[k] && it.react[k].d).filter(Boolean))];
+    assert.ok(ds.length && ds.filter((d) => d === "stopk").length >= ds.length - 1, eq + " " + ds);
+  }
+  assert.ok(a.run("followOk({d:'stopk',a:'jab'},'cross','R')&&followOk({d:'stopk',a:'jab'},'roundh','R')&&!followOk({d:'stopk',a:'jab'},'hook','L')"));
+  // the animation: a small hop of the closing rear foot, then the lead-leg kick
+  const fr = JSON.parse(a.run("JSON.stringify(cbFrames('skside','L'))"));
+  assert.ok(fr[0].hop > 0 && fr[0].q.f && fr.length === 1 + JSON.parse(a.run("JSON.stringify(cbFrames('side','L'))")).length);
+  // the three exercises: appended, drawn and coached, dosed – only in Light and Full Contact
+  const NEW = ["warm.skip_step_footwork", "str.band_side_kick", "cond.iv_shadow_range"];
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(EX.slice(149,152).map(e=>e.key))")), NEW);
+  for (const id of NEW.slice(0, 2)) {
+    assert.ok(a.run(`hasSketch('${id}')&&EXTIPS['${id}'][0].length===3&&EXTIPS['${id}'][1].length===3`), id);
+    for (const lg of ["de", "en"]) assert.ok(a.run(`S.profile.lang='${lg}';doseTxt('${id}',{key:'${id.split(".")[0]}',min:10,sets:'3× 8–10',items:[{}]}).length>2`), id + lg);
+  }
+  a.run("S.profile.lang='de'");
+  assert.match(a.run("doseTxt('str.band_side_kick',{key:'str',min:10,sets:'3× 8–10',items:[{}]})"), /pro Bein/);
+  assert.ok(a.run("lrEx('str.band_side_kick')"), "logged left and right");
+  for (const id of NEW) assert.doesNotMatch(a.run(`EX['${id}'].de+' '+EX['${id}'].dde`), /chass|fouett|savate/i);
+  const okIn = (sp, disc, id, style = "wt") => a.run(`(()=>{S.profile.sport='${sp}';buildSport='${sp}';S.profile.disc='${disc}';S.profile.tkd={...tkdOf(),style:'${style}'};const r=okEx(EX['${id}'],'gym',['bands']);buildSport=null;return r})()`);
+  for (const id of NEW) {
+    assert.equal(okIn("kickboxing", "lc", id), true, id);
+    assert.equal(okIn("kickboxing", "fc", id), true, id);
+    for (const [sp, d] of [["kickboxing", "kl"], ["kickboxing", "k1"], ["boxing", "lc"], ["taekwondo", "lc"]]) assert.equal(okIn(sp, d, id), false, sp + d + id);
+  }
+  a.run("S.profile.sport='kickboxing'");
+  // Light and Full Contact prefer them (and the 90/90 hip switch that was there already); Kick Light keeps no list
+  assert.ok(a.run("S.profile.disc='lc';sportFocus('str').includes('str.band_side_kick')&&sportFocus('mob').includes('mob.90_90_hip_switches')&&sportFocus('warm').includes('warm.skip_step_footwork')"));
+  assert.equal(a.run("S.profile.disc='kl';sportFocus('str')"), null);
+  const seen = new Set();
+  for (let i = 0; i < 40; i++)
+    for (const [ty, loc] of [["S", "home"], ["K", "gym"], ["T", "gym"], ["C", "gym"]]) {
+      const s = a.run(`S.profile.disc='lc';S.profile.level=1;JSON.stringify(buildSession('2026-11-0${2 + (i % 6)}','${ty}','${loc}',['bands','bag','rope'],{sport:'kickboxing',disc:'lc',min:60}))`);
+      for (const id of NEW) if (s.includes(`"${id}"`)) seen.add(id);
+    }
+  assert.deepEqual([...seen].sort(), NEW.slice(0, 2).sort(), "both exercises come up in Light Contact units " + [...seen]);
+  // the long-range shadow fight is one of the parts of basic endurance (Light/Full Contact), never in Kick Light
+  const base = (disc) => a.run(`S.profile.disc='${disc}';JSON.stringify(buildSession('2026-11-04','K','gym',['bands','bag','rope'],{sport:'kickboxing',disc:'${disc}',min:60,end:'base'}).blocks.find(b=>b.key==='cond').items.map(x=>x.id))`);
+  assert.match(base("fc"), /cond\.iv_shadow_range/);
+  assert.doesNotMatch(base("kl"), /cond\.iv_shadow_range/);
 });

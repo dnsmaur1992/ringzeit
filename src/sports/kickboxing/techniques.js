@@ -35,6 +35,11 @@ export const TECH = {
   cut: ["Weg abschneiden", "Cut off"],
   // Teil 88 (Wallace): the knee comes up as for a kick – then the real technique
   fakek: ["Kick antäuschen", "Fake a kick"],
+  // Teil 99 (Betreiber 14.12.2026, Einflüsse aus dem Savate, nur Kickbox-Namen): Light and Full Contact only – the lead
+  // leg out of a skip step (the rear foot closes up to the lead foot, the lead foot kicks), long range
+  skside: ["Sidekick mit Nachstellschritt Körper", "Skip side kick body"],
+  skround: ["Roundhouse mit Nachstellschritt Körper", "Skip roundhouse body"],
+  skroundh: ["Roundhouse mit Nachstellschritt Kopf", "Skip roundhouse head"],
 };
 export const KICKS = new Set([
   "front",
@@ -55,9 +60,13 @@ export const KICKS = new Set([
   "lowk",
   "knee",
   "jknee",
+  "skside",
+  "skround",
+  "skroundh",
 ]);
 export const STRIKE = new Set(["jab", "cross", "jabb", "crossb", "hook", "hookb", "upper", ...KICKS]);
-export const RISKY = new Set(["back", "hookk", "brazil", "shook", "tornado", "dblk", "jback", "jshook", "sweep", "lowk", "knee", "jknee"]);
+/* (Teil 99: the skip step is a small hop on the standing leg – not with a knee or ankle limit) */
+export const RISKY = new Set(["back", "hookk", "brazil", "shook", "tornado", "dblk", "jback", "jshook", "sweep", "lowk", "knee", "jknee", "skside", "skround", "skroundh"]);
 /* demanding spinning and jumping techniques – not in kids mode */
 export const ADV = new Set(["brazil", "shook", "tornado", "jknee", "dblk", "jback", "jshook"]);
 /* the disciplines with leg kicks (low kick; K1 also knees) – the combos themselves come from the movement builder
@@ -114,6 +123,26 @@ export const THEMES = [
     risky: true,
     disc: ["kl", "k1"],
     ap: (c) => [...c.filter((x) => x !== "lowk"), "lowk"],
+  },
+  /* Teil 99 (Betreiber 14.12.2026): Light and Full Contact take in the long range of the savate – open with the lead leg
+     out of the skip step, and land the kick, then the hands at once (foot–fist); from Kurze Kombinationen sicher on, like
+     the skip-step kicks themselves */
+  {
+    id: "skipOpener",
+    tag: "kick",
+    kick: true,
+    risky: true,
+    lvl: 1,
+    disc: ["lc", "fc"],
+    ap: (c) => ["skside", ...c.filter((x) => x !== "skside")],
+  },
+  {
+    id: "kickPunch",
+    tag: "mix",
+    kick: true,
+    lvl: 1,
+    disc: ["lc", "fc"],
+    ap: (c) => c,
   },
   {
     id: "kneeFinish",

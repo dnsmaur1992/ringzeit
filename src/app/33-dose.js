@@ -92,6 +92,8 @@
     "plyo.single_pogo",
     "plyo.single_line_jumps",
     "str.single_leg_rdl",
+    // Teil 99: per leg, logged left and right
+    "str.band_side_kick",
   ]);
   /* Teil 96 (Betreiber 09.12.2026): holds done once per side (side plank, Copenhagen plank) run like the one-leg exercises:
      side 1 → change → side 2, both entered (left/right), the weaker side counts. The change gets 10 s – you have to lie

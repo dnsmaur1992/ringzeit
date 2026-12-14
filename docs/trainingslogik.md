@@ -1,4 +1,4 @@
-# Ringzeit Dev – Trainingslogik (Stand 3-U, 03.11.2026)
+# Ringzeit Dev – Trainingslogik (Stand 3-U, 03.11.2026; fortgeschrieben bis Teil 99, 14.12.2026)
 
 Kurz und nur das, was die App heute tut. Die Herleitung steht in `data-load-concept.md`, Quellen in `rules-sources.md`.
 
@@ -30,6 +30,12 @@ Kurz und nur das, was die App heute tut. Die Herleitung steht in `data-load-conc
 ## Dosierung und Timer
 - Jede zeitbehaftete Übung hat eine strukturierte Verordnung (`core/prescription.js`). Dosierungstext, Timerphasen und Zeitangaben werden daraus abgeleitet – es gibt keine zweite Zahlenquelle.
 - Halten je Seite: erst Seite 1, 5 s Wechsel, dann Seite 2. Einbeinstand mit Kick-Hold im Kraftblock: ein Satz = erst links, dann rechts („3 × 30 s pro Bein“ = 3 Sätze).
+  Seit Teil 96/97: Seitstütz und Copenhagen Plank laufen wie die einbeinigen Halteübungen – links (Stoppuhr), **10 s**
+  Seitenwechsel (Zeit zum Umlegen), rechts (Stoppuhr), erst dann der nächste Satz bzw. die nächste Übung. Beide Seiten
+  werden eingetragen (`rL`/`rR`), für Satz und Verlauf zählt die **schwächere** Seite (`r`); ein Satz gilt erst mit beiden
+  Seiten als erledigt. Timer der Planansicht und Trainingsmodus zeigen gleich „Links · Seitenwechsel · Rechts“.
+  Zwischen zwei Abhärtungssätzen heißt die kurze Lücke „Pause“, zwischen den Nacken-Richtungen „Positionswechsel“ –
+  „Seitenwechsel“ nur, wo wirklich die Seite wechselt.
 - Intervalle („3 × (20 s / 10 s)“), Wechsel (Seil, Rudergerät, Laufband: „2 Min. im Wechsel“ = 30 s zügig / 30 s locker) und Kick-Halten (Durchgänge je Seite, bis ca. 4–5 Min. gefüllt sind) laufen genau so im Timer.
 - Mobility: „je Übung ca. 3–4 Min., Halteübungen 60–90 s“; Halteübungen nennen ihre Gesamtzeit aus dem Timer.
 - Full-Contact-Abhärtung: harte Stufe mit eigener Zahl (z. B. Faust-Stütz 3 × 30–45 s, Knöchel-Klopfen 45 s pro Hand, Schienbein-Checks 3 Durchgänge); der Timer folgt dem Text.
@@ -497,3 +503,33 @@ Grundübungen der Krafteinheit, die Schwerpunkt-Kraftlisten und die Kicker-Beweg
   Partnerformen der Prüfung zuerst (auch vor ihrer normalen Freigabe, denn genau dafür wird geübt), Hinweise auf
   Theorie und Bruchtest. Ohne Zielgrad: der nächste Grad.
 - **Haltezeiten:** der Verlauf zeigt die echten Haltezeiten (bester Satz je Einheit), damit die Steigerung sichtbar wird.
+
+## Teil 95–98 (09.12.2026): Einschränkungen, Seiten, Daten
+
+- **Knie/Sprunggelenk und Abhärtung** (Teil 95): Übungen mit Aufprall am Sack (Schienbein am Sandsack, Fußballen am
+  Sack) sind als `risky` markiert und entfallen bei Knie-/Sprunggelenkbeschwerden – in allen Sportarten. Stattdessen
+  kommt eine ruhigere Abhärtung (z. B. Rumpf an den Sack). Formenrunden (Tul/Poomsae) bekommen bei diesen Beschwerden den
+  Zusatz „Sprünge nur andeuten, Stellungen etwas höher“ – die Prüfungsform selbst bleibt.
+- **Vorbereitung auf den Schwerpunkt** (Teil 95): Im Schritt „Die Techniken einzeln“ wird jede Technik nur einmal
+  genannt (aus Jab, Jab, Cross wird „Jab, Cross“); der zweite Schritt übt die ganze Kombination wie bisher.
+- **Seitstütz und Copenhagen Plank je Seite** (Teil 96) – siehe „Dosierung und Timer“.
+- **Nicht verfügbare Einträge** (Teil 98): Eine Übung, Runde oder ein Block aus einer Sicherung, den diese Version nicht
+  kennt, bleibt an seiner Stelle (Haken und Sätze hängen an der Position „Block.Übung“) und wird als „Übung nicht
+  verfügbar“ angezeigt. Er hat keinen Haken, keinen Timer, wird im Training übersprungen und hält die Einheit nicht
+  offen; eine unbekannte Runde bleibt eine Runde (freie Runde im Rundentimer). Unmögliche Satzwerte (unter 0, mehr als
+  3600 Wiederholungen/Sekunden, mehr als 500 kg) gelten als „nicht eingetragen“ und beeinflussen weder Bestleistungen
+  noch Ziele.
+
+## Teil 99: Lange Distanz im Leicht- und Vollkontakt (14.12.2026)
+
+- Nur Light Contact und Full Contact, nur Techniken über dem Gürtel (WAKO); in der App ausschließlich Kickbox-Namen.
+- **Techniken** ab „Kurze Kombinationen sicher“: Sidekick bzw. Roundhouse (Körper, Kopf) mit dem vorderen Bein aus dem
+  Nachstellschritt. Sie eröffnen eine Kombination; danach folgt der Cross (nach dem Sidekick auch der Kopfkick hinten).
+  Nicht mit Knie- oder Sprunggelenk-Einschränkung (kleiner Hüpfer auf dem Standbein), nicht für Kick Light und K1.
+- **Schwerpunkte** ab Stufe 1: „Mit Nachstellschritt eröffnen“, „Kick landet, sofort die Hand“ und taktisch „Mit dem
+  Sidekick stoppen, dann kontern“ (Partner greift mit Jab, Cross, Frontkick oder Roundhouse an; Stopp mit dem Sidekick
+  vorne, dann Cross/Haken oder der hintere Kick).
+- **Übungen** (nur LC/FC): Nachstellschritt-Fußarbeit im Aufwärmen, Sidekick gegen Band (Kraft, pro Bein), Schattenkampf
+  lange Distanz als ein Teil der Grundlagenausdauer. Bevorzugt werden in LC/FC außerdem Standbein- und Sidekick-Kraft
+  (Kick-Hold, Wadenheben einbeinig, Copenhagen, Seitstütz), Kick-Intervalle und leichte Beinarbeit, 90/90-Hüftwechsel,
+  Kick-Halten und kontrollierte Beinschwünge.

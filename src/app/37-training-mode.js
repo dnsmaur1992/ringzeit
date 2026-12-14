@@ -6,6 +6,11 @@
   /* Title, description and combo of one round item, used by the training mode */
   function roundInfo(it, el = 0) {
     const lg = S.profile.lang === "de" ? 0 : 1;
+    // Teil 98: a round this version cannot show stays a round (the ticks hang on its number) – free shadow boxing
+    if (itemBad(it)) {
+      const na = t("exNA");
+      return { title: na.t, desc: lg === 0 ? "Diese Runde kennt die App nicht – nutze sie als freie Runde (Schattenboxen) oder als Pause." : "The app does not know this round – use it as a free round (shadow boxing) or as a rest.", label: na.t };
+    }
     // partner theme block (Teil 43): the stage that runs now, the swap rule, the theme of the unit
     if (it.pb) {
       const i = pbStageAt(it, el),

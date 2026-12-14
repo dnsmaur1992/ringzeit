@@ -94,9 +94,30 @@
       else localStorage.removeItem(RESUME_KEY);
     } catch (e) {}
   }
+  /* Teil 98 (Abschnitt 10, broken timer data): the saved clocks must have the shape the app writes – numbers where it
+     counts, phases with seconds, positions inside the unit. A damaged snapshot (edited storage, an old or crashed
+     version) is not offered instead of breaking the clock. */
+  const rzNum = (v, lo, hi) => typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi;
+  function resumeSane(r, sess) {
+    if (!rzNum(r.at, 0, Date.now() + 60000)) return false;
+    if (r.workout != null && (typeof r.workout !== "object" || !rzNum(r.workout.step || 0, 0, 999))) return false;
+    if (r.timer != null) {
+      const tm = r.timer,
+        rb = roundBlock(sess);
+      if (typeof tm !== "object" || !rb || !["ready", "prep", "work", "rest", "done"].includes(tm.phase)) return false;
+      if (!rzNum(tm.round, 1, rb.items.length + 1) || !rzNum(tm.total, 1, 999) || !rzNum(tm.left, 0, 7200) || !rzNum(tm.work, 1, 7200) || !rzNum(tm.rest, 0, 7200)) return false;
+    }
+    if (r.ex != null) {
+      const ex = r.ex;
+      if (typeof ex !== "object" || !Array.isArray(ex.phases) || !ex.phases.length || !ex.phases.every((p) => p && rzNum(p.seconds, 0, 7200) && typeof p.label === "string")) return false;
+      if (!rzNum(ex.index, 0, ex.phases.length - 1) || !rzNum(ex.remainingMs || 0, 0, 7200000) || !rzNum(ex.bi, 0, sess.blocks.length - 1)) return false;
+      if (ex.ni !== -1 && !(rzNum(ex.ni, 0, 999) && sess.blocks[ex.bi].items[ex.ni] && !itemBad(sess.blocks[ex.bi].items[ex.ni]))) return false;
+    }
+    return true;
+  }
   function resumeValid(r) {
     const sess = S.sessions[r.ds];
-    return !!sess && !doneOn(r.ds) && (sess.flow?.startedAt || 0) === r.flowStart && sess.type === r.type && sess.blocks.length === r.nb;
+    return !!sess && !doneOn(r.ds) && (sess.flow?.startedAt || 0) === r.flowStart && sess.type === r.type && sess.blocks.length === r.nb && resumeSane(r, sess);
   }
   /* The restored state: timers paused with their saved remaining time, position in the guided training as left */
   function resumeApply(r) {

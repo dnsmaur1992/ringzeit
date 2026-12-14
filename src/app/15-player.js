@@ -109,6 +109,7 @@
         laps = circ ? blockSets(b) : 1;
       for (let lap = 0; lap < laps; lap++) {
         b.items.forEach((it, ni) => {
+          if (itemBad(it)) return; // Teil 98: not available – skipped
           const timing = exerciseTiming(sess, bi, ni, undefined, circ ? lap : 0);
           steps.push({
             bi,

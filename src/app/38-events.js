@@ -1215,8 +1215,9 @@
     for (const [key, rows] of Object.entries(sess.perf)) {
       const [bi, n] = key.split(".").map(Number),
         it = sess.blocks[bi] && sess.blocks[bi].items[n];
-      if (!it) continue;
-      const sets = rows.filter((r) => r.r != null || r.kg != null);
+      // (Teil 98: a placeholder without an id has nothing to log; an id this version does not know is kept with its sets)
+      if (!it || typeof it.id !== "string" || !Array.isArray(rows)) continue;
+      const sets = rows.filter((r) => r && (r.r != null || r.kg != null));
       if (sets.length)
         out.push({
           id: it.id,
@@ -1249,7 +1250,7 @@
       const rows = sess.perf[el.dataset.k];
       if (!rows) return;
       const v = parseFloat(el.value.replace(",", "."));
-      rows[+el.dataset.i][el.dataset.f] = isNaN(v) || v < 0 ? null : Math.round(v * 10) / 10;
+      rows[+el.dataset.i][el.dataset.f] = isNaN(v) || v < 0 ? null : perfVal(el.dataset.f, Math.round(v * 10) / 10);
       // fitness gym: the first entry locks "Gerät wechseln" at once (the handler checks again)
       if (typeof altKeyStarted === "function" && altKeyStarted(sess, el.dataset.k)) document.querySelectorAll(`[data-alt="${el.dataset.k}"]`).forEach((x) => x.closest(".altrow")?.remove());
       if (el.dataset.f === "rL" || el.dataset.f === "rR") {

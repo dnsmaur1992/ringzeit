@@ -95,6 +95,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - **Taekwondo WT / DTU**: Trittketten, die mit der Fitness länger werden, Serien mit schnellem Wechsel, Step- und Situations-Sparring; Schwerpunkt **Beweglichkeit, Spritzigkeit und Kontrolle in der vollen Bewegungsweite** – aktive Beweglichkeit in jeder Technikeinheit, Mobility als aktive Beweglichkeit, ab 4 Tagen eine Mobility-Einheit statt Kondition
 - **Taekwondo ITF-D**: Hand-Fuß-Verbindungen wie im Leichtkontakt, Sambo-/Ibo-/Ilbo-Matsogi als Drill-Prinzip; ab „Kurze Kombinationen sicher“ etwa jede zweite Kombination mit Sprung- oder Drehtritt (soweit Grad, Alter und Einschränkungen es erlauben; bei „Grundlagen festigen“ keine)
 - **Gürtelbereich Taekwondo:** Kup/Dan (WT auch Poom), Gürtelfarbe, Prüfungsteile und Formnamen (Taegeuk bzw. Tul) zum Abhaken, Mindestwartezeiten; der Gürtel wird nie automatisch vergeben
+- **Formen im Training (Taekwondo):** Technikeinheiten allein bekommen eine Formenrunde (WT Poomsae, ITF Tul – eigene oder nächste Prüfungsform); in den 4 Wochen vor einer geplanten Prüfung zweimal die Prüfungsform und die Partnerformen der Prüfung zuerst
 - **Koreanische Technikbegriffe** (WT: Kukkiwon-Umschrift, ITF: Schreibweise der ITF-D-Prüfungsordnung) oder App-Namen; Ansagen immer in der App-Sprache
 
 ### 🥊 Training, das zu dir passt
@@ -114,10 +115,11 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - **Vereinstage und Ringzeit-Tage** getrennt eintragen: eigene Einheiten werden neben dem Verein geplant
 - **Kinder-Modus (8–12 Jahre):** kürzere Einheiten und angepasste Übungen und Belastungen
 - **Weitere Kicks (Kickboxen):** Brazilian Kick, Spinning Hook Kick, Tornado Kick und gesprungenes Knie; Axe-Kick ab Fortgeschritten
+- **Lange Distanz im Leicht- und Vollkontakt** (Einflüsse aus dem Savate, nur erlaubte Techniken über dem Gürtel): Sidekick und Roundhouse mit Nachstellschritt, Stopp-Sidekick als Konter, „Kick landet, sofort die Hand“; dazu Nachstellschritt-Fußarbeit, Sidekick gegen Band und Schattenkampf auf langer Distanz
 - **Full Contact und K1 Style erst ab 15 Jahren** (Altersgrenze der WAKO)
 - **Klare Dosierung** bei jeder Übung: Wiederholungen, Sekunden, Strecke oder Minuten
 - **Sicherer Einstieg:** Aufwärmen mit kurzem Andehnen, Einstiegsrunden ohne Kopftritte
-- **Skizzen** zu allen Übungen, die nicht selbsterklärend sind
+- **Skizzen** zu allen Übungen, die nicht selbsterklärend sind – mit flüssiger Bewegung; Dehn- und Halteübungen ohne Bewegung zeigen mit einem Pfeil die Richtung. Kombinationen antippen → Zeitlupe mit Technikname (alle Sportarten)
 - Rücksicht auf **Einschränkungen** (Knie, Schulter, Handgelenk, Rücken, Sprunggelenk), Alter und Erholungsbedarf
 
 ### ⏱️ Rundentimer
@@ -127,8 +129,8 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
   - **Zeitübungen** starten mit 10 Sekunden „Bereit machen“ und Ansage, laufen mit Gong und gehen danach von selbst zur nächsten Übung
   - **Übungen ohne feste Zeit** (Wiederholungen, Strecke, Gelenkkreise) schließt du mit ✓ ab – Zeiten werden nicht erfunden
   - **Kraft:** Satz-Tabelle auf demselben Bildschirm, Wiederholungen von Hand eintragen, ✓ startet die Satzpause mit Gong
-  - **Halteübungen** wie Unterarmstütz laufen wie Runden: Halten → Pause → nächster Satz, die Sekunden werden eingetragen
-  - **Einbeinige Übungen** mit eigenem Feld für links und rechts, egal ob Wiederholungen oder Sekunden
+  - **Halteübungen** wie Unterarmstütz laufen wie Runden: Halten → Pause → nächster Satz. Die Uhr zählt als Stoppuhr hoch (Ziel daneben, Gong am Ziel); „Stopp“ trägt die echte Haltezeit ein. Dehnungen im Cool-down und in der Mobility ebenso, ohne Eintrag
+  - **Einbeinige und einseitige Übungen** mit eigenem Feld für links und rechts, egal ob Wiederholungen oder Sekunden; Seitstütz und Copenhagen Plank laufen links → 10 s Seitenwechsel → rechts, es zählt die schwächere Seite
   - **10 Sekunden vor Ende** jeder Phase ein Ton und eine Ansage („Noch 10 Sekunden“, in Pausen: was als Nächstes kommt)
   - **Ton-Hinweis:** iPhone – Schalter an der Seite auf Ton; Android – Medienlautstärke hochdrehen
   - **Zirkel** Durchgang für Durchgang, alle Übungen des Durchgangs sichtbar, mit Pause zwischen den Durchgängen
@@ -199,7 +201,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - **Materialpflege** für Handschuhe, Bandagen, Schoner und Mundschutz – mit Erinnerung nach dem Training
 - **Pflege & Erste Hilfe:** PECH-Regel, Thai-Boxing-Öl (Kickboxen), Nasenbluten und wann man zum Arzt sollte
 - **Taekwondo:** Gürtel binden & Dobok, Grade & Prüfung (Wartezeiten und Formen aus den Prüfungsordnungen), Begriffe, Geschichte & Verbände – je nach Stil WT oder ITF, mit Links zu DTU und ITF-D; Pflege und Erste Hilfe ohne Bandagen und Handschuhe
-- **Zum Lesen:** zehn kurze Themen mit Quellenangabe – Mythen-Check, was in einer Runde im Körper passiert, warum Schienbeine härter werden, wie Punktrichter werten, die WAKO-Disziplinen im Vergleich, der Turniertag von innen, die häufigsten Anfängerfehler, Kopf und Nerven, Schlaf und Erholung, Handschuhe erklärt. „Nächstes Thema“ blättert weiter. Bewusst ohne Anleitungen zum Gewichtmachen
+- **Zum Lesen:** kurze Themen mit Quellenangabe – Mythen-Check, was in einer Runde im Körper passiert, warum Schienbeine härter werden, wie Punktrichter werten, die WAKO-Disziplinen im Vergleich, der Turniertag von innen, die häufigsten Anfängerfehler, Kopf und Nerven, Schlaf und Erholung, Handschuhe erklärt, Taktik, Kicken wie Superfoot, **Ausrüstung anschaffen** (je Sportart nach Priorität), Energiebedarf & Gewichtsklasse; Boxen und Taekwondo mit eigener Auswahl (Taekwondo u. a. Tul und Poomsae verstehen). „Nächstes Thema“ blättert weiter. Bewusst ohne Anleitungen zum Gewichtmachen
 
 ### ✨ Liebe zum Detail
 - Lebendige Startseite mit **Sportkleidung je Sportart** (Boxen in Blau/Rot, Taekwondo im Dobok mit dem Gürtel deines Grades), die sich der **Tages- und Jahreszeit** anpasst – mit Mütze im Winter und Palme mit Liegestuhl im Sommer
@@ -236,21 +238,29 @@ Die ausführliche Anleitung mit QR-Code (auch zum Ausdrucken für die Halle): **
 - Alle Angaben und Trainingseinträge bleiben **nur auf deinem Handy**.
 - Sicherung: **Profil → App & Daten → Daten & Teilen → Sicherung speichern**. Beim Handywechsel dort **„Sicherung laden“**.
 - Die App erinnert alle 30 Tage an eine Sicherung.
+- Jede Sicherung wird beim Laden geprüft. Kennt diese Version eine Übung aus der Sicherung nicht (z. B. aus einer neueren Version oder einer veränderten Datei), bleibt sie als „Übung nicht verfügbar“ an ihrer Stelle – Haken und Werte der übrigen Übungen bleiben richtig zugeordnet. Unmögliche Werte (z. B. 100 000 Wiederholungen) gelten als nicht eingetragen.
+- Sind gespeicherte Daten beim Start nicht lesbar, startet die App trotzdem und behält eine Kopie auf dem Gerät; dann am besten die letzte Sicherung laden.
 
 ---
 
 ## Entwicklung und Prüfungen
 
+Stand Teil 99 (14.12.2026): **396 automatisierte Tests**, **152 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
+
 ```bash
-npm install                      # einmalig: esbuild (Build-Werkzeug, keine Laufzeitabhängigkeit der App)
-node --test tests/training.test.mjs tests/core.test.mjs
+npm ci                           # esbuild (Build-Werkzeug, keine Laufzeitabhängigkeit der App)
+node --test tests/*.test.mjs     # alle Testdateien (training, core, voice, session-progression, release-cache)
+for s in 7 99 2026; do RZ_SEED=$s node --test tests/*.test.mjs; done   # zufallsbasierte Planung mit festen Seeds
 node tests/baseline.mjs          # Vergleichsbasis Kickboxen (muss bei reinen Umbauten identisch bleiben)
 python3 tools/build_pwa.py
 cp pwa/index.html pwa/sw.js pwa/manifest.webmanifest .
 # Gesamtprüfung (einige Minuten): jede Einheit aller Sportprofile im geführten Training bis zum Abschluss
 node tests/final-check.mjs
-node tests/final-browser.cjs     # Ansichten 390 px, Offline, Inbetriebnahme – am ausgelieferten Stand
+timeout 280 node tests/final-browser.cjs   # Ansichten 390 px, Offline, Inbetriebnahme – am ausgelieferten Stand
+python3 tools/release.py ../release      # Prod-Stand bauen, danach: node tests/isolation.e2e.mjs ../release
 ```
+
+Automatische Tests ersetzen keine Gerätetests: Ton (Gong, Ansagen, Musik), Bildschirmsperre und Vollbild werden zusätzlich auf echten iPhones geprüft ([Geräte-Checkliste](docs/geraete-checkliste.md)).
 
 Der Build setzt die App aus `src/` zusammen (siehe Technik) und schreibt die lesbare Gesamtfassung nach `build/ringzeit.html` – genau diese Datei prüfen die Tests. App-Kennung und Name liest er aus `APP_ID`/`APP_NAME` in `src/app/06-storage.js`. `build/`, `pwa/` und `node_modules/` werden nicht hochgeladen.
 

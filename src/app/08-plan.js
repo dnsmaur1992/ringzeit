@@ -486,8 +486,12 @@
   const NO_STUDIO = new Set(["cond.bear_crawl", "cond.sprints", "pow.broad_jumps", "cond.shuttle_runs"]);
   // Teil 91: the ITF fundamental exercises and the stance drill only in ITF units
   const ITF_ONLY_EX = new Set(["warm.saju_jirugi", "warm.saju_makgi", "warm.itf_stances"]);
+  // Teil 99 (Betreiber 14.12.2026): the exercises for the long range and the lead leg (skip step) only in Light and Full
+  // Contact – the other sports and disciplines keep their picks exactly
+  const LCFC_ONLY_EX = new Set(["warm.skip_step_footwork", "str.band_side_kick", "cond.iv_shadow_range"]);
   function okEx(e, loc, eq) {
     if (ITF_ONLY_EX.has(e.key) && !(isTkd() && tkdUnitStyle() === "itf")) return false;
+    if (LCFC_ONLY_EX.has(e.key) && !kickMobOn()) return false;
     if (isBox() && BOXT.BOX_NO_EX.has(e.key)) return false; // no kick exercises in boxing
     if (isTkd() && TKDT.NO_EX.has(e.key)) return false; // no kickboxing technique exercises in taekwondo (own plans: 6b/6c)
     if (e.cat === "plyo" && !plyoFits(e.key)) return false; // Federn & Antritt: only the drills of the sport and discipline
@@ -537,11 +541,19 @@
       // Teil 91: Saju Jirugi, Saju Makgi and the stance drill as the ITF warm-up
       warm: ["warm.saju_jirugi", "warm.saju_makgi", "warm.itf_stances"],
     },
+    /* Teil 99 (Betreiber 14.12.2026, Einflüsse aus dem Savate): Light and Full Contact fight at long range with the lead
+       leg – a steady standing leg, the side kick strength of the hip, light feet and a free hip for the turn */
+    lcfc: {
+      str: ["str.band_side_kick", "str.single_leg_kick_hold", "str.single_leg_calf_raises", "str.copenhagen_plank", "str.side_plank", "str.bulgarian_split_squats"],
+      cond: ["cond.kick_intervals", "cond.rope_intervals", "cond.stepping_and_light_footwork", "cond.shadow_sprints"],
+      mob: ["mob.90_90_hip_switches", "mob.kick_holds", "mob.controlled_leg_swings", "mob.adductor_rockbacks", "mob.active_leg_raises"],
+      warm: ["warm.skip_step_footwork", "warm.footwork_drill"],
+    },
   };
   const SPORT_W = 2;
   const sportFocus = (cat) => {
     const sp = sportNow(),
-      k = sp === "boxing" ? "boxing" : sp === "taekwondo" ? (tkdUnitStyle() === "itf" ? "itf" : "wt") : null;
+      k = sp === "boxing" ? "boxing" : sp === "taekwondo" ? (tkdUnitStyle() === "itf" ? "itf" : "wt") : kickMobOn() ? "lcfc" : null;
     return k ? SPORT_FOCUS[k][cat] || null : null;
   };
   function pickEx(cat, n, loc, eq, used, prefer) {
@@ -594,7 +606,7 @@
   // the two kick holds are side-kick positions: only with side and back kicks
   const KF_STR = ["str.copenhagen_plank", "mob.active_leg_raises", "str.single_leg_calf_raises", "str.hanging_knee_raises"],
     KF_FRONT = ["str.hanging_knee_raises", "mob.active_leg_raises", "str.dead_bugs", "str.hollow_hold"],
-    KF_SIDE = ["str.single_leg_kick_hold", "str.glute_bridges", "str.copenhagen_plank", "mob.kick_holds"],
+    KF_SIDE = ["str.single_leg_kick_hold", "str.glute_bridges", "str.copenhagen_plank", "mob.kick_holds", "str.band_side_kick"],
     ROT_STR = ["str.russian_twists", "str.pallof_press", "str.cable_woodchop", "str.plank_shoulder_taps"],
     HAND_STR = ["str.push_ups", "str.plank_shoulder_taps", "str.band_face_pulls", "str.cable_face_pulls", "pow.explosive_push_ups"];
   const FOCUS_STR = {
@@ -623,6 +635,11 @@
     cutRing: ["pow.lateral_bounds", "str.single_leg_calf_raises", "str.lunges", "str.bulgarian_split_squats"],
     // Teil 88: the knee held high on a steady standing leg
     kickFake: ["str.hanging_knee_raises", "mob.active_leg_raises", "str.single_leg_calf_raises", "str.hollow_hold"],
+    // Teil 99: the lead leg out of the skip step (steady standing leg, light calves), kick then hands (trunk turns over),
+    // the stop kick (side kick strength of the hip)
+    skipOpener: ["str.band_side_kick", "str.single_leg_kick_hold", "str.single_leg_calf_raises", "mob.kick_holds"],
+    kickPunch: ["str.single_leg_calf_raises", "str.russian_twists", "str.pallof_press", "str.side_plank"],
+    stopKick: ["str.band_side_kick", "str.single_leg_kick_hold", "str.copenhagen_plank", "str.glute_bridges"],
     def: ["str.neck_iso_hold", "str.dead_bugs", "str.hollow_hold", "str.pallof_press", "str.plank"],
     k_dol: KF_STR,
     k_ban: KF_STR,
@@ -701,6 +718,21 @@
       { id: "cutRing", tag: "mix" },
       // Teil 88 (Wallace): fake a kick, then the combination – kickboxing only
       { id: "kickFake", tag: "kick", lvl: 1 },
+      /* Teil 99 (Betreiber 14.12.2026, Einflüsse aus dem Savate): the partner comes in, you stop him with the lead side kick
+         before he arrives, then your hands or the rear kick – Light and Full Contact (above the belt, WAKO) */
+      {
+        id: "stopKick",
+        tag: "mix",
+        lvl: 1,
+        kinds: "evade",
+        disc: ["lc", "fc"],
+        counters: [
+          { d: "stopk", att: "jab", c: ["cross", "hook"] },
+          { d: "stopk", att: "cross", c: ["cross", "hook", "roundh"] },
+          { d: "stopk", att: "front", c: ["cross", "hook"] },
+          { d: "stopk", att: "round", c: ["cross", "round"] },
+        ],
+      },
     ],
     boxing: [
       { id: "tallOpp", tag: "hand", ap: tallAp },
@@ -720,7 +752,7 @@
   const tacticFoci = () => {
     const sp = isTkd() ? "taekwondo" : isBox() ? "boxing" : "kickboxing",
       ka = kneeAnk();
-    return (TACTIC[sp] || []).filter((th) => !th.lvl || techniqueLevel() >= th.lvl).map((th) => ({ ...th, counters: th.counters && th.counters.filter((c) => !(c.low && (ka || !EXTRA[discOf()] || grpLk()))) }));
+    return (TACTIC[sp] || []).filter((th) => (!th.lvl || techniqueLevel() >= th.lvl) && (!th.disc || th.disc.includes(discOf()))).map((th) => ({ ...th, counters: th.counters && th.counters.filter((c) => !(c.low && (ka || !EXTRA[discOf()] || grpLk()))) }));
   };
   // taekwondo: one kick per unit; it shows up in most combos of the unit (tkdCombo)
   const TKD_KF = ["dol", "ap", "yeop", "nae", "dwi", "mireo", "ban"];
@@ -1388,8 +1420,9 @@
     return out;
   }
   /* head-height kicks: they need warm hips, so never in the opening round(s) */
-  const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk", "jshook"]);
+  const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk", "jshook", "skroundh"]);
   const LOWER = {
+    skroundh: "skround",
     roundh: "round",
     axe: "front",
     hookk: "round",
@@ -1425,6 +1458,8 @@
     jam: ["Kick mit dem Knie stoppen", "Jam the kick with your knee"],
     lean: ["Zurücklehnen", "Lean back"],
     angle: ["Schräg ausweichen (V-Schritt)", "Angle off (V-step)"],
+    // Teil 99: stop the attack with the lead side kick before it arrives (stop kick)
+    stopk: ["Mit dem Sidekick vorne stoppen", "Stop it with the lead side kick"],
   };
   Object.assign(DEFS, TKDT.DEFS, ITFT.DEFS); // taekwondo defences (Zurückweichen, Ausweichen, Abblocken, Eindrehen)
   const COUNTER_ATT = {
@@ -1464,6 +1499,8 @@
     jam: ["round", "side", "cross"],
     lean: ["side", "front", "cross"],
     angle: ["hook", "cross", "round"],
+    // (Teil 99: the lead leg lands forward out of the stop kick – the rear side follows)
+    stopk: ["cross", "roundh", "round"],
   };
   // low kicks: checked and stepped out half and half – alternating within a session, random start
   let lowTurn = 0;
@@ -1503,6 +1540,9 @@
         return ["cross", "crossb", "jab", "round", "roundh", "lowk"].includes(t);
       case "lift":
         return ["round", "roundh", "cross", "lowk"].includes(t);
+      // (Teil 99: the stop kick lands the lead leg forward – the rear hand or the rear kick next)
+      case "stopk":
+        return has([["cross"], ["crossb"], ["round", "R"], ["roundh", "R"]]);
       case "jam":
         return ["round", "roundh", "side", "front", "cross", "jab", "lowk"].includes(t);
       case "lean":
@@ -2089,9 +2129,10 @@
   }
   /* the modality of an interval or endurance block: what the place, the equipment and the limits allow */
   const IV_MOD = {
-    base: ["cond.iv_machine", "cond.iv_run", "cond.iv_rope", "cond.iv_bag", "cond.iv_shadow"],
-    x4: ["cond.iv_machine", "cond.iv_run", "cond.iv_rope", "cond.iv_bag", "cond.iv_shadow"],
-    thr: ["cond.iv_machine", "cond.iv_run", "cond.iv_rope", "cond.iv_bag", "cond.iv_shadow"],
+    // (Teil 99: the long-range shadow fight – Light and Full Contact only, okEx; in basic endurance one of the three parts)
+    base: ["cond.iv_machine", "cond.iv_shadow_range", "cond.iv_run", "cond.iv_rope", "cond.iv_bag", "cond.iv_shadow"],
+    x4: ["cond.iv_machine", "cond.iv_run", "cond.iv_rope", "cond.iv_bag", "cond.iv_shadow", "cond.iv_shadow_range"],
+    thr: ["cond.iv_machine", "cond.iv_run", "cond.iv_rope", "cond.iv_bag", "cond.iv_shadow", "cond.iv_shadow_range"],
     lac: ["cond.iv_bike", "cond.iv_sprint", "cond.iv_bag_max", "cond.iv_shadow_max", "cond.iv_shadow"],
     alac: ["cond.iv_bike", "cond.iv_sprint", "cond.iv_shadow_max", "cond.iv_bag_max", "cond.iv_shadow"],
   };

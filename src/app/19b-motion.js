@@ -135,6 +135,15 @@
           { q: { [Ft]: [140, 104], [K]: [1, -1], s: [106, 69], h: [100, 50] }, d: 0.14 },
           { q: { [Ft]: [160, 52], [K]: [1, -0.2], s: [100, 72], h: [89, 58] }, d: 0.18, hold: 0.18 },
         ];
+      /* Teil 99: the skip step – the rear foot closes up to the lead foot with a small hop, then the lead leg kicks (side
+         kick or roundhouse); the rear foot stays where it closed up */
+      case "skside":
+      case "skround":
+      case "skroundh": {
+        const up = { f: [122, 148] },
+          kick = cbFrames(x === "skside" ? "side" : x === "skround" ? "round" : "roundh", "L");
+        return [{ q: { ...up, s: [118, 66], h: [122, 45] }, d: 0.2, hop: 5 }, ...kick.map((fr) => ({ ...fr, q: { ...up, ...fr.q } }))];
+      }
       case "side":
         return [
           { q: { [Ft]: [132, 104], [K]: [1, -0.7], s: [106, 70], h: [97, 56] }, d: 0.28 },

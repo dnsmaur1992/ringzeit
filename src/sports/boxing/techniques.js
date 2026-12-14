@@ -32,6 +32,10 @@ export const BOX_THEMES = [
 
 /* catalogue exercises that are about kicks (or whose text mentions kicks): not part of boxing sessions */
 export const BOX_NO_EX = new Set([
+  // Teil 99: the lead-leg exercises of Light and Full Contact
+  "warm.skip_step_footwork",
+  "str.band_side_kick",
+  "cond.iv_shadow_range",
   "cond.kick_intervals",
   "str.single_leg_kick_hold",
   "str.cable_woodchop",

@@ -1564,3 +1564,142 @@ Betreiber: Gewichte und Wiederholungen im Verlauf mit kleinen Balken wie die Hal
   bei Kraft und Haltezeiten unter dem Namen, damit lange Namen nicht in die Balken laufen.
 - Tests 391 (1 neu; im Teil-93-Test zählen die Balken nur noch im Teil Haltezeiten, weil Kraft jetzt auch welche hat).
   Baseline und Stimmpakete unverändert.
+
+## Teil 95: Durchsicht der ganzen App (08.12.2026)
+
+Betreiber: „gehe nochmal die ganze App durch und optimiere wo möglich“ – Fehler & Ungereimtheiten, Bedienung & Optik,
+Tempo & Größe, Trainingsinhalte; direkt beheben; gespeicherte Daten bleiben kompatibel. Geprüft am Handy-Format (390 px
+und 375 × 667 px), Deutsch/Englisch, alle vier Sportarten/Stile, alle Seiten, Einheiten und der Trainingsmodus.
+- **Fehler:** WT-Formenrunden hießen „Tul“ – jetzt „Poomsae“ (`sparModeLbl`, `13-training-flow.js`, `37-training-mode.js`).
+  Knie-/Sprunggelenkbeschwerden: „Schienbein am Sandsack“ und „Fußballen am Sack“ (`risky`) entfallen in der Abhärtung,
+  auch in Taekwondo (`08-plan.js`); Formen mit Sprüngen bekommen den Hinweis „Sprünge nur andeuten, Stellungen etwas
+  höher“ (`taskDesc`). „Die Techniken einzeln“ nennt jede Technik nur einmal (`08d-prep.js`). K.-o.-Hinweis: „laut
+  WAKO-Regelwerk“ nur noch bei Kickboxen, sonst neutral mit Verweis auf den Verband (`koHint` als Funktion); Tour und
+  Erste Hilfe ohne WAKO-Bezug. Federzeit unter einer Minute in Sekunden. Gewichtsklassenfeld mit „kg“.
+- **Bedienung & Optik:** Trainingsmodus: Kombination direkt unter dem Titel, Beschreibung danach; auf kleinen Handys
+  (bis 740 px Höhe) kleinerer Ring und Schrift. Fitnesstest-Grafik: seitliche Beschriftungen neben der Grafik.
+  „Sandsack, Partner oder Gruppe“ zweispaltig (kein „Sandsac/k“), Silbentrennung in Auswahlknöpfen; Tritt-Serien brechen
+  nur als Ganzes um; Blockköpfe („2 min“) ohne Umbruch; DE/EN-Umschalter 30 × 38 px; „iPhone-Stimme (Reserve)“
+  eingerückt; „Wenig Zeit“-Text als Angebot formuliert.
+- **Tempo:** Ladebildschirm beim Start 2 s statt 3,5 s, beim Erstellen einer Einheit 2,5 s statt 3,8 s (Antippen
+  schließt wie bisher). Start und Seitenaufbau gemessen (Desktop ca. 90 ms bis DOMContentLoaded, Ansichten < 10 ms);
+  die Datei ist bereits verkleinert, kein gefahrloser Ballast.
+- **Trainingsinhalte:** je Sportart und Einheitstyp 12 Einheiten erzeugt – keine Mischtexte DE/EN, keine
+  „undefined“; die festen Grundübungen der Kraft-Einheiten sind gewollt (vergleichbare Kraftwerte).
+- Tests 392 (1 neu). **Baseline neu aufgezeichnet (begründet):** 38 Abweichungen – 37 × Text „Die Techniken einzeln“
+  (doppelte Techniken nur noch einmal genannt, keine Planänderung) und im Profil mit Knie-Einschränkung die Abhärtung
+  „Schienbein am Sandsack“ → „Rumpf an den Sack“ (kein Aufprall mit dem Schienbein bei Kniebeschwerden).
+  Stimmpakete unverändert. Dev 202612081544, Prod 202612090721.
+
+## Teil 96: Seitstütz und Copenhagen Plank je Seite (09.12.2026)
+
+Betreiber (Bild aus dem Trainingsmodus): Seitstütz „30–45 s je Seite“ lief nur einmal, dann kam die nächste Übung.
+Entscheidungen: links und rechts einzeln eintragen, 10 s Seitenwechsel.
+- **Fehler:** Im Trainingsmodus (▶ „startet alle Sätze“) bekamen nur einbeinige Halteübungen zwei Seiten. Jetzt auch
+  Seitstütz und Copenhagen Plank (`SIDE_HOLD`, `lrEx`, `changeSec` in `33-dose.js`): links (Stoppuhr) → 10 s
+  Seitenwechsel → rechts (Stoppuhr) → Pause/nächster Satz. Einträge `rL`/`rR`, maßgeblich die schwächere Seite (`r`,
+  `legSync`); der Satz ist erst mit beiden Seiten erledigt. Planansicht-Timer ebenfalls 10 s und links/rechts. Hinweis
+  „links halten, Seitenwechsel, rechts halten …“. Einbeinige Halteübungen behalten 5 s.
+- **Nebenbefund:** Zwischen Abhärtungssätzen (Faust im Handschuh, Bauch, Faust-Stütz, Fingerspitzen …) stand
+  „Seitenwechsel“ – jetzt „Pause“; Nacken-Richtungen „Positionswechsel“ (`prescription.js`, `rxLabel`).
+- Geprüft: alle „je Seite“-Übungen mit Timer. Übrige hatten schon zwei Seiten; Mobility/Aufwärmen mit „8 je Seite ·
+  ca. 4 Min.“ laufen bewusst als Gesamtzeit (Seitenwechsel nach Wiederholungszahl).
+- Tests 393 (1 neu; Teil-91-Test auf 10 s und links/rechts angepasst). **Baseline begründet geändert:** Copenhagen Plank
+  in 10 Profilen 5 s länger (65 → 70 s bzw. 95 → 100 s) – der Seitenwechsel dauert 10 statt 5 s. Stimmpakete
+  unverändert. Dev 202612090931, Prod 202612090944.
+
+## Teil 97: Links/Rechts im Planansicht-Timer, Richtungspfeile, Ausrüstung anschaffen (09.12.2026)
+
+Betreiber: Punkt 4 der offenen Liste; Richtung bei Dehn- und Halteübungen ohne Animation; Ratgeber zur Anschaffung je
+Sportart mit Priorität.
+- **Planansicht-Timer** (`15-player.js`): einbeinige Halteübungen und Seitstütz „Links · Seitenwechsel · Rechts“ statt
+  „Bein 1/2 · Bein 2/2“ bzw. „Seite 1/2“.
+- **Richtungspfeile** (`20e-sketch-dirs.js`, `arrows` in `19-sketches.js`): alle 15 Skizzen ohne Bewegung (Dehnungen
+  im Cool-down, tiefe Hocke, Unterarmstütz, Hollow Hold, Dead Hang, Seitstütz, Copenhagen Plank, Faust-Stütz) zeigen
+  einen goldenen Pfeil – Dehnrichtung bzw. worauf man beim Halten drückt. Die Nacken-Isometrie hatte schon Pfeile.
+- **Ratgeber „Ausrüstung anschaffen“** (`34h-gear-buy.js`): je Sportart/Stil drei Prioritäten (1 Schutz/Verein,
+  2 größter Nutzen zuhause, 3 später), mit Nutzen und Verweis, wie Ringzeit das Gerät einplant; Pflicht im Wettkampf nur
+  mit Verweis auf Regelwerk und Ausschreibung, keine Marken/Preise. Steht vor dem Energie-Thema.
+- Nebenbei: Erste-Hilfe-Text bei Taekwondo nach der Teil-95-Umformulierung wieder „danach ist eine Pause nötig“.
+- Tests 394 (1 neu; drei alte Tests auf Links/Rechts bzw. den neuen Artikel in der Reihenfolge angepasst). Baseline und
+  Stimmpakete unverändert. Dev 202612091034, Prod 202612091046 (unabhängig geprüft: Dev `11a0020`, Prod `b683c3e`).
+
+## Teil 98: Auftrag „Qualitätsprüfung ab Teil 98“ – Doku, Datenvalidierung (09.12.2026)
+
+Auftrag des Betreibers (Abschnitte 2 und 10, Priorität 1). Ausgangsstand frisch geklont: Dev `11a0020`, Prod `b683c3e`.
+- **Dokumentation:** Teil 95–98 hier nachgetragen; `release.md` (Tabelle bis Teil 98), README (Funktionen, Prüfbefehle,
+  Stand), `trainingslogik.md` (Seiten, Einschränkungen, nicht verfügbare Einträge). Zählung am Stand Teil 98:
+  **395 automatisierte Tests** (`node --test tests/*.test.mjs`: `training` 354, `core` 28, `voice` 8,
+  `session-progression` 4, `release-cache` 1; die Zahlen in früheren Teilen meinen dieselbe Summe), dazu Kickbox-Vergleich (24 Profilläufe × 9 Einheiten + 2
+  Abläufe), Gesamtprüfung 13, Browserprüfung 13, Isolation 12. **149 Übungen** im Katalog (Aufwärmen 13, Kondition 31,
+  Kraft 47, Mobility 21, Cool-down 11, Schnellkraft 5, Vorbereitung 2, Federn & Antritt 19), 73 Sparrings-/Formaufgaben,
+  23 Abhärtungs- bzw. Griffübungen, 145 Skizzen.
+- **Baseline seit Teil 94:** Teil 95 und 96 wie oben begründet; Teil 97 und 98 unverändert.
+- **Dev ↔ Prod:** Prod `b683c3e` entspricht genau `tools/release.py` aus Dev `11a0020` – Unterschiede nur Versionsstempel
+  (`sw.js`, `APP_VER`), die daraus berechneten CSP-Hashes und die je Repo eigenen Test-Anleitungen
+  (`docs/technik-fitness-test.md`, `docs/einheiten-progression-test.md`) sowie `docs/todo-bedienung-akku.md` (nur Prod,
+  nicht Teil des Release-Wegs).
+- **Beschädigte Übungseinträge** (`06b-sanitize.js` `itemBad`, `13-training-flow.js`, `15-player.js`,
+  `37-training-mode.js`, `12-progression.js`, `38-events.js`): Eine Übung ohne id (`{}`), mit unbekannter id, unbekannter
+  Art, eine Runde ohne Rundenart oder mit unbekannter Übung/Aufgabe, eine unbekannte Abhärtung, `null` oder Text
+  werden **nicht mehr weggelassen** – Haken und Sätze hängen an der Position („1.2“), eine Lücke hätte sie auf die nächste
+  Übung verschoben. Der Eintrag bleibt auf wenige sichere Felder gekürzt an seiner Stelle (eine id nur als einfacher
+  Schlüssel), wird als „Übung nicht verfügbar“ gezeigt (kein Haken, kein Timer, keine Info), im Training übersprungen,
+  hält die Einheit nicht offen und landet nicht ohne id im Verlauf. Eine unbekannte Runde bleibt eine Runde (frei im
+  Rundentimer, abhakbar). Kennt eine spätere Version die id, erscheint die Übung wieder. Vorher: Absturz der
+  Einheitenansicht bei `{}` (bekannt seit Teil 74), Wegfallen der übrigen Arten.
+- **Beschädigte Blöcke** bleiben als leerer Platzhalter an ihrer Stelle; `hydrate`/`slimSessions`/`migrateExIds`
+  stürzten bei `null` als Block ab (beim Start der App!) – abgesichert.
+- **Verlauf:** Sätze einer unbekannten Übung (einfacher Schlüssel) bleiben erhalten; Verlauf, Bestleistungen und
+  Progression übergehen sie.
+- **Unmögliche Werte:** Wiederholungen/Sekunden über 3600, Gewicht über 500 kg oder unter 0 gelten als „nicht
+  eingetragen“ (beim Laden und beim Tippen, `PERF_MAX`). Die echte Sicherung lädt unverändert (gleiche Prüfsumme wie vor
+  der Änderung).
+- **Beschädigte Timerdaten:** Ein gespeicherter Fortsetzungsstand wird nur angeboten, wenn Uhr, Phasen und Position die
+  Form haben, die die App schreibt (`resumeSane`).
+- **Nicht lesbarer Speicher beim Start:** Die App startet trotzdem; eine Kopie der Daten bleibt unter
+  `<App-Kennung>.v1.rescue`, verwendet wird der lesbare Teil (ohne geplante Einheiten), Hinweis zum Laden der Sicherung
+  (`hydrateLocal`, `39-boot.js`).
+- **Ohne Befund:** alte Sicherungsformate (numerische ids), fehlende Profilfelder, ungültige Daten, Mehrfachimport
+  (ersetzt statt anzuhängen), Ringwaage-Abgleich (prüft Datum und 25–200 kg, gleicher Tag ersetzt), getrennte Speicher
+  Dev/Prod. Browser-Fuzz: 9 Sorten kaputter Übungen + 3 kaputte Blöcke × 6 Sportarten/Typen, DE/EN, jeder Knopf der
+  Einheit, alle Schritte des Trainingsmodus, Abschluss, Export, Ringwaage-Paket – ohne JS-Fehler.
+- Tests 395 (1 neu; angepasst: zwei Sicherheitstests erwarteten das Weglassen, drei Tests nutzten `{}` als
+  Platzhalter-Übung – jetzt eine echte Übung, weil `{}` ausdrücklich „nicht verfügbar“ ist). Baseline und Stimmpakete
+  unverändert.
+
+## Teil 99: Einflüsse aus dem Savate im Leicht- und Vollkontakt (14.12.2026)
+
+Auf Basis Teil 98 (geliefert, Repos zur Zeit der Arbeit noch auf Teil 97: Dev `11a0020`, Prod `b683c3e`). Betreiber:
+Savate-Einflüsse in Leichtkontakt (LC) und Vollkontakt (FC) – nur die dort erlaubten Techniken, dazu passende Kraft-,
+Dehn- und Ausdauerübungen; **in der App nur Kickbox-Namen** (keine französischen Begriffe). Entscheidungen: immer bei
+LC/FC (kein Schalter), alle vier Technik-Vorschläge, alle vier Übungs-Vorschläge.
+
+- **Regelrahmen (WAKO LC und FC):** Treffer nur über dem Gürtel, Fußfeger in Knöchelhöhe; Hook-Kick und Axe-Kick im LC nur
+  mit der Sohle. Savate-Tiefschläge (Tritt gegen das Schienbein, gestoßener Tritt gegen das Bein) sind dort verboten und
+  kommen deshalb nicht vor. Übernommen wird, was Savate im erlaubten Rahmen auszeichnet: lange Distanz, das vordere Bein
+  aus dem Nachstellschritt, der Stopp-Tritt und die Hand sofort nach dem Kick.
+- **Neue Techniken** (`src/sports/kickboxing/techniques.js`, nur LC/FC, ab „Kurze Kombinationen sicher“, nicht mit Knie- oder
+  Sprunggelenk-Einschränkung, nicht in Kick Light/K1): „Sidekick mit Nachstellschritt Körper“ (`skside`), „Roundhouse mit
+  Nachstellschritt Körper/Kopf“ (`skround`, `skroundh`). Immer das vordere Bein (keine Seitenansage). Sie eröffnen eine
+  Kombination; flüssig weiter geht es mit dem Cross (bzw. nach dem Sidekick auch mit dem Kopfkick hinten – wie beim
+  Sidekick) (`08g-flow.js` FLUENT, FLUENT_OPEN). Animation: kleiner Hüpfer, der hintere Fuß schließt auf, dann der Kick
+  (`19b-motion.js`). Eigene Kombinationen aus dem Verein können sie enthalten (nur LC/FC). Grundlagen festigen bekommt sie
+  bewusst nicht: Schritt und Kick müssen koordiniert sein, und die wenigen vertrauten Kombinationen der Woche sollen
+  wiederkommen (mit den Techniken schon auf Stufe 0 kam die Wochen-Wiederholung über 30 Startwerte seltener vor).
+- **Neue Schwerpunkte** (LC/FC, ab Stufe 1): „Mit Nachstellschritt eröffnen“ (`skipOpener`, Kombination beginnt mit einem
+  Nachstellschritt-Kick), „Kick landet, sofort die Hand“ (`kickPunch`, mindestens ein Kick → Faust), taktisch „Mit dem
+  Sidekick stoppen, dann kontern“ (`stopKick`, `08-plan.js` TACTIC mit neuer `disc`-Prüfung): Der Partner greift an (Jab,
+  Cross, Frontkick, Roundhouse), du stoppst mit dem Sidekick vorne (`DEFS.stopk`), danach Cross, Haken bzw. hinterer Kick
+  (`ANSWER.stopk`, `followOk`). Je Schwerpunkt Leitsatz (DE/EN), Titel und Kraftliste (`FOCUS_STR`).
+- **Übungen** (angehängt, ids 149–151, nur LC/FC – `LCFC_ONLY_EX` in `okEx`; andere Sportarten und Disziplinen planen
+  dadurch genau wie vorher): „Nachstellschritt-Fußarbeit“ (Aufwärmen), „Sidekick gegen Band“ (Kraft, pro Bein, links/rechts
+  eingetragen), „Schattenkampf lange Distanz“ (Ausdauer-Intervallart, in der Grundlagenausdauer einer der drei Teile).
+  Die gewünschte „90/90-Hüftrotation“ gab es schon (`mob.90_90_hip_switches`) – sie wird jetzt in LC/FC bevorzugt.
+  Skizzen und Coaching-Hinweise in `20f-long-range.js`.
+- **Bevorzugte Übungen LC/FC** (`SPORT_FOCUS.lcfc`, vorher hatte Kickboxen keine Liste): Kraft für Standbein und Sidekick,
+  Kondition mit Kick-Intervallen und leichter Beinarbeit, Mobility mit 90/90, Kick-Halten und Beinschwüngen, Aufwärmen mit
+  Nachstellschritt- und Beinarbeit-Drill.
+- **Stimme:** 27 neue deutsche und 25 englische Ansageteile (Technik-Namen, Leitsätze, Abwehr). `build_voice.py` hat dafür
+  einen Modus `--missing`: vorhandene Aufnahmen bleiben Byte für Byte, nur fehlende Teile werden aufgenommen und angehängt.
+- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 100.

@@ -331,6 +331,10 @@
     jback: "R",
     jshook: "R",
     swfront: "L",
+    // Teil 99: the skip step always kicks with the lead leg
+    skside: "L",
+    skround: "L",
+    skroundh: "L",
   };
   const DEF = {
     hook: "L",
@@ -369,6 +373,9 @@
     "lowk",
     "knee",
     "jknee",
+    "skside",
+    "skround",
+    "skroundh",
   ]);
   /* the side of every strike (straight punches too) – the movement rules of the combo builder use it (08g-flow.js) */
   function rawSides(c) {
@@ -658,6 +665,8 @@ ${setupFields(setup, ty)}
     const b = sess.blocks[bi],
       lg = S.profile.lang === "de" ? 0 : 1;
     let h = "";
+    // Teil 98: a block that could not be read from a backup – kept in place, shown as not available
+    if (b.na) return `<div class="block" data-block="${bi}"><div class="ex na"><div class="tx"><b>${esc(t("exNA").t)}</b><div>${esc(t("exNA").d)}</div></div></div></div>`;
     h += `<div class="block" data-block="${bi}">${blockHead(b, sess)}`;
     // partner theme blocks (Teil 43): the theme of the unit above them
     if (b.pblk) h += `<div class="pbtheme"><span class="sub">${esc(t("pBlk").theme)}</span><b>${esc(pbTheme(sess))}</b></div>`;
@@ -666,6 +675,13 @@ ${setupFields(setup, ty)}
     b.items.forEach((it, n) => {
       const checked = itemDone(sess, bi, n),
         itemAttr = `data-item="${bi}.${n}"`;
+      // Teil 98: a placeholder for an entry this version cannot show – no tick, no timer, no info, not startable
+      if (itemBad(it)) {
+        const na = t("exNA");
+        // (a round stays a round: the round timer runs it as a free round, so it can be ticked like the others)
+        h += `<div class="ex na${b.rounds && checked ? " past" : ""}" ${itemAttr}>${b.rounds ? checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview) : `<span class="num">${pad(n + 1)}</span>`}<div class="tx"><b>${esc(na.t)}</b><div>${esc(na.d)}</div></div></div>`;
+        return;
+      }
       if (it.kind === "round" && it.k === "ex") {
         const x = exText(it.id);
         h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx">${exName(it.id, x.name)}<div>${esc(x.desc)}</div>${paceTxt(it) ? `<div class="last">${paceTxt(it)}</div>` : ""}${altBtn(sess, bi, n, preview)}${hasKg(it.id) ? setsHtml(sess, bi, n, b, it.id, true, preview) : ""}</div></div>`;

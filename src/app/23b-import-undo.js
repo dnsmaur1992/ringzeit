@@ -43,10 +43,12 @@
   function importAsk(o) {
     const I = t("impSafe");
     // a trial load: how many entries cannot be repaired – nothing is changed yet
-    let dropped = 0;
+    let dropped = 0,
+      bad = 0;
     try {
       hydrate(JSON.parse(JSON.stringify(o.data)));
       dropped = sanDropped;
+      bad = sanBad;
     } catch (e) {
       return toast(t("impBad"));
     }
@@ -65,7 +67,7 @@
     openSheet({
       kind: "confirm",
       title: t("imp"),
-      lines: [t("impConfirm")(when), I.kept, ...(dropped ? [I.dropped(dropped)] : [])],
+      lines: [t("impConfirm")(when), I.kept, ...(dropped ? [I.dropped(dropped)] : []), ...(bad ? [I.bad(bad)] : [])],
       run: () => {
         // the safety copy right before replacing; if it cannot be stored, ask once more
         if (undoWrite()) return load(true);

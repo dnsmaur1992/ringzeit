@@ -159,6 +159,10 @@ export const EX_KEYS = [
   "warm.saju_jirugi", // 146
   "warm.saju_makgi", // 147
   "warm.itf_stances", // 148
+  // Teil 99 (14.12.2026): long range and the lead leg – Light and Full Contact
+  "warm.skip_step_footwork", // 149
+  "str.band_side_kick", // 150
+  "cond.iv_shadow_range", // 151
 ];
 const LEGACY = new Map(EX_KEYS.map((k, i) => [k, i]));
 /** old numeric id → stable id (anything else is returned unchanged) */

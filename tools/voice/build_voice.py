@@ -9,10 +9,16 @@ Voices (Piper, both CC0 – free to use, no attribution required):
 Unpack them into a folder (default tools/voice/models/, not part of the repo) and run:
   pip install piper-tts ; node tools/voice/inventory.mjs ; python3 tools/voice/build_voice.py [models-folder] [pack ...]
 (packs: de, de-f, en – default all)
+Only new parts (Teil 99): put --missing first – the clips already in voice/<pack>.bin stay byte for byte, only the parts
+of phrases.json without a clip are recorded and appended (the voice sounds a little different each run, so a full run
+would change every clip):  python3 tools/voice/build_voice.py --missing [models-folder] [pack ...]
 Needs ffmpeg. The app looks a part up by its key (lower case, as voiceSegs() in src/app/25-announcer.js cuts the text)."""
 import json, os, subprocess, sys, tempfile, wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MISSING = len(sys.argv) > 1 and sys.argv[1] == "--missing"
+if MISSING:
+    del sys.argv[1]
 MODELS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "tools", "voice", "models")
 # pack -> (language of the parts, model, name, speed): the German voices a bit brisker, like a coach (Teil 83)
 VOICES = {
@@ -46,8 +52,17 @@ def main():
         calm = SynthesisConfig(length_scale=1.3, noise_scale=0.6, noise_w_scale=0.8)
         voice = PiperVoice.load(model(name))
         idx, blob = {}, bytearray()
+        if MISSING:
+            # keep every clip there is, in its order; record only what is missing
+            old = json.load(open(os.path.join(out_dir, pack + ".json"), encoding="utf-8"))["clips"]
+            data = open(os.path.join(out_dir, pack + ".bin"), "rb").read()
+            for key, (off, ln) in sorted(old.items(), key=lambda kv: kv[1][0]):
+                idx[key] = [len(blob), ln]
+                blob += data[off : off + ln]
         with tempfile.TemporaryDirectory() as tmp:
             for key, entry in sorted(parts.items()):
+                if key in idx:
+                    continue
                 text, style = entry if isinstance(entry, list) else (entry, "")
                 said = text
                 for a, b in SAY[lang].items():

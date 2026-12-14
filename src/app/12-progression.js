@@ -129,6 +129,9 @@
     if (sess)
       sess.blocks.forEach((b, bi) =>
         b.items.forEach((it, ni) => {
+          // Teil 98: an exercise this version cannot show cannot be done – it does not hold the unit open (a round of the
+          // round timer still counts: the timer runs it as a free round)
+          if (!b.rounds && itemBad(it)) return;
           total++;
           if (itemDone(sess, bi, ni)) done++;
         }),

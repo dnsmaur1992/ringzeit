@@ -101,8 +101,8 @@
   /* Rounds are stored in each log entry, so planned sessions older than ~3 months can be dropped (smaller, faster saves) */
   function slimSessions(sessions, log) {
     log.forEach((e) => {
-      if (e.src !== "club" && e.rounds == null && sessions[e.date]) {
-        const rb = sessions[e.date].blocks.find((b) => b.rounds);
+      if (e.src !== "club" && e.rounds == null && sessions[e.date] && Array.isArray(sessions[e.date].blocks)) {
+        const rb = sessions[e.date].blocks.find((b) => b && b.rounds && Array.isArray(b.items));
         e.rounds = rb ? rb.items.length : 0;
       }
     });
@@ -117,8 +117,8 @@
     const fix = (o) => {
       if (o && typeof o.id === "number") o.id = keyOfLegacy(o.id);
     };
-    Object.values(st.sessions || {}).forEach((s) => (s.blocks || []).forEach((b) => (b.items || []).forEach(fix)));
-    (st.log || []).forEach((e) => (e.perf || []).forEach(fix));
+    Object.values(st.sessions || {}).forEach((s) => (Array.isArray(s.blocks) ? s.blocks : []).forEach((b) => (b && Array.isArray(b.items) ? b.items : []).forEach(fix)));
+    (st.log || []).forEach((e) => (Array.isArray(e.perf) ? e.perf : []).forEach(fix));
     return st;
   }
   /* the containers first, so the migrations below never stumble over a wrong type (security review 25.11.2026) */
@@ -132,14 +132,16 @@
     return o;
   }
   /* entries the last load left out because they could not be repaired (shown when a backup is loaded) */
-  let sanDropped = 0;
+  let sanDropped = 0,
+    sanBad = 0; // Teil 98: entries kept as "not available" placeholders
   function hydrate(d) {
     d = hydratePre(d);
     const log = d.log || [];
     const oldDose = [0,1,2].includes(d.profile?.level) ? d.profile.level : 0;
     for (const sess of Object.values(d.sessions || {})) {
       if (![0,1,2].includes(sess.fitnessLevel)) sess.fitnessLevel = oldDose;
-      for (const b of sess.blocks || []) if (![0,1,2].includes(b.fitnessLevel)) b.fitnessLevel = sess.fitnessLevel;
+      // (Teil 98: a broken block – null, a number – is passed over here and kept as a placeholder by the check)
+      for (const b of Array.isArray(sess.blocks) ? sess.blocks : []) if (b && typeof b === "object" && ![0,1,2].includes(b.fitnessLevel)) b.fitnessLevel = sess.fitnessLevel;
     }
     const st = migrateExIds({
       v: 2,
@@ -156,6 +158,7 @@
     // every value checked: numbers stay numbers, unknown kinds and broken entries are left out
     const c = sanitizeData(st);
     sanDropped = c.dropped;
+    sanBad = c.bad || 0;
     return c.data;
   }
 

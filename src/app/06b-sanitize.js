@@ -59,6 +59,11 @@
     if (n === undefined) delete o[k];
     else o[k] = n;
   }
+  /* Teil 98 (Auftrag Abschnitt 10): what a set can hold – repetitions or seconds (r, left/right) at most an hour, weight at
+     most 500 kg, nothing below 0. A value outside (a typo, an edited file) counts as "not entered" – it would otherwise
+     show as a record and could pull the progression. The same limits apply when typing (38-events.js). */
+  const PERF_MAX = { r: 3600, rL: 3600, rR: 3600, kg: 500 };
+  const perfVal = (f, v) => (PERF_MAX[f] != null && (v < 0 || v > PERF_MAX[f]) ? null : v);
   /* the set rows: every value a number or null */
   function sanRows(rows) {
     return sanArr(rows).map((r) => {
@@ -66,7 +71,7 @@
       const o = {};
       for (const [k, v] of Object.entries(r)) {
         if (SAN_BAD_KEYS.has(k) || !sanKey(k)) continue;
-        o[k] = v === null || v === "" ? null : typeof v === "boolean" ? v : (sanNum(v, -1, 100000) ?? null);
+        o[k] = v === null || v === "" ? null : typeof v === "boolean" ? v : perfVal(k, sanNum(v, -1, 100000) ?? null);
       }
       return o;
     });
@@ -200,7 +205,10 @@
     if (e.note != null) e.note = sanTxt(e.note) ?? "";
     if (e.perf != null)
       e.perf = sanArr(e.perf).filter((p) => {
-        if (!sanObj(p) || typeof p.id !== "string" || !EX[p.id]) return cnt.n++, false;
+        if (!sanObj(p) || (!EX[p.id] && !sanKey(p.id))) return cnt.n++, false;
+        // Teil 98: the sets of an exercise this version does not know are kept (a newer version may know it); every view
+        // and the progression look exercises up and pass over unknown ones
+        if (!EX[p.id]) cnt.bad++;
         p.sets = sanRows(p.sets);
         if (p.effort != null && !sanKey(p.effort)) delete p.effort;
         return true;
@@ -213,6 +221,17 @@
     return e;
   }
   const SAN_ITEM_KINDS = ["ex", "round", "hard", "run", "exam"];
+  /* Teil 98: an entry of a unit the app cannot show – not an object, an unknown kind, an exercise without a known id, a
+     round without its kind, an exercise round / task / hardening item whose id this version does not know. Checked at
+     run time, so nothing is changed in the stored data. */
+  const itemBad = (it) =>
+    !it ||
+    typeof it !== "object" ||
+    Array.isArray(it) ||
+    (it.kind != null && !SAN_ITEM_KINDS.includes(it.kind)) ||
+    ((it.kind == null || it.kind === "ex") && !(typeof it.id === "string" && EX[it.id])) ||
+    (it.kind === "round" && (!sanKey(it.k) || (it.k === "ex" && !(typeof it.id === "string" && EX[it.id])) || (it.k === "task" && !TASKS.some((q) => q.id === it.id)))) ||
+    (it.kind === "hard" && !HARD.some((h) => h.id === it.id));
   function sanSession(s, ds, cnt) {
     // (Prüfung 03.12.2026) type null is no older shape (those lack the field) and can't be drawn – left out
     if (!sanObj(s) || s.type === null || (s.type != null && !TYPES_OK.includes(s.type)) || !Array.isArray(s.blocks)) return undefined;
@@ -222,20 +241,30 @@
       if (m === undefined) delete s.min;
       else s.min = Math.round(m);
     }
-    s.blocks = s.blocks.filter((b) => sanObj(b) && Array.isArray(b.items));
+    // Teil 98: a broken block keeps its place too (the ticks of the later blocks are "2.0", "3.1" …) – an empty placeholder
+    s.blocks = s.blocks.map((b) => (sanObj(b) && Array.isArray(b.items) ? b : (cnt.bad++, { items: [], na: 1 })));
     for (const b of s.blocks) {
       sanField(b, "min", 0, 300);
       if (b.key != null && !sanKey(b.key)) delete b.key;
       if (b.lbl != null && !sanKey(b.lbl)) delete b.lbl;
       if (b.ivx != null && !sanKey(b.ivx)) delete b.ivx;
       if (b.sets != null) b.sets = sanTxt(b.sets, 200) ?? "";
-      b.items = b.items.filter((it) => {
-        if (!sanObj(it)) return cnt.n++, false;
-        // exercises must exist in the catalogue; other kinds (hardening, focus …) have their own ids – a plain key then
-        if (it.id != null && (typeof it.id !== "string" || ((it.kind == null || it.kind === "ex") ? !EX[it.id] : !sanKey(it.id)))) return cnt.n++, false;
-        // (Prüfung 03.12.2026) only kinds the app draws; a round needs its kind (k), an exercise round a known exercise
-        if (it.kind != null && !SAN_ITEM_KINDS.includes(it.kind)) return cnt.n++, false;
-        if (it.kind === "round" && (!sanKey(it.k) || (it.k === "ex" && !EX[it.id]))) return cnt.n++, false;
+      /* Teil 98 (Auftrag 09.12.2026, Abschnitt 10): a broken or unknown entry is no longer left out – the ticks ("0.2")
+         and the entered sets hang on the position, so a gap would move them onto the next exercise. It stays where it is,
+         reduced to a few safe fields, and is shown as "not available" (itemBad), cannot be started and is skipped by
+         the player; the rest of the unit works as before. An id unknown to this version is kept, so a newer version
+         that knows it shows the exercise again. */
+      b.items = b.items.map((it) => {
+        if (!sanObj(it)) return cnt.bad++, {};
+        if (it.id != null && typeof it.id !== "string") delete it.id;
+        if (itemBad(it) || (it.id != null && it.kind != null && it.kind !== "ex" && !sanKey(it.id))) {
+          cnt.bad++;
+          const o = {};
+          if (sanKey(it.kind)) o.kind = it.kind;
+          if (sanKey(it.id)) o.id = it.id; // (only a plain key – an id that is no plain key is no exercise of any version)
+          if (sanKey(it.k)) o.k = it.k;
+          return o;
+        }
         for (const f of ["combo", "chain"]) if (it[f] != null) it[f] = sanArr(it[f]).filter((x) => typeof x === "string" && /^[a-z0-9_]{1,20}$/.test(x));
         if (it.k != null && !sanKey(it.k)) delete it.k;
         // (01.12.2026: marks set by the planner – an own longer combination, a repeated partner block)
@@ -246,7 +275,7 @@
           if (!sanObj(it.target)) delete it.target;
           else for (const f of ["kg", "r", "s", "reps", "rL", "rR"]) sanField(it.target, f, 0, 100000);
         }
-        return true;
+        return it;
       });
     }
     if (s.perf != null) {
@@ -286,7 +315,7 @@
   /* the whole data set: returns the checked copy and how many entries were left out */
   function sanitizeData(d) {
     // (the same order of keys as the stored data, so a check never changes how the data is saved)
-    const cnt = { n: 0 };
+    const cnt = { n: 0, bad: 0 };
     d = sanObj(d) ? JSON.parse(JSON.stringify(d)) : {};
     const out = {
       v: 2,
@@ -321,5 +350,5 @@
       }),
       ko: sanDate(d.ko) ? d.ko : "",
     };
-    return { data: out, dropped: cnt.n };
+    return { data: out, dropped: cnt.n, bad: cnt.bad };
   }
