@@ -43,7 +43,15 @@ APP_ID=const('APP_ID'); APP_NAME=const('APP_NAME')
 if not re.fullmatch(r'[a-z0-9-]+',APP_ID): raise SystemExit('APP_ID must be lowercase letters, digits and dashes')
 DESC='Trainingsplaner für Kickboxen, Boxen und Taekwondo'
 ver=time.strftime('%Y%m%d%H%M')
-body=src.replace('const APP_VER = "dev";', 'const APP_VER = "'+time.strftime('%d.%m.%Y %H:%M')+'";').replace('<title>'+APP_NAME+'</title>\n','').replace('<meta name="claude:viewport-fit-sides" content="cover" />\n','')
+# (Teil 111) the version of the voice packs: a hash of their files – the app asks for them with it, the service worker keeps
+# them in an own cache across app updates (before, every update threw the ~27 MB away and loaded them again)
+import hashlib
+_vh=hashlib.sha1()
+for _f in sorted(glob.glob('voice/*.json')+glob.glob('voice/*.bin')):
+    _vh.update(_f.encode()); _vh.update(open(_f,'rb').read())
+vver=_vh.hexdigest()[:10]
+if src.count('const VOICE_V = "dev";')!=1: raise SystemExit('VOICE_V not found exactly once')
+body=src.replace('const VOICE_V = "dev";','const VOICE_V = "'+vver+'";').replace('const APP_VER = "dev";', 'const APP_VER = "'+time.strftime('%d.%m.%Y %H:%M')+'";').replace('<title>'+APP_NAME+'</title>\n','').replace('<meta name="claude:viewport-fit-sides" content="cover" />\n','')
 head=f'''<!doctype html>
 <html lang="de">
 <head>
@@ -100,6 +108,8 @@ sw=f'''/* {APP_NAME} service worker: the app works offline; updates are fetched 
    Only caches with this app's own prefix are touched: the stable Ringzeit app shares the origin and keeps its own caches. */
 const PREFIX = "{APP_ID}-";
 const CACHE = PREFIX + "{ver}";
+// the voice packs: their own cache, named by their content – kept across app updates, replaced only when they change
+const VCACHE = PREFIX + "voice-{vver}";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", (e) => {{
   // the new version's files straight from the server, not from the browser's HTTP cache (21.11.2026)
@@ -107,7 +117,7 @@ self.addEventListener("install", (e) => {{
 }});
 self.addEventListener("activate", (e) => {{
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE && !(PREFIX === "ringzeit-" && k.startsWith("ringzeit-dev-"))).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE && k !== VCACHE && !(PREFIX === "ringzeit-" && k.startsWith("ringzeit-dev-"))).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
   );
 }});
 self.addEventListener("fetch", (e) => {{
@@ -116,6 +126,22 @@ self.addEventListener("fetch", (e) => {{
   // offline or after 3 s. Other pages (e.g. installieren.html) are not the app and must never replace it in the cache.
   const path = new URL(e.request.url).pathname,
     appShell = path === new URL("./", location.href).pathname || path.endsWith("/index.html");
+  // voice packs (voice/<lang>.json|bin?v=<hash>): from their own cache; the hash in the address makes them never stale
+  if (path.includes("/voice/")) {{
+    e.respondWith(
+      caches.open(VCACHE).then((c) =>
+        c.match(e.request).then(
+          (hit) =>
+            hit ||
+            fetch(e.request).then((r) => {{
+              if (r && r.ok) c.put(e.request, r.clone());
+              return r;
+            }}),
+        ),
+      ),
+    );
+    return;
+  }}
   if (e.request.mode === "navigate" && !appShell) {{
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request, {{ ignoreSearch: true }})));
     return;
