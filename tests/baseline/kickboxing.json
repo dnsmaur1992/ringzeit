@@ -11071,7 +11071,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "pull"
+          "ang": "sideround"
          }
         ],
         "fitnessLevel": 1
@@ -14362,7 +14362,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "pull"
+          "ang": "shuffle"
          }
         ],
         "fitnessLevel": 1
@@ -17587,7 +17587,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "lstep"
+          "ang": "slipstep"
          }
         ],
         "fitnessLevel": 1
@@ -24413,7 +24413,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "shiftkick",
+          "ang": "kickin",
           "pace": false
          }
         ],
@@ -31255,7 +31255,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "lstep"
+          "ang": "pull"
          }
         ],
         "fitnessLevel": 2
@@ -34510,7 +34510,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "pivot"
+          "ang": "jabin"
          }
         ],
         "fitnessLevel": 1
@@ -40407,7 +40407,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "sideround"
+          "ang": "kickin"
          }
         ],
         "fitnessLevel": 1
@@ -47031,7 +47031,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "pull"
+          "ang": "shuffle"
          }
         ],
         "fitnessLevel": 1
@@ -57264,7 +57264,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "pivot"
+          "ang": "lstep"
          }
         ],
         "fitnessLevel": 1
@@ -68950,7 +68950,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "pivot"
+          "ang": "lstep"
          }
         ],
         "fitnessLevel": 2
@@ -72203,7 +72203,7 @@
          {
           "kind": "round",
           "k": "angle",
-          "ang": "pull"
+          "ang": "sideround"
          }
         ],
         "fitnessLevel": 1

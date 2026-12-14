@@ -6658,9 +6658,9 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    // („Was ist neu“ 12, 02.12.2026: die Neuerungen vom 25.11. bis 02.12.)
-    assert.equal(a.run('t("news").pts.length'),9);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Grundlagen festigen[\s\S]*Gruppe[\s\S]*Ringwaage nutzen/:/Building the basics[\s\S]*group[\s\S]*Use Ringwaage/);
+    // („Was ist neu“ 13, 14.12.2026: die Neuerungen vom 03. bis 14.12. – the text of 12 was replaced, so the check follows it)
+    assert.equal(a.run('t("news").pts.length'),10);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Schwerpunkt wählen[\s\S]*Winkelarbeit[\s\S]*Musik hat Vorrang/:/Choose a focus[\s\S]*Angle work[\s\S]*Music first/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);
@@ -9537,12 +9537,13 @@ test("Teil 104 (14.12.2026): angle and step patterns – a curated list with ste
   assert.ok(chk.n >= 15);
   // the pool: level, children, limits, sport
   const pool = (sp, lv, lim = "[]", by = 1992, disc = "lc") => JSON.parse(a.run(`S.profile.sport='${sp === "b" ? "boxing" : sp === "t" ? "taekwondo" : "kickboxing"}';S.profile.disc='${disc}';S.profile.level=${lv};S.profile.limits=${lim};S.profile.birthYear=${by};JSON.stringify(angPool('${sp}').map(p=>p.id))`));
-  assert.deepEqual(pool("b", 0).sort(), ["circle", "pivot"]);
+  // (Teil 106: + „Hinein hinter dem Jab“, also for children)
+  assert.deepEqual(pool("b", 0).sort(), ["circle", "jabin", "pivot"]);
   assert.ok(pool("b", 2).includes("roll") && pool("b", 2).includes("shift") && !pool("b", 2).includes("sideround"));
   assert.ok(pool("k", 1).includes("sideround") && !pool("k", 1).includes("shiftkick"));
   for (const id of ["pivot", "checkhook", "shift", "shuffle", "roll", "shiftkick"]) assert.ok(!pool("k", 2, "['knee']").includes(id), id);
   assert.ok(!pool("b", 2, "['back']").includes("pull") && !pool("b", 2, "['back']").includes("roll"));
-  assert.deepEqual(pool("b", 2, "[]", 2016).sort(), ["circle", "pivot"]);
+  assert.deepEqual(pool("b", 2, "[]", 2016).sort(), ["circle", "jabin", "pivot"]);
   assert.ok(pool("t", 1).every((id) => id[0] === "t") && pool("t", 1).length >= 3);
   a.run("S.profile.limits=[];S.profile.birthYear=1992");
   // the units
@@ -9586,7 +9587,8 @@ test("Teil 105 (14.12.2026): a focus chosen for 4 weeks – about two of three t
   a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.level=1;S.profile.limits=[];S.profile.birthYear=1992;S.log=[];S.sessions={};S.profile.block=null;");
   // the choice: what fits sport, level, discipline, age and limits
   const av = (lim = "[]", by = 1992, disc = "lc", lv = 1, sp = "kickboxing") => JSON.parse(a.run(`S.profile.sport='${sp}';S.profile.disc='${disc}';S.profile.level=${lv};S.profile.limits=${lim};S.profile.birthYear=${by};JSON.stringify(sfAvail('${sp}').map(x=>x.k))`));
-  assert.deepEqual(av(), ["head", "highk", "long", "dist", "off", "def", "kicks", "hands", "weak", "pow", "end", "mob"]);
+  // (Teil 106: + the athletic block „Grundlagenausdauer“)
+  assert.deepEqual(av(), ["head", "highk", "long", "dist", "far", "off", "inf", "def", "kicks", "hands", "weak", "pow", "end", "base", "mob"]);
   assert.ok(av("[]", 1992, "fc").includes("power") && !av("['shoulder']", 1992, "fc").includes("power"));
   assert.ok(!av("['hip']").includes("highk"));
   assert.ok(!av("[]", 1992, "lc", 0).includes("kicks") && !av("[]", 2016).includes("weak"));
@@ -9640,4 +9642,52 @@ test("Teil 105 (14.12.2026): a focus chosen for 4 weeks – about two of three t
   const san = JSON.parse(a.run("JSON.stringify((()=>{const p={...S.profile,sfoc:{k:'zzz',start:'2026-11-01'},sfocHist:[{k:'head',start:'2026-10-01',end:'2026-10-29'},{k:'pow',start:'2026-10-01',end:'2026-10-29'}]};const c={bad:0,drop:0};sanProfile(p,c);return {f:p.sfoc,h:p.sfocHist};})())"));
   assert.equal(san.f, null);
   assert.deepEqual(san.h.map((x) => x.k), ["head"]);
+});
+
+test("Teil 106 (14.12.2026): the athletic focus „Grundlagenausdauer“ – a 6-week block, at least one easy endurance unit a week, parts at conversation pace getting longer stage by stage (8 → 12 → 18 min), the minutes unchanged; a hand-picked interval kind stays", () => {
+  const a = app();
+  a.setDate("2026-11-02");
+  seedRandom(a, 10518);
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{S.profile.lang='de';S.profile.sport='kickboxing';S.profile.level=1;S.profile.limits=[];S.profile.birthYear=1992;S.log=[];S.sessions={};S.profile.days=[0,2,4,5];S.profile.comps=[];
+    S.profile.block={k:'base',start:'2026-11-02',paused:null};const o=[];
+    for(const wk of [0,2,4]){const d0=iso(addDays(parse('2026-11-02'),wk*7));let k=0;for(let i=0;i<7;i++){const ds=iso(addDays(parse(d0),i));if(suggestOn(ds,true)!=='K')continue;k++;
+      const s=buildSession(ds,'K','gym',[],{min:60}),b=s.blocks.find(b=>b.key==='cond');o.push({wk,endu:s.endu,w:b.w,main:b.min,note:(s.notes||[]).some(x=>/Grundlagenausdauer/.test(x))});}
+      o.push({wk,k});}
+    // (the hand-picked kind is kept – that day a deload week may still swap it for easy endurance, as without the block)
+    const iv=buildSession('2026-11-07','K','gym',[],{min:60,end:'iv',ivk:'x4'}).enduPick;
+    return {o,iv};})())`));
+  const units = r.o.filter((x) => x.endu);
+  assert.deepEqual(r.o.filter((x) => x.k != null).map((x) => x.k), [1, 1, 1]);
+  assert.ok(units.every((x) => x.endu === "base" && x.note), JSON.stringify(r));
+  assert.ok(units[0].w <= 9 * 60 && units[1].w >= 10 * 60 && units[2].w >= 15 * 60, JSON.stringify(units));
+  assert.ok(Math.abs(units[0].main - units[2].main) <= 3, "the minutes stay");
+  assert.equal(r.iv, "x4");
+  assert.ok(a.run("sfAvail('kickboxing').some(x=>x.k==='base')"));
+  assert.match(a.run("blockSheetHtml({k:'base',start:'today'})"), /Grundlagenausdauer.*Locker starten/);
+  const san = JSON.parse(a.run("JSON.stringify((()=>{const p={...S.profile,block:{k:'base',start:'2026-11-02',paused:null}};sanProfile(p,{bad:0,drop:0});return p.block;})())"));
+  assert.equal(san.k, "base");
+  // Infight / close range: the ways in (behind the jab, ducking or parrying the jab, behind the kick), offered in every
+  // kickboxing discipline and boxing; its units take their angle patterns and inside themes
+  a.run("S.profile.block=null;S.profile.days=[0,2,4];");
+  for (const d of ["lc", "kl", "fc", "k1"]) assert.ok(a.run(`S.profile.disc='${d}';sfAvail('kickboxing').some(x=>x.k==='inf')`), d);
+  assert.ok(a.run("sfAvail('boxing').some(x=>x.k==='inf')") && !a.run("sfAvail('taekwondo').some(x=>x.k==='inf')"));
+  const inf = JSON.parse(a.run(`JSON.stringify((()=>{S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.level=1;S.sessions={};S.profile.sfoc={k:'inf',start:'2026-11-01'};const o={carry:0,th:[],ang:[]};
+    for(let i=0;i<9;i++){const ds='2026-11-'+String(2+i*2).padStart(2,'0');const s=buildSession(ds,'T','gym',['bag'],{sport:'kickboxing',disc:'k1',min:60});s.date=ds;S.sessions[ds]=s;
+      if(s.sfoc){o.carry++;o.th.push(s.theme);s.blocks.forEach(b=>b.items.forEach(it=>it.ang&&o.ang.push(it.ang)));}}
+    return o;})())`));
+  assert.equal(inf.carry, 6, JSON.stringify(inf));
+  assert.ok(inf.th.every((x) => ["tallOpp", "bodyHead", "kneeFinish"].includes(x)), JSON.stringify(inf.th));
+  assert.ok(inf.ang.length && inf.ang.every((x) => ["jabin", "duckin", "parryin", "kickin", "slipstep", "roll"].includes(x)), JSON.stringify(inf.ang));
+  for (const id of ["jabin", "duckin", "parryin", "kickin"]) assert.match(a.run(`angSheetHtml('${id}')`), /Typischer Fehler/);
+  assert.match(a.run("reactHtml({kind:'round',k:'angle',ang:'parryin'})"), /Er jabt.*Parieren.*Schritt hinein/);
+  // long range: working at range and keeping him there; range management is the change between the ranges
+  const far = JSON.parse(a.run(`JSON.stringify((()=>{S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.level=1;S.sessions={};S.profile.sfoc={k:'far',start:'2026-11-01'};const o={carry:0,th:[],ang:[]};
+    for(let i=0;i<9;i++){const ds='2026-11-'+String(2+i*2).padStart(2,'0');const s=buildSession(ds,'T','gym',['bag'],{sport:'kickboxing',disc:'lc',min:60});s.date=ds;S.sessions[ds]=s;
+      if(s.sfoc){o.carry++;o.th.push(s.theme);s.blocks.forEach(b=>b.items.forEach(it=>it.ang&&o.ang.push(it.ang)));}}
+    return o;})())`));
+  assert.equal(far.carry, 6, JSON.stringify(far));
+  assert.ok(far.th.every((x) => ["startJab", "doubleJab", "frontStart", "sideOpener", "skipOpener", "stopKick", "shortOpp"].includes(x)), JSON.stringify(far.th));
+  assert.ok(far.ang.every((x) => ["circle", "pull", "sideround", "lstep"].includes(x)), JSON.stringify(far.ang));
+  assert.ok(!a.run("SF_BY.dist.th.kickboxing.includes('shortOpp')"));
+  assert.ok(a.run("sfAvail('taekwondo').some(x=>x.k==='far') && sfAvail('boxing').some(x=>x.k==='far')"));
 });

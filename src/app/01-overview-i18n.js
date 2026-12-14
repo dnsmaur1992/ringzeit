@@ -54,15 +54,16 @@
         sub: "Die Neuerungen des letzten großen Updates",
         h: "Was ist neu",
         pts: [
-          "<b>Technikstufe bestimmt die Kombinationen:</b> „Grundlagen festigen“ 2–3 Aktionen, vertraute Kombinationen kommen in Einheit und Woche wieder; „Kurze Kombinationen sicher“ 3–5; „Längere Kombinationen sicher“ wie bisher. Deine eigenen Vereinskombinationen bleiben, wie du sie eingetragen hast.",
-          "<b>Flüssigere Kombinationen:</b> nur noch Übergänge, die sauber ineinandergreifen. Light Contact setzt auf Kontrolle und Punkte, Full Contact auf Kraft und Wirkung. Prüfungskombinationen fließen ein.",
-          "<b>Sandsack, Partner oder Gruppe:</b> In der Gruppe bekommt eine Kombination mit Low Kick einen Ersatz für alle, die ohne Low Kicks trainieren.",
-          "<b>Kondition nach Wahl:</b> Grundausdauer oder Intervall – 4×4, Schwelle, laktazid, alaktazid, Kampfrunden oder automatisch.",
-          "<b>Entlastungswoche:</b> Mit „Diese Woche normal trainieren“ kannst du sie aussetzen.",
-          "<b>Ruhigeres „Heute“:</b> oben höchstens zwei Hinweise, der Rest eingeklappt. Hinweise blendest du mit × aus und schaltest sie unter Profil › App & Daten › Hinweise wieder ein. Regeln und Haftung stehen jetzt dort.",
-          "<b>„Training beginnen“</b> steht als fester Knopf unten in der Einheit.",
-          "<b>Musik läuft weiter:</b> Öffnen der App, Tippen und der freie Rundentimer unterbrechen sie nicht mehr.",
-          "<b>Ringwaage:</b> Nutzt du die App Ringwaage, schalte unter Profil › App & Daten „Ringwaage nutzen“ ein und gleiche Gewicht und Einheiten ab.",
+          "<b>Schwerpunkt wählen:</b> Unter Profil › Training wählst du ein Ziel für 4 Wochen – z. B. Headmovement, höhere Kicks, Infight, Ferndistanz, längere Kombinationen – oder einen 6-Wochen-Block Athletik, neu auch Grundlagenausdauer. „Mehr Boxen / Mehr Kicks“ findest du jetzt dort.",
+          "<b>Winkelarbeit:</b> neue Runden mit Schritt- und Winkelmustern – L-Step, Pivot, Slip & Step, hinein hinter dem Jab oder über den Kick. Antippen zeigt sie als Animation von oben.",
+          "<b>Kombinationen als Animation:</b> Antippen zeigt sie in Zeitlupe, darunter „So geht's“ zu jeder Technik und Abwehr. Im Wissen erklärt „Begriffe“ alle Techniken.",
+          "<b>Leicht- und Vollkontakt:</b> lange Distanz mit Nachstellschritt-Kicks, typische Kickfolgen und Wechselsprung-Kicks. Kicks hintereinander stehen farbig gruppiert.",
+          "<b>Selbstverteidigung</b> der Kickbox-Prüfung als Animation – jeder Angriff einzeln, mit den Schritten dazu.",
+          "<b>Musik hat Vorrang:</b> Gong, Countdown und Ansagen laufen über deine Musik, mit eingebauter Stimme (Männer- oder Frauenstimme).",
+          "<b>Großes 3 · 2 · 1</b> vor jedem Wechsel in allen Timern; Halteübungen und Dehnungen mit Stoppuhr, Seitstütz und Copenhagen Plank je Seite.",
+          "<b>Taktik und Kicken:</b> Finte, Ring abschneiden, Kick antäuschen, neue Abwehren und Sparringsaufgaben, Ratgeber „Taktik“ und „Ausrüstung anschaffen“.",
+          "<b>Taekwondo:</b> Poomsae- bzw. Tul-Runden beim Training allein, Prüfungswochen, ITF-Theorie der Kraft.",
+          "<b>Verlauf:</b> Kraftwerte und Haltezeiten mit kleinen Balken; deine Ziele folgen deiner letzten Leistung.",
         ],
         ok: "Verstanden",
       },
@@ -507,16 +508,19 @@
           end: "Kampfausdauer",
           pow: "Schnellkraft",
           mob: "Beweglichkeit",
+          base: "Grundlagenausdauer",
         },
         subs: {
           end: "Länger hohes Tempo halten, schneller erholen",
           pow: "Härter und schneller treffen, explosiver starten",
           mob: "Höhere Kicks, freiere Hüfte, weniger Zerrungen",
+          base: "Länger durchhalten, zwischen den Runden schneller erholen, leichter Gewicht halten",
         },
         stages: {
           end: ["Motor aufbauen", "Rundentempo", "Explosionen"],
           pow: ["Kraftbasis", "Explosiv", "Speed & Kontrast"],
           mob: ["Hüfte & Adduktoren", "Kick-Mobilität", "Aktiv beweglich"],
+          base: ["Locker starten", "Länger am Stück", "Lange Teile"],
         },
         wk: (a, b) => `Wo. ${a}–${b}`,
         wkN: (n) => `Wo. ${n}`,
@@ -531,6 +535,7 @@
           end: "Eine Technik-Einheit pro Woche wird zu Technik & Kondition. Höchstens 3 harte Einheiten pro Woche inkl. Vereinstraining. Am Ende: Fitnesstest zum Vergleich.",
           pow: "Ab 4 Trainingstagen gibt es 2 Kraft-Einheiten pro Woche. Sprünge immer ausgeruht und mit voller Pause – Qualität vor Menge. Am Ende: Fitnesstest zum Vergleich.",
           mob: "Jede Einheit endet mit längerem Dehnen; ab 4 Trainingstagen wird eine Kondi-Einheit zum Mobility-Flow. Am Ende: Fitnesstest zum Vergleich.",
+          base: "Pro Woche mindestens eine ruhige Ausdauer-Einheit (bei vielen Trainingstagen zwei) – Teile im Gesprächstempo, die mit jeder Stufe länger werden. Technik und Kraft bleiben. Am Ende: Fitnesstest zum Vergleich."
         },
         compWarn: (d) =>
           `Dein Turnier am ${d} fällt in den Block. Die Turniervorbereitung hat dann Vorrang, der Block ruht so lange.`,
@@ -589,11 +594,17 @@
             "Diese Woche: dynamische Kick-Mobilität – kontrollierte Beinpendel und Zeitlupen-Kicks.",
             "Diese Woche: aktive Beweglichkeit – Kicks oben halten. Zählt nur die Höhe, die du kontrollierst.",
           ],
+          base: [
+            "Diese Woche: Ausdauer in Teilen von etwa 8 Minuten im Gesprächstempo – du kannst dabei noch sprechen.",
+            "Diese Woche: Teile von etwa 12 Minuten im gleichen ruhigen Tempo – nicht schneller werden.",
+            "Diese Woche: lange Teile von etwa 18 Minuten am Stück. Ruhig bleiben – genau das baut die Grundlage.",
+          ],
         },
         where: {
           end: "in Technik & Kondition und Kondition",
           pow: "in den Kraft-Einheiten",
           mob: "im Mobility-Flow und Cool-down",
+          base: "in den Ausdauer-Einheiten",
         },
         note: {
           end: [
@@ -610,6 +621,11 @@
             "Schwerpunkt Beweglichkeit · Hüfte & Adduktoren: längeres Cool-down mit Dehnen.",
             "Schwerpunkt Beweglichkeit · Kick-Mobilität: kontrollierte Bewegung statt Schwung.",
             "Schwerpunkt Beweglichkeit · Aktiv: Kick-Höhe halten, die du kontrollierst.",
+          ],
+          base: [
+            "Schwerpunkt Grundlagenausdauer · locker starten: Gesprächstempo, lieber zu langsam als zu schnell.",
+            "Schwerpunkt Grundlagenausdauer · länger am Stück: dasselbe ruhige Tempo über längere Teile.",
+            "Schwerpunkt Grundlagenausdauer · lange Teile: gleichmäßig und ruhig bis zum Ende.",
           ],
         },
         cue: {
@@ -1757,15 +1773,16 @@
         sub: "The changes of the last big update",
         h: "What's new",
         pts: [
-          "<b>Your technique level shapes the combinations:</b> “Building the basics” 2–3 actions, familiar combinations come back within the session and week; “Short combinations secure” 3–5; “Longer combinations secure” as before. Your own club combinations stay exactly as you entered them.",
-          "<b>Smoother combinations:</b> only transitions that flow cleanly. Light Contact focuses on control and points, Full Contact on power and impact. Exam combinations are included.",
-          "<b>Bag, partner or group:</b> in a group, a combination with a low kick gets a substitute for everyone training without low kicks.",
-          "<b>Conditioning your way:</b> base endurance or intervals – 4×4, threshold, lactic, alactic, fight rounds or automatic.",
-          "<b>Deload week:</b> “Train normally this week” lets you skip it.",
-          "<b>Calmer “Today”:</b> at most two hints on top, the rest folded away. Hide hints with × and switch them back on in Profile › App & data › Hints. Rules and disclaimer are there now too.",
-          "<b>“Begin training”</b> is a fixed button at the bottom of the session.",
-          "<b>Music keeps playing:</b> opening the app, tapping and the free round timer no longer interrupt it.",
-          "<b>Ringwaage:</b> if you use the Ringwaage app, switch on “Use Ringwaage” in Profile › App & data and sync weight and sessions.",
+          "<b>Choose a focus:</b> in Profile › Training you pick a goal for 4 weeks – e.g. head movement, higher kicks, inside fighting, long range, longer combinations – or a 6-week athletics block, now also aerobic base. “More boxing / more kicks” lives there now.",
+          "<b>Angle work:</b> new rounds with step and angle patterns – L-step, pivot, slip & step, in behind the jab or behind the kick. Tap one to see it animated from above.",
+          "<b>Combinations animated:</b> tap one to see it in slow motion, with “How it goes” for every technique and defence below. In Knowledge, “Terms” explains all techniques.",
+          "<b>Light and Full Contact:</b> long range with skip-step kicks, typical kick chains and jumping switch kicks. Kicks in a row are grouped in colour.",
+          "<b>Self-defence</b> of the kickboxing grading animated – every attack on its own, with its steps.",
+          "<b>Music first:</b> bell, countdown and calls play over your music, with a built-in voice (male or female).",
+          "<b>Big 3 · 2 · 1</b> before every change in all timers; holds and stretches with a stopwatch, side plank and Copenhagen plank per side.",
+          "<b>Tactics and kicking:</b> feint, cutting off the ring, faking a kick, new defences and sparring tasks, guides “Tactics” and “Buying equipment”.",
+          "<b>Taekwondo:</b> poomsae or tul rounds when training alone, exam weeks, ITF theory of power.",
+          "<b>History:</b> strength values and hold times with small bars; your targets follow your last performance.",
         ],
         ok: "Got it",
       },
@@ -2197,16 +2214,18 @@
       },
       pow: "Power",
       blk: {
-        names: { end: "Fight endurance", pow: "Power", mob: "Mobility" },
+        names: { end: "Fight endurance", pow: "Power", mob: "Mobility", base: "Aerobic base" },
         subs: {
           end: "Hold a high pace longer, recover faster",
           pow: "Hit harder and faster, start more explosively",
           mob: "Higher kicks, freer hips, fewer strains",
+          base: "Last longer, recover faster between rounds, easier to hold your weight",
         },
         stages: {
           end: ["Build the engine", "Round pace", "Bursts"],
           pow: ["Strength base", "Explosive", "Speed & contrast"],
           mob: ["Hips & adductors", "Kick mobility", "Active range"],
+          base: ["Easy start", "Longer at a time", "Long parts"],
         },
         wk: (a, b) => `Wk ${a}–${b}`,
         wkN: (n) => `Wk ${n}`,
@@ -2221,6 +2240,7 @@
           end: "One technique session per week becomes technique & conditioning. At most 3 hard sessions per week, club training included. At the end: fitness test to compare.",
           pow: "With 4+ training days you get 2 strength sessions per week. Jumps always fresh and with full rest – quality over volume. At the end: fitness test to compare.",
           mob: "Every session ends with longer stretching; with 4+ training days one conditioning session becomes a mobility flow. At the end: fitness test to compare.",
+          base: "At least one easy endurance session a week (two with many training days) – parts at conversation pace that get longer every stage. Technique and strength stay. At the end: fitness test to compare."
         },
         compWarn: (d) =>
           `Your tournament on ${d} falls into the block. Tournament prep takes priority then and the block rests meanwhile.`,
@@ -2278,11 +2298,17 @@
             "This week: dynamic kick mobility – controlled leg swings and slow-motion kicks.",
             "This week: active range – hold your kicks up. Only the height you control counts.",
           ],
+          base: [
+            "This week: endurance in parts of about 8 minutes at conversation pace – you can still talk.",
+            "This week: parts of about 12 minutes, the same calm pace – don't speed up.",
+            "This week: long parts of about 18 minutes at a time. Stay calm – exactly this builds the base.",
+          ],
         },
         where: {
           end: "in technique & conditioning and conditioning",
           pow: "in the strength sessions",
           mob: "in the mobility flow and cool-down",
+          base: "in the endurance sessions",
         },
         note: {
           end: [
@@ -2299,6 +2325,11 @@
             "Focus mobility · hips & adductors: longer cool-down with stretching.",
             "Focus mobility · kick mobility: controlled movement instead of swinging.",
             "Focus mobility · active: hold the kick height you control.",
+          ],
+          base: [
+            "Focus aerobic base · easy start: conversation pace, rather too slow than too fast.",
+            "Focus aerobic base · longer at a time: the same calm pace over longer parts.",
+            "Focus aerobic base · long parts: steady and calm right to the end.",
           ],
         },
         cue: {

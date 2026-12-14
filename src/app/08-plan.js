@@ -1868,7 +1868,7 @@
     const usedAng = new Set();
     const counters0 = BOXT.BOX_COUNTER.filter((c) => c.lvl <= lvl && (!kid || ["parry", "step", "block"].includes(c.d)) && (!kid || c.c.length <= 2)),
       // (Teil 105) head movement: the defences that move the head first
-      hmc = sfBuild === "head" ? counters0.filter((c) => SF_HEAD_D.has(c.d)) : [],
+      hmc = (sfBuild === "head" || sfBuild === "inf") ? counters0.filter((c) => SF_HEAD_D.has(c.d)) : [],
       counters = hmc.length ? hmc : counters0;
     const used = new Set();
     const out = kinds.map((k) => {
@@ -1970,7 +1970,7 @@
       }
       if (k === "evade") {
         const list0 = theme && theme.counters && theme.counters.length ? theme.counters : kbCounters,
-          hm = sfBuild === "head" ? list0.filter((c) => SF_HEAD_D.has(c.d)) : [],
+          hm = (sfBuild === "head" || sfBuild === "inf") ? list0.filter((c) => SF_HEAD_D.has(c.d)) : [],
           list = hm.length ? hm : list0,
           fresh = list.filter((c) => !usedC.has(c.d + c.att)),
           c = rnd(fresh.length ? fresh : list);
@@ -2154,6 +2154,9 @@
   };
   function enduPlan(type, opts, dateStr, ph, load, ko) {
     if (type !== "K" || lowTime()) return null;
+    // (Teil 105) the basic endurance block: its endurance units are easy – unless an interval kind was chosen by hand
+    const bb = blockInfo(dateStr);
+    if (bb && bb.k === "base" && !(opts.end === "iv" && opts.ivk && opts.ivk !== "auto")) return { m: "base", k: "base", pick: "base", why: null, blk: bb.st };
     const m = opts.end === "base" ? "base" : "iv",
       pick = m === "iv" && (IVK.includes(opts.ivk) || opts.ivk === "auto") ? opts.ivk : "auto";
     if (m === "base") return { m, k: "base", pick: "base", why: null };
@@ -3014,7 +3017,9 @@
         room = rest * 0.9 * 60;
       let n, w;
       if (endu.k === "base") {
-        n = Math.max(2, Math.round(room / 60 / 11));
+        // (Teil 105) the basic endurance block: longer parts stage by stage (8 → 12 → 18 min), the minutes stay the same
+        const pm = endu.blk != null ? BLK_BASE_MIN[endu.blk] : 10;
+        n = Math.max(endu.blk === 2 ? 1 : 2, Math.round(room / 60 / (pm + 1)));
         w = Math.max(240, Math.floor((room - (n - 1) * bb) / n / 60) * 60);
       } else {
         w = P.w(lv);

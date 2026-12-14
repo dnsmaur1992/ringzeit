@@ -5,15 +5,19 @@
    * S.profile.blkSeen:   id of the test whose block suggestion was dismissed or used
    * Tournament phases win: during build, peak, taper and recovery the block content rests.
    */
-  const BLK = ["end", "pow", "mob"];
-  const BLK_COL = { end: "#5fb3a6", pow: "#c9a86a", mob: "#8ec9a4" };
+  // (Teil 105: + "base" Grundlagenausdauer – easy endurance in parts that get longer stage by stage)
+  const BLK = ["end", "pow", "mob", "base"];
+  const BLK_COL = { end: "#5fb3a6", pow: "#c9a86a", mob: "#8ec9a4", base: "#7fb7f2" };
   const BLK_ICO = {
     end: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.5-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.5 12 20 12 20z"/></svg>',
     pow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z"/></svg>',
     mob: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5V8h-4.5"/></svg>',
+    base: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/></svg>',
   };
   /* test areas per block (for the suggestion and the before/after comparison) */
-  const BLK_CATS = { end: ["end"], pow: ["str", "spd"], mob: ["flx"] };
+  const BLK_CATS = { end: ["end"], pow: ["str", "spd"], mob: ["flx"], base: ["end"] };
+  /* basic endurance: the length of one easy part per stage (minutes) */
+  const BLK_BASE_MIN = [8, 12, 18];
   /* fight-specific conditioning first in the endurance block */
   const BLK_END = ["cond.shadow_sprints", "cond.bag_sprints", "cond.kick_intervals", "cond.rope_intervals", "cond.speed_rounds"];
   /* mobility per stage: hips & adductors → dynamic kick mobility → active range */
@@ -94,6 +98,10 @@
     } else if (k === "pow") {
       const want = days.length >= 4 ? 2 : 1;
       while (cnt("S") < want && (swap("K", "S") || swap("C", "S") || (cnt("T") > 1 && swap("T", "S", 1))));
+    } else if (k === "base") {
+      // one easy endurance unit per week, from 4 training days two (technique and conditioning give way first)
+      const want = days.length >= 4 ? 2 : 1;
+      while (cnt("K") < want && (swap("C", "K") || (cnt("T") > 1 && swap("T", "K", 1))));
     } else if (k === "mob") {
       const want = days.length >= 5 ? 2 : days.length >= 4 ? 1 : 0;
       while (cnt("M") < want && (swap("K", "M") || swap("C", "M") || (cnt("T") > 1 && swap("T", "M", 1))));

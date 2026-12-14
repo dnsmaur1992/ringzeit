@@ -17,6 +17,11 @@
     shift: ["Shift-Schritt", "Shift step"],
     shuffle: ["Ali-Shuffle", "Ali shuffle"],
     side: ["Seitschritt raus", "Side step out"],
+    // (Teil 106: getting into close range)
+    in: ["Schritt hinein", "Step in"],
+    duckin: ["Abtauchen hinein", "Duck in"],
+    parry: ["Parieren", "Parry"],
+    land: ["Kick-Fuß vorne absetzen", "Land the kicking foot forward"],
   };
   // what the opponent does (shown in front of the chips, not a technique of yours)
   const ANG_OPP = {
@@ -384,6 +389,135 @@
         [3, 0.6, AA(90, 84), AB()],
       ],
     },
+    // (Teil 106, Betreiber 14.12.2026: Infight – how to get into close range, work there and get out again)
+    {
+      id: "jabin",
+      sp: "bk",
+      lvl: 0,
+      kid: 1,
+      nm: ["Hinein hinter dem Jab", "In behind the jab"],
+      parts: ["jab", "@in", "hookb", "hook", "@side"],
+      how: [
+        [
+          "Kampfstellung auf Distanz.",
+          "Jab und mit ihm ein Schritt hinein – der vordere Fuß zuerst, der Jab deckt den Weg.",
+          "Kopf neben seinen, nicht davor: Körperhaken, dann Haken zum Kopf.",
+          "Nicht stehen bleiben: Seitschritt raus aus seiner Linie.",
+        ],
+        [
+          "Fighting stance at range.",
+          "Jab and step in with it – the lead foot first, the jab covers the way.",
+          "Head beside his, not in front of it: body hook, then hook to the head.",
+          "Don't stay: side step out of his line.",
+        ],
+      ],
+      err: ["Ohne Jab mit dem Kopf voraus hineinlaufen – genau in seine Hände.", "Running in head first without the jab – straight into his hands."],
+      gain: ["Die Distanz sicher überbrücken und drinnen sofort treffen.", "Closing the distance safely and scoring straight away inside."],
+      fr: [
+        [0, 0.6, AA(88, 84), AB()],
+        [1, 0.45, AA(104, 84, 0, { lh: 1 }), AB()],
+        [2, 0.32, AA(110, 84, 0, { lk: 1, low: 0.25 }), AB()],
+        [2, 0.25, AA(110, 84), AB()],
+        [2, 0.32, AA(110, 84, 0, { lk: 1 }), AB(150, 84, 176)],
+        [3, 0.5, AA(108, 104, -28), AB(150, 84, 170)],
+      ],
+    },
+    {
+      id: "duckin",
+      sp: "bk",
+      lvl: 1,
+      opp: "jab",
+      lim: ["knee", "back"],
+      nm: ["Abtauchen hinein", "Duck in"],
+      parts: ["@duckin", "upper", "hook"],
+      how: [
+        [
+          "Er jabt.",
+          "In die Knie unter seinem Jab hindurch und dabei ein Schritt hinein – der Blick bleibt bei ihm, die Hände oben.",
+          "Nah an ihm hochkommen: Uppercut und Haken.",
+        ],
+        [
+          "He jabs.",
+          "Bend the knees under his jab and step in as you do – your eyes stay on him, hands up.",
+          "Come up close to him: uppercut and hook.",
+        ],
+      ],
+      err: ["Aus dem Rücken bücken und zu Boden schauen – dann siehst du den nächsten Schlag nicht.", "Bending from the back and looking at the floor – then you don't see the next punch."],
+      gain: ["Sein Angriff ist dein Weg hinein.", "His attack is your way in."],
+      fr: [
+        [0, 0.6, AA(90, 84), AB()],
+        [1, 0.42, AA(98, 84, 0, { low: 1, lean: [3, -3] }), AB(150, 84, 180, { lh: 1 })],
+        [1, 0.42, AA(110, 86, 0, { low: 0.6 }), AB()],
+        [2, 0.32, AA(112, 86, 0, { ru: 1 }), AB()],
+        [2, 0.32, AA(112, 86, 0, { lk: 1 }), AB(150, 84, 175)],
+        [2, 0.3, AA(112, 86), AB(150, 84, 172)],
+      ],
+    },
+    {
+      id: "parryin",
+      sp: "bk",
+      lvl: 1,
+      opp: "jab",
+      nm: ["Parieren und hinein", "Parry and step in"],
+      parts: ["@parry", "@in", "cross", "hook"],
+      how: [
+        [
+          "Er jabt.",
+          "Mit der hinteren Hand seinen Jab kurz zur Seite lenken – nur ablenken, nicht ausholen.",
+          "Im Moment, in dem sein Arm zurückgeht, ein Schritt hinein.",
+          "Cross und Haken aus der Nahdistanz.",
+        ],
+        [
+          "He jabs.",
+          "Steer his jab aside briefly with your rear hand – only deflect, don't wind up.",
+          "The moment his arm goes back, step in.",
+          "Cross and hook from close range.",
+        ],
+      ],
+      err: ["Weit nach dem Jab greifen – die Hand fehlt dann in der Deckung.", "Reaching far for the jab – then the hand is missing from your guard."],
+      gain: ["Hinein im Rhythmus seines Angriffs, wenn er gerade nicht schlagen kann.", "In with the rhythm of his attack, when he can't punch."],
+      fr: [
+        [0, 0.6, AA(90, 84), AB()],
+        [1, 0.38, AA(90, 84, 0, { pr: 1 }), AB(150, 84, 180, { lh: 0.9 })],
+        [2, 0.45, AA(106, 84), AB()],
+        [3, 0.32, AA(108, 84, 0, { rh: 1 }), AB()],
+        [3, 0.32, AA(108, 84, 0, { lk: 1 }), AB(150, 84, 175)],
+        [3, 0.3, AA(108, 84), AB(150, 84, 172)],
+      ],
+    },
+    {
+      id: "kickin",
+      sp: "k",
+      lvl: 1,
+      rot: 1,
+      nm: ["Über den Kick hinein", "In behind the kick"],
+      parts: ["front:L", "@land", "hook", "cross", "@pivot"],
+      how: [
+        [
+          "Frontkick vorne zum Körper – er weicht zurück oder klappt kurz zusammen.",
+          "Den Kick-Fuß vorne absetzen, nicht zurückziehen – mit diesem Schritt bist du drin.",
+          "Haken und Cross aus der Nahdistanz.",
+          "Raus mit Pivot, bevor er kontert.",
+        ],
+        [
+          "Lead front kick to the body – he backs off or folds for a moment.",
+          "Put the kicking foot down forward, don't pull it back – with this step you are in.",
+          "Hook and cross from close range.",
+          "Out with a pivot before he counters.",
+        ],
+      ],
+      err: ["Den Kick-Fuß zurückziehen – dann bist du wieder auf Distanz und musst neu anlaufen.", "Pulling the kicking foot back – then you are at range again and have to start over."],
+      gain: ["Der Kick öffnet den Weg, die Hände treffen drinnen.", "The kick opens the way, the hands score inside."],
+      fr: [
+        [0, 0.6, AA(86, 84), AB()],
+        [0, 0.5, AA(86, 84, 0, { kk: { l: "l", e: 1 } }), AB(156, 84)],
+        [1, 0.45, AA(110, 84), AB(152, 84)],
+        [2, 0.32, AA(110, 84, 0, { lk: 1 }), AB(152, 84)],
+        [2, 0.32, AA(110, 84, 0, { rh: 1 }), AB(152, 84, 176)],
+        [3, 0.6, { pivot: 70, turn: -30 }, AB(146, 84, 190)],
+        [3, 0.35, { pivot: 70, turn: -30 }, AB(146, 84, 196)],
+      ],
+    },
     // taekwondo: no gloves, its own step techniques as chips
     {
       id: "tswitch",
@@ -664,7 +798,7 @@
     const o = { ...b },
       L = (x, y) => (x == null ? (y == null ? 0 : y * u) : y == null ? x * (1 - u) : x + (y - x) * u),
       P = (x, y) => [L(x[0], y[0]), L(x[1], y[1])];
-    for (const k of ["x", "y", "f", "low", "lh", "rh", "lk", "rk", "ru", "hop"]) o[k] = L(a[k], b[k]);
+    for (const k of ["x", "y", "f", "low", "lh", "rh", "lk", "rk", "ru", "hop", "pr"]) o[k] = L(a[k], b[k]);
     o.lean = P(a.lean || [0, 0], b.lean || [0, 0]);
     o.lf = P(a.lf, b.lf);
     o.rf = P(a.rf, b.rf);
@@ -725,7 +859,9 @@
     // hands: guard, straight punches, hooks (an arc from the side), uppercut (short, from below)
     const lg = s.lk > 0.01 ? [13 + 24 * s.lk, k * (-5 - 14 * Math.sin(Math.PI * s.lk) + 5 * s.lk)] : [13 + 37 * (s.lh || 0), k * (-5 + 4 * (s.lh || 0))],
       rgBase = s.rk > 0.01 ? [10 + 26 * s.rk, k * (5 + 14 * Math.sin(Math.PI * s.rk) - 5 * s.rk)] : [10 + 40 * (s.rh || 0), k * (5 - 5 * (s.rh || 0))],
-      rg = s.ru ? [rgBase[0] + 18 * s.ru, rgBase[1] - 4 * k * s.ru] : rgBase,
+      rg0 = s.ru ? [rgBase[0] + 18 * s.ru, rgBase[1] - 4 * k * s.ru] : rgBase,
+      // the parry: the rear hand a little forward and towards the middle, it steers his jab aside
+      rg = s.pr ? [rg0[0] + 8 * s.pr, rg0[1] - 9 * k * s.pr] : rg0,
       ls = O([3 * sc, -10.5 * k * sc]),
       rs = O([-3 * sc, 10.5 * k * sc]),
       lgP = O(lg),

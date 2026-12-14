@@ -1702,9 +1702,9 @@ LC/FC (kein Schalter), alle vier Technik-Vorschläge, alle vier Übungs-Vorschl�
   Nachstellschritt- und Beinarbeit-Drill.
 - **Stimme:** 27 neue deutsche und 25 englische Ansageteile (Technik-Namen, Leitsätze, Abwehr). `build_voice.py` hat dafür
   einen Modus `--missing`: vorhandene Aufnahmen bleiben Byte für Byte, nur fehlende Teile werden aufgenommen und angehängt.
-- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 106
+- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 107
   (Teil 100: Begriffe erklärt, Teil 101: Selbstverteidigung animiert, Teil 102: Savate-Kickfolgen, Teil 103: Wechselsprung-Kicks,
-  Teil 104: Winkel- und Schrittmuster, Teil 105: selbst gewählter Schwerpunkt).
+  Teil 104: Winkel- und Schrittmuster, Teil 105: selbst gewählter Schwerpunkt, Teil 106: Grundlagenausdauer und Infight).
 
 ## Teil 100: Techniken, Abwehren und Begriffe erklärt (14.12.2026)
 
@@ -1869,3 +1869,39 @@ geht in der Auswahl auf; Wirkung „deutlich mehr“ (etwa zwei von drei Technik
   des Updates (danach 4 Wochen); `focus` wird „bal“. Sicherung: unbekannte Schwerpunkte fallen weg.
 - **Baseline unverändert** (die Vergleichsprofile haben keinen Schwerpunkt).
 - Tests 403 (1 neu).
+
+## Teil 106: Schwerpunkte „Grundlagenausdauer“ und „Infight / Nahdistanz“ (14.12.2026)
+
+Auf Basis Teil 105. Betreiber: Frage nach einem Schwerpunkt „Abnehmen“ – Empfehlung dagegen (Gewicht ist Sache der
+Ernährung und von Ringwaage, ein Trainingsschwerpunkt müsste Umfang hinzufügen), stattdessen „Grundlagenausdauer“ als
+Athletik-Schwerpunkt („finde ich sehr gut“). Dann: „Brauchen wir auch einen Schwerpunkt wie Infight – Kurzdistanz und wie
+man da reinkommt?“ – alle Kickbox-Disziplinen inkl. Leichtkontakt und Boxen; neue Muster zum Hineinkommen, „auch über einen
+Kick“ und „die Varianten mit Abtauchen oder Parieren des Jabs“.
+
+- **Grundlagenausdauer = vierter 6-Wochen-Block `base`** (`30-focus-blocks.js`): drei Stufen „Locker starten“, „Länger am
+  Stück“, „Lange Teile“. Mindestens eine ruhige Ausdauer-Einheit pro Woche (Technik & Kondition, dann eine von mehreren
+  Technik-Einheiten weicht; Sparring und Kraft bleiben). Die Ausdauer-Einheiten des Blocks sind Grundlagenausdauer im
+  Gesprächstempo, die Teile werden je Stufe länger (≈ 8 → 12 → 18 Min., `BLK_BASE_MIN`), die Minuten bleiben gleich; eine
+  von Hand gewählte Intervallart bleibt. Turnierphasen, Entlastungswoche, Erholung wirken wie bisher. Texte (Wochentext,
+  Hinweis, Blatt) DE/EN, Vergleich über den Ausdauer-Test.
+- **Infight / Nahdistanz** (Technik & Taktik, 4 Wochen; alle Kickbox-Disziplinen und Boxen): Themen gegen Größere (rein,
+  Körper, raus), Körper–Kopf, „Kick landet, sofort die Hand“, Knie aus der Nahdistanz (K1) bzw. Haken/Uppercut (Boxen);
+  Abwehren mit Kopfbewegung in den Ausweich-Runden; Winkelmuster zum Hineinkommen.
+- **Vier neue Winkelmuster** (`20i-angles.js`, mit Ablauf, Fehler, Nutzen, Animation von oben, Ansage):
+  Hinein hinter dem Jab (Grundlage, auch Kinder; raus mit Seitschritt), Abtauchen hinein (unter dem Jab; Stufe 1; nicht bei
+  Knie/Rücken), Parieren und hinein (Jab mit der hinteren Hand ablenken; Stufe 1), Über den Kick hinein (Frontkick, Fuß
+  vorne absetzen, Hände, raus mit Pivot; nur Kickboxen, Stufe 1; nicht bei Knie/Sprunggelenk). Neue Bausteine: Schritt
+  hinein, Abtauchen hinein, Parieren, Kick-Fuß vorne absetzen; die Parade als eigene Handbewegung in der Animation.
+- **Ferndistanz** (Betreiber: „wollen wir auch Ferndistanz noch einbauen? wobei das eher bei Distanzmanagement drinnen ist“
+  → aufgeteilt): neuer Schwerpunkt „Ferndistanz“ (Technik & Taktik, 4 Wochen; Kickboxen, Boxen, Taekwondo) – auf Distanz
+  arbeiten und ihn dort halten: Jab/Doppel-Jab, Front-/Sidekick-Eröffnung, Nachstellschritt (LK/VK), mit dem Sidekick
+  stoppen, „Gegen Kleinere“; Taekwondo Front-, Seitwärts-, Schiebetritt; Winkelmuster Kreisen, Pull-Counter, Seitschritt,
+  L-Step, Rückzug mit Konter-Tritt. „Distanzmanagement“ ist jetzt nur der Wechsel zwischen den Distanzen (Beinarbeit,
+  rein–raus gegen Größere, Weg abschneiden; „Gegen Kleinere“ wanderte zu Ferndistanz). Infight ist die Nahdistanz.
+- **„Was ist neu“ 13** (`NEWS_V` 13): zehn Punkte zu den Neuerungen vom 03.–14.12. (Schwerpunkt, Winkelarbeit,
+  Kombi-Animation und Begriffe, Leicht-/Vollkontakt, Selbstverteidigung, Musik hat Vorrang, 3 · 2 · 1 und Stoppuhr,
+  Taktik, Taekwondo, Verlauf) – einmal für alle, die die App schon nutzen.
+- **Baseline geändert:** nur das gewählte Winkelmuster in 11 Winkel-Runden (der Pool der Kickbox-Muster ist größer);
+  alles andere identisch.
+- Tests 404 (1 neu; angepasst: der Teil-104-Test kennt „Hinein hinter dem Jab“ in den Grundlagen-/Kinder-Mustern, der
+  Teil-105-Test die neuen Schwerpunkte, der „Was ist neu“-Test den neuen Text mit zehn Punkten).

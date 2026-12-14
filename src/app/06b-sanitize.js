@@ -123,13 +123,13 @@
     // 6-week focus block (Prüfung 03.12.2026: was not checked – a wrong kind or date crashed the today page)
     if (p.block != null) {
       const b = p.block;
-      if (sanObj(b) && ["end", "pow", "mob"].includes(b.k) && sanDate(b.start) && (b.paused == null || sanDate(b.paused)))
+      if (sanObj(b) && ["end", "pow", "mob", "base"].includes(b.k) && sanDate(b.start) && (b.paused == null || sanDate(b.paused)))
         p.block = { k: b.k, start: b.start, paused: b.paused || null };
       else p.block = null;
     }
     if (p.blockHist != null)
       p.blockHist = sanArr(p.blockHist)
-        .filter((x) => sanObj(x) && ["end", "pow", "mob"].includes(x.k) && sanDate(x.start) && sanDate(x.end))
+        .filter((x) => sanObj(x) && ["end", "pow", "mob", "base"].includes(x.k) && sanDate(x.start) && sanDate(x.end))
         .map((x) => ({ k: x.k, start: x.start, end: x.end, full: x.full === true }))
         .slice(-20);
     // music during round timers: false = interrupt, true = „Musik hat Vorrang“ (silent training, Teil 73)
