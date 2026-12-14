@@ -1,7 +1,9 @@
 /* Ringzeit service worker: the app works offline; updates are fetched in the background and used on the next start.
    Only caches with this app's own prefix are touched: the stable Ringzeit app shares the origin and keeps its own caches. */
 const PREFIX = "ringzeit-";
-const CACHE = PREFIX + "202612141450";
+const CACHE = PREFIX + "202612141726";
+// the voice packs: their own cache, named by their content – kept across app updates, replaced only when they change
+const VCACHE = PREFIX + "voice-5d178fdc2f";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", (e) => {
   // the new version's files straight from the server, not from the browser's HTTP cache (21.11.2026)
@@ -9,7 +11,7 @@ self.addEventListener("install", (e) => {
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE && !(PREFIX === "ringzeit-" && k.startsWith("ringzeit-dev-"))).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE && k !== VCACHE && !(PREFIX === "ringzeit-" && k.startsWith("ringzeit-dev-"))).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
   );
 });
 self.addEventListener("fetch", (e) => {
@@ -18,6 +20,22 @@ self.addEventListener("fetch", (e) => {
   // offline or after 3 s. Other pages (e.g. installieren.html) are not the app and must never replace it in the cache.
   const path = new URL(e.request.url).pathname,
     appShell = path === new URL("./", location.href).pathname || path.endsWith("/index.html");
+  // voice packs (voice/<lang>.json|bin?v=<hash>): from their own cache; the hash in the address makes them never stale
+  if (path.includes("/voice/")) {
+    e.respondWith(
+      caches.open(VCACHE).then((c) =>
+        c.match(e.request).then(
+          (hit) =>
+            hit ||
+            fetch(e.request).then((r) => {
+              if (r && r.ok) c.put(e.request, r.clone());
+              return r;
+            }),
+        ),
+      ),
+    );
+    return;
+  }
   if (e.request.mode === "navigate" && !appShell) {
     e.respondWith(fetch(e.request).catch(() => caches.match(e.request, { ignoreSearch: true })));
     return;
