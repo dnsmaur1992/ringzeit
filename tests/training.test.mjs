@@ -139,6 +139,9 @@ function app(opts = {}) {
   run(
     `S = hydrate({profile:{...DEFAULT_PROFILE, level:1, example:false, planStart:'2026-08-31'}}); ui.onb = null;`,
   );
+  // Teil 112: the planned deload moved from every 5th to the 26th week; tests about other topics that were written
+  // around the old cadence (2.11.2026 = 5th week of the default plan) keep it as a fixture with app()
+  if (opts.every) run(`DELOAD_EVERY=${+opts.every};loadCache={};`);
   context.record = (...args) => calls.push(args);
   run(`globalThis.originalResources={getWake,releaseWake};`);
   run(
@@ -410,7 +413,7 @@ test("strength targets use actual same-exercise data, advance one variable per c
   // 2.11.2026 is a deload week: no increase (15.11.2026: periodisation protects, as for the effort control)
   assert.equal(a.run("weekLoad('2026-11-02').deload"), true);
   assert.deepEqual([a.run("target.r"), a.run("target.kg"), a.run("target.reason")], [8, 20, "repeat"]);
-  a.run("globalThis._wl=weekLoad;weekLoad=(ds)=>({..._wl(ds),deload:false});globalThis.target=strengthTarget(fixture.sess,fixture.b,fixture.b.items[0]);");
+  a.run("globalThis._wl=weekLoad;weekLoad=(ds)=>({..._wl(ds),deload:false});globalThis._wh=waveHold;waveHold=()=>false;globalThis.target=strengthTarget(fixture.sess,fixture.b,fixture.b.items[0]);");
   assert.equal(a.run("target.r"), 9);
   assert.equal(a.run("target.kg"), 20);
   a.run(
@@ -428,13 +431,13 @@ test("strength targets use actual same-exercise data, advance one variable per c
     `S.log.slice(-2).forEach(e=>e.completed=false); globalThis.target=strengthTarget(fixture.sess,fixture.b,fixture.b.items[0]);`,
   );
   assert.equal(a.run("target.kg"), 20);
-  a.run("weekLoad=_wl");
+  a.run("weekLoad=_wl;waveHold=_wh");
 });
 
 test("15.11.2026 strength targets follow logged performance – also with the effort control on: more reps, heavier weight, top of the range, one strong set, hard effort, protection, 14 days, idempotent", () => {
   const a = app();
   a.setDate("2026-11-02");
-  a.run(`globalThis._wl=weekLoad;weekLoad=(ds)=>({..._wl(ds),deload:false});S.profile.lang='de';S.profile.birthYear=1992;S.profile.birth='1992-03-14';
+  a.run(`globalThis._wl=weekLoad;weekLoad=(ds)=>({..._wl(ds),deload:false});globalThis._wh=waveHold;waveHold=()=>false;S.profile.lang='de';S.profile.birthYear=1992;S.profile.birth='1992-03-14';
     globalThis.SID=exKey(e=>e.cat==='str' && /weights/.test(e.eq) && !DOSE_FIX[e.de] && !TIMED.has(e.key));
     globalThis.SB={key:'str',sets:'3× 8–12',items:[{id:SID}]};
     globalThis.mkSess=(o={})=>({date:'2026-11-02',type:'S',loc:o.loc||'home',eq:o.eq||['weights'],effortDose:{v:1,active:true,eligible:true,factor:1.2},progression:{id:'c1',reason:'repeat',week:2,data:{level:'sufficient',worsening:false}}});
@@ -480,11 +483,11 @@ test("15.11.2026 strength targets follow logged performance – also with the ef
   t = T([[11, 11, 11], [11, 11, 11], [11, 11, 11]], { why: ["repeat", "repeat", "up"] });
   assert.equal(t.reason, "repeat");
   // protected days: deload week, gentle return, under 15
-  a.run("weekLoad=_wl");
+  a.run("weekLoad=_wl;waveHold=_wh");
   assert.equal(a.run("weekLoad('2026-11-02').deload"), true);
   t = T([[11, 11, 11], [11, 11, 11], [9, 9, 9]]);
   assert.equal(t.reason, "repeat");
-  a.run("weekLoad=(ds)=>({..._wl(ds),deload:false})");
+  a.run("weekLoad=(ds)=>({..._wl(ds),deload:false});waveHold=()=>false");
   // idempotent: the same log gives the same target, however often the plan is built
   const once = a.run(`mk([[11,11,10],[12,11,11],[9,9,9]]);JSON.stringify([tg(),tg(),tg()].map(x=>[x.baseR,x.kg,x.reason]))`);
   assert.equal(once, JSON.stringify([[10, 16, "up"], [10, 16, "up"], [10, 16, "up"]]));
@@ -495,13 +498,14 @@ test("15.11.2026 strength targets follow logged performance – also with the ef
   a.run(`globalThis.RS2={...mkSess(),notes:[],blocks:[{key:'str',sets:'3× 8–12',items:[{id:SID,target:{reason:'repeat'}}]}]};applyStrengthRestDose(RS2);`);
   assert.deepEqual([a.run("RS2.setRest"), a.run("RS2.effortDose.factor")], [50, 1.2]);
   assert.match(a.run("RS2.notes.join(' ')"), /richten sich nach deinen eingetragenen Sätzen/);
-  a.run("weekLoad=_wl");
+  a.run("weekLoad=_wl;waveHold=_wh");
 });
 
 test("15.11.2026 step 2: a fitness test that changes the rep range carries the last performance over instead of starting again", () => {
   const a = app();
   a.setDate("2026-11-02");
-  a.run(`globalThis._wl=weekLoad;weekLoad=(ds)=>({..._wl(ds),deload:false});S.profile.lang='de';S.profile.birthYear=1992;S.profile.birth='1992-03-14';
+  // Teil 112: 2.11.2026 is the fifth week of a progression wave (protected) – stubbed like the deload
+  a.run(`globalThis._wl=weekLoad;weekLoad=(ds)=>({..._wl(ds),deload:false});globalThis._wh=waveHold;waveHold=()=>false;S.profile.lang='de';S.profile.birthYear=1992;S.profile.birth='1992-03-14';
     globalThis.SID=exKey(e=>e.cat==='str' && /weights/.test(e.eq) && !DOSE_FIX[e.de] && !TIMED.has(e.key));
     globalThis.mkSess=(o={})=>({date:'2026-11-02',type:'S',loc:'gym',eq:o.eq||['weights'],progression:{id:'c1',reason:o.reason||'repeat',week:2,data:{level:'sufficient',worsening:!!o.worse}}});
     // the former range 10–15 (lower fitness level): last session 14/14/15 × 14 kg
@@ -522,10 +526,10 @@ test("15.11.2026 step 2: a fitness test that changes the rep range carries the l
   // above the effort target or on a protected day: no rise over the former weight
   t = T({ rpe: 8 });
   assert.equal(t.kg, 14);
-  a.run("weekLoad=_wl");
+  a.run("weekLoad=_wl;waveHold=_wh");
   t = T();
   assert.equal(t.kg, 14);
-  a.run("weekLoad=(ds)=>({..._wl(ds),deload:false})");
+  a.run("weekLoad=(ds)=>({..._wl(ds),deload:false});waveHold=()=>false");
   // no complete performance (unfinished, missing weight) or other equipment: start as before, no invented weight
   t = T({ done: false });
   assert.deepEqual([t.reason, t.kg], ["initial", null]);
@@ -571,7 +575,7 @@ test("15.11.2026 step 2: a fitness test that changes the rep range carries the l
   // derived from the log: building again gives the same, nothing adds up
   const again = a.run(`mkOld();JSON.stringify([tg2('3× 8–12'),tg2('3× 8–12'),tg2('3× 8–12')].map(x=>[x.reason,x.baseR,x.kg]))`);
   assert.equal(again, JSON.stringify([["carry", 8, 15.4], ["carry", 8, 15.4], ["carry", 8, 15.4]]));
-  a.run("weekLoad=_wl");
+  a.run("weekLoad=_wl;waveHold=_wh");
 });
 
 test("old backups load, preserve logs and exercise values, and do not fabricate completions", () => {
@@ -659,8 +663,8 @@ test("long gaps and future plans do not manufacture progression; capped density 
 
 // Advance the calendar, generate real plans, record real completion/performance snapshots,
 // and round-trip storage between sessions; no invented progression metadata.
-function simulateCycles(type, behavior, cycles = 4) {
-  const a = app(),
+function simulateCycles(type, behavior, cycles = 4, opts = {}) {
+  const a = app(opts),
     output = [];
   a.run(
     `S = hydrate({profile:{...DEFAULT_PROFILE,level:1,example:false,planStart:'2026-10-26',days:[0]}}); Math.random=()=>0.5;`,
@@ -743,7 +747,7 @@ test("20 weeks with partial training hold the baseline, and an overloaded cycle 
 });
 
 test("legacy history: 40 weeks of generated strength plans carry base reps and earned weights through deloads without inventing entered values", () => {
-  const result = simulateCycles("S", () => "good", 8);
+  const result = simulateCycles("S", () => "good", 8, { every: 5 });
   const first = result[0][0].targets.find((t) => t.kg == null && !t.timed);
   assert.ok(first);
   const trajectory = result.map((c) =>
@@ -1152,8 +1156,8 @@ test("legacy exercise histories remain comparable when only unrelated equipment 
   a.run(`const id=exKey(e=>e.de==='Goblet Squats'),sess={date:'2026-11-02',type:'S',loc:'gym',eq:['weights'],progression:progressionState('2026-11-02','S',false)},b={key:'str',sets:'3× 8–12',items:[{id}]};
     const initial=strengthTarget(sess,b,b.items[0]),parts=initial.kind.split(':');parts[parts.length-4]='bag,rope,weights';
     S.log.forEach(e=>e.perf=[{id,sets:[{r:8,kg:20},{r:8,kg:20},{r:8,kg:20}],target:{...initial,eq:undefined,kg:20,kind:parts.join(':'),cycle:e.progression.id}}]);
-    const _wl=weekLoad;weekLoad=(ds)=>({..._wl(ds),deload:false});
-    sess.progression=progressionState('2026-11-02','S',false);globalThis.carriedTarget=strengthTarget(sess,b,b.items[0]);weekLoad=_wl;`);
+    const _wl=weekLoad,_wh=waveHold;weekLoad=(ds)=>({..._wl(ds),deload:false});waveHold=()=>false;
+    sess.progression=progressionState('2026-11-02','S',false);globalThis.carriedTarget=strengthTarget(sess,b,b.items[0]);weekLoad=_wl;waveHold=_wh;`);
   assert.equal(a.run("carriedTarget.r"), 9);
   assert.equal(a.run("carriedTarget.kg"), 20);
 });
@@ -2811,7 +2815,7 @@ test("17.11.2026 Federn & Antritt: no drill text (name, description, form cues; 
       if (tags.some((x) => r.sp.includes(x))) assert.doesNotMatch(r.t, RX[sp], `${sp}: ${r.k}`);
 });
 test("17.11.2026 Federn & Antritt in the plan: strength first while fresh, one command round in conditioning, one drill before the circuit of technique & conditioning, never over the cap", () => {
-  const a = app();
+  const a = app({ every: 5 });
   const seen = { S: 0, K: 0, C: 0 };
   for (const [sp, sty, disc] of PLYO_UNITS)
     for (const lv of [0, 2]) {
@@ -5626,7 +5630,7 @@ test("7b B6: WT mobility = active flexibility 34 (about half active items) + eas
   assert.deepEqual(pat(4, "itf"), ["T", "S", "P", "K"], "ITF unchanged");
 });
 test("7b B7: boxing conditioning in 3-minute rounds (≈33 min), strength 24 + finisher 15, mobility 22 + footwork/shadow 8", () => {
-  const a = app();
+  const a = app({ every: 5 });
   const k = sess7(a, "boxing", "K");
   const c = blk(k, (b) => b.key === "cond");
   assert.equal(c.w, 180);
@@ -5819,7 +5823,7 @@ test("7c-4: the belt-exam view follows the main sport – kickboxing BFVKB, taek
   assert.equal(a.run("t('tourTestBox')[0]"), "Fitnesstest");
 });
 test("7b-2: strength, conditioning and mobility picks follow the main sport; basic lifts stay; kickboxing unchanged; limits still filter", () => {
-  const a = app();
+  const a = app({ every: 5 });
   const F = JSON.parse(a.run("JSON.stringify(SPORT_FOCUS)"));
   const pick = (sp, st, ty, o = {}) => {
     a.run(`S.profile.sport='${sp}';S.profile.birthYear=1995;S.profile.level=1;S.profile.limits=${JSON.stringify(o.lim || [])};${st ? `S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${st}'});` : ""}`);
@@ -7712,7 +7716,7 @@ test("28.11.2026: the question before a unit is heavy bag, partner or group – 
 });
 
 test("29.11.2026: a deload week can be set aside by hand – the planned one directly, a protective one only after the question; undo brings it back", async () => {
-  const a = app();
+  const a = app({ every: 5 });
   prior(a);
   a.run("changeLog(()=>S.log.push({id:'big',date:'2026-11-02',src:'own',type:'T',sport:'kickboxing',minutes:120,rpe:10,tHi:7}))");
   assert.equal(a.run("weekLoad().deload"), true);
@@ -7732,7 +7736,7 @@ test("29.11.2026: a deload week can be set aside by hand – the planned one dir
   await a.click({ dataset: { dlskip: "undo" } });
   assert.equal(a.run("weekLoad().deload"), true, "undo");
   // the planned deload (every 5th plan week): directly
-  const b = app();
+  const b = app({ every: 5 });
   b.run("S.profile.planStart='2026-10-05';S.log=[];loadCache={};");
   assert.equal(b.run("weekLoad().why"), "plan");
   await b.click({ dataset: { dlskip: "on" } });
@@ -7741,7 +7745,7 @@ test("29.11.2026: a deload week can be set aside by hand – the planned one dir
 });
 
 test("29.11.2026: conditioning – basic endurance or an interval kind with its protocol; protection for children, deload, taper, the day after", () => {
-  const a = app();
+  const a = app({ every: 5 });
   const r = JSON.parse(a.run(`JSON.stringify((()=>{
     S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='kl';S.profile.limits=[];S.profile.birthYear=1992;S.profile.level=1;S.log=[];S.profile.planStart='';loadCache={};
     const B=(k,loc='gym',eq=['rope'],ds='2026-11-04')=>buildSession(ds,'K',loc,eq,{end:k==='base'?'base':'iv',ivk:k==='base'?undefined:k,run:k==='base'&&loc==='out',min:60});
@@ -9563,7 +9567,8 @@ test("Teil 104 (14.12.2026): angle and step patterns – a curated list with ste
   // shown, explained, said
   a.run("S.profile.sport='boxing';S.profile.level=2;S.profile.lang='de'");
   const h = a.run("reactHtml({kind:'round',k:'angle',ang:'lstep'})");
-  assert.match(h, /data-ang="lstep"><span class="angn">L-Step<\/span><span class="dfn">Er drängt nach<\/span><span class="st">Hinterer Fuß zurück<\/span>/);
+  // (Teil 111: + role, tabindex and a label for keyboard and screen readers)
+  assert.match(h, /data-ang="lstep" role="button" tabindex="0" aria-label="Animation: L-Step"><span class="angn">L-Step<\/span><span class="dfn">Er drängt nach<\/span><span class="st">Hinterer Fuß zurück<\/span>/);
   assert.match(a.run("roundDesc({kind:'round',k:'angle',ang:'lstep',pt:1},0)"), /Mit Partner/);
   const sh = a.run("angSheetHtml('slipstep')");
   assert.match(sh, /data-ang="slipstep"/);
@@ -9733,4 +9738,93 @@ test("Teil 107 (14.12.2026): holds and timers – a hold that runs into its cap 
   assert.ok(d.run("JSON.stringify(resumeSnapshot().ex.goalHit)").includes("true"));
   // Dead Hang: one goal – active hang, the arrow pulls the shoulders down
   assert.match(d.run("EX.find(e=>e.key==='str.dead_hang').de_desc||exText(EX.find(e=>e.key==='str.dead_hang').id).desc"), /Aktiv hängen.*weg von den Ohren/);
+});
+
+test("Teil 108 (14.12.2026): limits across all areas – new hip and elbow limits; nothing a limit forbids shows up in exercises, combos, partner actions, bag rounds, hardening, grading prep or angle patterns; Copenhagen plank short with a knee limit", () => {
+  const a = app();
+  a.setDate("2026-11-04");
+  seedRandom(a, 10819);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(Object.keys(AV))")), ["knee", "shoulder", "wrist", "back", "ankle", "hip", "elbow"]);
+  a.run("S.profile.lang='de';ui.tab='profile';ui.profSec='me';draft=JSON.parse(JSON.stringify(S.profile))");
+  assert.match(a.run("renderProfile()"), /data-lim="hip"[^>]*>Hüfte.*data-lim="elbow"[^>]*>Ellbogen/);
+  const r = JSON.parse(a.run(`JSON.stringify((()=>{const bad=[];let n=0;S.profile.birthYear=1992;S.log=[];
+    const kbBad={knee:[...RISKY],ankle:[...RISKY],hip:[...HIGHK,...HIP_OUT]},tkdHigh=new Set(['dolh','nae','dhu','ttdol','ttyeop','dwi']);
+    for(const lim of ['knee','ankle','hip','back','shoulder','wrist','elbow'])for(const [sp,disc,st] of [['kickboxing','lc'],['kickboxing','k1'],['boxing',null],['taekwondo','wt','wt'],['taekwondo','itf','itf']])for(const lv of [1,2])for(const ty of ['T','C','S'])for(const eq of [['bag'],['partner','pads']]){
+      S.profile.sport=sp;S.profile.disc=disc;S.profile.level=lv;S.profile.fitnessBase=lv;S.profile.limits=[lim];S.profile.tkd=Object.assign(S.profile.tkd||{},{style:st||'wt'});S.profile.belt=lv*4;S.sessions={};
+      const s=buildSession('2026-11-04',ty,'gym',eq,{sport:sp,disc,min:75,...(st?{tstyle:st}:{})});n++;const tag=lim+' '+sp+lv+ty+eq.join('+');
+      for(const b of s.blocks)for(const it of b.items){
+        if(it.id&&EX[it.id]&&(EX[it.id].avoid||'').includes(AV[lim]))bad.push(tag+' EX '+EX[it.id].key);
+        // (your own techniques: the combo and your answers – the partner's attack is what you defend)
+        const c=[...(it.combo||[]),...(it.react?[it.react.pre,it.react.mid,it.react.post].filter(Boolean).map(x=>x.c).filter(Boolean):[])];
+        if(sp!=='taekwondo'&&kbBad[lim]&&c.some(x=>kbBad[lim].includes(x)))bad.push(tag+' COMBO '+c.join('-'));
+        if(sp==='taekwondo'&&lim==='hip'&&c.some(x=>tkdHigh.has(x)||(tkm().SERIES&&tkm().SERIES[x]&&tkm().SERIES[x].p.some(([y])=>tkdHigh.has(y)))))bad.push(tag+' TKD '+c.join('-'));
+        if(['wrist','elbow','shoulder'].includes(lim)&&it.k==='bag'&&c.some(x=>!KICKS.has(x)&&STRIKE.has(x)))bad.push(tag+' BAG '+c.join('-'));
+        if(it.kind==='hard'){const h=HARD.find(x=>x.id===it.id);if(h&&((h.wr&&['wrist','elbow'].includes(lim))||(h.risky&&['knee','ankle'].includes(lim))||(h.lim&&lim==='shoulder')))bad.push(tag+' HARD '+it.id);}
+        if(it.kind==='exam'&&examLimited(examItem(it.id)))bad.push(tag+' EXAM '+it.id);
+        if(it.ang&&!angPool(sp==='taekwondo'?'t':sp==='boxing'?'b':'k').some(p=>p.id===it.ang))bad.push(tag+' ANG '+it.ang);
+      }}
+    return {n,bad:bad.slice(0,10)};})())`));
+  assert.deepEqual(r.bad, []);
+  assert.ok(r.n >= 400);
+  // the grading prep: falls, jumping/spinning kicks and ground self-defence are left out where the limit loads them
+  a.run("S.profile.limits=['knee']");
+  assert.ok(a.run("examLimited(examItem('1.fa.0'))") && a.run("examLimited(examItem('6.ft.0'))") && a.run("examLimited(examItem('3.ft.2'))"));
+  assert.ok(!a.run("examLimited(examItem('2.ft.0'))"));
+  a.run("S.profile.limits=['hip']");
+  assert.ok(a.run("examLimited(examItem('4.ft.3'))") && !a.run("examLimited(examItem('1.ft.0'))"));
+  a.run("S.profile.limits=['ankle']");
+  assert.ok(!a.run("examLimited(examItem('1.fa.0'))") && a.run("examLimited(examItem('5.ft.0'))"));
+  // the Copenhagen plank with a knee limit: kept, as the short variant
+  a.run("S.profile.limits=['knee'];S.profile.lang='de'");
+  assert.ok(!a.run("EX['str.copenhagen_plank'].avoid.includes('k')") && a.run("EX['str.copenhagen_plank'].avoid.includes('h')"));
+  assert.match(a.run("exText('str.copenhagen_plank').desc"), /Kurze Variante.*Knie des oberen Beins liegt auf der Bank/);
+  a.run("S.profile.limits=[]");
+  assert.doesNotMatch(a.run("exText('str.copenhagen_plank').desc"), /Kurze Variante/);
+  // a form with a hip limit: kicks to hip height; a backup keeps the new limits
+  a.run("S.profile.limits=['hip']");
+  assert.match(a.run("taskDesc(TASKS.find(x=>x.tul),'t')"), /Hüfthöhe/);
+  const san = JSON.parse(a.run("JSON.stringify((()=>{const p={...S.profile,limits:['hip','elbow','zz z']};sanProfile(p,{bad:0,drop:0});return p.limits;})())"));
+  assert.deepEqual(san, ["hip", "elbow"]);
+});
+
+test("Teil 111 (14.12.2026): voice packs survive app updates (own cache named by their content, asked for with their hash, loaded once in the background while online); combinations and patterns reachable with the keyboard; unused helpers gone", async () => {
+  const a = app();
+  // the app asks for the packs with their version; the build sets it from the files, the service worker keeps them
+  const calls = [];
+  a.run("globalThis.__f=[];fetch=(u)=>{__f.push(String(u));return Promise.reject(new Error('offline'))};clipLoad('de')");
+  calls.push(...JSON.parse(a.run("JSON.stringify(__f)")));
+  assert.deepEqual(calls, ["voice/de.json?v=dev", "voice/de.bin?v=dev"]);
+  const build = readFileSync(new URL("../tools/build_pwa.py", import.meta.url), "utf8");
+  assert.match(build, /const VCACHE = PREFIX \+ "voice-\{vver\}"/);
+  assert.match(build, /k !== CACHE && k !== VCACHE/);
+  assert.match(build, /path\.includes\("\/voice\/"\)/);
+  // loaded in the background a few seconds after the start (offline it is tried again on the next call)
+  a.run("delete clipPack.de;__f.length=0;S.profile.voice=true;S.profile.example=false;");
+  a.run("setTimeout(()=>{try{if(S.profile.voice!==false&&!S.profile.example)clipLoad();}catch(e){}},8000)");
+  a.advance(8100);
+  assert.ok(a.run("__f.some(u=>/voice\\/de(-f)?\\.json\\?v=/.test(u))"), a.run("JSON.stringify(__f)"));
+  // keyboard: a combination and a pattern are buttons with a name
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing'");
+  assert.match(a.run("comboHtml(['jab','cross'])"), /role="button" tabindex="0" aria-label="Animation: Jab, Cross"/);
+  assert.match(a.run("reactHtml({kind:'round',k:'angle',ang:'pivot'})"), /role="button" tabindex="0" aria-label="Animation: Pivot raus"/);
+  for (const f of ["boxCombo", "kbLen", "kickShare", "normalizeExerciseKind", "pbWindows"]) assert.equal(a.run(`typeof ${f}`), "undefined", f);
+});
+
+test("Teil 112 (14.12.2026): planned deload at the latest after half a year, counted again after a tournament; entries without effort count with the planned values, never as too hard", () => {
+  const a = app();
+  a.run("S.profile.example=false;S.profile.club={days:[],minutes:90};S.profile.comps=[];S.log=[];S.profile.planStart='2026-05-11';loadCache={};");
+  assert.equal(a.run("weekLoad('2026-11-02').why"), "plan", "26th week from the plan start");
+  a.run("S.profile.planStart='2026-10-05';loadCache={};");
+  assert.equal(a.run("weekLoad('2026-11-02').deload"), false, "the 5th week alone is no longer a deload");
+  // a tournament in between: counted from the week after it
+  a.run("S.profile.planStart='2026-05-11';S.profile.comps=[{id:'c1',date:'2026-08-15',kind:'comp',name:'Cup'}];loadCache={};");
+  assert.equal(a.run("loadAnchor('2026-11-02')"), "2026-08-17");
+  assert.equal(a.run("weekLoad('2026-11-02').deload"), false);
+  // entries without effort or minutes: planned values, marked est
+  a.run("S.log=[{id:'x1',date:'2026-10-27',src:'own',type:'T',sport:'kickboxing',minutes:60},{id:'x2',date:'2026-10-28',src:'club',sport:'kickboxing'}];");
+  const est = JSON.parse(a.run("JSON.stringify(loadLog('2026-11-02').map(e=>[e.minutes,e.rpe,!!e.est]))"));
+  assert.equal(est[0][0], 60);
+  assert.ok(est[0][1] >= 4 && est[0][1] <= 8 && est[0][2], JSON.stringify(est));
+  assert.deepEqual(est[1], [90, 6, true]);
+  assert.equal(a.run("S.log[0].rpe"), undefined, "the stored entries stay untouched");
 });

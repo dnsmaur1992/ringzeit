@@ -190,12 +190,21 @@ test("history: free run 40 min, 7.5 km, effort 6 → load 240; the distance has 
   assert.equal(entryLoad({ minutes: 40, rpe: 6, km: 99, run: "free" }), 240);
 });
 
-test("history: deload rules unchanged – planned 5th week, hard sessions, acute jump; taper/recover/ramp never", () => {
+// Teil 112 (Betreiber 14.12.2026): the planned deload moved from every 5th to the 26th week ("spätestens nach 6 Monaten");
+// the other rules are unchanged, in a preparation the jump triggers at 20 % instead of 30 %
+test("history: deload rules – planned 26th week, hard sessions, acute jump; taper/recover/ramp never", () => {
   const mon = parse("2026-11-09");
   const wk = (m, rpe, n = 1, extra = {}) => Array.from({ length: n }, () => ({ date: m, minutes: 60, rpe, ...extra }));
-  assert.equal(deloadFor({ log: [], mon, phase: "base", ramp: false, planStart: "2026-10-12" }).why, "plan");
-  assert.equal(deloadFor({ log: [], mon, phase: "taper", ramp: false, planStart: "2026-10-12" }).deload, false);
-  assert.equal(deloadFor({ log: [], mon, phase: "base", ramp: true, planStart: "2026-10-12" }).deload, false);
+  assert.equal(deloadFor({ log: [], mon, phase: "base", ramp: false, planStart: "2026-05-18" }).why, "plan");
+  assert.equal(deloadFor({ log: [], mon, phase: "base", ramp: false, planStart: "2026-10-12" }).deload, false, "5th week no longer");
+  assert.equal(deloadFor({ log: [], mon, phase: "taper", ramp: false, planStart: "2026-05-18" }).deload, false);
+  assert.equal(deloadFor({ log: [], mon, phase: "base", ramp: true, planStart: "2026-05-18" }).deload, false);
+  // estimated effort counts for the load but never as "too hard"
+  assert.equal(deloadFor({ log: wk("2026-11-03", 9, 2, { tHi: 6, est: true }), mon, phase: "base", ramp: false, planStart: "" }).deload, false);
+  // +25 %: lighter in a preparation, not outside
+  const j = [...wk("2026-10-19", 5, 2), ...wk("2026-10-26", 5, 2), ...wk("2026-10-12", 5, 2), ...wk("2026-11-02", 6.25, 2)];
+  assert.equal(deloadFor({ log: j, mon, phase: "base", ramp: false, planStart: "" }).deload, false);
+  assert.equal(deloadFor({ log: j, mon, phase: "build", ramp: false, planStart: "" }).why, "acwr");
   const hard = wk("2026-11-03", 9, 2, { tHi: 6 });
   assert.equal(deloadFor({ log: hard, mon, phase: "base", ramp: false, planStart: "" }).why, "rpe");
   const log = [...wk("2026-10-19", 5, 2), ...wk("2026-10-26", 5, 2), ...wk("2026-11-02", 9, 2)];
