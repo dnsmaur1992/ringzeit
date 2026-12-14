@@ -5639,6 +5639,46 @@
   .combo[data-cb] {
     cursor: pointer;
   }
+  /* Teil 101: one animation per attack (variants) */
+  .sdvar {
+    margin-bottom: 10px;
+  }
+  .sdp {
+    display: none;
+  }
+  .sdp.on {
+    display: block;
+  }
+  /* Teil 101: the self-defence step being shown in the animation */
+  .sdcues li.now {
+    color: var(--ice);
+    font-weight: 700;
+  }
+  /* Teil 100: how the techniques and defences of the combination go */
+  .cbterms h4 {
+    margin: 4px 0 6px;
+  }
+  .cbterms dl {
+    margin: 0;
+  }
+  .cbterms dt {
+    font-weight: 700;
+    margin-top: 8px;
+  }
+  .cbterms dt small {
+    font-weight: 400;
+    color: var(--mist);
+  }
+  .cbterms dd {
+    margin: 2px 0 0;
+    line-height: 1.4;
+  }
+  .cbterms dd i {
+    display: block;
+    color: var(--mist);
+    font-style: normal;
+    margin-top: 2px;
+  }
   .sketch.moving .fa {
     animation: skA 2.8s ease-in-out infinite;
   }

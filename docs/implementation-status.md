@@ -1702,4 +1702,53 @@ LC/FC (kein Schalter), alle vier Technik-Vorschläge, alle vier Übungs-Vorschl�
   Nachstellschritt- und Beinarbeit-Drill.
 - **Stimme:** 27 neue deutsche und 25 englische Ansageteile (Technik-Namen, Leitsätze, Abwehr). `build_voice.py` hat dafür
   einen Modus `--missing`: vorhandene Aufnahmen bleiben Byte für Byte, nur fehlende Teile werden aufgenommen und angehängt.
-- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 100.
+- **Nummerierung:** Der im Qualitätsauftrag als Teil 99 geplante Schritt (Halteübungen, Progression, Timer) wird Teil 102
+  (Teil 100: Begriffe erklärt, Teil 101: Selbstverteidigung animiert).
+
+## Teil 100: Techniken, Abwehren und Begriffe erklärt (14.12.2026)
+
+Auf Basis Teil 99. Betreiber: Sind Erklärungen nötig, was z. B. ein Nachstellschritt oder andere Manöver sind? Befund:
+Kickboxen und Boxen hatten nur Namen (Taekwondo hat eine eigene Begriffsseite, Übungen haben Bild und Hinweise).
+Entscheidung: alles umsetzen.
+
+- **Texte** (`src/app/20g-terms.js`, eigene Worte, DE/EN): alle 34 Kickbox-Techniken (`TERM_TECH`, auch Seitschritt,
+  Abtauchen, Block, Finte, Weg abschneiden, Kick antäuschen), alle 16 Abwehren von Kickboxen und Boxen (`TERM_DEF`, auch
+  Stopp-Sidekick) – je „so geht’s“ und „typischer Fehler“ – und 14 Grundbegriffe (`TERM_BASIC`: Kampfstellung/Auslage,
+  vorne/hinten, Führ- und Schlaghand, gleiche/versetzte Auslage, Distanz, Deckung, Nachstellschritt, Switch, Pivot,
+  Standbein/Ausholposition, Kombination, Konter/Gegenaktion, Schattenboxen, Pratzen/Thaipads).
+- **Beim Antippen einer Kombination** steht unter der Animation „So geht’s“: jede Technik der Kombination einmal, in
+  Partnerrunden zusätzlich der Angriff des Partners, die Abwehr und die schnelle Antwort, in Ausweich-/Konterrunden die
+  Abwehr (`cbAttr` gibt sie als `data-cbd`/`data-cba`/`data-cbt` mit, `cbSheetHtml(c, ex)` → `termsHtml`). Taekwondo-Kombinationen
+  unverändert (eigene Begriffsseite).
+- **Wissen → „Begriffe“** (`termsRead`, Kickboxen und Boxen; Boxen ohne Tritte und kickspezifische Grundbegriffe).
+- Planung unverändert: Baseline gleich, keine neuen Ansagen. Tests 397 (1 neu; angepasst: der Wissens-Test, weil „Begriffe“
+  jetzt zwischen „Handschuhe erklärt“ und „Ausrüstung anschaffen“ steht).
+
+## Teil 101: Selbstverteidigung der Kickbox-Prüfung als Animation (14.12.2026)
+
+Auf Basis Teil 100. Betreiber: Savate-Handbuch (Devost/Leboucher, „Manuel de la boxe française et anglaise“, 19. Jh.,
+gemeinfrei) geschickt – vielleicht etwas für die Selbstverteidigung im Kickboxen; diese mit Bildern bzw. Animationen
+ausstatten; Teile aus dem ITF-Buch (Choi, Condensed Encyclopedia 1999) dürfen helfen.
+
+- **Ist-Stand:** 18 SV-Punkte der Prüfungsstufen mit Lösungsvorschlag in Schritten (`SDTIPS`); 12 hatten ein Standbild mit
+  Pfeil, der Kreis (Stufe 4/5) eine Draufsicht, 4 hatten kein Bild (Würgen von der Seite, Ohr/Haare, Handgelenk,
+  Umklammern von der Seite).
+- **Neu** (`src/app/20h-sd-motion.js`): die 4 fehlenden Startbilder; für **alle 18 Punkte** eine Animation mit beiden
+  Figuren (du hell, Angreifer grau), die die Schritte des Vorschlags nacheinander zeigt – langsam (0,9 s Bewegung, 1,3 s
+  Halten je Schritt); der gezeigte Schritt ist in der Liste darunter markiert. Stock und Messer bewegen sich mit; nach dem
+  Wegrollen am Boden liegt der Richtige oben. Bei reduzierter Bewegung bleibt das Standbild mit Pfeil. Gezeichnet von
+  derselben Bewegungsschleife wie Übungen und Kombinationen (`19b-motion.js`, `svg[data-sda]`); eine verdeckte Variante
+  wird nicht gezeichnet.
+- **Vollständig je Angriff** (Betreiber: „vollumfänglich“): Punkte, die mehrere Angriffe nennen, haben je Angriff eine
+  eigene Animation mit eigenen Schritten, umschaltbar über Knöpfe (`SDV`): Schwitzkasten von der Seite/von vorne,
+  Umklammern unter bzw. über den Armen von vorne/von hinten, Stock und Messer von oben/innen/außen/Stich (11 zusätzliche
+  Abläufe). Der Kreis mit mehreren Angreifern (Draufsicht) zeigt Bewegen, Drehen und einen Angreifer nach dem anderen.
+- **Umrandung** (Betreiber): In der Selbstverteidigung hat jedes Glied beider Figuren eine dunkle Kontur
+  (`skFigure(…, ol)`), damit die Armposition über dem anderen Körper immer erkennbar ist; die Übungsbilder bleiben wie sie sind.
+- **Inhalt geprüft:** Choi (Hosin Sul): drücken statt ziehen, gegen den Daumen lösen, beim Waffenangriff den Arm und nie
+  die Waffe blocken, weg von der Seite, zu der die Klinge zeigt, beim geschlossenen Nelson beide Arme gestreckt hoch und nach
+  unten herausrutschen – in drei Vorschlägen ergänzt (Handgelenk, Messer, Nelson). Savate-Handbuch: Kapitel 36–40 zu
+  Befreiungen im Nahkampf; brauchbar sind Kopf unter dem Arm heraus und Unterarm/Handballen unters Kinn, um Raum zu
+  schaffen (steht schon so in den Vorschlägen). Kopfstöße, Daumen in den Hals und Haare ziehen sind bewusst nicht
+  übernommen. Die übrigen Kapitel (Tritte gegen das Schienbein, Bein fangen) sind im Leicht-/Vollkontakt verboten.
+- Planung unverändert: Baseline gleich, keine neuen Ansagen. Tests 398 (1 neu).

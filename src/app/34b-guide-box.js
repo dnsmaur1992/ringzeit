@@ -124,6 +124,7 @@
   // the energy topic with its calculator closes the list in every sport (E37, 18.11.2026)
   const readsFor = () => [
     ...(isTkdMain() ? [...tkdReads(), ...READS.filter((r) => !r.only && r.k !== "mistakes").map(tkdShared)] : isBoxMain() ? [...BOX_READS, ...READS.filter((r) => !r.only)] : READS.filter((r) => r.only !== "b")),
+    ...(isTkdMain() ? [] : [termsRead()]), // Teil 100: what the techniques and defences mean (taekwondo has its own)
     gearBuyRead(), // Teil 97: buying equipment, per sport and priority
     ENERGY_READ,
   ];

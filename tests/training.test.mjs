@@ -1964,8 +1964,10 @@ test("guide: twelve articles in German and English, each opens and leads to the 
   assert.match(a.run("guideSheetHtml(ui.sheet)"), /Mythen-Check[\s\S]*data-guide="round"/);
   await a.click({ dataset: { guide: "gloves" } });
   // since 18.11.2026 the energy topic closes the list, then it starts again with the myths
-  // (Teil 97: "Ausrüstung anschaffen" comes before the energy topic)
-  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Handschuhe erklärt[\s\S]*data-guide="gearbuy"/);
+  // (Teil 97: "Ausrüstung anschaffen" comes before the energy topic; Teil 100: "Begriffe" before it)
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Handschuhe erklärt[\s\S]*data-guide="kbterms"/);
+  await a.click({ dataset: { guide: "kbterms" } });
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Begriffe[\s\S]*Nachstellschritt[\s\S]*data-guide="gearbuy"/);
   await a.click({ dataset: { guide: "gearbuy" } });
   assert.match(a.run("guideSheetHtml(ui.sheet)"), /Ausrüstung anschaffen[\s\S]*data-guide="energy"/);
   await a.click({ dataset: { guide: "energy" } });
@@ -9319,4 +9321,106 @@ test("Teil 99 (14.12.2026, Savate influences, kickboxing names only): skip-step 
   const base = (disc) => a.run(`S.profile.disc='${disc}';JSON.stringify(buildSession('2026-11-04','K','gym',['bands','bag','rope'],{sport:'kickboxing',disc:'${disc}',min:60,end:'base'}).blocks.find(b=>b.key==='cond').items.map(x=>x.id))`);
   assert.match(base("fc"), /cond\.iv_shadow_range/);
   assert.doesNotMatch(base("kl"), /cond\.iv_shadow_range/);
+});
+
+test("Teil 100 (14.12.2026): every kickboxing technique and every kickboxing/boxing defence is explained – under the combination animation (with the round's defences and partner attacks) and on the page „Begriffe“", () => {
+  const a = app();
+  a.setDate("2026-11-25");
+  seedRandom(a, 10014);
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='kl';S.profile.limits=[];S.profile.birthYear=1992;S.profile.techLevels={};S.profile.level=2;S.log=[];");
+  // complete: every technique of the kickboxing catalogue, every defence the kickboxing and boxing rounds use, both languages
+  assert.equal(a.run("Object.keys(TECH).filter(x=>!(TERM_TECH[x]&&TERM_TECH[x].length===4&&TERM_TECH[x].every(s=>s.length>15))).join()"), "");
+  const used = JSON.parse(a.run("JSON.stringify([...new Set([...KB_COUNTER,...BOXT.BOX_COUNTER].map(c=>c.d).concat(Object.values(COUNTER_ATT).flatMap(x=>x.d.map(([d])=>d))).concat(Object.values(TACTIC).flat().flatMap(t=>(t.counters||[]).map(c=>c.d))))])"));
+  for (const d of used) assert.ok(a.run(`!!TERM_DEF['${d}']&&TERM_DEF['${d}'].every(s=>s.length>15)`), d);
+  assert.equal(a.run("Object.keys(TERM_DEF).filter(d=>!DEFS[d]).join()"), "", "no explanation without a defence");
+  // the sheet: the techniques of the combination once each, the partner's attack and the defence of the round
+  const h = a.run("cbSheetHtml(['jab','cross','jab','roundh'],{d:['parry'],a:['cross'],t:['hook']})");
+  assert.match(h, /class="cbterms"/);
+  assert.equal((h.match(/<dt>Jab/g) || []).length, 1, "each technique once");
+  assert.match(h, /<dt>Cross <small>Angriff des Partners<\/small>/);
+  assert.match(h, /<dt>Parieren <small>Abwehr<\/small>/);
+  assert.match(h, /<dt>Haken<\/dt>/, "the quick answer after the combination too");
+  assert.match(h, /Typischer Fehler: /);
+  a.run("S.profile.lang='en'");
+  assert.match(a.run("cbSheetHtml(['skside','cross'])"), /How it goes[\s\S]*Skip side kick body[\s\S]*Typical mistake/);
+  a.run("S.profile.lang='de'");
+  // taekwondo keeps its own terms page – no kickboxing explanations under its combinations
+  assert.doesNotMatch(a.run("cbSheetHtml(['ap','dol'])"), /cbterms/);
+  // partner and evade rounds carry their defences and attacks into the sheet
+  const rh = a.run("reactHtml({k:'partner',combo:['jab','cross','hook'],react:{pre:{a:'round',d:'block'},post:{a:'jab',d:'parry',c:'cross'}}})");
+  assert.match(rh, /data-cb="jab,cross,hook"[^>]*data-cbd="block,parry"[^>]*data-cba="round,jab"[^>]*data-cbt="cross"/);
+  assert.match(a.run("reactHtml({k:'evade',combo:['cross','hook'],evade:{d:'stopk'}})"), /data-cbd="stopk"/);
+  // the page in the knowledge section: kickboxing with all terms, boxing with its punches and defences, not in taekwondo
+  const kb = JSON.parse(a.run("JSON.stringify(termsRead().de)"));
+  assert.equal(kb.t, "Begriffe");
+  assert.ok(kb.secs.length >= 14 + 34 + 16, kb.secs.length);
+  assert.ok(kb.secs.some(([n]) => n === "Nachstellschritt") && kb.secs.some(([n]) => /Sidekick mit Nachstellschritt/.test(n)) && kb.secs.some(([n]) => n === "Abwehr: Mit dem Sidekick vorne stoppen"));
+  assert.ok(a.run("readsFor().some(r=>r.k==='kbterms')"));
+  a.run("S.profile.sport='boxing';S.profile.disc=null");
+  const bx = JSON.parse(a.run("JSON.stringify(termsRead().de)"));
+  assert.ok(!bx.secs.some(([n, t]) => /Kick|Tritt|Sidekick|Roundhouse|Nachstellschritt|Switch/.test(n)), "boxing without kick terms");
+  assert.ok(bx.secs.some(([n]) => n === "Abwehr: Schulterrolle") && bx.secs.some(([n]) => n === "Uppercut"));
+  assert.ok(a.run("readsFor().some(r=>r.k==='kbterms')"));
+  a.run("S.profile.sport='taekwondo';S.profile.tkd={...tkdOf(),style:'wt'}");
+  assert.ok(a.run("!readsFor().some(r=>r.k==='kbterms')"));
+  assert.ok(JSON.parse(a.run("JSON.stringify(termsRead().en)")).secs.length > 20);
+});
+
+test("Teil 101 (14.12.2026): the self-defence of the kickboxing grading moves step by step – every item and every attack it names, two outlined figures, the step marked; still picture for reduced motion", () => {
+  const a = app();
+  a.run("S.profile.lang='de'");
+  const ids = JSON.parse(a.run("JSON.stringify(Object.keys(SDTIPS))"));
+  assert.equal(ids.length, 18);
+  for (const id of ids) {
+    if (id === "4.sd.1" || id === "5.sd.1") {
+      assert.ok(a.run(`!SDA['${id}']&&sdSketchSvg('${id}').includes('<ellipse')`), id + " circle stays a top view");
+      continue;
+    }
+    // a picture for every item (four were missing) and frames that walk through every step of the suggestion in order
+    const r = JSON.parse(a.run(`(()=>{const F=sdaFrames('${id}'),n=SDTIPS['${id}'][0].length;return JSON.stringify({n,steps:F.map(f=>f.step),parts:F.map(f=>f.parts.length),ok:F.every(f=>f.parts.every(([w,q])=>['h','s','p','w','W','f','F'].every(k=>Array.isArray(q[k])&&q[k].every(Number.isFinite))))})})()`));
+    assert.equal(r.steps[0], -1, id);
+    for (let i = 1; i < r.steps.length; i++) assert.ok(r.steps[i] >= r.steps[i - 1] && r.steps[i] < r.n, id + " " + r.steps);
+    assert.equal(r.steps[r.steps.length - 1], r.n - 1, id + " ends on the last step");
+    assert.ok(new Set(r.steps.slice(1)).size >= r.n - 1, id + " shows (nearly) every step " + r.steps);
+    assert.ok(new Set(r.parts).size === 1 && r.ok, id + " frames complete");
+    const svg = a.run(`sdSketchSvg('${id}')`);
+    assert.match(svg, new RegExp(`data-sda="${id.replace(/\./g, "\\.")}"`));
+    assert.match(svg, /<g class="fa">[\s\S]*<\/g><g class="fm"><\/g><\/svg>$/, id + " still picture and motion layer");
+    // in between and at the end the timeline gives a picture and a step
+    for (const t of [0.3, 2.5, 7, 30]) assert.ok(a.run(`(()=>{const x=sdaAt('${id}',${t});return !!x&&x.step>=-1&&x.step<SDTIPS['${id}'][0].length&&sdaLayer(x.f).includes('<circle')})()`), id + " t" + t);
+  }
+  const h = a.run("sdInfoHtml('1.sd.0')");
+  assert.match(h, /^<div class="sdbox">[\s\S]*<ol class="cues sdcues">[\s\S]*<\/div>$/);
+  assert.match(h, /Schritt für Schritt/);
+  assert.match(a.run("sdInfoHtml('4.sd.1')"), /Schritt für Schritt/, "the circle moves too");
+  // release principles (Choi, Hosin Sul): push rather than pull, never the blade, the locked nelson
+  assert.match(a.run("SDTIPS['2.sd.3'][0].join(' ')"), /drücken statt ziehen/);
+  assert.match(a.run("SDTIPS['5.sd.0'][0].join(' ')"), /nie an der Klinge/);
+  assert.match(a.run("SDTIPS['2.sd.2'][1].join(' ')"), /both arms straight up/);
+  // the loop draws it (and leaves it as a still with reduced motion)
+  assert.match(a.run("String(mvFrame)"), /data-sda/);
+  // every attack an item names has its own animation and steps (Betreiber: „vollumfänglich“)
+  const V = JSON.parse(a.run("JSON.stringify(Object.fromEntries(Object.entries(SDV).map(([id,v])=>[id,v.map(x=>x.k)])))"));
+  assert.deepEqual(V, { "2.sd.0": ["side", "front"], "3.sd.0": ["front", "back"], "3.sd.1": ["front", "back"], "4.sd.0": ["top", "in", "out", "thrust"], "5.sd.0": ["thrust", "top", "in", "out"] });
+  for (const [id, ks] of Object.entries(V)) {
+    const h = a.run(`sdInfoHtml('${id}')`);
+    assert.equal((h.match(/data-sdv="/g) || []).length, ks.length, id);
+    assert.equal((h.match(/class="sdp/g) || []).length, ks.length, id);
+    assert.equal((h.match(/<ol class="cues sdcues">/g) || []).length, ks.length, id);
+    for (const k of ks.slice(1)) {
+      const r = JSON.parse(a.run(`(()=>{const F=sdaFrames('${id}|${k}'),v=SDV['${id}'].find(x=>x.k==='${k}');return JSON.stringify({de:v.steps[0].length,en:v.steps[1].length,steps:F.map(f=>f.step),same:new Set(F.map(f=>f.parts.length)).size})})()`));
+      assert.deepEqual([r.de, r.en, r.same], [4, 4, 1], id + k);
+      assert.equal(r.steps[r.steps.length - 1], 3, id + k);
+      for (let i = 1; i < r.steps.length; i++) assert.ok(r.steps[i] >= r.steps[i - 1], id + k);
+      assert.match(a.run(`sdSvgFor('${id}|${k}')`), new RegExp(`data-sda="${id.replace(/\./g, "\\.")}\\|${k}"`));
+    }
+  }
+  // the circle with several attackers moves too: keep moving, turn, one attack after the other
+  const cs = JSON.parse(a.run("JSON.stringify([0.5,3,6,9,14,17].map(t=>sdcAt(t).step))"));
+  assert.deepEqual([...new Set(cs)], [0, 1, 2, 3]);
+  assert.match(a.run("sdSketchSvg('4.sd.1')"), /data-sda="4\.sd\.1"[\s\S]*<g class="fa">[\s\S]*<g class="fm"><\/g>/);
+  // two figures stay apart: every limb has a dark outline in self-defence (not in the exercise pictures)
+  const n = (x) => (x.match(/<polyline/g) || []).length;
+  assert.equal(n(a.run("skFigure(STAND,null,null,false,true)")), 2 * n(a.run("skFigure(STAND)")));
+  assert.match(a.run("sdaLayer(sdaFrames('1.sd.0')[2])"), /stroke="#15171c" stroke-width="15"/);
 });

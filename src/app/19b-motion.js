@@ -302,12 +302,13 @@
   const cbOk = (c) => Array.isArray(c) && c.some((x) => STRIKE.has(x) || tkdKey(x));
   /* the unit a combination belongs to: taekwondo with its style, or kickboxing/boxing (same names and sides) */
   const cbUnit = (c) => (c.some(tkdKey) ? { sport: "taekwondo", tstyle: tkdUnitStyle() } : { sport: "kickboxing" });
-  function cbSheetHtml(c) {
+  // (Teil 100: ex = the defences and the partner's attacks of the round – explained under the animation)
+  function cbSheetHtml(c, ex = {}) {
     const sd = sides(c),
       L = S.profile.lang === "de",
       tkd = c.some(tkdKey),
       nm = c.map((x, i) => (sd[i] ? techNm(x) + " · " + sideLbl(sd[i]) : techNm(x)));
-    return `<div class="cbanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}" data-nm="${esc(nm.join("|"))}"${tkd ? ' data-gl="0"' : ""} role="img" aria-label="${esc(c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, !tkd)}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c)}<p class="sub">${L ? "Zeitlupe, in Schleife. Seitenansicht, Auslage links vorn: hell = hinten, grau = vorne." : "Slow motion, on a loop. Side view, left foot forward: light = rear, grey = lead."}</p></div>`;
+    return `<div class="cbanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}" data-nm="${esc(nm.join("|"))}"${tkd ? ' data-gl="0"' : ""} role="img" aria-label="${esc(c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, !tkd)}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c)}<p class="sub">${L ? "Zeitlupe, in Schleife. Seitenansicht, Auslage links vorn: hell = hinten, grau = vorne." : "Slow motion, on a loop. Side view, left foot forward: light = rear, grey = lead."}</p>${tkd ? "" : termsHtml(c, ex)}</div>`;
   }
   /* ---- the one loop ---- */
   const MV = { raf: 0, last: 0 };
@@ -315,7 +316,8 @@
   function mvFrame(now) {
     MV.raf = 0;
     if (typeof document === "undefined" || !document.querySelectorAll) return;
-    const els = document.querySelectorAll("svg[data-mv],svg[data-cmb]");
+    // (Teil 101: + the self-defence items, svg[data-sda])
+    const els = document.querySelectorAll("svg[data-mv],svg[data-cmb],svg[data-sda]");
     if (!els.length) return;
     MV.raf = requestAnimationFrame(mvFrame);
     if (now - MV.last < 32) return;
@@ -324,6 +326,10 @@
     els.forEach((el) => {
       const g = el.querySelector(".fm");
       if (!g || (el.closest && el.closest(".is-paused"))) return;
+      if (el.dataset.sda) {
+        if (!reduce) sdaDraw(el, now);
+        return;
+      }
       if (el.dataset.mv) {
         const k = SKETCH[el.dataset.mv];
         if (!k || !k.b || reduce) return;
@@ -374,7 +380,9 @@
         if (!cbOk(c)) return;
         ev.stopPropagation();
         const u = el.dataset.cbu ? { sport: el.dataset.cbu.split(":")[0], tstyle: el.dataset.cbu.split(":")[1] || null } : cbUnit(c);
-        openSheet({ kind: "show", title: S.profile.lang === "de" ? "Kombination" : "Combination", html: inUnit(u, () => cbSheetHtml(c)) });
+        const ls = (v) => (v ? v.split(",").filter(Boolean) : []),
+          ex = { d: ls(el.dataset.cbd), a: ls(el.dataset.cba), t: ls(el.dataset.cbt) };
+        openSheet({ kind: "show", title: S.profile.lang === "de" ? "Kombination" : "Combination", html: inUnit(u, () => cbSheetHtml(c, ex)) });
         mvKick();
       },
       true,

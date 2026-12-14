@@ -720,6 +720,8 @@
       voiceTest: "Runden-Ansage ist an",
       sdSteps: "Vorschlag zur Umsetzung",
       sdLegend: "Hell: du · Grau: Angreifer · Pfeil: Hauptbewegung der Befreiung",
+      // Teil 101: the item moves through its steps
+      sdLegendMv: "Hell: du · Grau: Angreifer · Die Bewegung läuft Schritt für Schritt langsam ab, der gezeigte Schritt ist unten markiert.",
       sdSafe:
         "Im Training langsam und kontrolliert üben. Abklopfen heißt sofort loslassen. Würgen, Hebel und Nackendruck nie mit Kraft, Konter nur andeuten. Stock und Messer nur als Trainingsgeräte.",
       sdNote:
@@ -2403,6 +2405,7 @@
       voiceTest: "Round announcer is on",
       sdSteps: "Suggested solution",
       sdLegend: "Light: you · Grey: attacker · Arrow: key move of the release",
+      sdLegendMv: "Light: you · Grey: attacker · The movement runs slowly step by step, the step shown is marked below.",
       sdSafe:
         "Practise slowly and under control. A tap means let go immediately. Never use force on chokes, locks or neck pressure, only hint at counters. Sticks and knives only as training tools.",
       sdNote:

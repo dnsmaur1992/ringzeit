@@ -34,7 +34,7 @@
       s = nx * hint[0] + ny * hint[1] >= 0 ? 1 : -1;
     return [[mx + nx * y * s, my + ny * y * s], b];
   }
-  const skPoly = (pts, w, col) =>
+  const skPolyBase = (pts, w, col) =>
     `<polyline points="${pts.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   /* equipment held in the hands is drawn in front of the figure, everything else behind it */
   const SK_FRONT = new Set(["plate", "db", "kb", "handle", "band2", "towel"]);
@@ -108,9 +108,11 @@
   }
   /* limb lengths: upper arm 22, forearm 21, thigh 28, shin 27; trunk ~34, head radius 12 */
   // (Teil 89: gl = boxing gloves on both hands, for the combination animation)
-  function skFigure(q, pal, only, gl) {
+  // (Teil 101, Betreiber: two figures in self-defence – ol = every limb gets a dark outline, so arms stay clear over a body)
+  function skFigure(q, pal, only, gl, ol) {
     const arm = (s, w, hint) => [s, ...skJoint(s, w, 22, 21, hint)],
-      leg = (p, f, hint) => [p, ...skJoint(p, f, 28, 27, hint)];
+      leg = (p, f, hint) => [p, ...skJoint(p, f, 28, 27, hint)],
+      skPoly = (pts, w, col) => (ol ? skPolyBase(pts, w + 5, SK.BG) : "") + skPolyBase(pts, w, col);
     const W = q.W || q.w,
       F = q.F || q.f,
       cx = (q.s[0] + q.p[0]) / 2,
@@ -2285,8 +2287,9 @@
     },
   });
   /* top view for self-defence in the circle */
-  function sdCircleSvg() {
-    let h = `<svg class="sketch" viewBox="0 0 240 156" role="img"><defs><marker id="skHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${SK.BRASS}"/></marker></defs><circle cx="120" cy="78" r="58" fill="none" stroke="#2b2f36" stroke-width="2" stroke-dasharray="5 6"/>`;
+  // (Teil 101: moves too – data-sda, the still picture in .fa)
+  function sdCircleSvg(id) {
+    let h = `<svg class="sketch" data-sda="${esc(id)}" viewBox="0 0 240 156" role="img"><defs><marker id="skHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${SK.BRASS}"/></marker></defs><circle cx="120" cy="78" r="58" fill="none" stroke="#2b2f36" stroke-width="2" stroke-dasharray="5 6"/><g class="fa">`;
     [0, 72, 144, 216, 288].forEach((a) => {
       const r = (a * Math.PI) / 180,
         x = 120 + Math.cos(r) * 58,
@@ -2295,17 +2298,19 @@
     });
     h += `<ellipse cx="120" cy="78" rx="15" ry="10" fill="${SK.W}"/><circle cx="120" cy="78" r="7.5" fill="#d9d4cc"/>`;
     h += skArrow([136, 66], [156, 48]) + skArrow([108, 92], [92, 108]);
-    return h + `</svg>`;
+    return h + `</g><g class="fm"></g></svg>`;
   }
   function sdSketchSvg(id) {
-    if (id === "4.sd.1" || id === "5.sd.1") return sdCircleSvg();
+    if (id === "4.sd.1" || id === "5.sd.1") return sdCircleSvg(id);
     const k = SDSK[id];
     if (!k) return "";
-    const props = k.props || [];
-    let h = `<svg class="sketch" viewBox="0 0 240 156" role="img"><defs><marker id="skHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${SK.BRASS}"/></marker></defs>${skProp(["floor"])}`;
-    k.parts.forEach(([who, q, only]) => (h += skFigure(q, who === "a" ? SD_PAL : null, only)));
+    const props = k.props || [],
+      // (Teil 101: the item moves through its steps – the still picture with the arrow stays in .fa for reduced motion)
+      mv = SDA[id] ? ` data-sda="${esc(id)}"` : "";
+    let h = `<svg class="sketch"${mv} viewBox="0 0 240 156" role="img"><defs><marker id="skHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${SK.BRASS}"/></marker></defs>${skProp(["floor"])}<g class="fa">`;
+    k.parts.forEach(([who, q, only]) => (h += skFigure(q, who === "a" ? SD_PAL : null, only, false, true)));
     h += props.map(skProp).join("");
-    return h + (k.arrow ? skArrow(...k.arrow) : "") + `</svg>`;
+    return h + (k.arrow ? skArrow(...k.arrow) : "") + `</g>${mv ? '<g class="fm"></g>' : ""}</svg>`;
   }
   /* Release suggestions per self-defence item (exam id): [DE steps, EN steps]. Common teaching practice – the club's own solution has priority. */
   const SDTIPS = {
@@ -2398,25 +2403,25 @@
         "Sofort die Ellbogen fest an den Körper pressen, damit der Griff nicht schließt.",
         "Gewicht tief, Kopf nicht nach vorne drücken lassen.",
         "Ferse auf den Fuß oder Schritt zur Seite, Ellbogen nach hinten.",
-        "Nach unten aus dem Griff gleiten und herausdrehen, Distanz.",
+        "Ist der Griff schon zu: beide Arme gestreckt nach oben und nach unten aus dem Griff rutschen, herausdrehen, Distanz.",
       ],
       [
         "Clamp the elbows to the body at once so the hold can't close.",
         "Drop your weight, don't let the head be pushed forward.",
         "Heel onto the foot or step to the side, elbow back.",
-        "Slide down out of the hold and turn out, distance.",
+        "If the hold is already locked: both arms straight up and slide down out of it, turn out, distance.",
       ],
     ],
     "2.sd.3": [
       [
         "Hand öffnen, Ellbogen zum Angreifer bringen.",
-        "Gegen den Daumen herausdrehen – das ist die schwächste Stelle des Griffs.",
+        "Gegen den Daumen herausdrehen – die schwächste Stelle des Griffs –, dabei einen Schritt nach vorn: drücken statt ziehen.",
         "Bei Griff mit beiden Händen: eigene Hand von oben greifen und nach oben herausreißen.",
         "Sofort Konter oder Distanz.",
       ],
       [
         "Open the hand, bring the elbow towards the attacker.",
-        "Twist out against the thumb – the weakest point of the grip.",
+        "Twist out against the thumb – the weakest point of the grip – stepping forward: push rather than pull.",
         "Two-handed grip: grab your own hand from above and rip it out upwards.",
         "Counter or distance straight away.",
       ],
@@ -2494,13 +2499,13 @@
     "5.sd.0": [
       [
         "Hände vorne, Distanz halten.",
-        "Beim Stich seitlich aus der Linie, mit der Hand am Unterarm parieren.",
+        "Beim Stich seitlich aus der Linie – weg von der Seite, zu der die Klinge zeigt – und mit der Hand am Unterarm parieren, nie an der Klinge.",
         "Messerarm mit beiden Händen kontrollieren, Klinge vom Körper weg.",
         "Konter mit Knie oder Tritt, Entwaffnen oder Distanz. Von oben, innen, außen: Doppelblock am Unterarm, dann Arm kontrollieren.",
       ],
       [
         "Hands up front, keep your distance.",
-        "Against a thrust, step off the line and parry the forearm with your hand.",
+        "Against a thrust, step off the line – away from the side the blade points to – and parry the forearm with your hand, never the blade.",
         "Control the knife arm with both hands, blade away from you.",
         "Counter with knee or kick, disarm or create distance. Overhead, inside, outside: double block on the forearm, then control the arm.",
       ],
@@ -2563,8 +2568,9 @@
     ],
   };
   function sdInfoHtml(id) {
+    if (SDV[id]) return sdVarHtml(id); // Teil 101: one animation per attack
     const tp = SDTIPS[id],
       lg = S.profile.lang === "de" ? 0 : 1,
       sk = sdSketchSvg(id);
-    return `${sk ? `<div class="skwrap">${sk}</div><span class="sub">${t("sdLegend")}</span>` : ""}<div class="lab">${t("sdSteps")}</div><ol class="cues">${tp[lg].map((c) => `<li>${esc(c)}</li>`).join("")}</ol><div class="note warn">${t("sdSafe")}</div><span class="sub">${t("sdNote")}</span>`;
+    return `<div class="sdbox">${sk ? `<div class="skwrap">${sk}</div><span class="sub">${t(SDA[id] || id === "4.sd.1" || id === "5.sd.1" ? "sdLegendMv" : "sdLegend")}</span>` : ""}<div class="lab">${t("sdSteps")}</div><ol class="cues sdcues">${tp[lg].map((c) => `<li>${esc(c)}</li>`).join("")}</ol><div class="note warn">${t("sdSafe")}</div><span class="sub">${t("sdNote")}</span></div>`;
   }

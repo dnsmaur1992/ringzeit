@@ -1710,10 +1710,14 @@
   }
   // (Teil 93: evade and partner rounds can be tapped too – the animation shows the own combination)
   // the unit goes along (data-cbu: taekwondo with its style), so the sheet names the techniques as the unit does
-  const cbAttr = (c) => {
+  // (Teil 100: the defences and the partner's attacks of the round go along – the sheet explains them)
+  const cbAttr = (c, ex) => {
     if (!c || !cbOk(c)) return "";
-    const u = cbUnit(c);
-    return ` data-cb="${esc(c.join(","))}" data-cbu="${u.sport}${u.tstyle ? ":" + u.tstyle : ""}"`;
+    const u = cbUnit(c),
+      d = ex && ex.d && ex.d.length ? ` data-cbd="${esc(ex.d.join(","))}"` : "",
+      a = ex && ex.a && ex.a.length ? ` data-cba="${esc(ex.a.join(","))}"` : "",
+      tt = ex && ex.t && ex.t.length ? ` data-cbt="${esc(ex.t.join(","))}"` : "";
+    return ` data-cb="${esc(c.join(","))}" data-cbu="${u.sport}${u.tstyle ? ":" + u.tstyle : ""}"${d}${a}${tt}`;
   };
   function reactHtml0(it) {
     const R = it.react,
@@ -1721,7 +1725,7 @@
     // boxing evasion round: the defence, then the counter – nothing is said about the opponent
     if (it.evade && c) {
       const sd0 = sides(c);
-      return `<div class="combo pseq"${cbAttr(c)}><span class="dfn">${esc(DEFS[it.evade.d][S.profile.lang === "de" ? 0 : 1])}</span>${c.map((x, i) => techChip(x, sd0[i])).join("")}</div>`;
+      return `<div class="combo pseq"${cbAttr(c, { d: [it.evade.d] })}><span class="dfn">${esc(DEFS[it.evade.d][S.profile.lang === "de" ? 0 : 1])}</span>${c.map((x, i) => techChip(x, sd0[i])).join("")}</div>`;
     }
     if (!R) return c ? comboHtml(c) : "";
     const sd = sides(c),
@@ -1736,7 +1740,8 @@
     else g = [grp("a", chips(0))];
     // a second partner action (Wettkampf) or the counter after the combo
     if (R.post) g.push(grp("b", att(R.post)), grp("a", def(R.post) + (R.post.c ? techChip(R.post.c, oneSide(R.post.c)) : "")));
-    return `<div class="combo pseq"${cbAttr(c)}>${g.join("")}</div>`;
+    const acts = [R.pre, R.mid, R.post].filter(Boolean);
+    return `<div class="combo pseq"${cbAttr(c, { d: acts.map((x) => x.d), a: acts.map((x) => x.a), t: acts.map((x) => x.c).filter(Boolean) })}>${g.join("")}</div>`;
   }
   const PARTNER_K = new Set(["partner", "pads", "counter"]);
   // Full Contact partner rounds: a short reminder to get straight back into the guard
