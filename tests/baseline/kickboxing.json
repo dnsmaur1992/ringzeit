@@ -28213,11 +28213,11 @@
          },
          {
           "kind": "ex",
-          "id": 133
+          "id": 132
          },
          {
           "kind": "ex",
-          "id": 23
+          "id": 133
          }
         ],
         "sets": "3×",
@@ -28246,15 +28246,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 141
-         },
-         {
-          "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 76
+         },
+         {
+          "kind": "ex",
+          "id": 145
+         },
+         {
+          "kind": "ex",
+          "id": 142
          }
         ],
         "fitnessLevel": 2
@@ -28408,20 +28408,12 @@
         }
        },
        {
-        "dose": "15–20 Wdh.",
+        "dose": "12–15 Wdh.",
         "timer": null
        },
        {
-        "dose": "45–60 s halten",
-        "timer": {
-         "phases": 1,
-         "seconds": 45,
-         "choices": [
-          45,
-          60
-         ],
-         "perSet": 45
-        }
+        "dose": "15–20 Wdh.",
+        "timer": null
        }
       ],
       [
@@ -28450,14 +28442,14 @@
       ],
       [
        {
-        "dose": "je Seite 45 s",
+        "dose": "2 Min.",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
+         "phases": 1,
+         "seconds": 120,
          "choices": [
-          45
+          120
          ],
-         "perSet": 45
+         "perSet": 120
         }
        },
        {
@@ -28472,14 +28464,14 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
         }
        }
       ]
@@ -29033,7 +29025,7 @@
         "items": [
          {
           "kind": "ex",
-          "id": 134
+          "id": 129
          },
          {
           "kind": "ex",
@@ -29041,7 +29033,7 @@
          },
          {
           "kind": "ex",
-          "id": 133
+          "id": 126
          }
         ],
         "sets": "3×",
@@ -29077,7 +29069,7 @@
          },
          {
           "kind": "ex",
-          "id": 142
+          "id": 141
          }
         ],
         "fitnessLevel": 2
@@ -29196,7 +29188,7 @@
       ],
       [
        {
-        "dose": "12–15 Wdh.",
+        "dose": "12–15 Wdh. pro Bein",
         "timer": null
        },
        {
@@ -29204,8 +29196,16 @@
         "timer": null
        },
        {
-        "dose": "15–20 Wdh.",
-        "timer": null
+        "dose": "45–60 s je Seite halten",
+        "timer": {
+         "phases": 3,
+         "seconds": 100,
+         "choices": [
+          45,
+          60
+         ],
+         "perSet": 45
+        }
        }
       ],
       [
@@ -29337,15 +29337,15 @@
         "items": [
          {
           "kind": "ex",
+          "id": 42
+         },
+         {
+          "kind": "ex",
           "id": 127
          },
          {
           "kind": "ex",
           "id": 58
-         },
-         {
-          "kind": "ex",
-          "id": 52
          }
         ],
         "sets": "3×",
@@ -29373,15 +29373,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 141
+          "id": 76
+         },
+         {
+          "kind": "ex",
+          "id": 142
          },
          {
           "kind": "ex",
           "id": 74
-         },
-         {
-          "kind": "ex",
-          "id": 75
          }
         ],
         "fitnessLevel": 2
@@ -29500,6 +29500,10 @@
         "timer": null
        },
        {
+        "dose": "12–15 Wdh. je Seite",
+        "timer": null
+       },
+       {
         "dose": "45–60 s halten",
         "timer": {
          "phases": 1,
@@ -29509,15 +29513,6 @@
           60
          ],
          "perSet": 45
-        }
-       },
-       {
-        "dose": "je Richtung 10 s (Stirn, Hinterkopf, links, rechts)",
-        "timer": {
-         "phases": 7,
-         "seconds": 55,
-         "choices": [],
-         "perSet": 10
         }
        }
       ],
@@ -29545,14 +29540,14 @@
       ],
       [
        {
-        "dose": "je Seite 45 s",
+        "dose": "2 Min.",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
+         "phases": 1,
+         "seconds": 120,
          "choices": [
-          45
+          120
          ],
-         "perSet": 45
+         "perSet": 120
         }
        },
        {
@@ -29567,14 +29562,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        }
       ]
@@ -29654,14 +29649,6 @@
          },
          {
           "kind": "ex",
-          "id": 25
-         },
-         {
-          "kind": "ex",
-          "id": 130
-         },
-         {
-          "kind": "ex",
           "id": 26,
           "target": {
            "kind": "k1:2:S:regular:gym:bar:12-15:4:r",
@@ -29677,6 +29664,27 @@
            "reason": "initial",
            "baseR": 12
           }
+         },
+         {
+          "kind": "ex",
+          "id": 53,
+          "target": {
+           "kind": "k1:2:S:regular:gym:weights:5-8:4:r",
+           "cycle": "base:2026-11-02",
+           "n": 4,
+           "lo": 5,
+           "hi": 8,
+           "eq": "weights",
+           "r": 5,
+           "kg": null,
+           "timed": false,
+           "reason": "initial",
+           "baseR": 5
+          }
+         },
+         {
+          "kind": "ex",
+          "id": 25
          }
         ],
         "sets": "4× 5–8",
@@ -29690,27 +29698,27 @@
          {
           "kind": "round",
           "k": "ex",
-          "id": 14
-         },
-         {
-          "kind": "round",
-          "k": "ex",
           "id": 21
          },
          {
           "kind": "round",
           "k": "ex",
-          "id": 19
+          "id": 15
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 14
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 83
          },
          {
           "kind": "round",
           "k": "ex",
           "id": 9
-         },
-         {
-          "kind": "round",
-          "k": "ex",
-          "id": 15
          }
         ],
         "fitnessLevel": 2
@@ -29738,15 +29746,15 @@
         "items": [
          {
           "kind": "ex",
+          "id": 145
+         },
+         {
+          "kind": "ex",
           "id": 75
          },
          {
           "kind": "ex",
           "id": 74
-         },
-         {
-          "kind": "ex",
-          "id": 142
          }
         ],
         "fitnessLevel": 2
@@ -29847,29 +29855,25 @@
         "timer": null
        },
        {
-        "dose": "4 × 3–5 Wdh.",
-        "timer": null
-       },
-       {
-        "dose": "4 × 12–15 Wdh., langsam",
-        "timer": null
-       },
-       {
         "dose": "4 × 12–15 Wdh., langsam (3 s ab)",
+        "timer": null
+       },
+       {
+        "dose": "4 × 5–8 Wdh.",
+        "timer": null
+       },
+       {
+        "dose": "4 × 3–5 Wdh.",
         "timer": null
        }
       ],
       [
        {
-        "dose": "45 s Belastung, 15 s Pause",
-        "timer": null
-       },
-       {
         "dose": "3 Min.",
         "timer": null
        },
        {
-        "dose": "45 s (ca. 10 m hin und zurück), 15 s Pause",
+        "dose": "15 Wdh.",
         "timer": null
        },
        {
@@ -29877,7 +29881,11 @@
         "timer": null
        },
        {
-        "dose": "15 Wdh.",
+        "dose": "4 × (10 s / 20 s locker)",
+        "timer": null
+       },
+       {
+        "dose": "45 s Belastung, 15 s Pause",
         "timer": null
        }
       ],
@@ -29909,14 +29917,14 @@
         }
        },
        {
-        "dose": "je Seite 45 s",
+        "dose": "je Seite 30 s",
         "timer": {
          "phases": 3,
-         "seconds": 95,
+         "seconds": 65,
          "choices": [
-          45
+          30
          ],
-         "perSet": 45
+         "perSet": 30
         }
        },
        {
@@ -30025,7 +30033,7 @@
          },
          {
           "kind": "ex",
-          "id": 30,
+          "id": 35,
           "target": {
            "kind": "k1:2:S:regular:studio:studio:5-8:4:r",
            "cycle": "base:2026-11-02",
@@ -30042,7 +30050,7 @@
          },
          {
           "kind": "ex",
-          "id": 35,
+          "id": 36,
           "target": {
            "kind": "k1:2:S:regular:studio:studio:5-8:4:r",
            "cycle": "base:2026-11-02",
@@ -30069,22 +30077,22 @@
          {
           "kind": "round",
           "k": "ex",
-          "id": 38
+          "id": 40
          },
          {
           "kind": "round",
           "k": "ex",
-          "id": 38
+          "id": 40
          },
          {
           "kind": "round",
           "k": "ex",
-          "id": 38
+          "id": 40
          },
          {
           "kind": "round",
           "k": "ex",
-          "id": 38
+          "id": 40
          },
          {
           "kind": "round",
@@ -30100,15 +30108,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 141
-         },
-         {
-          "kind": "ex",
           "id": 142
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 141
+         },
+         {
+          "kind": "ex",
+          "id": 145
          }
         ],
         "fitnessLevel": 2
@@ -30223,19 +30231,19 @@
       ],
       [
        {
-        "dose": "2 Min. im Wechsel (30 s zügig / 30 s locker)",
+        "dose": "2 × (20 s / 40 s locker)",
         "timer": null
        },
        {
-        "dose": "2 Min. im Wechsel (30 s zügig / 30 s locker)",
+        "dose": "2 × (20 s / 40 s locker)",
         "timer": null
        },
        {
-        "dose": "2 Min. im Wechsel (30 s zügig / 30 s locker)",
+        "dose": "2 × (20 s / 40 s locker)",
         "timer": null
        },
        {
-        "dose": "2 Min. im Wechsel (30 s zügig / 30 s locker)",
+        "dose": "2 × (20 s / 40 s locker)",
         "timer": null
        },
        {
@@ -31665,7 +31673,7 @@
          },
          {
           "kind": "ex",
-          "id": 50
+          "id": 23
          }
         ],
         "sets": "2×",
@@ -31694,15 +31702,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 75
-         },
-         {
-          "kind": "ex",
           "id": 76
          },
          {
           "kind": "ex",
-          "id": 145
+          "id": 75
+         },
+         {
+          "kind": "ex",
+          "id": 141
          }
         ],
         "fitnessLevel": 2
@@ -31893,17 +31901,6 @@
       ],
       [
        {
-        "dose": "je Seite 30 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 65,
-         "choices": [
-          30
-         ],
-         "perSet": 30
-        }
-       },
-       {
         "dose": "2 Min.",
         "timer": {
          "phases": 1,
@@ -31923,6 +31920,17 @@
           30
          ],
          "perSet": 30
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -32471,7 +32479,7 @@
         "items": [
          {
           "kind": "ex",
-          "id": 134
+          "id": 129
          },
          {
           "kind": "ex",
@@ -32479,7 +32487,7 @@
          },
          {
           "kind": "ex",
-          "id": 133
+          "id": 126
          }
         ],
         "sets": "2×",
@@ -32515,7 +32523,7 @@
          },
          {
           "kind": "ex",
-          "id": 142
+          "id": 141
          }
         ],
         "fitnessLevel": 2
@@ -32629,7 +32637,7 @@
       ],
       [
        {
-        "dose": "12–15 Wdh.",
+        "dose": "12–15 Wdh. pro Bein",
         "timer": null
        },
        {
@@ -32637,8 +32645,16 @@
         "timer": null
        },
        {
-        "dose": "15–20 Wdh.",
-        "timer": null
+        "dose": "45–60 s je Seite halten",
+        "timer": {
+         "phases": 3,
+         "seconds": 100,
+         "choices": [
+          45,
+          60
+         ],
+         "perSet": 45
+        }
        }
       ],
       [
@@ -32770,15 +32786,15 @@
         "items": [
          {
           "kind": "ex",
+          "id": 42
+         },
+         {
+          "kind": "ex",
           "id": 127
          },
          {
           "kind": "ex",
           "id": 58
-         },
-         {
-          "kind": "ex",
-          "id": 52
          }
         ],
         "sets": "2×",
@@ -32806,15 +32822,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 141
+          "id": 76
+         },
+         {
+          "kind": "ex",
+          "id": 142
          },
          {
           "kind": "ex",
           "id": 74
-         },
-         {
-          "kind": "ex",
-          "id": 75
          }
         ],
         "fitnessLevel": 2
@@ -32928,6 +32944,10 @@
         "timer": null
        },
        {
+        "dose": "12–15 Wdh. je Seite",
+        "timer": null
+       },
+       {
         "dose": "45–60 s halten",
         "timer": {
          "phases": 1,
@@ -32937,15 +32957,6 @@
           60
          ],
          "perSet": 45
-        }
-       },
-       {
-        "dose": "je Richtung 10 s (Stirn, Hinterkopf, links, rechts)",
-        "timer": {
-         "phases": 7,
-         "seconds": 55,
-         "choices": [],
-         "perSet": 10
         }
        }
       ],
@@ -32973,14 +32984,14 @@
       ],
       [
        {
-        "dose": "je Seite 45 s",
+        "dose": "2 Min.",
         "timer": {
-         "phases": 3,
-         "seconds": 95,
+         "phases": 1,
+         "seconds": 120,
          "choices": [
-          45
+          120
          ],
-         "perSet": 45
+         "perSet": 120
         }
        },
        {
@@ -32995,14 +33006,14 @@
         }
        },
        {
-        "dose": "je Seite 30 s",
+        "dose": "je Seite 45 s",
         "timer": {
          "phases": 3,
-         "seconds": 65,
+         "seconds": 95,
          "choices": [
-          30
+          45
          ],
-         "perSet": 30
+         "perSet": 45
         }
        }
       ]
@@ -33055,15 +33066,15 @@
          },
          {
           "kind": "ex",
-          "id": 131
+          "id": 25
+         },
+         {
+          "kind": "ex",
+          "id": 57
          },
          {
           "kind": "ex",
           "id": 26
-         },
-         {
-          "kind": "ex",
-          "id": 25
          }
         ],
         "sets": "2× 8–10",
@@ -33077,12 +33088,12 @@
          {
           "kind": "round",
           "k": "ex",
-          "id": 12
+          "id": 14
          },
          {
           "kind": "round",
           "k": "ex",
-          "id": 14
+          "id": 21
          },
          {
           "kind": "round",
@@ -33092,12 +33103,12 @@
          {
           "kind": "round",
           "k": "ex",
-          "id": 15
+          "id": 9
          },
          {
           "kind": "round",
           "k": "ex",
-          "id": 83
+          "id": 15
          }
         ],
         "fitnessLevel": 2
@@ -33125,15 +33136,15 @@
         "items": [
          {
           "kind": "ex",
+          "id": 75
+         },
+         {
+          "kind": "ex",
           "id": 74
          },
          {
           "kind": "ex",
-          "id": 145
-         },
-         {
-          "kind": "ex",
-          "id": 76
+          "id": 142
          }
         ],
         "fitnessLevel": 2
@@ -33232,33 +33243,25 @@
         "timer": null
        },
        {
-        "dose": "2 × 45–60 s halten",
-        "timer": {
-         "phases": 1,
-         "seconds": 45,
-         "choices": [
-          45,
-          60
-         ],
-         "perSet": 45
-        }
+        "dose": "2 × 3–5 Wdh.",
+        "timer": null
        },
        {
         "dose": "2 × 8–10 Wdh.",
         "timer": null
        },
        {
-        "dose": "2 × 3–5 Wdh.",
+        "dose": "2 × 8–10 Wdh.",
         "timer": null
        }
       ],
       [
        {
-        "dose": "3 × (20 s Vollgas / 10 s locker)",
+        "dose": "45 s Belastung, 15 s Pause",
         "timer": null
        },
        {
-        "dose": "45 s Belastung, 15 s Pause",
+        "dose": "3 Min.",
         "timer": null
        },
        {
@@ -33266,11 +33269,11 @@
         "timer": null
        },
        {
-        "dose": "15 Wdh.",
+        "dose": "45 s Belastung, 15 s Pause",
         "timer": null
        },
        {
-        "dose": "4 × (10 s / 20 s locker)",
+        "dose": "15 Wdh.",
         "timer": null
        }
       ],
@@ -33291,17 +33294,6 @@
       ],
       [
        {
-        "dose": "je Seite 45 s",
-        "timer": {
-         "phases": 3,
-         "seconds": 95,
-         "choices": [
-          45
-         ],
-         "perSet": 45
-        }
-       },
-       {
         "dose": "je Seite 30 s",
         "timer": {
          "phases": 3,
@@ -33313,14 +33305,25 @@
         }
        },
        {
-        "dose": "2 Min.",
+        "dose": "je Seite 45 s",
         "timer": {
-         "phases": 1,
-         "seconds": 120,
+         "phases": 3,
+         "seconds": 95,
          "choices": [
-          120
+          45
          ],
-         "perSet": 120
+         "perSet": 45
+        }
+       },
+       {
+        "dose": "je Seite 45 s",
+        "timer": {
+         "phases": 3,
+         "seconds": 95,
+         "choices": [
+          45
+         ],
+         "perSet": 45
         }
        }
       ]
@@ -33379,11 +33382,11 @@
          },
          {
           "kind": "ex",
-          "id": 30
+          "id": 35
          },
          {
           "kind": "ex",
-          "id": 35
+          "id": 36
          }
         ],
         "sets": "2× 8–10",
@@ -33397,22 +33400,22 @@
          {
           "kind": "round",
           "k": "ex",
-          "id": 38
+          "id": 40
          },
          {
           "kind": "round",
           "k": "ex",
-          "id": 38
+          "id": 40
          },
          {
           "kind": "round",
           "k": "ex",
-          "id": 38
+          "id": 40
          },
          {
           "kind": "round",
           "k": "ex",
-          "id": 38
+          "id": 40
          },
          {
           "kind": "round",
@@ -33428,15 +33431,15 @@
         "items": [
          {
           "kind": "ex",
-          "id": 141
-         },
-         {
-          "kind": "ex",
           "id": 142
          },
          {
           "kind": "ex",
-          "id": 75
+          "id": 141
+         },
+         {
+          "kind": "ex",
+          "id": 145
          }
         ],
         "fitnessLevel": 2
@@ -33549,19 +33552,19 @@
       ],
       [
        {
-        "dose": "2 Min. im Wechsel (30 s zügig / 30 s locker)",
+        "dose": "2 × (20 s / 40 s locker)",
         "timer": null
        },
        {
-        "dose": "2 Min. im Wechsel (30 s zügig / 30 s locker)",
+        "dose": "2 × (20 s / 40 s locker)",
         "timer": null
        },
        {
-        "dose": "2 Min. im Wechsel (30 s zügig / 30 s locker)",
+        "dose": "2 × (20 s / 40 s locker)",
         "timer": null
        },
        {
-        "dose": "2 Min. im Wechsel (30 s zügig / 30 s locker)",
+        "dose": "2 × (20 s / 40 s locker)",
         "timer": null
        },
        {
@@ -46688,6 +46691,7 @@
        },
        "plannedDates": [
         "2026-10-19",
+        "2026-10-26",
         "2026-11-02",
         "2026-11-04",
         "2026-11-09",
@@ -47135,6 +47139,7 @@
        },
        "plannedDates": [
         "2026-10-19",
+        "2026-10-26",
         "2026-11-02",
         "2026-11-04",
         "2026-11-09",
@@ -48972,6 +48977,7 @@
        },
        "plannedDates": [
         "2026-10-21",
+        "2026-10-28",
         "2026-11-04",
         "2026-11-11",
         "2026-11-18",
@@ -49349,6 +49355,7 @@
        },
        "plannedDates": [
         "2026-10-21",
+        "2026-10-28",
         "2026-11-04",
         "2026-11-11",
         "2026-11-18",
@@ -50207,6 +50214,7 @@
        },
        "plannedDates": [
         "2026-10-19",
+        "2026-10-26",
         "2026-11-09",
         "2026-11-16",
         "2026-11-23"
@@ -50627,6 +50635,7 @@
        },
        "plannedDates": [
         "2026-10-19",
+        "2026-10-26",
         "2026-11-09",
         "2026-11-16",
         "2026-11-23"
@@ -52328,6 +52337,7 @@
        },
        "plannedDates": [
         "2026-10-21",
+        "2026-10-28",
         "2026-11-11",
         "2026-11-18",
         "2026-11-25"
@@ -52642,6 +52652,7 @@
        },
        "plannedDates": [
         "2026-10-21",
+        "2026-10-28",
         "2026-11-11",
         "2026-11-18",
         "2026-11-25"
