@@ -9908,10 +9908,14 @@ test("Teil 114 (15.12.2026): coach calls in the endurance shadow/bag parts, anot
     assert.ok(g >= Math.max(10, Math.round(2.5 * n)) && g <= Math.max(10, Math.round(3 * n)), n + ": " + g);
   }
   // a running endurance part: the second call comes only after the gap of the first combo
-  const tmr = JSON.parse(a.run(`(()=>{const id='${idOf("cond.iv_shadow")}';S.sessions['2026-10-20']={id:'sx',type:'K',sport:'kickboxing',blocks:[{key:'end',items:[{kind:'ex',id}]}]};
-    const tm={ds:'2026-10-20',bi:0,ni:0,index:0,running:true,phases:[{seconds:600,label:'Lauf'}],remainingMs:600000};const calls=[];
-    let at=null;for(let s=1;s<=120;s++){tm.remainingMs=600000-s*1000;cmdTickExercise(tm,false);if(tm.cmdAt!==at){at=tm.cmdAt;calls.push([s,tm.cmdTxt]);}}
-    delete S.sessions['2026-10-20'];return JSON.stringify(calls.slice(1).map(x=>x[0]));})()`));
+  // (Teil 118: the clock runs with the timer – the guard of 10 s goes by the clock)
+  a.run(`{const id='${idOf("cond.iv_shadow")}';S.sessions['2026-10-20']={id:'sx',type:'K',sport:'kickboxing',blocks:[{key:'end',items:[{kind:'ex',id}]}]};
+    globalThis.__tx={ds:'2026-10-20',bi:0,ni:0,index:0,running:true,phases:[{seconds:600,label:'Lauf'}],remainingMs:600000};globalThis.__cx=[];globalThis.__at=null;}`);
+  for (let sec = 1; sec <= 120; sec++) {
+    a.run(`{__tx.remainingMs=600000-${sec}*1000;cmdTickExercise(__tx,false);if(__tx.cmdAt!==__at){__at=__tx.cmdAt;__cx.push(${sec});}}`);
+    a.advance(1000);
+  }
+  const tmr = JSON.parse(a.run("delete S.sessions['2026-10-20'];JSON.stringify(__cx.slice(1))"));
   assert.ok(tmr.length >= 3 && tmr.length <= 20, JSON.stringify(tmr));
   for (let i = 1; i < tmr.length; i++) assert.ok(tmr[i] - tmr[i - 1] >= 10, JSON.stringify(tmr));
   // 2. another unit of the day: logged with its kind, counts for the load, the planned unit stays open
@@ -9978,4 +9982,31 @@ test("Teil 115 (15.12.2026): the coach calls of the free round timer follow the 
     // (Teil 117: at least 10 s, 2.5–3 s per action)
     assert.ok(gap >= 10 && gap <= Math.max(10, Math.round(3 * n)) + 1, JSON.stringify([c[i - 1], c[i], gap]));
   }
+});
+
+test("Teil 118 (15.12.2026): the endurance part in the training mode runs as a round – its coach calls come at least 10 s apart too, and one clock guard holds every coach call", () => {
+  const a = app();
+  a.run("S.profile.level=1;S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.limits=[];");
+  for (const [end, ivk] of [["base", ""], ["iv", "x4"]]) {
+    // the endurance block is a round block: the round timer drives it (this was the 5-second path)
+    const w = +a.run(`(()=>{const s=buildSession('2026-10-21','K','gym',['bag'],{sport:'kickboxing',min:45,end:'${end}',ivk:'${ivk}'});s.date='2026-10-21';S.sessions['2026-10-21']=s;
+      const rb=roundBlock(s),r=rb.items.findIndex(i=>cmdOf(i)==='coach')+1,w=Math.min(rb.w||180,180);
+      globalThis.__tm={ds:'2026-10-21',round:r,phase:'work',work:w,left:w};globalThis.__calls=[];return r>0?w:0;})()`);
+    assert.ok(w > 0, end + ": the endurance round has coach calls");
+    for (let t = w; t > 0; t--) {
+      a.run(`{__tm.left=${t};const _n=__tm.cmdNext,_r=__tm.cmdR;cmdTickRound(__tm);if(_r===__tm.cmdR&&__tm.cmdNext!==_n)__calls.push(${w}-${t});}`);
+      a.advance(1000);
+    }
+    const calls = JSON.parse(a.run("JSON.stringify(__calls)"));
+    assert.ok(calls.length >= 3, end + " " + JSON.stringify(calls));
+    for (let i = 1; i < calls.length; i++) assert.ok(calls[i] - calls[i - 1] >= 10, end + " " + JSON.stringify(calls));
+    a.run("delete S.sessions['2026-10-21']");
+  }
+  // the guard: right after a coach call no other one comes within 10 s by the clock – whatever path asks
+  a.run("coachMark()");
+  assert.equal(a.run("coachHold()"), true);
+  a.advance(9000);
+  assert.equal(a.run("coachHold()"), true);
+  a.advance(1100);
+  assert.equal(a.run("coachHold()"), false);
 });

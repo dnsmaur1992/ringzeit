@@ -332,6 +332,13 @@
   /* (Teil 116: „immer noch zu schnell“) in the endurance part 2.5–3 s per action, at least 8 s – the combo is heard while
      moving, then done, then a little footwork before the next one */
   const enduGap = (n) => coachGap(n);
+  /* (Teil 118, Betreiber 15.12.2026: „er macht das nur alle 5 Sekunden – auf Nummer sicher gehen“) the cause: in the
+     training mode the endurance part runs as a round (its block has rounds), and the round timer took the gap of the
+     „Federn & Antritt“ commands (3–5 s) instead of the coach gap. Besides the fix, one guard for every coach call – the
+     endurance part as exercise or as round, the free round timer: never two within 10 s by the clock */
+  let coachLastAt = -Infinity;
+  const coachHold = () => Date.now() - coachLastAt < 10000;
+  const coachMark = () => (coachLastAt = Date.now());
   /* the log of a finished unit: per drill of the closing blocks its step and whether it was done */
   function plyoLog(sess) {
     const out = [];
@@ -394,6 +401,8 @@
     const el = ph.seconds * 1000 - (tm.remainingMs || 0),
       tenCall = ph.seconds >= 20 && tm.remainingMs > 7500 && tm.remainingMs <= 11000;
     if (!changed && el >= tm.cmdAt && tm.remainingMs > 2000 && !tenCall) {
+      if (set === "coach" && coachHold()) return;
+      if (set === "coach") coachMark();
       const c = cmdPick(set, sess, tm.cmdTxt || tm.cmdLast);
       tm.cmdTxt = tm.cmdLast = c.show;
       cmdSay(c);
@@ -416,9 +425,12 @@
       tm.cmdNext = tm.work - 3 - Math.floor(Math.random() * 2);
     }
     if (tm.left <= tm.cmdNext && tm.left > 2 && !(tm.left >= 9 && tm.left <= 11)) {
+      if (set === "coach" && coachHold()) return;
+      if (set === "coach") coachMark();
       const c = cmdPick(set, sess, tm.cmdTxt || tm.cmdLast);
       tm.cmdTxt = tm.cmdLast = c.show;
       cmdSay(c);
-      tm.cmdNext = tm.left - cmdGap(sess);
+      // (Teil 118) the coach calls of an endurance round: the coach gap, not the one of the commands
+      tm.cmdNext = tm.left - (set === "coach" ? coachGap(c.n) : cmdGap(sess));
     }
   }

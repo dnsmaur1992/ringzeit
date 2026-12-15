@@ -2166,3 +2166,18 @@ eine.“
   Ausdauer-Teilen und im freien Rundentimer gleich (Teil 116: mindestens 8 s in der Ausdauer, 6 s im Rundentimer).
 - Die Länge bleibt wie in Teil 116 (höchstens 3 Aktionen, ab Stufe 2 4).
 - Die Tests aus Teil 114 und 115 prüfen die neue Untergrenze von 10 s. Tests 411, Baseline unverändert.
+
+## Teil 118: Coach-Ansagen in der Ausdauer – die eigentliche Ursache (15.12.2026)
+
+Betreiber 15.12.2026, 19:54: „Hat nicht funktioniert – er macht das nur alle 5 Sekunden. Bitte prüfe die Logik und gehe
+auf Nummer sicher, dass 10 Sekunden gewartet wird.“
+
+- **Ursache (bestätigter Fehler):** Der Ausdauer-Block ist ein Rundenblock. Im Trainingsmodus läuft er deshalb über den
+  Rundentimer, nicht über den Übungstimer. Der Rundentimer nahm für die Coach-Ansagen den Abstand der „Federn &
+  Antritt“-Kommandos (3–5 s). Teil 114–117 hatten nur den Übungstimer und den freien Rundentimer geändert und geprüft.
+- **Behoben:** Der Rundentimer nimmt für Coach-Ansagen denselben Abstand (mindestens 10 s, 2,5–3 s je Aktion).
+- **Zusätzliche Sicherung:** eine gemeinsame Uhr für alle Coach-Ansagen (Ausdauer als Übung oder als Runde, freier
+  Rundentimer): nie zwei innerhalb von 10 Sekunden nach der Uhrzeit, egal welcher Weg fragt.
+- Neuer Test „Teil 118“: Grundlagenausdauer und Intervalle als Runde, drei Minuten im Rundentimer – kein Abstand unter
+  10 s; dazu die Uhr-Sicherung. Der Test aus Teil 114 lässt die Uhr jetzt mitlaufen (sonst hält ihn die neue Sicherung
+  an). Tests 412, Baseline unverändert.
