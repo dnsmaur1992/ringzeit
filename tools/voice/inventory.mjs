@@ -252,6 +252,8 @@ export const VOCAB_FN = `function vocabulary(){const out=[],de=S.profile.lang===
   for(const x of TASKS)out.push(x[de?'de':'en'][0]);
   // (Teil 104) every angle pattern by name
   for(const p of ANG)out.push(p.nm[de?0:1]);
+  // (Teil 113) the coach questions of the ring IQ goal
+  for(const q of SF_COACH)out.push(q[de?0:1]);
   unitStyle=null;return out;}`;
 /* the parts: key = how the app looks a part up (voiceSegs) -> [text as it is said, "calm" for breathing and meditation];
    a part the training also says keeps the training's pace */

@@ -129,6 +129,15 @@ export const THEMES = [
     disc: ["kl", "k1"],
     ap: (c) => [...c.filter((x) => x !== "lowk"), "lowk"],
   },
+  /* Teil 113 (Betreiber 15.12.2026, goal „Low Kicks setzen und abwehren“): the low kick set up with the hands, then out –
+     only through the goal (goal: 1), never in the automatic rotation */
+  {
+    id: "lowSet",
+    tag: "kick",
+    risky: true,
+    goal: 1,
+    disc: ["kl", "k1"],
+  },
   /* Teil 99 (Betreiber 14.12.2026): Light and Full Contact take in the long range of the savate – open with the lead leg
      out of the skip step, and land the kick, then the hands at once (foot–fist); from Kurze Kombinationen sicher on, like
      the skip-step kicks themselves */

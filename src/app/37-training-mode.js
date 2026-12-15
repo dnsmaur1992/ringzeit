@@ -238,6 +238,8 @@
       countFx(tm.left);
     }
     if (!quiet && tm.phase === "rest" && tm.left === Math.min(10, tm.rest - 1)) callTick(tm);
+    // (Teil 113) ring IQ: a coach question early in the rest after a partner or task round
+    if (!quiet && tm.phase === "rest" && tm.rest >= 20 && tm.left === tm.rest - 3) coachTick(tm);
     if (tm.left > 0) return !!stageNew;
     const W = t("win"),
       // the splash: in the focus view as before; with „Musik hat Vorrang“ everywhere – it replaces the bell (Teil 73)

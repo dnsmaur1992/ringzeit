@@ -22,6 +22,9 @@
     duckin: ["Abtauchen hinein", "Duck in"],
     parry: ["Parieren", "Parry"],
     land: ["Kick-Fuß vorne absetzen", "Land the kicking foot forward"],
+    // (Teil 113: low kicks)
+    check: ["Checken", "Check"],
+    outd: ["Fuß schräg außen absetzen", "Set the foot down outside"],
   };
   // what the opponent does (shown in front of the chips, not a technique of yours)
   const ANG_OPP = {
@@ -30,6 +33,7 @@
     hook: ["Er schlägt den Haken", "He throws the hook"],
     rush: ["Er stürmt heran", "He rushes in"],
     kick: ["Er tritt an", "He kicks"],
+    lowk: ["Er tritt Low Kick", "He throws a low kick"],
   };
   /* figure states (top view, 240×156): x/y body, f facing in degrees (0 = right, clockwise), st "o" left foot forward /
      "s" right foot forward, lean = torso shift [forward, to the right], low 0–1 ducking, lh/rh straight punch, lk/rk hook,
@@ -485,6 +489,41 @@
         [3, 0.3, AA(108, 84), AB(150, 84, 172)],
       ],
     },
+    /* Teil 113 (goal „Low Kicks setzen und abwehren“, Kick Light and K1): check, set the foot down outside – away from his
+       power hand – and answer from the angle. Only through the goal (goal), never in the automatic rotation. */
+    {
+      id: "checkout",
+      sp: "k",
+      lvl: 0,
+      goal: "lowk",
+      opp: "lowk",
+      nm: ["Check und raus", "Check and out"],
+      parts: ["@check", "@outd", "cross", "lowk:R"],
+      how: [
+        [
+          "Er tritt den Low Kick auf dein vorderes Bein.",
+          "Checken: das vordere Bein anheben, Knie leicht nach außen, das Schienbein fängt den Kick ab.",
+          "Den Fuß nicht an derselben Stelle absetzen, sondern schräg nach außen, weg von seiner Schlaghand – du stehst neben seiner Linie.",
+          "Aus dem Winkel Cross und Low Kick, bevor er sich zu dir dreht.",
+        ],
+        [
+          "He throws the low kick at your lead leg.",
+          "Check: lift the lead leg, knee slightly out, the shin takes the kick.",
+          "Don't put the foot down in the same spot but diagonally outside, away from his power hand – you stand beside his line.",
+          "Cross and low kick from the angle before he turns to you.",
+        ],
+      ],
+      err: ["Nach dem Check an derselben Stelle stehen bleiben – dann tritt er einfach noch einmal.", "Staying on the same spot after the check – then he simply kicks again."],
+      gain: ["Der Check wird zum Angriff: du stehst seitlich und triffst, während er sich noch sortiert.", "The check becomes an attack: you stand at his side and score while he is still resetting."],
+      fr: [
+        [0, 0.6, AA(96, 84), AB()],
+        [0, 0.4, AA(96, 84, 0, { kk: { l: "l", e: 0.25 } }), AB(150, 84, 180, { kk: { l: "r", e: 0.7 } })],
+        [1, 0.5, AA(108, 104, -25), AB(150, 84, 178)],
+        [2, 0.32, AA(108, 104, -25, { rh: 1 }), AB(150, 84, 172)],
+        [3, 0.4, AA(108, 104, -25, { kk: { l: "r", e: 0.7 } }), AB(150, 84, 166)],
+        [3, 0.4, AA(108, 104, -25), AB(150, 84, 160)],
+      ],
+    },
     {
       id: "kickin",
       sp: "k",
@@ -653,6 +692,8 @@
     return ANG.filter((p) => {
       if (sp === "t" ? p.sp !== "t" : p.sp === "t" || (p.sp === "k" && sp !== "k")) return false;
       if (p.lvl > lvl || (kid && !p.kid) || (p.rot && ka) || (p.lim && p.lim.some((l) => lim.includes(l)))) return false;
+      // (Teil 113) a pattern of a goal only while that goal shapes the unit
+      if (p.goal && sfBuild !== p.goal) return false;
       const techs = p.parts.filter((x) => x[0] !== "@").map((x) => x.split(":")[0]);
       if (sp === "t") return techs.every((x) => M.TECH[x] && M.allowed(x, ctx));
       if (kb) return techs.every((x) => kb.has(x));

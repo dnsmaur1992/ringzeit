@@ -2063,3 +2063,29 @@ Gewichtsklasse und Turnierdatum schon; die letzte Woche vor dem Turnier ist ohne
 - **Baseline geändert:** nur das Profil mit dem 6-Wochen-Beweglichkeitsblock (mit und ohne Verlauf): die Woche ab
   26.10.2026 war dort bisher Entlastung (5. Planwoche) und fehlte deshalb in der Liste der geplanten Progressionstage;
   jetzt steht sie drin. Inhalt der Einheiten unverändert, alle anderen Profile identisch.
+
+## Teil 113: Schwerpunkte Ringkontrolle, Ring-IQ und Low Kicks (15.12.2026)
+
+Betreiber 15.12.2026: „Ringkontrolle und Ring-IQ beide“, „Low Kicks setzen und abwehren“ als eigener Schwerpunkt für
+Kick Light und K1, keine Notiz-Frage nach dem Sparring.
+
+| Schwerpunkt | Für | Technik-Einheiten | Sparring-Einheiten | Sonst |
+|---|---|---|---|---|
+| Ringkontrolle / Druck machen | Kickboxen, Boxen, Taekwondo, alle Stufen | Weg abschneiden, Finte, mit dem Jab eröffnen, Körper–Kopf, gegen Größere (TKD: Schiebetritt, gleiche Auslage) | Mitte halten*, Tempowechsel*, Ring abschneiden, Druck & Rückwärts, erster Treffer | Winkelmuster: Kreisen, Shift, hinein hinter dem Jab, L-Step |
+| Ring-IQ / den Kampf lesen | alle drei Sportarten, ab Stufe 1 | Finte, Kick antäuschen, gleiche/versetzte Auslage | Lesen dann treffen, Lieblingsaktion*, Falle stellen*, Gegner lenken, Distanz lesen | Frage zu Beginn der Rundenpause nach Partner-, Aufgaben- und Kampfrunden (Bildschirm und Ansage) |
+| Low Kicks setzen und abwehren | Kick Light, K1; Erwachsene und Jugendliche; nicht bei Knie, Sprunggelenk, Hüfte | Low Kicks abwehren und antworten* (checken, Bein zurücknehmen, check & return, ab Stufe 1 Cross in seinen Kick*), Low Kick vorbereiten*, Low Kick nach der Hand | Low Kick erkennen*, Low-Kick-Fokus | Winkelmuster „Check und raus“* (Animation), Kraftteil: Standbein, Knie hoch, Hüfte |
+
+\* neu. Alles Neue kommt **nur** über den gewählten Schwerpunkt (`goal`), nie in die automatische Planung – der
+Kickbox-Vergleich ist deshalb unverändert. Härte, Menge und Schutzregeln bleiben gleich.
+
+- Sparring-Einheiten: etwa zwei von drei Aufgaben kommen aus dem Schwerpunkt (vor einer Taekwondo-Prüfung haben deren
+  Partnerformen Vorrang).
+- Neue Abwehr „Cross in seinen Kick“ mit Erklärung unter „Begriffe“.
+- „Was ist neu“ 14 mit den Neuerungen vom 14. und 15.12.
+- 23 neue Ansageteile (Aufgaben, Abwehr, Muster, die vier Fragen; dazu einige Dosierungen, die die Stichproben vorher
+  nicht trafen); die vorhandenen Clips sind Byte für Byte gleich.
+- Tests 409 (1 neu). Angepasst, mit Begründung: „Was ist neu“ folgt dem neuen Text; die Auswahl-Liste aus Teil 105
+  enthält die zwei neuen Schwerpunkte; der Test der Fokus-Reihenfolge zählt die Schwerpunkt-Themen (`goal`) nicht mit,
+  weil sie nie in der automatischen Reihenfolge kommen; die Größengrenze der Sprachpakete steigt von 10 auf 11 MB – das
+  englische Paket liegt jetzt bei 10,2 MB, und seit Teil 111 wird es nur einmal je Sprachstand geladen, nicht mit jedem
+  App-Update.

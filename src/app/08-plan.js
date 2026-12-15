@@ -626,7 +626,8 @@
         (!th.lvl || techniqueLevel() >= th.lvl) &&
         !(ka && th.risky) && !(hipLim() && (th.risky || th.id === "headFinish")) &&
         !(th.id === "sweepFinish" && p.limits.includes("ankle")) &&
-        !(th.id === "lowFinish" && grpLk()),
+        !(th.id === "lowFinish" && grpLk()) &&
+        !th.goal,
     );
     return rotatePick(ok, focusWeight);
   }
@@ -651,6 +652,9 @@
     headFinish: KF_STR,
     sweepFinish: ["str.copenhagen_plank", "str.single_leg_calf_raises", "str.bulgarian_split_squats"],
     lowFinish: ["str.single_leg_calf_raises", "str.russian_twists", "str.bulgarian_split_squats", "str.pallof_press"],
+    // Teil 113: checking – a steady standing leg, the knee up fast; setting it up – the hip turns over
+    lowDef: ["str.single_leg_calf_raises", "str.hanging_knee_raises", "mob.active_leg_raises", "str.bulgarian_split_squats"],
+    lowSet: ["str.russian_twists", "str.pallof_press", "str.single_leg_calf_raises", "str.cable_woodchop"],
     kneeFinish: ["str.hanging_knee_raises", "str.dead_bugs", "str.hollow_hold", "str.bulgarian_split_squats"],
     foot: ["str.single_leg_calf_raises", "pow.lateral_bounds", "str.bulgarian_split_squats", "str.lunges"],
     // Federn & Antritt when the bounce rounds used the whole cap: no further jumps
@@ -764,6 +768,22 @@
           { d: "stopk", att: "round", c: ["cross", "round"] },
         ],
       },
+      /* Teil 113 (goal „Low Kicks setzen und abwehren“, Kick Light and K1): the partner kicks low, you check, take the leg
+         away or check and kick straight back; from advanced on the cross into his kick while he stands on one leg.
+         Only through the goal (goal: 1). */
+      {
+        id: "lowDef",
+        tag: "mix",
+        kinds: "evade",
+        goal: 1,
+        disc: ["kl", "k1"],
+        counters: [
+          { d: "check", att: "lowk", c: ["cross", "hook"], low: true },
+          { d: "check", att: "lowk", c: ["lowk"], low: true },
+          { d: "step", att: "lowk", c: ["jab", "lowk"], low: true },
+          { d: "lcross", att: "lowk", c: ["hook", "lowk"], low: true, lvl: 1 },
+        ],
+      },
     ],
     boxing: [
       { id: "tallOpp", tag: "hand", ap: tallAp },
@@ -780,10 +800,11 @@
       { id: "openStance", tag: "kick", lvl: 1, prefer: ["dol", "dolh"] },
     ],
   };
-  const tacticFoci = () => {
+  // (Teil 113) all = also the foci that only come through a goal (goal: 1) – for the goal's choice
+  const tacticFoci = (all = false) => {
     const sp = isTkd() ? "taekwondo" : isBox() ? "boxing" : "kickboxing",
       ka = kneeAnk();
-    return (TACTIC[sp] || []).filter((th) => (!th.lvl || techniqueLevel() >= th.lvl) && (!th.disc || th.disc.includes(discOf()))).map((th) => ({ ...th, counters: th.counters && th.counters.filter((c) => !(c.low && (ka || !EXTRA[discOf()] || grpLk()))) }));
+    return (TACTIC[sp] || []).filter((th) => (all || !th.goal) && (!th.lvl || techniqueLevel() >= th.lvl) && (!th.disc || th.disc.includes(discOf()))).map((th) => ({ ...th, counters: th.counters && th.counters.filter((c) => !(c.low && (ka || !EXTRA[discOf()] || grpLk()))) }));
   };
   // taekwondo: one kick per unit; it shows up in most combos of the unit (tkdCombo)
   const TKD_KF = ["dol", "ap", "yeop", "nae", "dwi", "mireo", "ban"];
@@ -806,13 +827,14 @@
       );
     }
     // technique units also get the tactical foci; conditioning/sparring in taekwondo keep a kick (no kinds changed)
-    const ok = noBroad ? base : [...base, ...tacticFoci(), ...BROAD.filter((th) => th.id !== "bounce" || !kneeAnk())];
+    const ok = noBroad ? base : [...base, ...tacticFoci(true), ...BROAD.filter((th) => th.id !== "bounce" || !kneeAnk())];
     // (Teil 105) a chosen goal: about two of three technique units take their focus from its list
     sfBuild = null;
     const sf = noBroad ? null : sfChoose(ok);
     if (sf) return sf;
-    // in turn (rotatePick): the one that waited longest, no extra penalty for the broad foci (E3, 17.11.2026)
-    return rotatePick(ok, focusWeight);
+    // in turn (rotatePick): the one that waited longest, no extra penalty for the broad foci (E3, 17.11.2026);
+    // (Teil 113) the foci that belong to a goal only come through it
+    return rotatePick(ok.filter((th) => !th.goal), focusWeight);
   }
   const focusOf = (id) => [...THEMES, ...BOXT.BOX_THEMES, ...BROAD, ...Object.values(TACTIC).flat()].find((x) => x.id === id) || (id && id.startsWith("k_") ? { id, kick: id.slice(2) } : null);
   /* strength for the technique of the focus: only catalogue exercises of its list that fit place, equipment and limits */
@@ -1348,6 +1370,47 @@
     },
   ];
   TASKS.push(...BOX_TASKS, ...TKDT.TASKS, ...ITFT.TASKS);
+  /* Teil 113 (Betreiber 15.12.2026): the sparring tasks of the goals ring control (center, tempo), ring IQ (habit, trap)
+     and low kicks (lowcheck). goal: 1 – they only come through the chosen goal, never in the automatic rotation. */
+  const GT = (id, o, de, en) => ({ id, goal: 1, ...o, de, en });
+  TASKS.push(
+    GT("center", { light: true },
+      ["Die Mitte halten", "A hält die Ringmitte bzw. Mattenmitte, B bewegt sich und kreist. A läuft nicht hinterher: kleine Schritte, mit dem Jab B auf Abstand halten, sich zu ihm drehen. Nach 30–40 s tauschen.", "Stell dir einen Gegner vor, der um dich kreist: in der Mitte bleiben, kleine Schritte, Jab, immer zu ihm gedreht."],
+      ["Hold the centre", "A holds the centre of the ring or mat, B moves and circles. A does not chase: small steps, keep B at range with the jab, turn towards him. Swap after 30–40 s.", "Picture an opponent circling you: stay in the centre, small steps, jab, always turned towards him."]),
+    GT("tempo", {},
+      ["Tempowechsel", "A baut ruhig auf – Jab, Beinarbeit –, dann 5 Sekunden Druck mit Kombinationen, dann wieder ruhig. Nach einer Abwehr geht A nach vorn oder zur Seite, nie zurück. Kontrollierter Kontakt. Nach 3–5 Aktionen tauschen.", "Ruhig aufbauen, dann 5 Sekunden Druck mit Kombinationen, wieder ruhig – der Wechsel macht den Druck."],
+      ["Changing the pace", "A builds up calmly – jab, footwork – then 5 seconds of pressure with combinations, then calm again. After a defence A goes forward or to the side, never back. Controlled contact. Swap every 3–5 exchanges.", "Build up calmly, then 5 seconds of pressure with combinations, calm again – the change is the pressure."]),
+    GT("habit", { lvl: 1, light: true },
+      ["Seine Lieblingsaktion", "B sucht sich vor der Runde heimlich eine Lieblingsaktion aus und bringt sie öfter. A findet in der ersten Hälfte heraus, welche es ist, und kontert sie in der zweiten. Danach sagt B, ob A richtig lag. Nächste Runde tauschen.", null],
+      ["His favourite move", "Before the round B secretly picks a favourite move and uses it often. A finds out in the first half which one it is and counters it in the second. Afterwards B says whether A got it right. Swap next round.", null]),
+    GT("trap", { lvl: 1, light: true },
+      ["Falle stellen", "A zeigt zweimal dieselbe Kombination, damit B sich darauf einstellt – beim dritten Mal beginnt A genauso und macht etwas anderes, zum Beispiel Jab, Cross und dann ein Kick statt des Hakens. Leichter Kontakt. Nach 3–5 Aktionen tauschen.", "Zweimal dieselbe Kombination, beim dritten Mal aus demselben Anfang etwas anderes."],
+      ["Setting a trap", "A shows the same combination twice so that B gets used to it – the third time A starts the same way and does something else, for example jab, cross and then a kick instead of the hook. Light contact. Swap every 3–5 exchanges.", "The same combination twice, the third time something else out of the same start."]),
+    GT("lowcheck", { disc: ["kl", "k1"], risky: true },
+      ["Low Kick erkennen", "B mischt Handtechniken und Low Kicks unregelmäßig. A checkt nur, wenn wirklich der Kick kommt – kein Bein heben aus Gewohnheit – und antwortet sofort mit dem Low Kick oder dem Cross. Kontrollierter Kontakt. Nach 3–5 Aktionen tauschen.", "Nach jeder zweiten Kombination einmal checken und sofort mit dem Low Kick zurück."],
+      ["Spotting the low kick", "B mixes punches and low kicks at random. A checks only when the kick really comes – no lifting the leg out of habit – and answers at once with a low kick or the cross. Controlled contact. Swap every 3–5 exchanges.", "After every second combination check once and fire the low kick straight back."]),
+    GT("bx_center", { sport: "boxing", light: true },
+      ["Die Mitte halten", "A hält die Ringmitte, B bewegt sich und kreist. A läuft nicht hinterher: kleine Schritte, mit dem Jab B auf Abstand halten, sich zu ihm drehen. Nach 30–40 s tauschen.", "Stell dir einen Gegner vor, der um dich kreist: in der Mitte bleiben, kleine Schritte, Jab, immer zu ihm gedreht."],
+      ["Hold the centre", "A holds the centre of the ring, B moves and circles. A does not chase: small steps, keep B at range with the jab, turn towards him. Swap after 30–40 s.", "Picture an opponent circling you: stay in the centre, small steps, jab, always turned towards him."]),
+    GT("bx_tempo", { sport: "boxing" },
+      ["Tempowechsel", "A baut ruhig auf – Jab, Beinarbeit –, dann 5 Sekunden Druck mit Serien, dann wieder ruhig. Nach dem Meiden geht A nach vorn oder zur Seite, nie zurück. Kontrollierter Kontakt. Nach 3–5 Aktionen tauschen.", "Ruhig aufbauen, dann 5 Sekunden Druck mit Serien, wieder ruhig – der Wechsel macht den Druck."],
+      ["Changing the pace", "A builds up calmly – jab, footwork – then 5 seconds of pressure with flurries, then calm again. After slipping A goes forward or to the side, never back. Controlled contact. Swap every 3–5 exchanges.", "Build up calmly, then 5 seconds of pressure with flurries, calm again – the change is the pressure."]),
+    GT("bx_habit", { sport: "boxing", lvl: 1, light: true },
+      ["Seine Lieblingsaktion", "B sucht sich vor der Runde heimlich eine Lieblingsaktion aus und bringt sie öfter. A findet in der ersten Hälfte heraus, welche es ist, und kontert sie in der zweiten. Danach sagt B, ob A richtig lag. Nächste Runde tauschen.", null],
+      ["His favourite move", "Before the round B secretly picks a favourite move and uses it often. A finds out in the first half which one it is and counters it in the second. Afterwards B says whether A got it right. Swap next round.", null]),
+    GT("bx_trap", { sport: "boxing", lvl: 1, light: true },
+      ["Falle stellen", "A zeigt zweimal dieselbe Serie, damit B sich darauf einstellt – beim dritten Mal beginnt A genauso und macht etwas anderes, zum Beispiel Jab, Cross und dann zum Körper statt zum Kopf. Leichter Kontakt. Nach 3–5 Aktionen tauschen.", "Zweimal dieselbe Serie, beim dritten Mal aus demselben Anfang etwas anderes."],
+      ["Setting a trap", "A shows the same combination twice so that B gets used to it – the third time A starts the same way and does something else, for example jab, cross and then to the body instead of the head. Light contact. Swap every 3–5 exchanges.", "The same combination twice, the third time something else out of the same start."]),
+    GT("tk_center", { sport: "taekwondo", light: true },
+      ["Die Mitte halten", "A hält die Mattenmitte, B bewegt sich und kreist. A läuft nicht hinterher: kleine Schritte, mit Antäuschen und einem kurzen Tritt B auf Abstand halten. Nach 30–40 s tauschen.", "Stell dir einen Gegner vor, der um dich kreist: in der Mitte bleiben, kleine Schritte, immer zu ihm gedreht."],
+      ["Hold the centre", "A holds the centre of the mat, B moves and circles. A does not chase: small steps, keep B at range with feints and a short kick. Swap after 30–40 s.", "Picture an opponent circling you: stay in the centre, small steps, always turned towards him."]),
+    GT("tk_tempo", { sport: "taekwondo" },
+      ["Tempowechsel", "A baut ruhig mit Schritten und Antäuschen auf, dann 5 Sekunden Druck mit Tritt-Serien, dann wieder ruhig. Nach dem Ausweichen geht A nach vorn oder zur Seite, nie zurück. Kontrollierter Kontakt. Nach 3–5 Aktionen tauschen.", "Ruhig aufbauen, dann 5 Sekunden Druck mit Tritt-Serien, wieder ruhig."],
+      ["Changing the pace", "A builds up calmly with steps and feints, then 5 seconds of pressure with kick series, then calm again. After evading A goes forward or to the side, never back. Controlled contact. Swap every 3–5 exchanges.", "Build up calmly, then 5 seconds of pressure with kick series, calm again."]),
+    GT("tk_habit", { sport: "taekwondo", lvl: 1, light: true },
+      ["Seine Lieblingsaktion", "B sucht sich vor der Runde heimlich einen Lieblingstritt oder eine Lieblingsfolge aus und bringt sie öfter. A findet in der ersten Hälfte heraus, welche es ist, und kontert sie in der zweiten. Nächste Runde tauschen.", null],
+      ["His favourite move", "Before the round B secretly picks a favourite kick or sequence and uses it often. A finds out in the first half which one it is and counters it in the second. Swap next round.", null]),
+  );
   const LIGHT_TASKS = ["hands", "kicks", "lead", "counter", "bodyhead", "control", "attdef"];
   function sparRounds(n, loc, eq, light, prefer = []) {
     const p = S.profile,
@@ -1372,6 +1435,7 @@
         (!x.lvl || techniqueLevel() >= x.lvl) &&
         !(ka && x.risky) &&
         !(x.gear && mode !== "p") &&
+        !(x.goal && !prefer.includes(x.id)) &&
         !(light && !(LIGHT_TASKS.includes(x.id) || x.light)),
     );
     // discipline-specific tasks always make the cut, the rest is shuffled
@@ -1501,6 +1565,8 @@
     angle: ["Schräg ausweichen (V-Schritt)", "Angle off (V-step)"],
     // Teil 99: stop the attack with the lead side kick before it arrives (stop kick)
     stopk: ["Mit dem Sidekick vorne stoppen", "Stop it with the lead side kick"],
+    // Teil 113: the cross into his low kick while he stands on one leg
+    lcross: ["Cross in seinen Kick", "Cross into his kick"],
   };
   Object.assign(DEFS, TKDT.DEFS, ITFT.DEFS); // taekwondo defences (Zurückweichen, Ausweichen, Abblocken, Eindrehen)
   const COUNTER_ATT = {
@@ -1538,6 +1604,7 @@
     // (Teil 88: after the jam the kick of the same leg or the cross; leaning back opens the defensive side kick under the
     // guard – boxing: the pull counter with the cross; out of the V-step the hook or the rear side)
     jam: ["round", "side", "cross"],
+    lcross: ["hook", "lowk"],
     lean: ["side", "front", "cross"],
     angle: ["hook", "cross", "round"],
     // (Teil 99: the lead leg lands forward out of the stop kick – the rear side follows)
@@ -1584,6 +1651,9 @@
       // (Teil 99: the stop kick lands the lead leg forward – the rear hand or the rear kick next)
       case "stopk":
         return has([["cross"], ["crossb"], ["round", "R"], ["roundh", "R"]]);
+      // (Teil 113) the cross has fired into his kick: the lead hook or a low kick next
+      case "lcross":
+        return ["hook", "hookb", "lowk", "jab"].includes(t);
       case "jam":
         return ["round", "roundh", "side", "front", "cross", "jab", "lowk"].includes(t);
       case "lean":
@@ -1615,7 +1685,7 @@
       if (x.k1) return discOf() === "k1" && lvl >= x.lvl;
       return lvl >= x.lvl;
     });
-    const focus = theme && theme.counters && theme.counters.length ? theme.counters.filter((x) => atts.includes(x.att) && !(ka && x.d === "check")) : [];
+    const focus = theme && theme.counters && theme.counters.length ? theme.counters.filter((x) => atts.includes(x.att) && !(ka && x.d === "check") && !(x.lvl && lvl < x.lvl)) : [];
     const pick = (low) => {
       if (focus.length) {
         let pool = low && focus.some((x) => x.att === "lowk") ? focus.filter((x) => x.att === "lowk") : focus;
@@ -3211,8 +3281,10 @@
             });
       } else if (type === "P") {
         // (Teil 93: before a taekwondo exam the partner forms of the exam come first)
-        const ex = tkdExamNow(dateStr);
-        items = sparRounds(nR, loc, eq, soft || ph.phase === "grade", examTasks(ex));
+        const ex = tkdExamNow(dateStr),
+          // (Teil 113) the chosen goal brings its sparring tasks (not before a taekwondo exam – its forms come first)
+          exT = examTasks(ex);
+        items = sparRounds(nR, loc, eq, soft || ph.phase === "grade", exT.length ? exT : sfTasks(nR));
         notes.push(...examNotes(ex));
       }
       else if (pbL) {

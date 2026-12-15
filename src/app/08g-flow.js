@@ -450,6 +450,9 @@
         return { end: new Set(["sweep"]) };
       case "lowFinish":
         return { end: new Set(["lowk"]) };
+      // (Teil 113) the hands set it up: a low kick after a hand technique, then out
+      case "lowSet":
+        return { must: (c) => c.some((x, i) => x === "lowk" && i > 0 && FT[c[i - 1]] && FT[c[i - 1]].h), exit: true };
       case "kneeFinish":
         return { end: new Set(["knee"]) };
       case "hookFinish":

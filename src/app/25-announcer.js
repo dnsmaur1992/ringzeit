@@ -389,6 +389,19 @@
     } catch (e) {}
   }
   /* Announces the round once at its start, slowly and clearly: round number, exercise and (if any) the combo */
+  /* Teil 113 (goal „Ring-IQ“): after a partner, task or fight round the rest starts with a short question like from the
+     coach in the corner – on the screen and, with the voice on, spoken */
+  function coachTick(tm) {
+    const sess = S.sessions[tm.ds],
+      rb = sess && roundBlock(sess),
+      it = rb && rb.items[tm.round - 1];
+    if (!it || !(it.k === "task" || it.k === "partner" || it.k === "sim" || it.react)) return;
+    const q = sfCoach(sess, tm.round);
+    if (!q || tm.coached === tm.round) return;
+    tm.coached = tm.round;
+    toast(q);
+    if (voiceOn()) queueTimerSpeech(q, 200, () => ui.timer === tm && tm.running && tm.phase === "rest" && tm.left > 11, 0.92);
+  }
   function callTick(tm) {
     const round = tm.phase === "rest" ? tm.round + 1 : tm.round;
     if (!voiceOn() || !["work", "prep", "rest"].includes(tm.phase) || tm.called === round || round > tm.total)

@@ -22,7 +22,9 @@ test("voice packs: every clip lies inside the file and is an MP3 frame; free voi
     }
     // (Teil 84: training, guided training, breathing and mobility – one voice is loaded at a time)
     // (Teil 88: the content of Teil 87/88 – tactics, defences, tasks – added about 1 MB per voice; still loaded only once)
-    assert.ok(bin.length < 10e6, lg + " pack size " + bin.length);
+    // (Teil 113: the English pack passed 10 MB with the new goals – raised to 11 MB: since Teil 111 the packs sit in their
+    // own cache and are loaded once per voice version, not again with every app update)
+    assert.ok(bin.length < 11e6, lg + " pack size " + bin.length);
   }
 });
 

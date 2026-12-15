@@ -18,10 +18,16 @@
     { k: "far", g: "tech", sp: ["kickboxing", "boxing", "taekwondo"], nm: ["Ferndistanz", "Long range"], d: ["Auf Distanz arbeiten und ihn dort halten: Jab und Doppel-Jab, lange Kicks (Front-, Sidekick, mit Nachstellschritt), mit dem Sidekick stoppen, nach jedem Angriff sofort wieder raus.", "Working at range and keeping him there: jab and double jab, long kicks (front, side kick, with the skip step), stopping with the side kick, straight back out after every attack."], th: { kickboxing: ["startJab", "doubleJab", "frontStart", "sideOpener", "skipOpener", "stopKick", "shortOpp"], boxing: ["startJab", "doubleJab", "shortOpp"], taekwondo: ["shortOpp", "k_ap", "k_yeop", "k_mireo"] }, ang: ["circle", "pull", "sideround", "lstep", "tretreat", "tslide", "tside"] },
     { k: "off", g: "tech", sp: ["kickboxing", "boxing", "taekwondo"], nm: ["Strukturierte Offensive", "Structured offence"], d: ["Angriffe mit Plan: eröffnen (Jab, Finte, Frontkick), treffen, rausgehen – Finten, Kick antäuschen, Körper–Kopf.", "Attacks with a plan: open (jab, feint, front kick), score, get out – feints, faking a kick, body–head."], th: { kickboxing: ["startJab", "feint", "kickFake", "frontStart", "bodyHead", "skipOpener", "sideOpener"], boxing: ["startJab", "doubleJab", "feint", "bodyHead"], taekwondo: ["sameStance", "openStance", "k_ap", "k_mireo"] } },
     { k: "inf", g: "tech", sp: ["kickboxing", "boxing"], nm: ["Infight / Nahdistanz", "Inside fighting / close range"], d: ["Hinein kommen (hinter dem Jab, Abtauchen, Parieren, über den Kick), innen arbeiten (Haken, Uppercut, Körper; K1 das Knie, ohne Clinch) und wieder raus (Pivot, Seitschritt).", "Getting in (behind the jab, ducking, parrying, behind the kick), working inside (hooks, uppercut, body; K1 the knee, no clinch) and getting out again (pivot, side step)."], th: { kickboxing: ["tallOpp", "bodyHead", "kickPunch", "kneeFinish"], boxing: ["tallOpp", "hookFinish", "upperFinish", "bodyHead"] }, ang: ["jabin", "duckin", "parryin", "kickin", "slipstep", "roll"] },
+    /* Teil 113 (Betreiber 15.12.2026): ring control and ring IQ – they shape the technique units like the others and
+       also the sparring units (task: about two of three sparring tasks come from the goal) */
+    { k: "ring", g: "tech", sp: ["kickboxing", "boxing", "taekwondo"], nm: ["Ringkontrolle / Druck machen", "Ring control / pressure"], d: ["Du bestimmst, wo gekämpft wird: die Ringmitte halten, den Weg abschneiden, den ersten Schlagabtausch eröffnen, Tempowechsel – und nach einer Abwehr nie zurück. Härte und Menge bleiben gleich.", "You decide where the fight happens: hold the centre, cut off the ring, open the first exchange, change the pace – and never back off after a defence. Power and volume stay the same."], th: { kickboxing: ["cutRing", "feint", "startJab", "bodyHead", "tallOpp"], boxing: ["cutRing", "feint", "startJab", "doubleJab", "bodyHead"], taekwondo: ["tallOpp", "k_mireo", "sameStance"] }, task: { kickboxing: ["center", "tempo", "cutring", "pressure", "firsthit"], boxing: ["bx_center", "bx_tempo", "bx_cutring", "bx_pressure", "bx_first"], taekwondo: ["tk_center", "tk_tempo", "tk_dist"] }, ang: ["circle", "shift", "jabin", "lstep", "tslide", "tswitch"] },
+    { k: "iq", g: "tech", sp: ["kickboxing", "boxing", "taekwondo"], lvl: 1, nm: ["Ring-IQ / den Kampf lesen", "Ring IQ / reading the fight"], d: ["Beobachten und nutzen: herausfinden, was er nach seinem Jab macht, Fallen stellen (zweimal gleich, dann anders), seine Lieblingsaktion erkennen und kontern. In der Rundenpause eine kurze Frage wie vom Trainer in der Ecke.", "Watch and use it: find out what he does after his jab, set traps (twice the same, then different), spot his favourite move and counter it. In the rest between rounds a short question like from the coach in the corner."], th: { kickboxing: ["feint", "kickFake", "sameStance", "openStance"], boxing: ["feint", "sameStance", "openStance"], taekwondo: ["sameStance", "openStance", "shortOpp"] }, task: { kickboxing: ["scout", "habit", "trap", "condition", "distance"], boxing: ["bx_scout", "bx_habit", "bx_trap", "bx_condition", "bx_distance"], taekwondo: ["tk_habit", "tk_situ", "tk_counter"] } },
     { k: "def", g: "tech", sp: ["kickboxing", "boxing", "taekwondo"], nm: ["Strukturierte Defensive", "Structured defence"], d: ["Nach jeder Abwehr eine Antwort: Abwehr & Konter, Kick blocken und mit der Hand antworten, Schlag ausweichen und kicken, mit dem Sidekick stoppen.", "An answer after every defence: defence & counter, block the kick and answer with the hands, slip the punch and kick, stop with the side kick."], th: { kickboxing: ["def", "kickVsPunch", "punchVsKick", "stopKick"], boxing: ["def"], taekwondo: ["def", "shortOpp"] } },
     // sport-specific
     { k: "kicks", g: "sport", sp: ["kickboxing"], lvl: 1, nm: ["Mehr Kicks", "More kicks"], d: ["Kicks kommen deutlich häufiger, die Kick-Themen öfter (bisher der Schalter „Mehr Kicks“).", "Kicks come up clearly more often, the kick themes more often (until now the switch „More kicks“)."], tag: "kick" },
     { k: "hands", g: "sport", sp: ["kickboxing"], lvl: 1, nm: ["Mehr Boxen", "More boxing"], d: ["Die Hände kommen deutlich häufiger, die Hand-Themen öfter (bisher der Schalter „Mehr Boxen“).", "The hands come up clearly more often, the hand themes more often (until now the switch „More boxing“)."], tag: "hand" },
+    // Teil 113: low kicks – setting them up and defending them; only where they are allowed (Kick Light, K1)
+    { k: "lowk", g: "sport", sp: ["kickboxing"], disc: ["kl", "k1"], adult: 1, lim: ["knee", "ankle", "hip"], nm: ["Low Kicks setzen und abwehren", "Low kicks: land and defend"], d: ["Abwehren: checken, das Bein zurücknehmen, checken und sofort zurück; ab Fortgeschritten der Cross in seinen Kick. Setzen: mit den Händen vorbereiten, innen oder außen, danach raus. Dazu Standbein und Hüfte im Kraftteil.", "Defend: check, take the leg away, check and straight back; from advanced on the cross into his kick. Land: set it up with the hands, inside or outside, then out. Plus the standing leg and the hip in the strength part."], th: { kickboxing: ["lowDef", "lowSet", "lowFinish"] }, task: { kickboxing: ["lowcheck", "lowfocus"] }, ang: ["checkout"] },
     { k: "weak", g: "sport", sp: ["kickboxing", "taekwondo"], lvl: 1, nm: ["Schwache Seite", "Weak side"], d: ["Etwa jede zweite Solo-Runde in der anderen Auslage – das schwächere Bein und die schwächere Hand führen.", "About every second solo round in the other stance – the weaker leg and hand lead."], th: { kickboxing: ["sameStance", "openStance", "sideOpener"], taekwondo: ["sameStance", "openStance"] } },
     { k: "power", g: "sport", sp: ["kickboxing", "boxing"], disc: ["fc", "k1"], adult: 1, lim: ["shoulder", "wrist", "elbow"], nm: ["Mehr Wirkung", "More power"], d: ["Kraftrunden am Sandsack mit voller Hüftdrehung, Körper–Kopf-Kraftpaare, Rotationskraft im Kraftteil.", "Power rounds on the bag with a full hip turn, body–head power pairs, rotational strength in the strength part."], th: { kickboxing: ["bodyHead", "lowFinish", "kickPunch", "kneeFinish"], boxing: ["bodyHead", "hookFinish", "upperFinish"] } },
     { k: "forms", g: "sport", sp: ["taekwondo"], nm: ["Saubere Formen", "Clean forms"], d: ["Zwei Form-Runden (Poomsae bzw. Tul) pro Technik-Einheit statt einer, Stand und Gleichgewicht.", "Two form rounds (poomsae or tul) per technique unit instead of one, stance and balance."], th: { taekwondo: ["k_ap", "k_yeop", "k_dol"] } },
@@ -148,6 +154,27 @@
       pool = ids ? ok.filter((th) => ids.includes(th.id)) : x.tag ? ok.filter((th) => th.tag === x.tag) : [];
     sfBuild = k;
     return pool.length ? rotatePick(pool, focusWeight) : null;
+  }
+  /* (Teil 113) a sparring unit: the goal's tasks for about two of three rounds (in turn of their order, shuffled);
+     sets sfBuild, so the unit carries the goal */
+  function sfTasks(n) {
+    const k = sfOn(buildDate || iso(today())),
+      x = k && SF_BY[k],
+      ids = x && x.task && x.task[sportNow()];
+    if (!ids) return [];
+    sfBuild = k;
+    return shuffle(ids.slice()).slice(0, Math.max(1, Math.ceil((n * 2) / 3)));
+  }
+  /* (Teil 113) ring IQ: a short coach question in the rest after a partner or task round – spoken and shown */
+  const SF_COACH = [
+    ["Was hat er öfter als zweimal gemacht?", "What did he do more than twice?"],
+    ["Worauf hat er reagiert?", "What did he react to?"],
+    ["Wo stehst du, wenn er angreift?", "Where are you standing when he attacks?"],
+    ["Was machst du in der nächsten Runde anders?", "What will you do differently next round?"],
+  ];
+  function sfCoach(sess, round) {
+    if (!sess || sess.sfoc !== "iq") return null;
+    return SF_COACH[(round - 1) % SF_COACH.length][sfL()];
   }
   /* ---- setting and ending ---- */
   function sfSync() {

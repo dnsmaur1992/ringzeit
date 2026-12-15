@@ -2983,7 +2983,7 @@ test("17.11.2026 seeded: focus order – the one that waited longest comes next,
   for (const [sp, sty, disc] of [["kickboxing", "", "lc"], ["kickboxing", "", "fc"], ["kickboxing", "", "k1"], ["boxing", "", ""], ["taekwondo", "wt", ""], ["taekwondo", "itf", ""]]) {
     plyoSet(a, sp, sty, disc, 1, "S.profile.focus='bal';");
     seedRandom(a, 4242);
-    const n = a.run(`(()=>{buildSport='${sp}';buildDisc=${disc ? `'${disc}'` : "null"};unitStyle=${sty ? `'${sty}'` : "null"};const k=[...(isTkd()?tkdFoci():isBox()?BOXT.BOX_THEMES.filter(th=>!th.lvl||techniqueLevel()>=th.lvl):THEMES.filter(th=>(!th.disc||th.disc.includes(discOf()))&&(!th.lvl||techniqueLevel()>=th.lvl))),...tacticFoci(),...BROAD].length;buildSport=null;buildDisc=null;unitStyle=null;return k})()`);
+    const n = a.run(`(()=>{buildSport='${sp}';buildDisc=${disc ? `'${disc}'` : "null"};unitStyle=${sty ? `'${sty}'` : "null"};const k=[...(isTkd()?tkdFoci():isBox()?BOXT.BOX_THEMES.filter(th=>!th.lvl||techniqueLevel()>=th.lvl):THEMES.filter(th=>(!th.disc||th.disc.includes(discOf()))&&(!th.lvl||techniqueLevel()>=th.lvl)&&!th.goal)),...tacticFoci(),...BROAD].length;buildSport=null;buildDisc=null;unitStyle=null;return k})()`);
     const seq = [];
     for (let i = 0; i < n; i++) {
       const ds = a.run(`iso(addDays(parse('2026-11-09'),${i}))`);
@@ -6663,9 +6663,9 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    // („Was ist neu“ 13, 14.12.2026: die Neuerungen vom 03. bis 14.12. – the text of 12 was replaced, so the check follows it)
-    assert.equal(a.run('t("news").pts.length'),10);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Schwerpunkt wählen[\s\S]*Winkelarbeit[\s\S]*Musik hat Vorrang/:/Choose a focus[\s\S]*Angle work[\s\S]*Music first/);
+    // („Was ist neu“ 14, 15.12.2026: die Neuerungen vom 14. und 15.12. – the text of 13 was replaced, so the check follows it)
+    assert.equal(a.run('t("news").pts.length'),6);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Drei neue Schwerpunkte[\s\S]*Hüfte und Ellbogen[\s\S]*Ansagen offline/:/Three new focus goals[\s\S]*Hip and elbow[\s\S]*Calls offline/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);
@@ -9593,8 +9593,8 @@ test("Teil 105 (14.12.2026): a focus chosen for 4 weeks – about two of three t
   a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.level=1;S.profile.limits=[];S.profile.birthYear=1992;S.log=[];S.sessions={};S.profile.block=null;");
   // the choice: what fits sport, level, discipline, age and limits
   const av = (lim = "[]", by = 1992, disc = "lc", lv = 1, sp = "kickboxing") => JSON.parse(a.run(`S.profile.sport='${sp}';S.profile.disc='${disc}';S.profile.level=${lv};S.profile.limits=${lim};S.profile.birthYear=${by};JSON.stringify(sfAvail('${sp}').map(x=>x.k))`));
-  // (Teil 106: + the athletic block „Grundlagenausdauer“)
-  assert.deepEqual(av(), ["head", "highk", "long", "dist", "far", "off", "inf", "def", "kicks", "hands", "weak", "pow", "end", "base", "mob"]);
+  // (Teil 106: + the athletic block „Grundlagenausdauer“; Teil 113: + ring control and ring IQ)
+  assert.deepEqual(av(), ["head", "highk", "long", "dist", "far", "off", "inf", "ring", "iq", "def", "kicks", "hands", "weak", "pow", "end", "base", "mob"]);
   assert.ok(av("[]", 1992, "fc").includes("power") && !av("['shoulder']", 1992, "fc").includes("power"));
   assert.ok(!av("['hip']").includes("highk"));
   assert.ok(!av("[]", 1992, "lc", 0).includes("kicks") && !av("[]", 2016).includes("weak"));
@@ -9827,4 +9827,47 @@ test("Teil 112 (14.12.2026): planned deload at the latest after half a year, cou
   assert.ok(est[0][1] >= 4 && est[0][1] <= 8 && est[0][2], JSON.stringify(est));
   assert.deepEqual(est[1], [90, 6, true]);
   assert.equal(a.run("S.log[0].rpe"), undefined, "the stored entries stay untouched");
+});
+
+test("Teil 113 (15.12.2026): goals ring control, ring IQ and low kicks – sparring tasks, low kick defences and the check pattern only through the goal, coach questions in the rest", () => {
+  const a = app();
+  a.run("S.profile.level=1;S.profile.limits=[];S.profile.birthYear=1992;S.profile.lang='de';S.profile.sport='kickboxing';");
+  const av = (disc, extra = "") => a.run(`(()=>{S.profile.disc='${disc}';${extra};const r=sfAvail().map(x=>x.k).join(',');S.profile.limits=[];S.profile.level=1;S.profile.birthYear=1992;return r;})()`).split(",");
+  assert.ok(av("kl").includes("lowk") && av("k1").includes("lowk") && !av("lc").includes("lowk") && !av("fc").includes("lowk"));
+  for (const l of ["knee", "ankle", "hip"]) assert.ok(!av("kl", `S.profile.limits=['${l}']`).includes("lowk"), l);
+  assert.ok(!av("kl", "S.profile.birthYear=2017").includes("lowk"), "not for children");
+  assert.ok(av("lc").includes("ring") && av("lc").includes("iq") && !av("lc", "S.profile.level=0").includes("iq"));
+  const run = (k, disc, type, eq, sp = "kickboxing") =>
+    JSON.parse(a.run(`JSON.stringify((()=>{S.profile.sport='${sp}';S.profile.disc=${JSON.stringify(disc)};S.sessions={};S.profile.sfoc=${k ? `{k:'${k}',start:'2026-11-01'}` : "null"};const o={carry:0,th:[],task:[],ang:[],react:[],sf:[]};
+      for(let i=0;i<9;i++){const ds='2026-11-'+String(2+i*2).padStart(2,'0');const s=buildSession(ds,'${type}','gym',${JSON.stringify(eq)},{sport:'${sp}',disc:${JSON.stringify(disc)},min:60});s.date=ds;s.created=1000+i;S.sessions[ds]=s;
+        o.sf.push(s.sfoc||'');o.th.push(s.theme||'');
+        for(const b of s.blocks)for(const it of b.items){if(it.k==='task')o.task.push(it.id);if(it.ang)o.ang.push([it.ang,s.sfoc||'']);if(it.react)for(const p of ['pre','mid','post'])if(it.react[p])o.react.push(it.react[p].d);}}
+      return o;})())`));
+  // low kicks in technique units: two of three carry it, their focus from its list, the check pattern only there
+  const lt = run("lowk", "kl", "T", ["bag"]);
+  lt.th.forEach((th, i) => lt.sf[i] && assert.ok(["lowDef", "lowSet", "lowFinish"].includes(th), th));
+  assert.equal(lt.sf.filter(Boolean).length, 6);
+  assert.ok(lt.ang.some(([p]) => p === "checkout") && lt.ang.every(([p, sf]) => p !== "checkout" || sf === "lowk"), JSON.stringify(lt.ang));
+  const lp = run("lowk", "kl", "T", ["bag", "partner"]);
+  assert.ok(lp.react.includes("lcross") || lp.react.includes("check"), JSON.stringify(lp.react));
+  // sparring units: about two of three tasks from the goal
+  const share = (o, ids) => o.task.filter((x) => ids.includes(x)).length / o.task.length;
+  const rp = run("ring", "lc", "P", ["partner"]);
+  assert.ok(rp.sf.every((x) => x === "ring") && share(rp, ["center", "tempo", "cutring", "pressure", "firsthit"]) >= 0.5, JSON.stringify(rp.task));
+  const ip = run("iq", null, "P", ["partner"], "boxing");
+  assert.ok(share(ip, ["bx_scout", "bx_habit", "bx_trap", "bx_condition", "bx_distance"]) >= 0.5 && ip.task.includes("bx_habit"), JSON.stringify(ip.task));
+  // without a goal: none of the new tasks, defences or patterns – the automatic plan stays as it was
+  const none = run(null, "kl", "P", ["partner"]), noneT = run(null, "kl", "T", ["bag", "partner"]);
+  assert.ok(!none.task.some((x) => ["center", "tempo", "habit", "trap", "lowcheck"].includes(x)), JSON.stringify(none.task));
+  assert.ok(!noneT.th.some((x) => x === "lowDef" || x === "lowSet") && !noneT.react.includes("lcross") && !noneT.ang.some(([p]) => p === "checkout"));
+  // beginners: no cross into the kick
+  a.run("S.profile.level=0;");
+  assert.ok(!run("lowk", "kl", "T", ["bag", "partner"]).react.includes("lcross"));
+  a.run("S.profile.level=1;");
+  // ring IQ: a coach question at the start of the rest after a task round – on the screen and in the voice packs
+  a.run(`S.profile.sport='kickboxing';S.profile.disc='lc';S.sessions={};S.profile.sfoc={k:'iq',start:'2026-11-01'};const s=buildSession('2026-11-02','P','gym',['partner'],{sport:'kickboxing',disc:'lc',min:60});s.date='2026-11-02';S.sessions['2026-11-02']=s;
+    globalThis.__t=[];toast=(m)=>__t.push(m);S.profile.voice=false;const tm={ds:'2026-11-02',round:1,phase:'rest',rest:60,left:57,running:true};ui.timer=tm;coachTick(tm);coachTick(tm);`);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(__t)")), ["Was hat er öfter als zweimal gemacht?"]);
+  assert.equal(a.run("sfCoach({sfoc:'ring'},1)"), null);
+  assert.match(readFileSync(new URL("../tools/voice/inventory.mjs", import.meta.url), "utf8"), /for\(const q of SF_COACH\)out\.push/);
 });

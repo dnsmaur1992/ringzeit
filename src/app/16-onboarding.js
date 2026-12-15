@@ -87,8 +87,9 @@
   }
   /* "What's new": shown once per big update to people who already used the app.
      Raise NEWS_V (and update the texts under "news") only for updates worth telling about. */
+  // 14: the changes of 14.–15.12.2026 (new goals and sparring tasks, hip/elbow limits, voice packs offline, deload)
   // 13: the changes of 03.–14.12.2026 (music, timers, focus choice, angle work, animations, long range, self-defence)
-  const NEWS_V = 13; // 10: independent technique/fitness and final effort control; 11: more feasts, Winter Arc catch-up over 3 days;
+  const NEWS_V = 14; // 10: independent technique/fitness and final effort control; 11: more feasts, Winter Arc catch-up over 3 days;
   // 12: the changes of 25.11.–02.12.2026 (technique level and combinations, group, conditioning, calmer Today, Ringwaage)
   const needNews = () => !S.profile.example && !!S.profile.toured && (S.profile.newsSeen || 0) < NEWS_V;
   const showNews = () => openSheet({ kind: "news" });
