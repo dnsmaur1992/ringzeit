@@ -333,8 +333,15 @@
     // Teil 103: the switch jump kicks with the rear leg
     jround: "R",
     jfront: "R",
+    // Teil 114: the inside low kick, the side kick to the head, the outside crescent and the switch roundhouse with the lead leg
+    lowki: "L",
+    sideh: "L",
+    outcr: "L",
+    swround: "L",
   };
   const DEF = {
+    calf: "R",
+    incr: "R",
     hook: "L",
     hookb: "L",
     upper: "R",
@@ -376,6 +383,12 @@
     "skroundh",
     "jround",
     "jfront",
+    "lowki",
+    "calf",
+    "sideh",
+    "incr",
+    "outcr",
+    "swround",
   ]);
   /* the side of every strike (straight punches too) – the movement rules of the combo builder use it (08g-flow.js) */
   function rawSides(c) {
@@ -522,6 +535,21 @@
     return h;
   }
 
+  /* (Teil 114, Betreiber 15.12.2026) more units on one day – mobility in the evening, a training camp: the additional units of
+     the day, and the button to add one (up to today; not on a break). They count as training and load, the plan's unit
+     of the day stays as it is. */
+  function extraPanel(ds) {
+    if (ds > iso(today()) || pausedOn(ds)) return "";
+    const xs = S.log.filter((e) => e.date === ds && e.xtra);
+    let h = xs
+      .map(
+        (e) =>
+          `<div class="clubbox xtrabox"><span>+ ${esc(t("types")[e.type] || "")} · ${e.minutes} ${t("min")}${e.rpe ? " · " + esc(effortTxt(e.rpe)) : ""}${e.km ? ` · ${e.km} km` : ""}</span><span class="minirow"><button type="button" class="btn ghost" data-edit="${e.id}">${t("edit")}</button><button type="button" class="btn ghost" data-del="${e.id}">${t("del")}</button></span></div>`,
+      )
+      .join("");
+    h += `<div class="minirow" style="justify-content:flex-end"><button type="button" class="btn ghost" data-xtra="${ds}">+ ${t("xtraAdd")}</button></div>`;
+    return h;
+  }
   /* Club training on the selected day: log it, move it, mark it as cancelled – or add one that wasn't planned */
   function clubPanel(ds) {
     const cl = clubOn(ds),
@@ -575,11 +603,11 @@
       ui.wkFor = ds;
     }
     let h = header(t("sessTitle")) + weekNavHtml() + weekStrip(ds, "data-sel");
-    h += clubPanel(ds);
+    h += clubPanel(ds) + extraPanel(ds);
     const pz = pausedOn(ds);
     if (pz) return h + `<div class="empty"><b>${t("pauseWhy")[pz.why]}</b>${t("pausedDay")}</div>`;
     if (!planned) {
-      const lgd = S.log.find((e) => e.date === ds && own(e));
+      const lgd = S.log.find((e) => e.date === ds && mainOwn(e));
       if (lgd)
         return (
           h +
@@ -625,11 +653,11 @@ ${setupFields(setup, ty)}
  <div class="field">${sess && setupDirty(ds) ? `<span class="sub setup-dirty">● ${t("setupChanged")}</span>` : ""}<button class="btn${sess && !setupDirty(ds) ? " sec" : ""}" type="button" id="buildSess">${freeRunSel(setup, ty) ? t("freeRunLog") : sess ? t("recreate") : t("create")}</button><div class="minirow" style="justify-content:space-between">${recent && !doneOn(ds) ? `<button type="button" class="btn ghost" data-move="${ds}">${t("move")}</button>` : ""}${ow.t && !ow.from && !doneOn(ds) ? `<button type="button" class="btn ghost" data-unplan="${ds}">${t("removeExtra")}</button>` : ""}${ow.from ? `<span class="sub">${t("movedFrom")(dayLbl(ow.from))}</span>` : ""}</div></div></div>`;
     h += `</div></details>`;
     if (!sess) {
-      const dn = S.log.find((e) => e.date === ds && own(e));
+      const dn = S.log.find((e) => e.date === ds && mainOwn(e));
       return dn ? h + `<div class="note ok">✓ ${t("already")} ${effortTxt(dn.rpe)} · ${dn.minutes} ${t("min")}${runInfo(dn)}</div>` : h;
     }
     // Vorbereitung als eine ruhige Zeile; der Start-Knopf steht fest unten über der Leiste (01.12.2026)
-    const doneTop = S.log.find((e) => e.date === ds && own(e)),
+    const doneTop = S.log.find((e) => e.date === ds && mainOwn(e)),
       de = S.profile.lang === "de";
     if (doneTop) h += `<div class="note ok">✓ ${t("already")} ${effortTxt(doneTop.rpe)} · ${doneTop.minutes} ${t("min")}${runInfo(doneTop)}</div>`;
     else {

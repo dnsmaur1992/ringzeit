@@ -113,11 +113,24 @@
       p.rwSync = o;
     }
     // (Teil 105) the chosen goal and its history
-    if (p.sfoc != null) p.sfoc = sanObj(p.sfoc) && sfKnown(p.sfoc.k) && sanDate(p.sfoc.start) ? { k: p.sfoc.k, start: p.sfoc.start } : null;
+    // (Teil 114: with the ratings 1–5 and the measured review)
+    const sfR = (o) => ({ ...(sfRate(o.r0) ? { r0: sfRate(o.r0) } : {}), ...(sfRate(o.r1) ? { r1: sfRate(o.r1) } : {}) }),
+      sfMet = (m) =>
+        sanObj(m)
+          ? {
+              n: sanNum(m.n, 0, 100) ?? 0,
+              d: sanNum(m.d, 0, 100) ?? 0,
+              ex: sanArr(m.ex)
+                .filter((e) => sanObj(e) && EX[e.id] && typeof e.a === "string" && typeof e.b === "string")
+                .slice(0, 2)
+                .map((e) => ({ id: e.id, a: e.a.slice(0, 40), b: e.b.slice(0, 40) })),
+            }
+          : undefined;
+    if (p.sfoc != null) p.sfoc = sanObj(p.sfoc) && sfKnown(p.sfoc.k) && sanDate(p.sfoc.start) ? { k: p.sfoc.k, start: p.sfoc.start, ...sfR(p.sfoc) } : null;
     if (p.sfocHist != null)
       p.sfocHist = sanArr(p.sfocHist)
         .filter((x) => sanObj(x) && sfKnown(x.k) && sanDate(x.start) && sanDate(x.end))
-        .map((x) => ({ k: x.k, start: x.start, end: x.end }))
+        .map((x) => ({ k: x.k, start: x.start, end: x.end, ...sfR(x), ...(sfMet(x.met) ? { met: sfMet(x.met) } : {}) }))
         .slice(-20);
     if (p.sfocMig != null && p.sfocMig !== 1) delete p.sfocMig;
     // 6-week focus block (Prüfung 03.12.2026: was not checked – a wrong kind or date crashed the today page)
@@ -221,7 +234,12 @@
         if (p.effort != null && !sanKey(p.effort)) delete p.effort;
         return true;
       });
-    if (e.run != null) {
+    // (Teil 114) another unit of the day
+    if (e.xtra != null && e.xtra !== true) delete e.xtra;
+    // (Teil 114: a free run keeps its marker – before, every reload dropped it, so editing it lost the distance field)
+    if (e.run === "free") {
+      /* kept */
+    } else if (e.run != null) {
       if (!sanObj(e.run)) delete e.run;
       else for (const k of Object.keys(e.run)) if (SAN_BAD_KEYS.has(k) || sanNum(e.run[k], 0, 100000) === undefined) delete e.run[k];
         else e.run[k] = sanNum(e.run[k], 0, 100000);

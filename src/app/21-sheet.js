@@ -34,10 +34,11 @@
  <label class="lab" for="scNote">${t("note")}</label><textarea id="scNote">${esc(o.note || "")}</textarea>
  <div class="acts2">${cancel}${save("clubsave")}</div>`;
     } else if (o.kind === "freerun" || o.kind === "edit") {
-      const free = o.kind === "freerun" || o.run === "free",
+      // (Teil 114) another unit of the day: any kind; distance only for endurance
+      const free = o.xtra ? o.type === "K" : o.kind === "freerun" || o.run === "free",
         own = o.kind === "freerun" || o.src !== "club";
-      h += `<h3>${o.kind === "freerun" ? t("freeRunTitle") : t("edit")} · ${esc(dayLbl(o.ds))}</h3>${sportRow("data-ssp", o.sport)}`;
-      if (o.kind === "edit")
+      h += `<h3>${o.xtra && o.kind === "freerun" ? t("xtraTitle") : o.kind === "freerun" ? t("freeRunTitle") : t("edit")} · ${esc(dayLbl(o.ds))}</h3>${o.xtra && o.kind === "freerun" ? `<p class="sub">${esc(t("xtraSub"))}</p>${o.ds === iso(today()) ? `<button type="button" class="btn sec" data-xmob="${o.ds}" style="margin-bottom:8px">${esc(t("xtraMob"))}</button>` : ""}` : ""}${sportRow("data-ssp", o.sport)}`;
+      if (o.kind === "edit" || o.xtra)
         h += own
           ? `<div class="lab">${t("sessType")}</div><div class="seg g3">${["T", "C", "P", "S", "K", "M"].map((k) => `<button type="button" data-edt="${k}" aria-pressed="${o.type === k}">${t("types")[k]}</button>`).join("")}</div>`
           : `<div class="lab">${t("clubWhat")}</div><div class="seg g3">${["T", "P", "K", "S", "X"].map((k) => `<button type="button" data-sck="${k}" aria-pressed="${o.ck === k}">${t("clubKinds")[k]}</button>`).join("")}</div>`;
@@ -212,7 +213,29 @@
       const kmv = km === undefined ? undefined : Math.round(km * 10) / 10,
         note = (o.note || "").slice(0, 300);
       let replanned, entry;
-      if (a === "freerunsave") {
+      if (a === "freerunsave" && o.xtra) {
+        // (Teil 114) another unit of the day – no link to the planned unit, marked xtra
+        const ty = o.type || "M";
+        replanned = changeLog(() =>
+          S.log.push(
+            (entry = {
+              id: "e" + Date.now().toString(36),
+              date: o.ds,
+              src: "own",
+              type: ty,
+              xtra: true,
+              sport: o.sport || mainSport(),
+              minutes: o.min,
+              rpe: o.rpe,
+              ...(ty === "K" && kmv ? { km: kmv } : {}),
+              completed: true,
+              inputConfirmed: true,
+              tHi: rpeRange(ty, o.ds).hi,
+              note,
+            }),
+          ),
+        );
+      } else if (a === "freerunsave") {
         const sess = S.sessions[o.ds];
         replanned = changeLog(() =>
           S.log.push(
@@ -238,6 +261,7 @@
         entry = S.log.find((x) => x.id === o.id);
         if (!entry) return closeSheet();
         replanned = changeLog(() => {
+          if (entry.xtra && entry.type !== o.type && o.type !== "K") delete entry.km;
           if (entry.src === "club") entry.ck = o.ck;
           else {
             if (entry.type !== o.type) delete entry.reg;

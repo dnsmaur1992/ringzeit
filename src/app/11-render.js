@@ -366,7 +366,7 @@
         cl = clubOn(ds),
         cd = clubDone(ds),
         ow = (S.ov || {})[ds] || {},
-        lg = S.log.find((e) => e.date === ds && own(e)),
+        lg = S.log.find((e) => e.date === ds && mainOwn(e)),
         oty = ty || (lg && lg.type);
       if (oty)
         rows.push(

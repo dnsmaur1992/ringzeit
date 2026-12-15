@@ -64,6 +64,15 @@
       runChip: "Schwerpunkt",
       blkNote: "Ein Athletik-Block läuft – er ist dein Schwerpunkt.",
       swOn: "Schwache Seite: diese Runde in der anderen Auslage – das schwächere Bein und die schwächere Hand führen.",
+      // Teil 114: the review – a self-rating at the start and after the 4 weeks, plus what can be measured
+      rateQ: (n) => `Wie sicher fühlt sich „${n}“ gerade an?`,
+      rateS: "1 = unsicher · 5 = sicher. Nach den 4 Wochen fragt die App noch einmal – so siehst du, was sich getan hat.",
+      rateSkip: "Überspringen",
+      rateEnd: "Und jetzt – wie sicher fühlt es sich an?",
+      rev: "Rückblick",
+      revRate: (a, b) => `Einschätzung ${a ?? "–"} → ${b ?? "–"}`,
+      revUnits: (d, n) => `${d} von ${n} Schwerpunkt-Einheiten erledigt`,
+      revLast: (n) => `Letzter Schwerpunkt: ${n}`,
       pwOn: "Mehr Wirkung: jede Technik mit voller Hüftdrehung durch das Ziel, danach sofort Deckung.",
     },
     en: {
@@ -87,6 +96,14 @@
       runChip: "Focus",
       blkNote: "An athletics block is running – it is your focus.",
       swOn: "Weak side: this round in the other stance – the weaker leg and hand lead.",
+      rateQ: (n) => `How confident does “${n}” feel right now?`,
+      rateS: "1 = unsure · 5 = confident. After the 4 weeks the app asks again – so you see what has changed.",
+      rateSkip: "Skip",
+      rateEnd: "And now – how confident does it feel?",
+      rev: "Review",
+      revRate: (a, b) => `Rating ${a ?? "–"} → ${b ?? "–"}`,
+      revUnits: (d, n) => `${d} of ${n} focus units done`,
+      revLast: (n) => `Last focus: ${n}`,
       pwOn: "More power: every technique with a full hip turn through the target, then straight back into your guard.",
     },
   };
@@ -176,6 +193,51 @@
     if (!sess || sess.sfoc !== "iq") return null;
     return SF_COACH[(round - 1) % SF_COACH.length][sfL()];
   }
+  /* ---- (Teil 114, Betreiber 15.12.2026) the review: the self-rating 1–5 at the start and after the 4 weeks, plus what can
+     be measured – the units of the goal that were done, and the strength exercises of its themes (best set in the first
+     week, with up to a week before the start, against the last two weeks) ---- */
+  function sfMetric(k, start, end) {
+    const x = SF_BY[k],
+      sess = Object.entries(S.sessions || {}).filter(([ds, s]) => s && s.sfoc === k && ds >= start && ds <= end),
+      done = sess.filter(([ds, s]) => S.log.some((e) => e.date === ds && mainOwn(e) && (e.sid ? e.sid === s.id : true) && e.completed !== false)).length;
+    // the exercises of the goal's themes (all sports the goal has)
+    const keys = new Set();
+    for (const ids of Object.values((x && x.th) || {})) for (const id of ids) for (const kk of FOCUS_STR[id] || []) keys.add(kk);
+    const score = (st) => (st && +st.kg > 0 ? +st.kg * (1 + (+st.r || 0) / 30) : +(st && st.r) || 0),
+      best = (id, a, b) => {
+        let top = null;
+        for (const e of S.log)
+          if (e && e.perf && e.date >= a && e.date <= b)
+            for (const p of e.perf)
+              if (p.id === id) for (const st of p.sets || []) if (score(st) > 0 && (!top || score(st) > score(top))) top = st;
+        return top;
+      };
+    const ex = [];
+    for (const id of Object.keys(EX)) {
+      if (!keys.has(EX[id].key) || ex.length >= 2) continue;
+      const a = best(id, iso(addDays(parse(start), -7)), iso(addDays(parse(start), 6))),
+        b = best(id, iso(addDays(parse(end), -13)), end);
+      if (a && b) ex.push({ id, a: fmtSets([a], id), b: fmtSets([b], id) });
+    }
+    return { n: sess.length, d: done, ex };
+  }
+  const sfRate = (v) => (Number.isInteger(+v) && +v >= 1 && +v <= 5 ? +v : undefined);
+  function sfRateHtml(cmd, q) {
+    const T = sfT();
+    return `<div class="sfrate"><p><b>${esc(q)}</b></p><p class="sub">${esc(T.rateS)}</p><div class="chips">${[1, 2, 3, 4, 5]
+      .map((n) => `<button type="button" class="chip" data-sf="${cmd}:${n}">${n}</button>`)
+      .join("")}</div>${cmd === "r0" ? `<button type="button" class="btn ghost" data-sf="close" style="margin-top:8px">${esc(T.rateSkip)}</button>` : ""}</div>`;
+  }
+  /* one line of a finished goal: rating, units, exercises */
+  function sfRevLine(h) {
+    const T = sfT(),
+      m = h.met || {},
+      parts = [];
+    if (h.r0 || h.r1) parts.push(T.revRate(h.r0, h.r1));
+    if (m.n) parts.push(T.revUnits(m.d || 0, m.n));
+    for (const e of m.ex || []) parts.push(`${exText(e.id).name} ${e.a} → ${e.b}`);
+    return parts.join(" · ");
+  }
   /* ---- setting and ending ---- */
   function sfSync() {
     if (draft) {
@@ -190,14 +252,17 @@
   function sfEnd() {
     const f = S.profile.sfoc;
     if (!f) return;
-    S.profile.sfocHist = [...(S.profile.sfocHist || []), { k: f.k, start: f.start, end: iso(today()) }].slice(-20);
+    const end = iso(today()),
+      last = iso(addDays(parse(f.start), SF_DAYS - 1)),
+      met = sfMetric(f.k, f.start, end < last ? end : last);
+    S.profile.sfocHist = [...(S.profile.sfocHist || []), { k: f.k, start: f.start, end, r0: f.r0, r1: f.r1, met }].slice(-20);
     S.profile.sfoc = null;
   }
-  function sfSet(k) {
+  function sfSet(k, r0) {
     sfEnd();
     // one goal at a time: a running athletic block ends
     if (S.profile.block) blockFinish();
-    if (k) S.profile.sfoc = { k, start: iso(today()) };
+    if (k) S.profile.sfoc = { k, start: iso(today()), ...(sfRate(r0) ? { r0: sfRate(r0) } : {}) };
     sfSync();
   }
   /* an older profile with „more kicks / more boxing“: the switch becomes the goal of the same name (once) */
@@ -217,6 +282,10 @@
     if (bs) h += `<b>${esc(t("blk").names[bs.k])}</b><span class="sub">${esc(T.blkNote)}</span>`;
     else if (st) h += `<b>${esc(SF_BY[st.k].nm[L])}</b><span class="sub">${esc(st.s === "done" ? T.doneS : T.week(st.wk) + " · " + T.until(fmtDate(iso(addDays(parse(S.profile.sfoc.start), SF_DAYS - 1)))))}</span>`;
     else h += `<b>${esc(T.auto)}</b><span class="sub">${esc(T.autoS)}</span>`;
+    // (Teil 114) the review of the last goal
+    const lh = (S.profile.sfocHist || []).slice(-1)[0],
+      rl = lh && SF_BY[lh.k] && sfRevLine(lh);
+    if (rl) h += `<span class="sub">${esc(T.revLast(SF_BY[lh.k].nm[L]))}: ${esc(rl)}</span>`;
     h += `<button type="button" class="btn sec" data-sf="open" style="align-self:flex-start">${esc(st || bs ? T.change : T.choose)}</button></div></div>`;
     return h;
   }
@@ -240,8 +309,12 @@
     const st = sfState();
     if (!st || st.s !== "done") return "";
     const T = sfT(),
-      n = SF_BY[st.k].nm[sfL()];
-    return `<div class="blks sfdone" style="--bc:#7fb7f2"><div class="bsrow"><span class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><b>${esc(T.doneT(n))}</b><span class="sub">${esc(T.doneS)}</span></div></div><div class="acts2"><button type="button" class="btn" data-sf="keep">${esc(T.keep)}</button><button type="button" class="btn sec" data-sf="auto">${esc(T.back)}</button></div></div>`;
+      n = SF_BY[st.k].nm[sfL()],
+      f = S.profile.sfoc,
+      // (Teil 114) the review: what was measured, and the rating once more
+      rl = sfRevLine({ r0: f.r0, r1: f.r1, met: sfMetric(st.k, f.start, iso(addDays(parse(f.start), SF_DAYS - 1))) }),
+      rate = f.r1 ? "" : sfRateHtml("r1", T.rateEnd);
+    return `<div class="blks sfdone" style="--bc:#7fb7f2"><div class="bsrow"><span class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><b>${esc(T.doneT(n))}</b>${rl ? `<span class="sub">${esc(T.rev)}: ${esc(rl)}</span>` : ""}<span class="sub">${esc(T.doneS)}</span></div></div>${rate}<div class="acts2"><button type="button" class="btn" data-sf="keep">${esc(T.keep)}</button><button type="button" class="btn sec" data-sf="auto">${esc(T.back)}</button></div></div>`;
   }
   function sfAction(a) {
     const [cmd, arg] = a.split(":"),
@@ -253,13 +326,24 @@
     }
     if (cmd === "pick" && sfKnown(arg)) {
       sfSet(arg);
-      closeSheet();
       render();
-      return toast(T.set(SF_BY[arg].nm[sfL()]));
+      toast(T.set(SF_BY[arg].nm[sfL()]));
+      // (Teil 114) how confident it feels now – asked once, can be skipped
+      return openSheet({ kind: "show", title: T.rev, html: sfRateHtml("r0", T.rateQ(SF_BY[arg].nm[sfL()])) });
     }
+    if ((cmd === "r0" || cmd === "r1") && S.profile.sfoc && sfRate(arg)) {
+      S.profile.sfoc[cmd] = sfRate(arg);
+      if (draft) draft.sfoc = S.profile.sfoc;
+      store.save();
+      if (cmd === "r0") closeSheet();
+      return render();
+    }
+    if (cmd === "close") return closeSheet();
     if (cmd === "keep" && S.profile.sfoc) {
-      const k = S.profile.sfoc.k;
-      sfSet(k);
+      const k = S.profile.sfoc.k,
+        r1 = S.profile.sfoc.r1;
+      // (the next 4 weeks start where these ended: the end rating is the new start rating)
+      sfSet(k, r1);
       render();
       return toast(T.set(SF_BY[k].nm[sfL()]));
     }

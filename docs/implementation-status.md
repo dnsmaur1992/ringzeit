@@ -2089,3 +2089,40 @@ Kickbox-Vergleich ist deshalb unverändert. Härte, Menge und Schutzregeln bleib
   weil sie nie in der automatischen Reihenfolge kommen; die Größengrenze der Sprachpakete steigt von 10 auf 11 MB – das
   englische Paket liegt jetzt bei 10,2 MB, und seit Teil 111 wird es nur einmal je Sprachstand geladen, nicht mit jedem
   App-Update.
+
+## Teil 114: Coach-Ansagen in der Ausdauer, weitere Einheit am Tag, Rückblick, neue Kicks (15.12.2026)
+
+Betreiber 15.12.2026: Kombis beim Schattenboxen „wie im Rundentimer“, „Zusatzeinheit“, Rückblick „falls möglich auch eine
+messbare Metrik“, „falls es weitere Kick-Techniken gibt, die wir einbauen sollen, auf geht's“.
+
+- **Coach-Ansagen in den Ausdauer-Teilen:** Schattenboxen und Sandsack „nach Vorgabe“ (auch auf Distanz und maximal) rufen
+  in den Arbeitsphasen Kombis der eigenen Stufe zu – alle 8 / 6 / 5 s wie die Coach-Ansagen des Rundentimers, auf dem
+  Bildschirm und als Ansage (sonst ein kurzer Ton). Die Beschreibung sagt jetzt, was „nach Vorgabe“ heißt.
+- **Weitere Einheit am Tag:** Unter dem Tag „+ Weitere Einheit“ (bis heute, nicht in einer Pause): Art (Technik,
+  Kondition, Sparring, Kraft, Ausdauer, Mobility), Dauer, Anstrengung, Notiz, bei Ausdauer die Strecke. Heute zusätzlich
+  „Mobility geführt“ (≈ 10 Min., die geführte Mobility aus dem Winter Arc) – sie trägt sich am Ende selbst ein. Diese
+  Einheiten (`xtra`) zählen als Training und für die Belastung; die geplante Einheit des Tages bleibt offen
+  (`mainOwn`). Der Plan selbst bleibt eine Einheit pro Tag.
+- **Behoben:** Ein freier Lauf verlor bei jedem Laden seine Kennung (`run: "free"`) – beim Bearbeiten fehlte dann das
+  Feld für die Strecke.
+- **Rückblick eines Schwerpunkts:** Beim Wählen „Wie sicher fühlt sich das gerade an? 1–5“ (überspringbar), nach den
+  4 Wochen dieselbe Frage. Gemessen: wie viele Schwerpunkt-Einheiten erledigt wurden, und die Kraftübungen der Themen
+  des Schwerpunkts – bester Satz der ersten Woche (mit bis zu einer Woche davor) gegen die letzten zwei Wochen, höchstens
+  zwei. Steht auf der Karte nach den 4 Wochen und im Profil beim letzten Schwerpunkt; „4 Wochen weiter“ startet mit der
+  End-Einschätzung.
+- **Neue Kicks (WAKO-Regeln):** Low Kick innen (Kick Light, K1), Calf Kick (nur K1 – im Kick Light sind Tritte unter
+  dem Knie verboten), Sidekick Kopf, Außen-Sichelkick Kopf, Switch-Roundhouse Körper (ab „Kurze Kombinationen sicher“),
+  Innen-Sichelkick Kopf (ab „Längere Kombinationen sicher“). Jeder mit Seite, flüssigen Übergängen, Animation, Erklärung
+  unter „Begriffe“ und Ansage; Knie/Sprunggelenk: keine Low Kicks innen, Calf Kicks und Sichelkicks; Hüfte: kein Kopf-
+  oder Sichelkick; Kinder: keine Sichelkicks. Auch für eigene Kombinationen wählbar.
+- **Tests 410** (1 neu). Angepasst, mit Begründung: der Test „jeder Kick nennt sein Ziel“ kennt die Wade als Ziel (Calf
+  Kick); der Test der flüssigen Übergänge kennt die neuen Eröffnungen aus der Distanz (Low Kick innen, Calf Kick,
+  Sidekick Kopf, Außen-Sichelkick); der Test der Vorbereitung verglich die ersten vier Techniken als Text und hielt nur,
+  solange die zufällige Kombination keine Technik doppelt hatte – er vergleicht jetzt die Kombination des Schritts im
+  Arbeitstempo und die einzelnen Techniken des ersten Schritts.
+- **Baseline geändert:** alle Profile ab „Kurze Kombinationen sicher“ (22 von 24 Profilläufen mit Verlauf): die neuen
+  Kicks kommen in die Kombinationen (Switch-Roundhouse 25-mal, Sidekick Kopf 7-mal, Low Kick innen 5-mal, Außen-Sichelkick
+  2-mal), und weil die Kombinationen zufällig gebaut werden, verschiebt sich dahinter die Auswahl (andere Kombis, Übungen,
+  Dosierungen). Profile auf „Grundlagen festigen“ sind unverändert.
+- 58 neue Ansageteile (die Kicknamen mit vorne/hinten/verbunden); die vorhandenen Clips sind Byte für Byte gleich, das
+  englische Paket hat 10,4 MB.

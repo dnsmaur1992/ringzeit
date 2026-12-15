@@ -1652,6 +1652,18 @@
    "Ausweichen & Kontern",
    ""
   ],
+  "außen-sichelkick kopf": [
+   "Außen-Sichelkick Kopf",
+   ""
+  ],
+  "außen-sichelkick kopf hinten": [
+   "Außen-Sichelkick Kopf hinten",
+   ""
+  ],
+  "außen-sichelkick kopf vorne": [
+   "Außen-Sichelkick Kopf vorne",
+   ""
+  ],
   "außenrotation mit band": [
    "Außenrotation mit Band",
    ""
@@ -1942,6 +1954,26 @@
   ],
   "bänder-aktivierung": [
    "Bänder-Aktivierung",
+   ""
+  ],
+  "calf kick wade": [
+   "Calf Kick Wade",
+   ""
+  ],
+  "calf kick wade hinten": [
+   "Calf Kick Wade hinten",
+   ""
+  ],
+  "calf kick wade verbunden": [
+   "Calf Kick Wade verbunden",
+   ""
+  ],
+  "calf kick wade vorne": [
+   "Calf Kick Wade vorne",
+   ""
+  ],
+  "calf kick wade – nach jeder zurück in die kampfstellung": [
+   "Calf Kick Wade – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "check und raus": [
@@ -3496,6 +3528,26 @@
    "In der Auslage locker federn",
    ""
   ],
+  "innen-sichelkick kopf": [
+   "Innen-Sichelkick Kopf",
+   ""
+  ],
+  "innen-sichelkick kopf hinten": [
+   "Innen-Sichelkick Kopf hinten",
+   ""
+  ],
+  "innen-sichelkick kopf verbunden": [
+   "Innen-Sichelkick Kopf verbunden",
+   ""
+  ],
+  "innen-sichelkick kopf vorne": [
+   "Innen-Sichelkick Kopf vorne",
+   ""
+  ],
+  "innen-sichelkick kopf – nach jeder zurück in die kampfstellung": [
+   "Innen-Sichelkick Kopf – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
   "insgesamt circa 1 bis 2 minuten": [
    "insgesamt circa 1 bis 2 Minuten",
    ""
@@ -4138,6 +4190,26 @@
   ],
   "low kick hinten": [
    "Low Kick hinten",
+   ""
+  ],
+  "low kick innen oberschenkel": [
+   "Low Kick innen Oberschenkel",
+   ""
+  ],
+  "low kick innen oberschenkel hinten": [
+   "Low Kick innen Oberschenkel hinten",
+   ""
+  ],
+  "low kick innen oberschenkel verbunden": [
+   "Low Kick innen Oberschenkel verbunden",
+   ""
+  ],
+  "low kick innen oberschenkel vorne": [
+   "Low Kick innen Oberschenkel vorne",
+   ""
+  ],
+  "low kick innen oberschenkel – nach jeder zurück in die kampfstellung": [
+   "Low Kick innen Oberschenkel – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "low kick oberschenkel": [
@@ -5112,6 +5184,14 @@
    "Schritte und Dollyeo-chagi Momtong",
    ""
   ],
+  "schritte und dollyeo-chagi momtong h": [
+   "Schritte und Dollyeo-chagi Momtong H",
+   ""
+  ],
+  "schritte und dollyeo-chagi momtong v": [
+   "Schritte und Dollyeo-chagi Momtong V",
+   ""
+  ],
   "schritte und dollyo chagi": [
    "Schritte und Dollyo Chagi",
    ""
@@ -5194,6 +5274,10 @@
   ],
   "schritte und sidekick mit nachstellschritt körper": [
    "Schritte und Sidekick mit Nachstellschritt Körper",
+   ""
+  ],
+  "schritte und stellungswechsel (kleiner hüpfer)": [
+   "Schritte und Stellungswechsel (kleiner Hüpfer)",
    ""
   ],
   "schritte und yeop-chagi": [
@@ -5402,6 +5486,18 @@
   ],
   "sidekick gegen band": [
    "Sidekick gegen Band",
+   ""
+  ],
+  "sidekick kopf": [
+   "Sidekick Kopf",
+   ""
+  ],
+  "sidekick kopf hinten": [
+   "Sidekick Kopf hinten",
+   ""
+  ],
+  "sidekick kopf vorne": [
+   "Sidekick Kopf vorne",
    ""
   ],
   "sidekick körper": [
@@ -5646,6 +5742,26 @@
   ],
   "switch-frontkick körper (gewechseltes bein) – nach jeder zurück in die kampfstellung": [
    "Switch-Frontkick Körper (gewechseltes Bein) – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
+  "switch-roundhouse körper (gewechseltes bein)": [
+   "Switch-Roundhouse Körper (gewechseltes Bein)",
+   ""
+  ],
+  "switch-roundhouse körper (gewechseltes bein) hinten": [
+   "Switch-Roundhouse Körper (gewechseltes Bein) hinten",
+   ""
+  ],
+  "switch-roundhouse körper (gewechseltes bein) verbunden": [
+   "Switch-Roundhouse Körper (gewechseltes Bein) verbunden",
+   ""
+  ],
+  "switch-roundhouse körper (gewechseltes bein) vorne": [
+   "Switch-Roundhouse Körper (gewechseltes Bein) vorne",
+   ""
+  ],
+  "switch-roundhouse körper (gewechseltes bein) – nach jeder zurück in die kampfstellung": [
+   "Switch-Roundhouse Körper (gewechseltes Bein) – nach jeder zurück in die Kampfstellung",
    ""
   ],
   "taegeuk chil jang": [
@@ -8082,6 +8198,26 @@
    "Burst from the bounce",
    ""
   ],
+  "calf kick": [
+   "Calf kick",
+   ""
+  ],
+  "calf kick lead": [
+   "Calf kick lead",
+   ""
+  ],
+  "calf kick linked": [
+   "Calf kick linked",
+   ""
+  ],
+  "calf kick rear": [
+   "Calf kick rear",
+   ""
+  ],
+  "calf kick – back into your stance after each": [
+   "Calf kick – back into your stance after each",
+   ""
+  ],
   "calf stretch": [
    "Calf stretch",
    ""
@@ -9238,6 +9374,46 @@
    "incl",
    ""
   ],
+  "inside crescent kick head": [
+   "Inside crescent kick head",
+   ""
+  ],
+  "inside crescent kick head lead": [
+   "Inside crescent kick head lead",
+   ""
+  ],
+  "inside crescent kick head linked": [
+   "Inside crescent kick head linked",
+   ""
+  ],
+  "inside crescent kick head rear": [
+   "Inside crescent kick head rear",
+   ""
+  ],
+  "inside crescent kick head – back into your stance after each": [
+   "Inside crescent kick head – back into your stance after each",
+   ""
+  ],
+  "inside low kick thigh": [
+   "Inside low kick thigh",
+   ""
+  ],
+  "inside low kick thigh lead": [
+   "Inside low kick thigh lead",
+   ""
+  ],
+  "inside low kick thigh linked": [
+   "Inside low kick thigh linked",
+   ""
+  ],
+  "inside low kick thigh rear": [
+   "Inside low kick thigh rear",
+   ""
+  ],
+  "inside low kick thigh – back into your stance after each": [
+   "Inside low kick thigh – back into your stance after each",
+   ""
+  ],
   "isometric neck strengthening – hold": [
    "Isometric neck strengthening – hold",
    ""
@@ -9796,6 +9972,18 @@
   ],
   "out to the side": [
    "out to the side",
+   ""
+  ],
+  "outside crescent kick head": [
+   "Outside crescent kick head",
+   ""
+  ],
+  "outside crescent kick head lead": [
+   "Outside crescent kick head lead",
+   ""
+  ],
+  "outside crescent kick head rear": [
+   "Outside crescent kick head rear",
    ""
   ],
   "pallof press": [
@@ -10582,6 +10770,18 @@
    "Side kick body rear",
    ""
   ],
+  "side kick head": [
+   "Side kick head",
+   ""
+  ],
+  "side kick head lead": [
+   "Side kick head lead",
+   ""
+  ],
+  "side kick head rear": [
+   "Side kick head rear",
+   ""
+  ],
   "side kick lead": [
    "Side kick lead",
    ""
@@ -11070,6 +11270,14 @@
    "Steps and Dollyeo-chagi Momtong",
    ""
   ],
+  "steps and dollyeo-chagi momtong h": [
+   "Steps and Dollyeo-chagi Momtong H",
+   ""
+  ],
+  "steps and dollyeo-chagi momtong v": [
+   "Steps and Dollyeo-chagi Momtong V",
+   ""
+  ],
   "steps and dollyo chagi": [
    "Steps and Dollyo Chagi",
    ""
@@ -11146,6 +11354,10 @@
    "Steps and Sliding step",
    ""
   ],
+  "steps and stance switch (small hop)": [
+   "Steps and Stance switch (small hop)",
+   ""
+  ],
   "steps and step forward": [
    "Steps and Step forward",
    ""
@@ -11212,6 +11424,26 @@
   ],
   "switch jumps": [
    "Switch jumps",
+   ""
+  ],
+  "switch roundhouse body (switched leg)": [
+   "Switch roundhouse body (switched leg)",
+   ""
+  ],
+  "switch roundhouse body (switched leg) lead": [
+   "Switch roundhouse body (switched leg) lead",
+   ""
+  ],
+  "switch roundhouse body (switched leg) linked": [
+   "Switch roundhouse body (switched leg) linked",
+   ""
+  ],
+  "switch roundhouse body (switched leg) rear": [
+   "Switch roundhouse body (switched leg) rear",
+   ""
+  ],
+  "switch roundhouse body (switched leg) – back into your stance after each": [
+   "Switch roundhouse body (switched leg) – back into your stance after each",
    ""
   ],
   "switch stance and kick": [

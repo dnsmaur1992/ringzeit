@@ -407,6 +407,15 @@
       }
       return;
     }
+    // ----- (Teil 114) another unit of the day: log it, or guided mobility right now
+    if (ds.xtra) {
+      openSheet({ kind: "freerun", xtra: 1, ds: ds.xtra, type: "M", sport: mainSport(), min: null, rpe: null, kmRaw: "", note: "" });
+      return;
+    }
+    if (ds.xmob) {
+      closeSheet();
+      return xtraMobOpen(ds.xmob);
+    }
     // ----- club training
     if (ds.clublog) {
       const d = ds.clublog;
@@ -693,6 +702,7 @@
         ds: e.date,
         src: e.src,
         run: e.run,
+        xtra: e.xtra ? 1 : undefined,
         sport: entrySport(e),
         type: e.type,
         ck: e.ck,

@@ -53,6 +53,13 @@
     // Teil 103: the switch jump out of the lead roundhouse, the rear leg to the head
     jround: { r: "M", k: 1, pow: 1, head: 1, jump: 1 },
     jfront: { r: "L", k: 1, push: 1, jump: 1 },
+    // Teil 114: the new kicks
+    lowki: { r: "M", k: 1, pow: 1, open: 0.6 },
+    calf: { r: "M", k: 1, pow: 1, open: 0.8 },
+    sideh: { r: "L", k: 1, head: 1, push: 1, open: 0.7 },
+    incr: { r: "M", k: 1, head: 1, open: 0.2 },
+    outcr: { r: "M", k: 1, head: 1, open: 0.5 },
+    swround: { r: "M", k: 1, pow: 1, body: 1 },
   };
   // the same side twice: only these real doubles (also in the V/H labels)
   const FLOW_DBL = new Set(["jround>cross", "jfront>cross", "jab>skround", "jab>skroundh", "jab>jab", "jab>jabb", "jabb>jab", "jab>hook", "hookb>hook", "hook>hookb", "roundh>cross", "brazil>cross", "roundh>back", "roundh>shook", "brazil>back", "brazil>shook", "roundh>jback", "roundh>jshook", "brazil>jback", "brazil>jshook", "roundh>tornado", "brazil>tornado", "dblk>cross"]);
@@ -96,9 +103,16 @@
     // Teil 103 (Betreiber 14.12.2026): a lead kick, then the switch jump – the foot comes down, the rear leg kicks in the air
     // (roundhouse to the head or front kick to the body); it lands forward, the cross follows
     "roundL>jroundR": 1.2, "skroundL>jroundR": 1, "roundhL>jroundR": 0.8, "frontL>jroundR": 0.8, "frontL>jfrontR": 1.2, "jroundR>crossR": 2, "jfrontR>crossR": 2,
+    /* Teil 114 (Betreiber 15.12.2026): the new kicks, each with the steps that load it – the cross turns the hips and loads
+       the lead inside low kick and the switch roundhouse; the lead hook loads the rear calf kick and the inside crescent;
+       the lead side kick to the head and the outside crescent open from range (FLUENT_OPEN), the cross follows when the
+       foot has landed */
+    "crossR>lowkiL": 2, "lowkiL>crossR": 2, "jabL>calfR": 1.5, "hookL>calfR": 2, "calfR>hookL": 2,
+    "sidehL>crossR": 1.5, "hookL>incrR": 0.6, "incrR>hookL": 1.2, "outcrL>crossR": 1.5,
+    "crossR>swroundL": 1.2, "swroundL>crossR": 2,
   };
   const SAVATE_STEP = new Set(["roundL>roundhR", "skroundL>roundhR", "frontL>roundR", "frontL>roundhR", "jabL>skroundL", "jabL>skroundhL", "roundhR>hookkL", "hookkL>crossR", "roundL>jroundR", "skroundL>jroundR", "roundhL>jroundR", "frontL>jroundR", "frontL>jfrontR", "jroundR>crossR", "jfrontR>crossR"]);
-  const FLUENT_OPEN = new Set(["jab", "jabb", "front", "side", "lowk", "skside", "skround", "skroundh"]);
+  const FLUENT_OPEN = new Set(["jab", "jabb", "front", "side", "lowk", "skside", "skround", "skroundh", "lowki", "calf", "sideh", "outcr"]);
   // (against the opposite stance the cross leads – only as the theme's own start)
   const FLUENT_OPEN_OK = new Set([...FLUENT_OPEN, "cross"]);
   const HEADV = { jabb: "jab", crossb: "cross" };
@@ -130,14 +144,14 @@
     "hookb>roundh", "jab>round", "jab>roundh", "jab>lowk", "front>cross", "side>cross", "jab>knee", "hook>knee",
     "knee>hook", "cross>round", "side>back", "hook>shook", "round>side", "front>round",
   ]);
-  const FREQ = { jround: 0.6, jfront: 0.5, skside: 0.9, skround: 0.8, skroundh: 0.4, dblk: 0.6, jback: 0.5, jshook: 0.4, jab: 3, cross: 3, hook: 2.5, round: 2, lowk: 2, knee: 1.5, roundh: 1.2, front: 1.2, upper: 1.2, side: 1, jabb: 1, crossb: 1, hookb: 1, axe: 0.4, back: 0.4, sweep: 0.3, brazil: 0.3, hookk: 0.3, jknee: 0.3, shook: 0.25, tornado: 0.15 };
+  const FREQ = { lowki: 1, calf: 0.9, sideh: 0.5, incr: 0.35, outcr: 0.4, swround: 0.8, jround: 0.6, jfront: 0.5, skside: 0.9, skround: 0.8, skroundh: 0.4, dblk: 0.6, jback: 0.5, jshook: 0.4, jab: 3, cross: 3, hook: 2.5, round: 2, lowk: 2, knee: 1.5, roundh: 1.2, front: 1.2, upper: 1.2, side: 1, jabb: 1, crossb: 1, hookb: 1, axe: 0.4, back: 0.4, sweep: 0.3, brazil: 0.3, hookk: 0.3, jknee: 0.3, shook: 0.25, tornado: 0.15 };
   const FK_FREQ = { dol: 3, ap: 1.5, dolh: 1.5, yeop: 1.2, jir: 1.2, mireo: 0.8, nae: 0.7, ban: 0.6, dwi: 0.6, dhu: 0.35, ttdol: 0.25, ttyeop: 0.25, dung: 0.8, stepf: 1, slide: 1, swch: 0.6, turn: 0.5 };
   // "more boxing" / "more kicks" in the profile: the preferred side comes up clearly more often; ITF is hand-foot
   // (30.11.2026: a little stronger – the fluent list leaves fewer ways to a kick)
   // (Teil 105) the goal „higher kicks“: head kicks clearly more often in the units that carry it
   const kbFreq = (x, ctx) => (FREQ[x] || 1) * (ctx.focus === "kick" ? (KICKS.has(x) ? 2.3 : 0.55) : ctx.focus === "box" ? (KICKS.has(x) ? 0.55 : 1.6) : 1) * (sfBuild === "highk" && HIGHK.has(x) ? 2 : 1);
   const fkFreq = (x, ctx) => (isSerId(x) ? 0.3 : FK_FREQ[x] || 1) * (x === "jir" || x === "dung" ? (ctx.itf ? 8 : 0.6) : 1) * (sfBuild === "highk" && ["dolh", "nae", "dhu"].includes(x) ? 2 : 1);
-  const SPECIAL = new Set(["back", "shook", "tornado", "jknee", "axe", "hookk", "sweep", "brazil", "dblk", "jback", "jshook", "jround", "jfront"]);
+  const SPECIAL = new Set(["back", "shook", "tornado", "jknee", "axe", "hookk", "sweep", "brazil", "dblk", "jback", "jshook", "jround", "jfront", "incr", "outcr", "sideh"]);
   const FLOW_SPIN_FROM = new Set(["jab", "side", "hook", "round", "roundh", "front"]);
   const REAR_PUNCH = new Set(["cross", "crossb", "upper"]);
   /* taekwondo: kicks, two hand techniques (ITF back fist), steps and series */
@@ -222,7 +236,7 @@
     if (B.jump && !A.h && !rearHigh && !(SWITCH_J.has(b) && SWITCH_FROM.has(a))) return 0;
     if (b === "sweep" && sa !== "R") return 0;
     // (the switch front kick is the way out of this: switch first, then the leg that went back – 30.11.2026)
-    if (REAR_PUNCH.has(a) && sb === "L" && b !== "swfront" && (B.push || b === "hookk" || b === "axe")) return 0;
+    if (REAR_PUNCH.has(a) && sb === "L" && b !== "swfront" && (B.push || b === "hookk" || b === "axe" || b === "outcr")) return 0;
     /* Light and Full Contact (30.11.2026): without the low kick as the anchor a combination needs a purpose – kick on kick
        only as side kick → roundhouse (the same-leg double is one technique, dblk), the same kick never twice, the
        roundhouse to the body no filler */
@@ -359,8 +373,9 @@
     ["jab", "jabb", "cross", "crossb", "hook", "hookb", "front", "round", "roundh", "side", "lowk", "knee", "dblk", "swfront"],
     // (Teil 99: the skip-step kicks from Kurze Kombinationen sicher on – step and kick have to be coordinated, and
     // Grundlagen festigen keeps its few familiar combinations that come back during the week)
-    ["upper", "axe", "sweep", "brazil", "shook", "skside", "skround", "skroundh"],
-    ["back", "hookk", "tornado", "jknee", "jback", "jshook", "jround", "jfront"],
+    // (Teil 114: the new kicks from Kurze Kombinationen sicher on, the inside crescent from Längere Kombinationen sicher)
+    ["upper", "axe", "sweep", "brazil", "shook", "skside", "skround", "skroundh", "lowki", "calf", "sideh", "outcr", "swround"],
+    ["back", "hookk", "tornado", "jknee", "jback", "jshook", "jround", "jfront", "incr"],
   ];
   const BOX_SET = ["jab", "jabb", "cross", "crossb", "hook", "hookb", "upper"];
   // Teil 99: the lead-leg kicks out of the skip step – Light and Full Contact only
@@ -376,7 +391,8 @@
     let s = KB_LVL.slice(0, lvl + 1).flat();
     if (isBox()) s = BOX_SET.filter((x) => x !== "upper" || lvl >= 1 || o.must === "upper");
     // the discipline: low kicks in Kick Light and K1, knees only in K1 (WAKO), no sweeps in K1
-    s = s.filter((x) => (x !== "lowk" || d === "kl" || d === "k1") && (!["knee", "jknee"].includes(x) || d === "k1") && (x !== "sweep" || d !== "k1") && (x !== "dblk" || d === "lc" || d === "fc") && (!SKIP_K.has(x) || d === "lc" || d === "fc") && (!SWITCH_J.has(x) || d === "lc" || d === "fc"));
+    // (Teil 114: the inside low kick like the low kick; the calf kick only in K1 – Kick Light forbids kicks below the knee)
+    s = s.filter((x) => (x !== "calf" || d === "k1") && (x !== "lowki" || d === "kl" || d === "k1") && (x !== "lowk" || d === "kl" || d === "k1") && (!["knee", "jknee"].includes(x) || d === "k1") && (x !== "sweep" || d !== "k1") && (x !== "dblk" || d === "lc" || d === "fc") && (!SKIP_K.has(x) || d === "lc" || d === "fc") && (!SWITCH_J.has(x) || d === "lc" || d === "fc"));
     if (ka) s = s.filter((x) => !RISKY.has(x));
     // (Teil 108) hip: no head kicks, no spinning or jumping kicks
     if (hipLim()) s = s.filter((x) => !HIGHK.has(x) && !HIP_OUT.has(x));

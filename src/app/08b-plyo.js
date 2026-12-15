@@ -261,10 +261,14 @@
     return [];
   }
   /* which command list an item has: a drill of the catalogue or a "Federn & Antritt" technique round */
+  /* (Teil 114, Betreiber 15.12.2026) shadow boxing and bag work in the endurance parts: combos called like the coach calls
+     of the round timer – at the pace of the part */
+  const COACH_EX = new Set(["cond.iv_shadow", "cond.iv_bag", "cond.iv_shadow_range", "cond.iv_shadow_max", "cond.iv_bag_max"]);
   function cmdOf(it) {
     if (!it) return null;
     if (it.k === "bounce") return "round";
     const e = it.id && EX[it.id];
+    if (e && COACH_EX.has(e.key)) return "coach";
     return (e && PLYO[e.key] && PLYO[e.key].cmd) || null;
   }
   /* runs fn in the sport (and taekwondo style) of a unit, so names and levels are those of the unit */
@@ -283,6 +287,14 @@
   /* the next command: { show, speak } – never the same twice in a row */
   function cmdPick(set, sess, last) {
     return inUnit(sess, () => {
+      // (Teil 114) the coach calls: a combo of the unit's level, never the same twice in a row
+      if (set === "coach") {
+        for (let i = 0; i < 4; i++) {
+          const c = combo(Math.random() < 0.5 ? "shadow" : "bag", null),
+            show = c.map((x) => techNm(x)).join(" · ");
+          if (show !== last || i === 3) return { show, speak: comboWords(c) };
+        }
+      }
       const W = CMD_W[S.profile.lang === "de" ? "de" : "en"],
         list = cmdList(set, sportNow()),
         // shown = said: the words of the speech, parts separated by " · " on the screen
@@ -296,6 +308,8 @@
   }
   const cmdGap = (sess, it) =>
     inUnit(sess, () => {
+      // (Teil 114) the coach calls come like in the round timer: every 8 / 6 / 5 s by level
+      if (cmdOf(it) === "coach") return [8, 6, 5][techniqueLevel()] || 6;
       const g = CMD_GAP[techniqueLevel()] || CMD_GAP[0];
       // progression (last stage): the commands come 1 s faster, never closer than 2 s
       return Math.max(2, g[0] + Math.floor(Math.random() * (g[1] - g[0] + 1)) - ((it && it.prog && it.prog.cmd) || 0));

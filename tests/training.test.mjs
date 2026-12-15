@@ -3405,7 +3405,11 @@ test("17.11.2026 preparation comes from the same focus as the main part: its com
   const st = s.blocks.find((b) => b.key === "prep").items[0].steps,
     rounds = s.blocks.find((b) => b.rounds).items;
   const names = JSON.parse(a.run(`S.profile.lang='de';JSON.stringify(${JSON.stringify(rounds)}.filter(r=>r.combo).map(r=>r.combo.slice(0,4).map(x=>techNm(x)).join(', ')))`));
-  assert.ok(names.some((n) => st[0].de.includes(n) && st[2].de.includes(n)), JSON.stringify([st[0].de, names]));
+  // (Teil 114: compared by the combo of the working-pace step and the single techniques of the first step – the old check
+  // compared the first four techniques as text and only held while the seeded combo had no repeated technique)
+  const cb = st[2].de.split(", danach")[0].replace(/\.$/, ""),
+    single = st[0].de.split(": ")[1].split(" – ")[0].split(", ");
+  assert.ok(names.some((n) => n.startsWith(cb) || cb.startsWith(n)) && single.every((x) => cb.split(", ").includes(x)), JSON.stringify([st[0].de, st[2].de, names]));
   // footwork, defence, a taekwondo kick
   assert.match(one("kickboxing", "", "foot").blocks.find((b) => b.key === "prep").items[0].steps[0].de, /Schritte vor, zurück und seitlich/);
   assert.match(one("boxing", "", "def").blocks.find((b) => b.key === "prep").items[0].steps[1].de, /dann Konter:/);
@@ -3820,7 +3824,8 @@ test("every session has body punches, every kick and knee names its target", () 
       S.profile.disc = disc; S.profile.level = lvl;
       for (let i = 0; i < 60; i++) if (!fightRounds("T", 6, "gym", eq, null).some((x) => x.combo && x.combo.some((y) => ["jabb","crossb","hookb"].includes(y)))) miss.push(disc + lvl + (eq[0] || "shadow"));
     }
-    const noTarget = [...KICKS].filter((k) => k !== "sweep" && !/Kopf|Körper|Oberschenkel/.test(TECH[k][0]) || k !== "sweep" && !/head|body|thigh/.test(TECH[k][1]));
+    // (Teil 114: + the calf as a target – the calf kick)
+    const noTarget = [...KICKS].filter((k) => k !== "sweep" && !/Kopf|Körper|Oberschenkel|Wade/.test(TECH[k][0]) || k !== "sweep" && !/head|body|thigh|[Cc]alf/.test(TECH[k][1]));
     return { miss: miss.slice(0, 5), noTarget }; })()`);
   assert.equal(r.miss.length, 0, r.miss.join());
   assert.equal(r.noTarget.length, 0, r.noTarget.join());
@@ -7902,7 +7907,8 @@ test("30.11.2026: kickboxing combinations only take fluent steps (the operator's
         const once=new Set();
         for(const b of s.blocks)for(const it of b.items){if(!Array.isArray(it.combo)||it.mine||it.evade)continue;const c=it.combo.filter(x=>FT[x]);if(c.length<2||once.has(c.join()))continue;once.add(c.join());n++;const sd=rawSides(c);
           // (Teil 99: Light and Full Contact also open with the lead leg out of the skip step – only there)
-          if(!['jab','jabb','front','side','lowk','cross',...(['lc','fc'].includes(disc)?['skside','skround','skroundh']:[])].includes(c[0]))bad.push('open '+c.join('-'));
+          // (Teil 114: + the new kicks that open from range – inside low kick, calf kick, side kick to the head, outside crescent)
+          if(!['jab','jabb','front','side','lowk','cross','lowki','calf','sideh','outcr',...(['lc','fc'].includes(disc)?['skside','skround','skroundh']:[])].includes(c[0]))bad.push('open '+c.join('-'));
           for(let j=1;j<c.length;j++){if(!fluentW(c[j-1],sd[j-1],c[j],sd[j]))bad.push(disc+lv+' step '+c[j-1]+sd[j-1]+'>'+c[j]+sd[j]+' in '+c.join('-'));
             if(c[j]==='swfront'){sw++;if(c[j-1]!=='cross'&&c[j-1]!=='crossb')bad.push('switch '+c.join('-'));}
             if(c[j-1]==='jab'&&(c[j]==='round'||c[j]==='roundh'))jr++;if(c[j-1]==='jab'&&c[j]==='cross')jc++;}}
@@ -9870,4 +9876,63 @@ test("Teil 113 (15.12.2026): goals ring control, ring IQ and low kicks – sparr
   assert.deepEqual(JSON.parse(a.run("JSON.stringify(__t)")), ["Was hat er öfter als zweimal gemacht?"]);
   assert.equal(a.run("sfCoach({sfoc:'ring'},1)"), null);
   assert.match(readFileSync(new URL("../tools/voice/inventory.mjs", import.meta.url), "utf8"), /for\(const q of SF_COACH\)out\.push/);
+});
+
+test("Teil 114 (15.12.2026): coach calls in the endurance shadow/bag parts, another unit of the day, the review of a focus with a rating and what was measured, six new kicks by the WAKO rules", () => {
+  const a = app();
+  a.run("S.profile.level=1;S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.limits=[];S.profile.birthYear=1992;S.profile.example=false;S.log=[];");
+  // 1. coach calls like the round timer
+  const idOf = (k) => a.run(`Object.keys(EX).find(i=>EX[i].key==='${k}')`);
+  for (const k of ["cond.iv_shadow", "cond.iv_bag", "cond.iv_shadow_range"]) assert.equal(a.run(`cmdOf({kind:'ex',id:'${idOf(k)}'})`), "coach", k);
+  assert.equal(a.run(`cmdOf({kind:'ex',id:'${idOf("cond.iv_run")}'})`), null);
+  assert.equal(+a.run(`cmdGap({sport:'kickboxing'},{kind:'ex',id:'${idOf("cond.iv_shadow")}'})`), 6);
+  const c = JSON.parse(a.run("JSON.stringify(cmdPick('coach',{sport:'kickboxing'},''))"));
+  assert.ok(c.show.includes(" · ") || c.show.length > 2, JSON.stringify(c));
+  // 2. another unit of the day: logged with its kind, counts for the load, the planned unit stays open
+  a.run("ui.sheet={kind:'freerun',xtra:1,ds:'2026-11-02',type:'S',sport:'kickboxing',min:null,rpe:null,kmRaw:'',note:''};document.getElementById('scMin').value='25';document.getElementById('scRpe').value='6';sheetAction('freerunsave')");
+  const e = JSON.parse(a.run("JSON.stringify(S.log.find(e=>e.xtra))"));
+  assert.equal(e.type, "S");
+  assert.equal(e.date, "2026-11-02");
+  assert.equal(a.run("doneOn('2026-11-02')"), false);
+  assert.ok(a.run("loadLog('2026-11-02').some(x=>x.xtra&&x.minutes===25)"));
+  a.run("ui.tab='session';ui.sel='2026-11-02';");
+  assert.match(a.run("renderSession()"), /data-xtra="2026-11-02"/);
+  assert.match(a.run("extraPanel('2026-11-02')"), /\+ Kraft · 25 min/);
+  assert.equal(a.run("extraPanel(iso(addDays(today(),1)))"), "", "not for a day ahead");
+  // the free run keeps its marker over a reload (before, the distance field was gone when editing it)
+  a.run("S.log.push({id:'xf1',date:'2026-11-01',src:'own',type:'K',run:'free',minutes:30,rpe:4,km:5,completed:true});store.save();S=hydrate(JSON.parse(localStorage.getItem(LS)));");
+  assert.equal(a.run("S.log.find(e=>e.id==='xf1').run"), "free");
+  assert.equal(a.run("S.log.find(e=>e.xtra).xtra"), true);
+  // 3. the review: a rating at the start, again after the 4 weeks, the units done and the exercises measured
+  a.run("sfAction('pick:head')");
+  assert.match(a.run("ui.sheet.html"), /data-sf="r0:3"/);
+  a.run("sfAction('r0:2')");
+  assert.equal(+a.run("S.profile.sfoc.r0"), 2);
+  a.run("S.profile.sfoc.start='2026-10-05';S.sessions={'2026-10-07':{id:'s1',type:'T',sfoc:'head',blocks:[]},'2026-10-14':{id:'s2',type:'T',sfoc:'head',blocks:[]}};");
+  const nk = a.run("Object.keys(EX).find(i=>EX[i].key==='str.neck_iso_hold')");
+  a.run(`S.log.push({id:'h1',date:'2026-10-07',src:'own',type:'T',sid:'s1',minutes:60,rpe:6,completed:true,perf:[{id:'${nk}',sets:[{r:20}]}]},{id:'h2',date:'2026-10-30',src:'own',type:'S',minutes:40,rpe:6,completed:true,perf:[{id:'${nk}',sets:[{r:30}]}]});`);
+  const met = JSON.parse(a.run("JSON.stringify(sfMetric('head','2026-10-05','2026-11-01'))"));
+  assert.deepEqual([met.n, met.d], [2, 1]);
+  assert.ok(met.ex.some((x) => x.id === nk && x.a === "20" && x.b === "30"), JSON.stringify(met));
+  assert.match(a.run("sfHtml()"), /data-sf="r1:5"[\s\S]*data-sf="keep"/);
+  a.run("sfAction('r1:4');sfAction('keep')");
+  const h = JSON.parse(a.run("JSON.stringify(S.profile.sfocHist.slice(-1)[0])"));
+  assert.deepEqual([h.r0, h.r1, h.met.n], [2, 4, 2]);
+  assert.equal(+a.run("S.profile.sfoc.r0"), 4, "the next 4 weeks start from the end rating");
+  assert.match(a.run("sfProfHtml()"), /Einschätzung 2 → 4 · 1 von 2 Schwerpunkt-Einheiten/);
+  a.run("store.save();S=hydrate(JSON.parse(localStorage.getItem(LS)));");
+  assert.equal(a.run("S.profile.sfocHist.slice(-1)[0].met.ex.length") >= 1, true);
+  // 4. the new kicks: where the rules allow them, with name, side, animation and explanation
+  const al = (disc, lvl, extra = "") => JSON.parse(a.run(`(()=>{S.profile.disc='${disc}';S.profile.level=${lvl};${extra};buildSport='kickboxing';buildDisc='${disc}';const r=JSON.stringify([...kbAllowed()]);buildSport=null;buildDisc=null;S.profile.limits=[];S.profile.birthYear=1992;return r;})()`));
+  const NEW = ["lowki", "calf", "sideh", "incr", "outcr", "swround"];
+  assert.deepEqual(NEW.filter((x) => al("k1", 2).includes(x)), NEW);
+  assert.deepEqual(NEW.filter((x) => al("kl", 2).includes(x)), ["lowki", "sideh", "incr", "outcr", "swround"], "no calf kick in Kick Light");
+  assert.deepEqual(NEW.filter((x) => al("lc", 2).includes(x)), ["sideh", "incr", "outcr", "swround"]);
+  assert.ok(!al("k1", 1).includes("incr") && al("k1", 1).includes("outcr") && !al("k1", 0).some((x) => NEW.includes(x)));
+  assert.ok(!al("k1", 2, "S.profile.limits=['knee']").some((x) => ["lowki", "calf", "incr", "outcr"].includes(x)));
+  assert.ok(!al("k1", 2, "S.profile.limits=['hip']").some((x) => ["sideh", "incr", "outcr"].includes(x)));
+  for (const x of NEW) {
+    assert.ok(a.run(`!!TECH['${x}'] && KICKS.has('${x}') && !!TERM_TECH['${x}'] && cbFrames('${x}', FIXED['${x}']||DEF['${x}']).length>=2 && (FIXED['${x}']||DEF['${x}'])!==undefined`), x);
+  }
+  assert.equal(a.run("LOWER.sideh+'/'+LOWER.incr+'/'+LOWER.outcr"), "side/round/round");
 });

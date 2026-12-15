@@ -181,6 +181,39 @@
           ...(hi ? [{ q: { [Ft]: [146, 50], [K]: [0, -1], h: [86, 80], s: [98, 80], w: [104, 70], W: [108, 74] }, d: 0.16, hold: 0.14, hop: jump ? 12 : 0 }] : []),
         ];
       }
+      /* Teil 114: the new kicks – inside low kick (lead, lower and shorter), calf kick (low to the calf), side kick to the
+         head, the crescent kicks (a straight leg in an arc over head height), the switch roundhouse (switch, then the
+         leg that went back) */
+      case "lowki":
+        return [
+          { q: { [Ft]: [130, 120], [K]: [1, -0.5], s: [112, 68], h: [110, 46] }, d: 0.2 },
+          { q: { [Ft]: [160, 124], [K]: [1, 0], s: [110, 69], h: [106, 48] }, d: 0.16, hold: 0.15 },
+        ];
+      case "calf":
+        return [
+          { q: { [Ft]: [128, 124], [K]: [1, -0.4], s: [112, 68], h: [110, 46] }, d: 0.22 },
+          { q: { [Ft]: [166, 136], [K]: [1, 0], s: [108, 70], h: [102, 50] }, d: 0.18, hold: 0.15 },
+        ];
+      case "sideh":
+        return [
+          { q: { [Ft]: [130, 92], [K]: [1, -0.8], s: [104, 71], h: [95, 58] }, d: 0.3 },
+          { q: { [Ft]: [170, 56], [K]: [1, 0], s: [94, 80], h: [78, 74] }, d: 0.22, hold: 0.2 },
+        ];
+      case "incr":
+      case "outcr": {
+        const inn = x === "incr";
+        return [
+          { q: { [Ft]: inn ? [150, 74] : [140, 62], [K]: [1, 0], s: [110, 68], h: [106, 47] }, d: 0.26 },
+          { q: { [Ft]: [160, 44], [K]: [1, 0], s: [106, 70], h: [100, 50] }, d: 0.16, hold: 0.12 },
+          { q: { [Ft]: inn ? [140, 56] : [166, 70], [K]: [1, 0], s: [108, 69], h: [103, 49] }, d: 0.16 },
+        ];
+      }
+      case "swround":
+        return [
+          { q: { f: [139, 148], F: [97, 148] }, d: 0.22, hop: 5 },
+          { q: { f: [139, 148], F: [138, 112], KA: [1, -1], s: [110, 67], h: [107, 46] }, d: 0.28 },
+          { q: { f: [139, 148], F: [170, 92], KA: [1, -0.2], s: [106, 69], h: [100, 50] }, d: 0.2, hold: 0.18 },
+        ];
       case "lowk":
         return [
           { q: { [Ft]: [128, 118], [K]: [1, -0.5], s: [112, 68], h: [110, 46] }, d: 0.22 },

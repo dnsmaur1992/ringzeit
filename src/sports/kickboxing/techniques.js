@@ -43,6 +43,15 @@ export const TECH = {
   // Teil 103 (Betreiber 14.12.2026): out of the lead roundhouse a switch jump – the rear leg kicks to the head in the air
   jround: ["Roundhouse gesprungen Kopf (Wechselsprung)", "Jumping switch roundhouse head"],
   jfront: ["Frontkick gesprungen Körper (Wechselsprung)", "Jumping switch front kick body"],
+  /* Teil 114 (Betreiber 15.12.2026: „weitere Kick-Techniken“, WAKO-Regeln): the low kick to the inside of the thigh
+     (Kick Light, K1), the calf kick (K1 only – Kick Light forbids kicks below the knee), the side kick to the head, the
+     crescent kicks inside and outside to the head, the switch roundhouse to the body */
+  lowki: ["Low Kick innen Oberschenkel", "Inside low kick thigh"],
+  calf: ["Calf Kick Wade", "Calf kick"],
+  sideh: ["Sidekick Kopf", "Side kick head"],
+  incr: ["Innen-Sichelkick Kopf", "Inside crescent kick head"],
+  outcr: ["Außen-Sichelkick Kopf", "Outside crescent kick head"],
+  swround: ["Switch-Roundhouse Körper (gewechseltes Bein)", "Switch roundhouse body (switched leg)"],
 };
 export const KICKS = new Set([
   "front",
@@ -68,12 +77,18 @@ export const KICKS = new Set([
   "skroundh",
   "jround",
   "jfront",
+  "lowki",
+  "calf",
+  "sideh",
+  "incr",
+  "outcr",
+  "swround",
 ]);
 export const STRIKE = new Set(["jab", "cross", "jabb", "crossb", "hook", "hookb", "upper", ...KICKS]);
 /* (Teil 99: the skip step is a small hop on the standing leg – not with a knee or ankle limit) */
-export const RISKY = new Set(["back", "hookk", "brazil", "shook", "tornado", "dblk", "jback", "jshook", "sweep", "lowk", "knee", "jknee", "skside", "skround", "skroundh", "jround", "jfront"]);
-/* demanding spinning and jumping techniques – not in kids mode */
-export const ADV = new Set(["brazil", "shook", "tornado", "jknee", "dblk", "jback", "jshook", "jround", "jfront"]);
+export const RISKY = new Set(["back", "hookk", "brazil", "shook", "tornado", "dblk", "jback", "jshook", "sweep", "lowk", "knee", "jknee", "skside", "skround", "skroundh", "jround", "jfront", "lowki", "calf", "incr", "outcr"]);
+/* demanding spinning and jumping techniques – not in kids mode (Teil 114: + the crescent kicks to the head) */
+export const ADV = new Set(["brazil", "shook", "tornado", "jknee", "dblk", "jback", "jshook", "jround", "jfront", "incr", "outcr"]);
 /* the disciplines with leg kicks (low kick; K1 also knees) – the combos themselves come from the movement builder
    (src/app/08g-flow.js, Teil 43) */
 export const EXTRA = { kl: true, k1: true };

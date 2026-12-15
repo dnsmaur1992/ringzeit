@@ -553,6 +553,36 @@
     ui.arc = { view: "mob" };
     renderArc();
   }
+  /* (Teil 114) the guided mobility as another unit of the day – without the Winter Arc; when it is through, it is logged */
+  function xtraMobOpen(ds) {
+    ui.mob = Object.assign(arcMobPlan(), { run: false, paused: false, i: -1, xtra: ds });
+    ui.arc = { view: "mob", xtra: ds };
+    renderArc();
+  }
+  function xtraMobLog(m) {
+    const ds = m.xtra;
+    if (!ds || m.logged) return;
+    m.logged = true;
+    const replanned = changeLog(() =>
+      S.log.push({
+        id: "e" + Date.now().toString(36),
+        date: ds,
+        src: "own",
+        type: "M",
+        xtra: true,
+        sport: mainSport(),
+        minutes: Math.max(1, Math.round(m.sec / 60)),
+        rpe: 2,
+        completed: true,
+        inputConfirmed: true,
+        tHi: rpeRange("M", ds).hi,
+      }),
+    );
+    store.save();
+    toast(t("xtraMobDone"));
+    if (replanned) setTimeout(() => toast(t("replanned")), 2500);
+    render();
+  }
   function arcMobStart() {
     const m = ui.mob;
     if (!m || !m.steps.length) return;
@@ -680,6 +710,7 @@
       }
       mobSay(arcT().mobDone);
       rxTone(528);
+      if (m.xtra) xtraMobLog(m);
     } else if (wasOn)
       try {
         clipStop();
@@ -752,7 +783,7 @@
     el.hidden = false;
     const A = arcT(),
       a = arcOf();
-    let h = `<div class="fbar"><button type="button" class="x" data-arc="close" aria-label="×">✕</button><span>${A.name}</span><span style="width:40px"></span></div>`;
+    let h = `<div class="fbar"><button type="button" class="x" data-arc="close" aria-label="×">✕</button><span>${r.xtra ? esc(t("xtraMobName")) : A.name}</span><span style="width:40px"></span></div>`;
     if (r.view === "mob") {
       el.className = "relax arcov" + (mobRunning() || (ui.mob && ui.mob.paused) ? " run" : "");
       el.innerHTML = h.replace('data-arc="close"', 'data-arc="mobclose"') + arcMobHtml();

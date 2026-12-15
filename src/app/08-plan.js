@@ -74,7 +74,10 @@
     }
     return out;
   }
-  const doneOn = (ds) => logOn(ds).some(own);
+  /* (Teil 114) an additional unit of the day (xtra) is training and load, but not the day's unit: the plan still counts
+     that one as open */
+  const mainOwn = (e) => own(e) && !e.xtra;
+  const doneOn = (ds) => logOn(ds).some(mainOwn);
   const clubDone = (ds) => logOn(ds).find((e) => e.src === "club");
   /* Breaks (illness, injury, holiday): the plan rests, streaks are kept */
   const pausedOn = (ds) => (S.pauses || []).find((x) => ds >= x.from && (!x.to || ds <= x.to));
@@ -608,8 +611,8 @@
   // (Teil 108) hip: no high, spinning or jumping kicks; elbow: no full-impact punching (bag), no presses/hangs (catalogue)
   const hipLim = () => S.profile.limits.includes("hip"),
     elbLim = () => S.profile.limits.includes("elbow");
-  const HIP_OUT = new Set(["back", "jback", "jfront", "shook", "jshook", "tornado", "brazil", "hookk", "axe", "dblk", "jround"]),
-    HIP_LOW = { back: "side", jback: "side", jfront: "front", shook: "round", jshook: "round", tornado: "round", brazil: "round", hookk: "round", axe: "front", dblk: "round", jround: "round" },
+  const HIP_OUT = new Set(["back", "jback", "jfront", "shook", "jshook", "tornado", "brazil", "hookk", "axe", "dblk", "jround", "incr", "outcr"]),
+    HIP_LOW = { back: "side", jback: "side", jfront: "front", shook: "round", jshook: "round", tornado: "round", brazil: "round", hookk: "round", axe: "front", dblk: "round", jround: "round", incr: "round", outcr: "round", sideh: "side" },
     TKD_HIP = { dolh: "dol", nae: "ap", dhu: "dol", ttdol: "dol", ttyeop: "yeop", dwi: "yeop" };
   function chooseTheme() {
     if (isTkd()) return null; // taekwondo has no hidden themes yet
@@ -1524,8 +1527,12 @@
     return out;
   }
   /* head-height kicks: they need warm hips, so never in the opening round(s) */
-  const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk", "jshook", "skroundh", "jround"]);
+  const HIGHK = new Set(["roundh", "axe", "hookk", "brazil", "shook", "tornado", "jknee", "dblk", "jshook", "skroundh", "jround", "sideh", "incr", "outcr"]);
   const LOWER = {
+    // (Teil 114)
+    sideh: "side",
+    incr: "round",
+    outcr: "round",
     jround: "roundh",
     skroundh: "skround",
     roundh: "round",
