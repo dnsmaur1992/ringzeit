@@ -292,7 +292,7 @@
         for (let i = 0; i < 4; i++) {
           const c = combo(Math.random() < 0.5 ? "shadow" : "bag", null),
             show = c.map((x) => techNm(x)).join(" · ");
-          if (show !== last || i === 3) return { show, speak: comboWords(c) };
+          if (show !== last || i === 3) return { show, speak: comboWords(c), n: actN(c) };
         }
       }
       const W = CMD_W[S.profile.lang === "de" ? "de" : "en"],
@@ -308,12 +308,13 @@
   }
   const cmdGap = (sess, it) =>
     inUnit(sess, () => {
-      // (Teil 114) the coach calls come like in the round timer: every 8 / 6 / 5 s by level
-      if (cmdOf(it) === "coach") return [8, 6, 5][techniqueLevel()] || 6;
       const g = CMD_GAP[techniqueLevel()] || CMD_GAP[0];
       // progression (last stage): the commands come 1 s faster, never closer than 2 s
       return Math.max(2, g[0] + Math.floor(Math.random() * (g[1] - g[0] + 1)) - ((it && it.prog && it.prog.cmd) || 0));
     });
+  /* (Teil 114, Betreiber 15.12.2026: „viel zu schnell“) the next coach call follows the length of the combo just called:
+     it is read out first, then done – 2 to 2.5 s per action (8 actions: 16–20 s), at least 6 s */
+  const coachGap = (n) => Math.max(6, Math.round((n || 3) * (2 + Math.random() * 0.5)));
   /* the log of a finished unit: per drill of the closing blocks its step and whether it was done */
   function plyoLog(sess) {
     const out = [];
@@ -379,7 +380,7 @@
       const c = cmdPick(set, sess, tm.cmdTxt || tm.cmdLast);
       tm.cmdTxt = tm.cmdLast = c.show;
       cmdSay(c);
-      tm.cmdAt = el + cmdGap(sess, it) * 1000;
+      tm.cmdAt = el + (set === "coach" ? coachGap(c.n) : cmdGap(sess, it)) * 1000;
     }
   }
   /* round timer (one call per timer second): the same in the work phase of a round with commands */

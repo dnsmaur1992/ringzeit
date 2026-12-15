@@ -2126,3 +2126,14 @@ messbare Metrik“, „falls es weitere Kick-Techniken gibt, die wir einbauen so
   Dosierungen). Profile auf „Grundlagen festigen“ sind unverändert.
 - 58 neue Ansageteile (die Kicknamen mit vorne/hinten/verbunden); die vorhandenen Clips sind Byte für Byte gleich, das
   englische Paket hat 10,4 MB.
+
+## Teil 115: Coach-Ansagen in der Ausdauer langsamer (15.12.2026)
+
+Betreiber 15.12.2026: „die Frequenz bei den Ausdauer-Ansagen ist viel zu schnell – Zeit zwischen den Kombos an der Anzahl
+Aktionen orientieren, pro Aktion 2–3 Sekunden, bei 8 Aktionen 16–20 Sekunden; es muss ja vorgelesen werden und dann erst
+ausgeführt.“
+
+- Die nächste Kombi kommt nach 2–2,5 s je Aktion der gerade angesagten Kombi (gezählt wie die Stufen: Techniken ohne
+  Schritt), mindestens 6 s – bisher fest alle 8 / 6 / 5 s.
+- Die Coach-Ansagen des freien Rundentimers genauso (Betreiber: „ja“) – bisher alle 8 / 6 / 5 s je Stufe.
+- Der Test aus Teil 114 prüft jetzt den Abstand je Aktion und einen laufenden Ausdauer-Teil über zwei Minuten (vorher: fester Abstand 6 s); ein neuer Test prüft den freien Rundentimer über knapp zwei Minuten. Tests 411.

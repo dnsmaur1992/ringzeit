@@ -181,10 +181,12 @@
       musicFx("warn", t("win").ten);
     }
     if (f.phase === "work" && f.cfg.coach && f.left > 4 && f.cfg.w - f.left >= 3) {
-      const gap = [8, 6, 5][techniqueLevel()] || 6;
-      if (!f.lastCall || f.lastCall - f.left >= gap) {
+      // (Teil 115, Betreiber 15.12.2026) the next call after 2–2.5 s per action of the combo just called (read out, then
+      // done), at least 6 s – before, every 8 / 6 / 5 s whatever its length
+      if (!f.lastCall || f.lastCall - f.left >= (f.nextGap || 6)) {
         f.lastCall = f.left;
         const c = combo(Math.random() < 0.5 ? "shadow" : "bag", null);
+        f.nextGap = coachGap(actN(c));
         f.callTxt = c.map((x) => techNm(x)).join(" · ");
         if (!changed) say(comboWords(c), 1.05);
       }
