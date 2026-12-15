@@ -9899,12 +9899,13 @@ test("Teil 114 (15.12.2026): coach calls in the endurance shadow/bag parts, anot
   a.run("S.profile.level=1");
   for (const n of [2, 3, 4]) for (let i = 0; i < 20; i++) {
     const g = +a.run(`enduGap(${n})`);
-    assert.ok(g >= Math.max(8, Math.round(2.5 * n)) && g <= Math.max(8, Math.round(3 * n)), n + ": " + g);
+    assert.ok(g >= Math.max(10, Math.round(2.5 * n)) && g <= Math.max(10, Math.round(3 * n)), n + ": " + g);
   }
-  // (Betreiber 15.12.2026: „viel zu schnell“) the next call after 2–2.5 s per action of the combo, at least 6 s
+  // (Betreiber 15.12.2026: „viel zu schnell“, dann „alle 10 Sekunden maximal eine“, Teil 117) at least 10 s, longer
+  // combos 2.5–3 s per action
   for (const n of [2, 4, 8]) for (let i = 0; i < 20; i++) {
     const g = +a.run(`coachGap(${n})`);
-    assert.ok(g >= Math.max(6, 2 * n) && g <= Math.max(6, Math.round(2.5 * n)), n + ": " + g);
+    assert.ok(g >= Math.max(10, Math.round(2.5 * n)) && g <= Math.max(10, Math.round(3 * n)), n + ": " + g);
   }
   // a running endurance part: the second call comes only after the gap of the first combo
   const tmr = JSON.parse(a.run(`(()=>{const id='${idOf("cond.iv_shadow")}';S.sessions['2026-10-20']={id:'sx',type:'K',sport:'kickboxing',blocks:[{key:'end',items:[{kind:'ex',id}]}]};
@@ -9912,7 +9913,7 @@ test("Teil 114 (15.12.2026): coach calls in the endurance shadow/bag parts, anot
     let at=null;for(let s=1;s<=120;s++){tm.remainingMs=600000-s*1000;cmdTickExercise(tm,false);if(tm.cmdAt!==at){at=tm.cmdAt;calls.push([s,tm.cmdTxt]);}}
     delete S.sessions['2026-10-20'];return JSON.stringify(calls.slice(1).map(x=>x[0]));})()`));
   assert.ok(tmr.length >= 3 && tmr.length <= 20, JSON.stringify(tmr));
-  for (let i = 1; i < tmr.length; i++) assert.ok(tmr[i] - tmr[i - 1] >= 8, JSON.stringify(tmr));
+  for (let i = 1; i < tmr.length; i++) assert.ok(tmr[i] - tmr[i - 1] >= 10, JSON.stringify(tmr));
   // 2. another unit of the day: logged with its kind, counts for the load, the planned unit stays open
   a.run("ui.sheet={kind:'freerun',xtra:1,ds:'2026-11-02',type:'S',sport:'kickboxing',min:null,rpe:null,kmRaw:'',note:''};document.getElementById('scMin').value='25';document.getElementById('scRpe').value='6';sheetAction('freerunsave')");
   const e = JSON.parse(a.run("JSON.stringify(S.log.find(e=>e.xtra))"));
@@ -9974,6 +9975,7 @@ test("Teil 115 (15.12.2026): the coach calls of the free round timer follow the 
   for (let i = 1; i < c.length; i++) {
     const gap = c[i - 1][1] - c[i][1],
       n = c[i - 1][0].split(" · ").length;
-    assert.ok(gap >= 6 && gap >= Math.min(2 * n, 6) && gap <= Math.max(6, Math.round(2.5 * n)) + 1, JSON.stringify([c[i - 1], c[i], gap]));
+    // (Teil 117: at least 10 s, 2.5–3 s per action)
+    assert.ok(gap >= 10 && gap <= Math.max(10, Math.round(3 * n)) + 1, JSON.stringify([c[i - 1], c[i], gap]));
   }
 });

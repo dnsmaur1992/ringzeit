@@ -2156,3 +2156,13 @@ Betreiber 15.12.2026: „Außerdem werden die Kombinationen immer noch viel …�
   `release-4-pruefung.md` und `winterarc-mobility-test.md` fallen weg (von Hand löschen – ein ZIP-Upload löscht nicht).
   `technik-fitness-test.md` und `einheiten-progression-test.md` bleiben, weil sie je Repo verschieden sind.
 - Tests 411 (der Test aus Teil 114 prüft Länge und Abstand der Ausdauer-Kombis neu); Baseline unverändert.
+
+## Teil 117: Coach-Ansagen höchstens alle 10 Sekunden (15.12.2026)
+
+Betreiber 15.12.2026, 19:22: „Die Kombinationen werden immer noch viel zu schnell erstellt. Alle 10 Sekunden maximal
+eine.“
+
+- Abstand zur nächsten Kombi mindestens 10 s, bei längeren Kombis 2,5–3 s je Aktion (4 Aktionen: 10–12 s) – in den
+  Ausdauer-Teilen und im freien Rundentimer gleich (Teil 116: mindestens 8 s in der Ausdauer, 6 s im Rundentimer).
+- Die Länge bleibt wie in Teil 116 (höchstens 3 Aktionen, ab Stufe 2 4).
+- Die Tests aus Teil 114 und 115 prüfen die neue Untergrenze von 10 s. Tests 411, Baseline unverändert.

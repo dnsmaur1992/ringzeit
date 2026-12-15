@@ -326,10 +326,12 @@
     });
   /* (Teil 114, Betreiber 15.12.2026: „viel zu schnell“) the next coach call follows the length of the combo just called:
      it is read out first, then done – 2 to 2.5 s per action (8 actions: 16–20 s), at least 6 s */
-  const coachGap = (n) => Math.max(6, Math.round((n || 3) * (2 + Math.random() * 0.5)));
+  // (Teil 117, Betreiber 15.12.2026: „immer noch viel zu schnell – alle 10 Sekunden maximal eine“) at least 10 s,
+  // longer combos 2.5–3 s per action – the same in the endurance part and in the free round timer
+  const coachGap = (n) => Math.max(10, Math.round((n || 3) * (2.5 + Math.random() * 0.5)));
   /* (Teil 116: „immer noch zu schnell“) in the endurance part 2.5–3 s per action, at least 8 s – the combo is heard while
      moving, then done, then a little footwork before the next one */
-  const enduGap = (n) => Math.max(8, Math.round((n || 3) * (2.5 + Math.random() * 0.5)));
+  const enduGap = (n) => coachGap(n);
   /* the log of a finished unit: per drill of the closing blocks its step and whether it was done */
   function plyoLog(sess) {
     const out = [];
