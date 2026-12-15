@@ -287,13 +287,25 @@
   /* the next command: { show, speak } – never the same twice in a row */
   function cmdPick(set, sess, last) {
     return inUnit(sess, () => {
-      // (Teil 114) the coach calls: a combo of the unit's level, never the same twice in a row
+      /* (Teil 114) the coach calls: a combo of the unit's level, never the same twice in a row; (Teil 116, Betreiber
+         15.12.2026: „zu schnell und zu lang“) in the endurance part a short one – at most 3 actions, 4 from Längere
+         Kombinationen sicher – it has to be heard and done while moving on */
       if (set === "coach") {
-        for (let i = 0; i < 4; i++) {
-          const c = combo(Math.random() < 0.5 ? "shadow" : "bag", null),
-            show = c.map((x) => techNm(x)).join(" · ");
-          if (show !== last || i === 3) return { show, speak: comboWords(c), n: actN(c) };
+        const cap = techniqueLevel() >= 2 ? 4 : 3;
+        let best = null;
+        comboCap = cap;
+        try {
+          for (let i = 0; i < 16; i++) {
+            const c = combo(Math.random() < 0.5 ? "shadow" : "bag", null),
+              show = c.map((x) => techNm(x)).join(" · "),
+              n = actN(c);
+            if (n <= cap && show !== last) return { show, speak: comboWords(c), n };
+            if (!best || n < best.n) best = { show, speak: comboWords(c), n };
+          }
+        } finally {
+          comboCap = null;
         }
+        return best;
       }
       const W = CMD_W[S.profile.lang === "de" ? "de" : "en"],
         list = cmdList(set, sportNow()),
@@ -315,6 +327,9 @@
   /* (Teil 114, Betreiber 15.12.2026: „viel zu schnell“) the next coach call follows the length of the combo just called:
      it is read out first, then done – 2 to 2.5 s per action (8 actions: 16–20 s), at least 6 s */
   const coachGap = (n) => Math.max(6, Math.round((n || 3) * (2 + Math.random() * 0.5)));
+  /* (Teil 116: „immer noch zu schnell“) in the endurance part 2.5–3 s per action, at least 8 s – the combo is heard while
+     moving, then done, then a little footwork before the next one */
+  const enduGap = (n) => Math.max(8, Math.round((n || 3) * (2.5 + Math.random() * 0.5)));
   /* the log of a finished unit: per drill of the closing blocks its step and whether it was done */
   function plyoLog(sess) {
     const out = [];
@@ -380,7 +395,7 @@
       const c = cmdPick(set, sess, tm.cmdTxt || tm.cmdLast);
       tm.cmdTxt = tm.cmdLast = c.show;
       cmdSay(c);
-      tm.cmdAt = el + (set === "coach" ? coachGap(c.n) : cmdGap(sess, it)) * 1000;
+      tm.cmdAt = el + (set === "coach" ? enduGap(c.n) : cmdGap(sess, it)) * 1000;
     }
   }
   /* round timer (one call per timer second): the same in the work phase of a round with commands */

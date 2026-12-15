@@ -201,7 +201,7 @@ Unterteilung (Betreiber, 03.11.2026 22:40, Empfehlungen übernommen): 7a automat
 
 - **7b** (Freigabe „Alles ja“ 04.11.2026 06:11; Betreiber testet stichprobenartig): Korrekturen B1–B8 siehe `docs/final-check.md` Abschnitt 2b. Dateien: `core/history.js`, `sports/taekwondo/index.js` (dayPatternWt), `app/00-imports.js`, `08-plan.js`, `13-training-flow.js`, `14-guided-training.js`, `15-player.js`, `21-sheet.js`, `30-focus-blocks.js`, `33-dose.js`, `38-events.js`, `01-overview-i18n.js`, `tools/build_pwa.py`, `installieren.html`, `README.md`, Tests. Angepasste alte Tests (gewollte Änderung): Boxen ohne Körperabhärtung → nur im Zähigkeitsblock; WT-Wochenmuster T S P M; Titel „Handgelenk & Griff“ für Level 0.
 
-- **7c** (Auftrag 04.11.2026 06:44): `docs/geraete-checkliste.md` (iPhone, installierte App; Android nicht belegt), `docs/trainer-pruefliste.md` (Regelwerke A1–A5, Trainingsinhalte B1–B8, Ratgeber C1–C5), `docs/abloesung.md` (Weg 1 empfohlen: Code übernehmen, Daten bleiben; Datenübernahme-Test vor der Ablösung Pflicht; Cache-Präfix; Rückweg). Endlieferung: Delta-ZIP (nur 7c) und Komplett-ZIP des Endstands. Keine Veröffentlichung, keine Ablösung.
+- **7c** (Auftrag 04.11.2026 06:44): `docs/manuelle-tests.md` (iPhone, installierte App; Android nicht belegt), `docs/trainer-pruefliste.md` (Regelwerke A1–A5, Trainingsinhalte B1–B8, Ratgeber C1–C5), `docs/abloesung.md` (Weg 1 empfohlen: Code übernehmen, Daten bleiben; Datenübernahme-Test vor der Ablösung Pflicht; Cache-Präfix; Rückweg). Endlieferung: Delta-ZIP (nur 7c) und Komplett-ZIP des Endstands. Keine Veröffentlichung, keine Ablösung.
 - **Abnahmen nach 7c**: 7c-2 (ⓘ) und 7c-4 (Gürtelreiter) vom Betreiber am 04.11.2026 08:05 bestätigt; README und Banner am 04.11.2026 08:01.
 - **7b-2** (Freigabe 04.11.2026 08:04, Vorschlag 06:52): Übungsauswahl für Kraft, Kondition, Schnellkraft und Mobility bevorzugt je Sportart eine eigene Liste (`SPORT_FOCUS` in `08-plan.js`; Bonus für etwa drei von vier Fokus-Übungen je Auswahl, damit Abwechslung bleibt). Boxen: Rumpfrotation, Schulter, Griff, Nacken, explosive Liegestütze; Kondition mit Schatten- und Sacksprints, Band-Punches, Speed-Runden, Seil, Bear Crawl; Mobility Schultern/Brustwirbelsäule/Nacken. WT: Einbein, Sprungkraft dosiert, Hüfte/Adduktoren; Kondition Kick-Intervalle, Skater, Sprints, Treppen, Seil; Mobility aktiv. ITF: Einbein und Sprung wie WT plus Schlag-Explosivität und Rumpf; Mobility Hüfte und Schultern. Grundübungen (Kniebeuge, Drücken, Rudern/Stütz) bleiben in allen Sportarten gleich (Vergleichbarkeit), Fokusblöcke und Ausrüstung haben Vorrang, Einschränkungen und Alter filtern weiter. Gemessen: bei Boxen, WT und ITF 87–100 % der Zusatzplätze aus der eigenen Liste, je 4–6 verschiedene Übungen; Kickboxen unverändert (Baseline identisch). Test „7b-2“.
 - **7c-2** (Fehlerbericht Betreiber 04.11.2026 06:55): Das ⓘ an den Übungen öffnete seit 3-D nichts mehr, weil die Text-ID beim Klick in eine Zahl umgewandelt wurde (`38-events.js`). Behoben, mit Test über alle Sportarten (224 Tests). Jahreszeit- und Feiertagsbilder für alle drei Outfits geprüft (Kickboxen, Boxen, Dobok): Mützen, Teilchen und Motive erscheinen bei allen; die Sommer-Badehose gibt es nur ohne Sportkleidung (so gewollt); mit ausgeschaltetem Design gibt es keine Jahreszeit-Elemente.
@@ -367,7 +367,7 @@ Dev 3385b8b gegen Prod e23d121 geprüft. Übernahme der Technik-/Fitness-Trennun
 mit Prod-Kennung, NEWS_V 10 (DE/EN) und Übergang für unbegonnene Altpläne. Begonnene/fortsetzbare
 Einheiten bleiben erhalten. 261 Tests, Baseline, vollständige Matrix 648 und H1–H9 bestanden.
 Synthetische Daten des vorherigen Prod-Codes geprüft, keine echten Nutzerdaten im Testfixture.
-Kein Push/Upload und keine neue echte Browser-/Geräteabnahme. Aktueller Prüfbericht: `release-4-pruefung.md`.
+Kein Push/Upload und keine neue echte Browser-/Geräteabnahme. Aktueller Prüfbericht: `manuelle-tests.md` (Archiv Release 4).
 
 
 ## Prod-Korrektur 09.11.2026 – Mobility-Skizzen und Anzeige
@@ -376,7 +376,7 @@ Basis f0048fd. Vorhandene Skizzen im Winter-Arc-Player eingebunden, Haltemarkier
 fehlende Skizze für Zeitlupen-Kicks ergänzt (langsamer CSS-Zyklus). Gemeinsame Zeitpositionsfunktion
 für laufende/pausierte Anzeige. Falschen deutschen Namensschlüssel bei der kompakten Rundenskizze korrigiert.
 264 Tests, Baseline und 216 Abläufe mit H1–H9 bestanden. Handprüfung steht aus, kein Push/Upload.
-Details: `winterarc-mobility-test.md`. Keine Änderung an Datenspeicher oder Trainingsdosierungen.
+Details: `manuelle-tests.md` (Archiv Winter-Arc-Mobility). Keine Änderung an Datenspeicher oder Trainingsdosierungen.
 
 
 ## Prod-Feinschliff 10.11.2026 – Winter Arc
@@ -2137,3 +2137,22 @@ ausgeführt.“
   Schritt), mindestens 6 s – bisher fest alle 8 / 6 / 5 s.
 - Die Coach-Ansagen des freien Rundentimers genauso (Betreiber: „ja“) – bisher alle 8 / 6 / 5 s je Stufe.
 - Der Test aus Teil 114 prüft jetzt den Abstand je Aktion und einen laufenden Ausdauer-Teil über zwei Minuten (vorher: fester Abstand 6 s); ein neuer Test prüft den freien Rundentimer über knapp zwei Minuten. Tests 411.
+
+## Teil 116: Ausdauer-Ansagen kürzer und ruhiger, Aufräumen (15.12.2026)
+
+Betreiber 15.12.2026: „Außerdem werden die Kombinationen immer noch viel …“ – auf Nachfrage „zu schnell und zu lang“, bei
+„Ausdauer: Schattenboxen/Sandsack nach Vorgabe“; Aufräumen: tote Texte, Test-Hülle, Testlisten bündeln.
+
+- **Kombis in der Ausdauer kürzer:** höchstens 3 Aktionen, ab „Längere Kombinationen sicher“ 4 – die Kombi muss in der
+  Bewegung gehört und ausgeführt werden.
+- **Langsamer:** 2,5–3 s je Aktion, mindestens 8 s (Teil 115: 2–2,5 s, mindestens 6 s). Der freie Rundentimer bleibt bei
+  Teil 115.
+- **Aufgeräumt:** 7 ungenutzte Übersetzungen (u. a. vom alten Schalter „Mehr Boxen / Mehr Kicks“: `focusLock`,
+  `focusOpt`, dazu `lockedL`, `onbSkip`, `pStage`, `runOpt`, `runQ`, je Deutsch und Englisch, ~1,3 KB – `regionNames`
+  bleibt, es wird innerhalb der Übersetzungen selbst benutzt);
+  die Hülle `promptsHtml` (die App nutzt `promptsList` direkt; die 10 Prüfungen in den Tests rufen jetzt das).
+- **Testlisten gebündelt:** `docs/manuelle-tests.md` mit einer Übersicht der offenen Handtests seit Teil 95, der
+  Geräte-Checkliste und den beiden alten Prüfberichten vom 09.11. als Archiv. `geraete-checkliste.md`,
+  `release-4-pruefung.md` und `winterarc-mobility-test.md` fallen weg (von Hand löschen – ein ZIP-Upload löscht nicht).
+  `technik-fitness-test.md` und `einheiten-progression-test.md` bleiben, weil sie je Repo verschieden sind.
+- Tests 411 (der Test aus Teil 114 prüft Länge und Abstand der Ausdauer-Kombis neu); Baseline unverändert.

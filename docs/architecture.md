@@ -228,7 +228,7 @@ virtueller Uhr, festem Zufall (mulberry32, Seed je Fall) und synthetischen Profi
 | `docs/boxing-concept.md` | Boxen (4a-Q): DBV-Regelmatrix, Trainingskonzept, Aufgabensparring, Beispielprofile, Vorschlag 4a-U |
 | `docs/taekwondo-concept.md` | Taekwondo (5): WT/DTU- und ITF-D-Regelmatrix, Kup-Modell je Style (Formen nur als Name), Terminologie mit Umschalter, Vergleichsmatrix, Beispielprofile, offene Dokument-/Trainerfragen, Vorschlag 6a–6d |
 | `docs/final-check.md` | Gesamtprüfung (7a/7b): Belege getrennt nach automatisch, Gerät, fachlich; Befunde und Korrekturen |
-| `docs/geraete-checkliste.md` | Geräte-Checkliste für die Gesamtabnahme (iPhone, installierte App) |
+| `docs/manuelle-tests.md` | Geräte-Checkliste für die Gesamtabnahme (iPhone, installierte App) |
 | `docs/trainer-pruefliste.md` | offene fachliche Punkte zum Abhaken (Regelwerke, Trainingsinhalte, Ratgeber) |
 | `docs/abloesung.md` | Ablösung der stabilen App: Wege, Schritte, Rückweg, Ergebnis Altdaten-Test |
 | `docs/release.md` | Release für die stabile App: was `tools/release.py` ändert, Upload-Anleitung, Prüfergebnis |

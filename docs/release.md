@@ -146,7 +146,7 @@ Keine Dateien löschen und keinen Dev-Datenspeicher in die Prod-App übernehmen.
 - Bei Kraft stimmt die angezeigte Satzpause mit dem Timer überein.
 - Dev-App hat unverändert ihre eigenen Daten. Nach einem Online-Start optional offline öffnen prüfen.
 
-Details: `einheiten-progression-test.md`, `technik-fitness-test.md`, `release-4-pruefung.md`.
+Details: `einheiten-progression-test.md`, `technik-fitness-test.md`, `manuelle-tests.md` (Archiv Release 4).
 
 ### Prüfung vor Erstellung des Pakets
 
@@ -176,7 +176,7 @@ korrekte Restzeitanzeige während Pause/Fortsetzen sowie die Reparatur der klein
 Arbeitsphase des Rundentimers. Ablauf und Dosierungen bleiben gleich.
 
 Prüfung: 264 Tests und Baseline bestanden, Ablaufmatrix 216 Einheiten plus H1–H9 bestanden.
-Keine neue echte Browser-/Geräteabnahme. Handprüfung und Details: `winterarc-mobility-test.md`.
+Keine neue echte Browser-/Geräteabnahme. Handprüfung und Details: `manuelle-tests.md` (Archiv Winter-Arc-Mobility).
 
 ## 11. Updates 10.–16.11.2026 (aus Ringzeit Dev über `tools/release.py`)
 
@@ -288,3 +288,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 15.12. | Teil 113 – Schwerpunkte Ringkontrolle, Ring-IQ (Frage in der Rundenpause) und Low Kicks setzen und abwehren (Kick Light, K1); neue Sparringsaufgaben, Abwehr „Cross in seinen Kick“, Muster „Check und raus“; „Was ist neu“ 14 | 409 |
 | 15.12. | Teil 114 – Coach-Ansagen beim Schattenboxen/Sandsack in der Ausdauer; weitere Einheit am Tag (eintragen oder Mobility geführt); Rückblick eines Schwerpunkts mit Einschätzung und Messwerten; neue Kicks: Low Kick innen, Calf Kick (K1), Sidekick Kopf, Innen-/Außen-Sichelkick, Switch-Roundhouse; freier Lauf behält seine Kennung | 410 |
 | 15.12. | Teil 115 – Coach-Ansagen in der Ausdauer und im freien Rundentimer: Abstand 2–2,5 s je Aktion der angesagten Kombi (mind. 6 s) statt alle 5–8 s | 411 |
+| 15.12. | Teil 116 – Ausdauer-Kombis höchstens 3 (ab Stufe 2: 4) Aktionen, 2,5–3 s je Aktion, mind. 8 s; 7 tote Texte und eine Test-Hülle entfernt; Testlisten in docs/manuelle-tests.md gebündelt | 411 |

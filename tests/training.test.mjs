@@ -1768,24 +1768,24 @@ test("weight class: weekly weigh-in with quick entry, trend, a neutral coach not
   const setup = (by, weights, inDays = 30) =>
     a.run(`S.profile.birthYear=${by};S.profile.comps=[{id:'c1',date:iso(addDays(today(),${inDays})),wc:70}];S.weights=${JSON.stringify(weights)}.map(([d,kg])=>({date:iso(addDays(today(),-d)),kg}));`);
   setup(1995, []);
-  assert.match(a.run("promptsHtml()"), /id="wQuick"/);
+  assert.match(a.run("promptsList().must.concat(promptsList().list).join('')"), /id="wQuick"/);
   a.run("document.getElementById('wQuick').value='71,4'");
   await a.click({ id: "wQuickAdd" });
   assert.equal(a.run("S.weights[S.weights.length-1].kg"), 71.4);
   setup(1995, [[6, 69]]);
-  assert.doesNotMatch(a.run("promptsHtml()"), /wQuick/, "weighed within the week: no reminder");
+  assert.doesNotMatch(a.run("promptsList().must.concat(promptsList().list).join('')"), /wQuick/, "weighed within the week: no reminder");
   setup(1995, [[7, 69]]);
-  assert.match(a.run("promptsHtml()"), /wQuick/, "a week ago: remind");
+  assert.match(a.run("promptsList().must.concat(promptsList().list).join('')"), /wQuick/, "a week ago: remind");
   // trend of two weeks decides, not the single day
   setup(1995, [[10, 72], [2, 70.4]]);
   assert.equal(a.run("weightTrend()"), 71.2);
-  assert.match(a.run("promptsHtml()"), /1,2 kg/);
+  assert.match(a.run("promptsList().must.concat(promptsList().list).join('')"), /1,2 kg/);
   // big gap close to the tournament: neutral note, no plan
   setup(1995, [[5, 75], [1, 75]], 14);
-  assert.match(a.run("promptsHtml()"), /Trainer, ob die Klasse passt/);
+  assert.match(a.run("promptsList().must.concat(promptsList().list).join('')"), /Trainer, ob die Klasse passt/);
   // under 15: no reminder and no note
   setup("today().getFullYear()-14", []);
-  assert.doesNotMatch(a.run("promptsHtml()"), /wQuick|Gewichtsklasse/);
+  assert.doesNotMatch(a.run("promptsList().must.concat(promptsList().list).join('')"), /wQuick|Gewichtsklasse/);
 });
 
 test("15.11.2026 weight class: weekly reminder as soon as the class is set, the way to the class under History, a guide in the chart and in the coach summary – nothing without a tournament or under 15", async () => {
@@ -1803,10 +1803,10 @@ test("15.11.2026 weight class: weekly reminder as soon as the class is set, the 
   a.run("S.profile.comps=draft.comps;draft=null");
   // 104 days ahead: weekly reminder already (was 8 weeks), no over-class warning yet
   a.run("S.weights=S.weights.filter(w=>w.date<'2026-11-09')");
-  let p = a.run("promptsHtml()");
+  let p = a.run("promptsList().must.concat(promptsList().list).join('')");
   assert.match(p, /id="wQuick"/);
   a.run("S.weights.push({date:'2026-11-15',kg:79.7})");
-  p = a.run("promptsHtml()");
+  p = a.run("promptsList().must.concat(promptsList().list).join('')");
   assert.doesNotMatch(p, /wQuick|über deiner Gewichtsklasse/);
   // the way to the class: last weight, next tournament, class, what is left and the pace
   const wp = JSON.parse(a.run("JSON.stringify(wcPath())"));
@@ -1840,7 +1840,7 @@ test("15.11.2026 weight class: weekly reminder as soon as the class is set, the 
   // under 15: no reminder, no line, no guide (the class line in the chart stays)
   a.run("S.profile.comps=[{id:'nx',date:'2027-02-27',kind:'comp',wc:45}];S.profile.birth='2013-01-01';S.profile.birthYear=2013;S.weights=[{date:'2026-11-01',kg:50},{date:'2026-11-02',kg:49.8}]");
   assert.equal(a.run("wcPath()"), null);
-  assert.doesNotMatch(a.run("renderLog()") + a.run("promptsHtml()"), /wcpath|wguide|wQuick/);
+  assert.doesNotMatch(a.run("renderLog()") + a.run("promptsList().must.concat(promptsList().list).join('')"), /wcpath|wguide|wQuick/);
 });
 test("15.11.2026 help: a \"?\" on every page, the questions for the page first, the same questions in German and English, every answer leads to its function", () => {
   const a = app();
@@ -7977,7 +7977,7 @@ test("Teil 57 (01.12.2026): Today shows at most two hints, the rest folded; miss
   // one missed session: the familiar single card
   a.run("S.ov['2026-11-06']={off:'skip'};S.ov['2026-11-04']={off:'skip'};");
   assert.doesNotMatch(a.run("renderWeek()"), /note missn/);
-  assert.match(a.run("promptsHtml()"), /verpasst/);
+  assert.match(a.run("promptsList().must.concat(promptsList().list).join('')"), /verpasst/);
 });
 
 test("Teil 57: hints hidden with × stay hidden and come back in Profile › App & data › Hints", async () => {
@@ -9887,6 +9887,20 @@ test("Teil 114 (15.12.2026): coach calls in the endurance shadow/bag parts, anot
   assert.equal(a.run(`cmdOf({kind:'ex',id:'${idOf("cond.iv_run")}'})`), null);
   const c = JSON.parse(a.run("JSON.stringify(cmdPick('coach',{sport:'kickboxing'},''))"));
   assert.ok((c.show.includes(" · ") || c.show.length > 2) && c.n >= 1, JSON.stringify(c));
+  // (Teil 116, Betreiber: „zu schnell und zu lang“) short combos in the endurance part: at most 3 actions (4 from level 2),
+  // the next one after 2.5–3 s per action, at least 8 s
+  for (const lv of [0, 1, 2]) {
+    a.run(`S.profile.level=${lv}`);
+    for (let i = 0; i < 25; i++) {
+      const x = JSON.parse(a.run("JSON.stringify(cmdPick('coach',{sport:'kickboxing'},''))"));
+      assert.ok(x.n <= (lv >= 2 ? 4 : 3), lv + " " + JSON.stringify(x));
+    }
+  }
+  a.run("S.profile.level=1");
+  for (const n of [2, 3, 4]) for (let i = 0; i < 20; i++) {
+    const g = +a.run(`enduGap(${n})`);
+    assert.ok(g >= Math.max(8, Math.round(2.5 * n)) && g <= Math.max(8, Math.round(3 * n)), n + ": " + g);
+  }
   // (Betreiber 15.12.2026: „viel zu schnell“) the next call after 2–2.5 s per action of the combo, at least 6 s
   for (const n of [2, 4, 8]) for (let i = 0; i < 20; i++) {
     const g = +a.run(`coachGap(${n})`);
@@ -9898,7 +9912,7 @@ test("Teil 114 (15.12.2026): coach calls in the endurance shadow/bag parts, anot
     let at=null;for(let s=1;s<=120;s++){tm.remainingMs=600000-s*1000;cmdTickExercise(tm,false);if(tm.cmdAt!==at){at=tm.cmdAt;calls.push([s,tm.cmdTxt]);}}
     delete S.sessions['2026-10-20'];return JSON.stringify(calls.slice(1).map(x=>x[0]));})()`));
   assert.ok(tmr.length >= 3 && tmr.length <= 20, JSON.stringify(tmr));
-  for (let i = 1; i < tmr.length; i++) assert.ok(tmr[i] - tmr[i - 1] >= 6, JSON.stringify(tmr));
+  for (let i = 1; i < tmr.length; i++) assert.ok(tmr[i] - tmr[i - 1] >= 8, JSON.stringify(tmr));
   // 2. another unit of the day: logged with its kind, counts for the load, the planned unit stays open
   a.run("ui.sheet={kind:'freerun',xtra:1,ds:'2026-11-02',type:'S',sport:'kickboxing',min:null,rpe:null,kmRaw:'',note:''};document.getElementById('scMin').value='25';document.getElementById('scRpe').value='6';sheetAction('freerunsave')");
   const e = JSON.parse(a.run("JSON.stringify(S.log.find(e=>e.xtra))"));

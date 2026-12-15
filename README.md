@@ -247,7 +247,7 @@ Die ausführliche Anleitung mit QR-Code (auch zum Ausdrucken für die Halle): **
 
 ## Entwicklung und Prüfungen
 
-Stand Teil 115 (15.12.2026): **411 automatisierte Tests**, **152 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
+Stand Teil 116 (15.12.2026): **411 automatisierte Tests**, **152 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
 
 ```bash
 npm ci                           # esbuild (Build-Werkzeug, keine Laufzeitabhängigkeit der App)
@@ -262,7 +262,7 @@ timeout 280 node tests/final-browser.cjs   # Ansichten 390 px, Offline, Inbetrie
 python3 tools/release.py ../release      # Prod-Stand bauen, danach: node tests/isolation.e2e.mjs ../release
 ```
 
-Automatische Tests ersetzen keine Gerätetests: Ton (Gong, Ansagen, Musik), Bildschirmsperre und Vollbild werden zusätzlich auf echten iPhones geprüft ([Geräte-Checkliste](docs/geraete-checkliste.md)).
+Automatische Tests ersetzen keine Gerätetests: Ton (Gong, Ansagen, Musik), Bildschirmsperre und Vollbild werden zusätzlich auf echten iPhones geprüft ([Manuelle Tests](docs/manuelle-tests.md)).
 
 Der Build setzt die App aus `src/` zusammen (siehe Technik) und schreibt die lesbare Gesamtfassung nach `build/ringzeit.html` – genau diese Datei prüfen die Tests. App-Kennung und Name liest er aus `APP_ID`/`APP_NAME` in `src/app/06-storage.js`. `build/`, `pwa/` und `node_modules/` werden nicht hochgeladen.
 
@@ -326,7 +326,7 @@ ringzeit/
 | [Vorschlag GitHub Actions](docs/ci-vorschlag.md) | Automatische Prüfungen (nur Vorschlag) |
 | [Komponenten und Zusammenspiel](docs/komponenten.md) | Diagramme: Build, Schichten, App-Teile, Datenfluss, Speicher, „Wo ändere ich was?“ |
 | [Gesamtprüfung](docs/final-check.md) | automatische Belege, Befunde, Korrekturen |
-| [Geräte-Checkliste](docs/geraete-checkliste.md) | Prüfpunkte auf dem iPhone |
+| [Manuelle Tests](docs/manuelle-tests.md) | Prüfpunkte auf dem iPhone, offene Handtests seit Teil 95 |
 | [Trainer-Prüfliste](docs/trainer-pruefliste.md) | offene fachliche Fragen zum Abhaken |
 | [Taekwondo-Konzept](docs/taekwondo-concept.md) · [Box-Konzept](docs/boxing-concept.md) | Regeln, Grade, Trainingsmodell |
 | [Regel- und Trainingsquellen](docs/rules-sources.md) | Herausgeber, Fassung, Geltung |

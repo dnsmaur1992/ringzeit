@@ -198,10 +198,6 @@
     return `<div class="today" style="--tc:var(--c-${ty || "S"})">${heroScene(boxHero === true ? "box" : boxHero ? "kick" : pose, ty, calm, boxHero)}${greet.length ? `<div class="greet">${esc(greet.join(" · "))}</div>` : ""}<div class="tbody"><div style="min-width:0"><small>${esc(small)}</small><b>${esc(title)}</b>${meta ? `<div class="sub">${esc(meta)}</div>` : ""}</div>${btn}</div></div>`;
   }
   /* Things that need an answer: break, KO suspension, club attendance, missed sessions, results, weight class */
-  function promptsHtml() {
-    const r = promptsList();
-    return r.must.concat(r.list).join("");
-  }
   /* must: break and KO stay on top always; list: everything else, by importance (Today shows two, the rest folded) */
   function promptsList() {
     const td = iso(today()),

@@ -37,7 +37,7 @@ Cache-Speicher und sind nur über Schlüssel und Präfix getrennt. Darauf bauen 
    - `README.md`, `installieren.html`: Hinweis „Entwicklungsversion“ entfernen, Adressen `ringzeit-dev` → `ringzeit`.
    - `tests/training.test.mjs` (`RESUME_KEY`) und `tests/isolation.e2e.mjs`: Kennung anpassen. Den Isolationstest nur behalten, wenn Ringzeit Dev weiterläuft.
 4. **Cache-Aufräumen anpassen, falls Ringzeit Dev weiterläuft:** Mit `APP_ID = "ringzeit"` heißt das Präfix `ringzeit-`. Das passt auch auf die Caches von Ringzeit Dev (`ringzeit-dev-…`). Sie würden beim Aufräumen gelöscht, und Ringzeit Dev wäre bis zum nächsten Online-Start nicht offline nutzbar. Das ist dasselbe „Cacheproblem der stabilen App“ wie heute. Abhilfe in `tools/build_pwa.py` (sw.js, activate): `k.startsWith(PREFIX) && !k.startsWith("ringzeit-dev-") && k !== CACHE`.
-5. **Bauen und prüfen:** `python3 tools/build_pwa.py`, dann Suite, Baseline, `final-check.mjs`, `final-browser.cjs` (läuft gegen die Repo-Wurzel). Danach die Geräte-Checkliste (`docs/geraete-checkliste.md`) mit einer Kopie der echten Daten durchgehen.
+5. **Bauen und prüfen:** `python3 tools/build_pwa.py`, dann Suite, Baseline, `final-check.mjs`, `final-browser.cjs` (läuft gegen die Repo-Wurzel). Danach die Geräte-Checkliste (`docs/manuelle-tests.md`) mit einer Kopie der echten Daten durchgehen.
 6. **Veröffentlichen:** Hochladen ins stabile Repo, so wie bisher per Web-Upload. Die Nutzer bekommen die neue Version beim nächsten Start (die App-Seite wird zuerst aus dem Netz geladen) und sehen einmal „Was ist neu“.
 7. **Nachsorge:** In den ersten Tagen Rückmeldungen sammeln (Feedback-Formular, Profil → App & Daten).
 

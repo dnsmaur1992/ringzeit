@@ -415,8 +415,11 @@
        Längere Kombinationen sicher (2): as before – kickboxing 4–6 (partner big 4–6, short 3–4), boxing and taekwondo
        their longer combinations (partner big 6–8, short 3–5).
      Children keep their own rule (2–3 actions, no build-up). */
+  // (Teil 116) a cap on the length for one call (the coach calls of an endurance part), null = the level's length
+  let comboCap = null;
   function techSpec(lvl = techniqueLevel() || 0) {
     const sp = techSpec0(lvl);
+    if (comboCap) return { ...sp, len: [Math.min(sp.len[0], comboCap), Math.min(sp.len[1], comboCap)] };
     // (Teil 105) the goal „longer combinations“: the full length of the level, the level itself stays
     return sfBuild === "long" ? { ...sp, len: [sp.len[1], sp.len[1]] } : sp;
   }
