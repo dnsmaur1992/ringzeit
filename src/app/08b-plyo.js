@@ -335,7 +335,10 @@
   /* (Teil 118, Betreiber 15.12.2026: „er macht das nur alle 5 Sekunden – auf Nummer sicher gehen“) the cause: in the
      training mode the endurance part runs as a round (its block has rounds), and the round timer took the gap of the
      „Federn & Antritt“ commands (3–5 s) instead of the coach gap. Besides the fix, one guard for every coach call – the
-     endurance part as exercise or as round, the free round timer: never two within 10 s by the clock */
+     endurance part as exercise or as round: never two within 10 s by the clock (Teil 119: the free round timer has its
+     own, quicker pace) */
+  // (Teil 119) the free round timer: short combos, quicker – 2–2.5 s per action, at least 5 s
+  const ftGap = (n) => Math.max(5, Math.round((n || 2) * (2 + Math.random() * 0.5)));
   let coachLastAt = -Infinity;
   const coachHold = () => Date.now() - coachLastAt < 10000;
   const coachMark = () => (coachLastAt = Date.now());

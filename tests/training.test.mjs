@@ -9972,15 +9972,17 @@ test("Teil 115 (15.12.2026): the coach calls of the free round timer follow the 
   a.run("S.profile.level=2;S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';openFt();ui.ft.cfg={r:1,w:120,b:10,prep:false,warn:false,coach:true};ftStart();globalThis.__c=[];");
   for (let s = 0; s < 110; s++) {
     a.advance(1000);
-    a.run("if(ui.ft&&ui.ft.callTxt&&(!__c.length||__c[__c.length-1][1]!==ui.ft.lastCall))__c.push([ui.ft.callTxt,ui.ft.lastCall,ui.ft.nextGap])");
+    a.run("if(ui.ft&&ui.ft.callTxt&&(!__c.length||__c[__c.length-1][1]!==ui.ft.lastCall))__c.push([ui.ft.callTxt,ui.ft.lastCall,ui.ft.nextGap,ui.ft.callN])");
   }
   const c = JSON.parse(a.run("JSON.stringify(__c)"));
-  assert.ok(c.length >= 4 && c.length <= 18, JSON.stringify(c));
+  assert.ok(c.length >= 8 && c.length <= 24, JSON.stringify(c));
   for (let i = 1; i < c.length; i++) {
     const gap = c[i - 1][1] - c[i][1],
-      n = c[i - 1][0].split(" · ").length;
-    // (Teil 117: at least 10 s, 2.5–3 s per action)
-    assert.ok(gap >= 10 && gap <= Math.max(10, Math.round(3 * n)) + 1, JSON.stringify([c[i - 1], c[i], gap]));
+      n = c[i - 1][3]; // the actions of the combo as the app counts them (without a closing step)
+    // (Teil 119, Betreiber: „maximal 3er-Kombis und dafür schneller“ – separate from the endurance part: at most 3 actions,
+    // 2–2.5 s per action, at least 5 s)
+    assert.ok(n <= 3, JSON.stringify(c[i - 1]));
+    assert.ok(gap >= 5 && gap <= Math.max(5, Math.round(2.5 * n)) + 1, JSON.stringify([c[i - 1], c[i], gap]));
   }
 });
 

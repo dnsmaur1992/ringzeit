@@ -291,3 +291,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 15.12. | Teil 116 – Ausdauer-Kombis höchstens 3 (ab Stufe 2: 4) Aktionen, 2,5–3 s je Aktion, mind. 8 s; 7 tote Texte und eine Test-Hülle entfernt; Testlisten in docs/manuelle-tests.md gebündelt | 411 |
 | 15.12. | Teil 117 – Coach-Ansagen (Ausdauer und freier Rundentimer) höchstens alle 10 s, längere Kombis 2,5–3 s je Aktion | 411 |
 | 15.12. | Teil 118 – Ursache gefunden: im Trainingsmodus lief die Ausdauer als Runde mit 3–5 s Abstand; jetzt auch dort mind. 10 s, dazu eine gemeinsame 10-s-Sperre für alle Coach-Ansagen | 412 |
+| 15.12. | Teil 119 – freier Rundentimer getrennt: Coach-Kombis höchstens 3 Aktionen, 2–2,5 s je Aktion, mind. 5 s; Ausdauer bleibt bei mind. 10 s | 412 |

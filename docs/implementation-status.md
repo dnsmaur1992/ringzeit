@@ -2181,3 +2181,16 @@ auf Nummer sicher, dass 10 Sekunden gewartet wird.“
 - Neuer Test „Teil 118“: Grundlagenausdauer und Intervalle als Runde, drei Minuten im Rundentimer – kein Abstand unter
   10 s; dazu die Uhr-Sicherung. Der Test aus Teil 114 lässt die Uhr jetzt mitlaufen (sonst hält ihn die neue Sicherung
   an). Tests 412, Baseline unverändert.
+
+## Teil 119: Freier Rundentimer getrennt – kurze Kombis, schneller (15.12.2026)
+
+Betreiber 15.12.2026, 21:16: „Meinst du, es ist sinnvoll, beim freien Rundentimer auch so lange zu warten? Ich hätte für
+den freien Rundentimer eher gesagt maximal 3er-Kombis und dafür schneller. Kann man das trennen?“
+
+- **Freier Rundentimer mit Coach-Ansagen:** Kombis mit höchstens 3 Aktionen, die nächste nach 2–2,5 s je Aktion,
+  mindestens 5 s (2 Aktionen: 5 s, 3 Aktionen: 6–8 s). Die 10-s-Sperre der Ausdauer gilt hier nicht mehr.
+- **Ausdauer-Teile** (als Übung oder als Runde im Trainingsmodus) bleiben wie in Teil 118: höchstens 3 Aktionen
+  (ab Stufe 2: 4), mindestens 10 s, mit der gemeinsamen 10-s-Sperre.
+- Der Test aus Teil 115 prüft den freien Rundentimer jetzt mit höchstens 3 Aktionen und 5 s Mindestabstand; die Zahl
+  der Aktionen liest er aus der App (`callN`) statt aus dem angezeigten Text – beim ersten Prüflauf zählte er
+  „Sidekick mit Nachstellschritt“ fälschlich als Schritt. Mit 7 Startwerten geprüft. Tests 412, Baseline unverändert.
