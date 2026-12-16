@@ -10242,3 +10242,16 @@ test("Teil 123 (16.12.2026): a small plyo part in deload weeks and in the recove
   a.run("S.profile.ko={date:'2026-11-01'};");
   if (a.run("koLock('2026-11-04')")) assert.ok(!pmOf(unit("2026-11-04")), "after a KO: no plyo part");
 });
+
+test("Teil 124 (16.12.2026): split jumps switch the legs in the animation (lunge → up → the other leg in front → up)", () => {
+  const a = app();
+  const k = JSON.parse(a.run("JSON.stringify(SKETCH['pow.split_jumps'])"));
+  assert.equal(k.seq.length, 4);
+  // the front foot of the first lunge is the back foot of the second one, and the other way round
+  const [l1, up1, l2, up2] = k.seq;
+  assert.ok(l1.f[0] > l1.F[0] && l2.f[0] < l2.F[0], "the legs are switched");
+  assert.ok(up1.p[1] < l1.p[1] - 20 && up2.p[1] < l2.p[1] - 20, "in the air between the lunges");
+  // the still pictures (reduced motion) show the two lunges
+  assert.deepEqual([k.a.f, k.b.F], [l1.f, l2.F]);
+  assert.match(a.run("sketchSvg('pow.split_jumps')"), /data-mv="pow.split_jumps"/);
+});

@@ -2284,3 +2284,12 @@ Entlastung“, „Plyo auch bei Erholung“.
 - Tests: Federn-&-Antritt-Test (Entlastungswoche: jetzt ein kleiner Plyo-Teil statt keiner, weiter keine Drills);
   neuer Test „Teil 123“. Tests 415. **Baseline geändert:** die Kraft-Einheiten der Profile in der Entlastungswoche
   („+history“) haben jetzt den kleinen Plyo-Teil.
+
+## Teil 124: Ausfallschritt-Sprünge – Beinwechsel in der Animation (16.12.2026)
+
+Betreiber 16.12.2026: „Bei den Ausfallschritt-Sprüngen werden auf der Animation die Beine nicht gewechselt.“
+
+- Die Animation läuft jetzt in vier Bildern: Ausfallschritt → in der Luft, die Beine wechseln → Ausfallschritt mit dem
+  anderen Bein vorn → in der Luft → zurück. Neu dafür: Skizzen mit mehr als zwei Bildern (`seq`, 19b-motion.js); bei
+  reduzierter Bewegung zeigen die beiden Standbilder die zwei Ausfallschritte.
+- Neuer Test „Teil 124“. Tests 416. Baseline unverändert.

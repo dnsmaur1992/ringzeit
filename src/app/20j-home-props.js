@@ -226,9 +226,17 @@
         [192, 80],
       ],
     },
+    // (Teil 124, Betreiber 16.12.2026: „bei den Ausfallschritt-Sprüngen werden die Beine nicht gewechselt“) lunge → up, the
+    // legs pass each other → lunge with the other leg in front → up → back; the still picture shows both lunges
     "pow.split_jumps": {
       a: SKETCH["str.lunges"].b,
-      b: { h: [120, 30], s: [120, 54], p: [120, 88], f: [146, 130], F: [96, 134], ka: [1, -1], KA: [0, 1], w: [134, 92], W: [106, 92], ea: [0, 1] },
+      b: { ...SKETCH["str.lunges"].b, f: [84, 146], ka: [0, 1], F: [146, 148], KA: [1, -1], w: [112, 124], W: [120, 124] },
+      seq: [
+        SKETCH["str.lunges"].b,
+        { h: [120, 30], s: [118, 54], p: [116, 88], f: [126, 132], F: [104, 134], ka: [1, -1], KA: [1, -1], w: [132, 84], W: [104, 92], ea: [0, 1], EA: [0, 1] },
+        { ...SKETCH["str.lunges"].b, f: [84, 146], ka: [0, 1], F: [146, 148], KA: [1, -1], w: [112, 124], W: [120, 124] },
+        { h: [120, 30], s: [118, 54], p: [116, 88], f: [104, 134], F: [126, 132], ka: [1, -1], KA: [1, -1], w: [104, 92], W: [132, 84], ea: [0, 1], EA: [0, 1] },
+      ],
       arrow: [
         [186, 110],
         [186, 66],

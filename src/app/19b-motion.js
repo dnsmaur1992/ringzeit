@@ -376,6 +376,16 @@
       if (el.dataset.mv) {
         const k = SKETCH[el.dataset.mv];
         if (!k || !k.b || reduce) return;
+        // (Teil 124) a movement in more than two pictures (seq): one after the other in a loop, each held a moment
+        if (k.seq) {
+          const n = k.seq.length,
+            x = ((now % (n * 1400)) / 1400) | 0,
+            f = (now % 1400) / 1400,
+            v = f < 0.25 ? 0 : mvEase((f - 0.25) / 0.75);
+          g.innerHTML = mvLayer(mvLerp(k.seq[x], k.seq[(x + 1) % n], v), mvProps(k.props, k.props, 0));
+          if (!el.classList.contains("live")) el.classList.add("live");
+          return;
+        }
         const T = k.slow ? 8000 : 2800,
           u = mvPhase((now % T) / T);
         g.innerHTML = mvLayer(mvLerp(k.a, k.b, u), mvProps(k.props, k.pb || k.props, u));
