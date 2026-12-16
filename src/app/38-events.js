@@ -156,6 +156,7 @@
     if (ds.undo) return undoAction(ds.undo);
     if (ds.en) return energyAction(ds);
     if (ds.alt) return altAction(ds.alt);
+    if (ds.ladder) return ladderAction(ds.ladder);
     if (ds.ld || ds.ldon != null || ds.hday != null) return loadAction(ds);
     if (ds.guide || ds.wstep != null || ds.packOpen || ds.pack || ds.packAdd || ds.packReset)
       return guideAction(ds);

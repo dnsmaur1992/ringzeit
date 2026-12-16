@@ -2482,7 +2482,8 @@ test("15.11.2026 onboarding: nothing important can be skipped by accident – no
   assert.match(html(), /data-oloc="" aria-pressed="true"/);
   assert.match(html(), /Unterschiedlich: Neue Einheiten starten mit der Halle/);
   await a.click({ dataset: { oloc: "home" } });
-  assert.match(html(), /Zuhause: wenig Platz/);
+  // Teil 120: the place names say what counts (Betreiber 16.12.2026: "Zuhause / Garage", "Halle / Trainingsraum")
+  assert.match(html(), /Zuhause \/ Garage – wenig Platz/);
   assert.match(html(), /unter „Einheit anpassen“ ändern/);
   // about you: date of birth and limitations or "none"
   a.run("ui.onb.step=3;renderOnb();");
@@ -6668,9 +6669,9 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    // („Was ist neu“ 14, 15.12.2026: die Neuerungen vom 14. und 15.12. – the text of 13 was replaced, so the check follows it)
+    // („Was ist neu“ 15, 16.12.2026: the changes of Teil 114–120 – the text of 14 was replaced, so the check follows it)
     assert.equal(a.run('t("news").pts.length'),6);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Drei neue Schwerpunkte[\s\S]*Hüfte und Ellbogen[\s\S]*Ansagen offline/:/Three new focus goals[\s\S]*Hip and elbow[\s\S]*Calls offline/);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Körpergewicht in Stufen[\s\S]*Kontrast[\s\S]*Zuhause \/ Garage/:/Bodyweight in steps[\s\S]*Contrast[\s\S]*Home \/ garage/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);
@@ -10011,4 +10012,88 @@ test("Teil 118 (15.12.2026): the endurance part in the training mode runs as a r
   assert.equal(a.run("coachHold()"), true);
   a.advance(1100);
   assert.equal(a.run("coachHold()"), false);
+});
+
+test("Teil 120 (16.12.2026): at home with chair and small weights, the place names, the mat note, the bodyweight step ladders with their contrast forms", () => {
+  const a = app();
+  a.run("S.profile.level=2;S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.limits=[];S.profile.birthYear=1992;");
+  const ok = (key, loc, eq) => a.run(`okEx(EX['${key}'],'${loc}',${JSON.stringify(eq)})`);
+  // chair and small weights only at home and only when chosen; chair dips with the hands on the seat, not with a shoulder limit
+  assert.equal(ok("str.chair_step_ups", "home", ["chair"]), true);
+  assert.equal(ok("str.chair_step_ups", "home", []), false);
+  assert.equal(ok("str.chair_step_ups", "gym", ["chair"]), false);
+  assert.equal(ok("str.light_external_rotation", "home", ["light"]), true);
+  assert.equal(ok("str.chair_dips", "home", ["chair"]), true);
+  assert.match(a.run("EX['str.chair_dips'].dde"), /Sitzfläche \(nicht auf der Lehne\)/);
+  for (const k of ["str.light_external_rotation", "str.light_ytw_raises", "str.light_wrist_curls", "str.chair_dips"]) assert.equal(a.run(`hasKg('${k}')`), false, k + ": reps, no kilograms");
+  a.run("S.profile.limits=['shoulder'];");
+  assert.equal(ok("str.chair_dips", "home", ["chair"]), false);
+  a.run("S.profile.limits=[];");
+  // the place names say what counts
+  assert.match(a.run("t('locs').home"), /Zuhause \/ Garage/);
+  assert.match(a.run("t('locs').gym"), /Halle \/ Trainingsraum/);
+  assert.match(a.run("t('onbx').locDesc.gym"), /8–10 m/);
+  // every new exercise has a drawing and its coaching
+  const keys = JSON.parse(a.run("JSON.stringify(EX.slice(152).map(e=>e.key))"));
+  assert.equal(keys.length, 26);
+  for (const k of keys) assert.ok(a.run(`!!(SKETCH['${k}'] && EXTIPS['${k}'] && EXTIPS['${k}'].length===4)`), k);
+  // the forms of the ladders never come as a random pick
+  for (let i = 0; i < 30; i++) {
+    const picked = JSON.parse(a.run(`JSON.stringify(pickEx('str',8,'home',['bar','chair'],new Set()).map(x=>x.id).concat(pickEx('pow',4,'home',[],new Set()).map(x=>x.id)))`));
+    for (const id of picked) assert.ok(!a.run(`LADDER_ONLY.has('${id}')`), id);
+  }
+  // the step: without a test or a choice the pick stays; a test leads; a later own choice leads
+  assert.equal(a.run("ladderWant('push')"), null);
+  a.run("S.tests=[{date:'2026-10-01',scores:{str:1,spd:3,end:3,flx:3,tec:3}}];");
+  assert.equal(a.run("ladderWant('push')"), 1);
+  assert.equal(a.run("ladderPick('push',1,'home',[],'2026-11-02',new Set())"), "str.knee_push_ups");
+  a.run("S.profile.ladders={push:{i:4,d:'2026-10-20'}};");
+  assert.equal(a.run("ladderWant('push')"), 4);
+  // the step that does not fit (feet on the chair without a chair) goes down to the next one that does
+  assert.equal(a.run("ladderPick('push',4,'home',[],'2026-11-02',new Set())"), "str.close_push_ups");
+  assert.equal(a.run("ladderPick('push',4,'home',['chair'],'2026-11-02',new Set())"), "str.feet_elevated_push_ups");
+  // a newer test leads again
+  a.run("S.tests.push({date:'2026-10-25',scores:{str:5,spd:3,end:3,flx:3,tec:3}});");
+  assert.equal(a.run("ladderWant('push')"), 4);
+  // pull-ups: at the top the grip changes from week to week
+  const grips = new Set([0, 7, 14, 21].map((d) => a.run(`ladderPick('pull',2,'gym',['bar'],iso(addDays(parse('2026-11-02'),${d})),new Set())`)));
+  assert.equal(grips.size, 4);
+  // up: the target of the step twice, effort not too high → the next step is suggested
+  a.run(`S.log=S.log||[];[['2026-10-26'],['2026-10-29']].forEach(([d])=>S.log.push({date:d,type:'S',completed:true,inputConfirmed:true,rpe:6,tLo:5,tHi:7,perf:[{id:'str.knee_push_ups',sets:[{r:16},{r:15},{r:17}]}]}));`);
+  assert.equal(a.run("ladderReady('str.knee_push_ups','2026-11-02')"), true);
+  assert.equal(a.run("ladderReady('str.push_ups','2026-11-02')"), false);
+  // a strength unit: push-ups and squats carry their contrast form before them, the unit uses the steps
+  a.run("S.profile.ladders={};S.tests=[{date:'2026-10-25',scores:{str:3,spd:3,end:3,flx:3,tec:3}}];");
+  let pre = 0;
+  for (let i = 0; i < 12 && !pre; i++) {
+    const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-0${(i % 7) + 2}','S','gym',['bar'],{sport:'kickboxing',min:60}))`));
+    for (const b of s.blocks)
+      for (const it of b.items) {
+        if (!it.pre) continue;
+        pre++;
+        assert.equal(b.key, "str");
+        assert.ok(a.run(`EX['${it.pre}'].cat==='pow'`));
+        assert.equal(a.run(`LADDERS[LADDERS[LADDER_OF.get('${it.id}')].plyo].steps.includes('${it.pre}')`), true);
+      }
+  }
+  assert.ok(pre > 0, "contrast form before push-ups or squats");
+  // no contrast in a soft unit or for children and teens
+  const blocks = "[{key:'str',sets:'3× 8–10',items:[{kind:'ex',id:'str.push_ups'}]}]";
+  assert.equal(a.run(`(()=>{const b=${blocks};ladderApply(b,'gym',[],'2026-11-02',true);return !!b[0].items[0].pre})()`), false);
+  assert.equal(a.run(`(()=>{const b=${blocks};ladderApply(b,'gym',[],'2026-11-02',false);return b[0].items[0].pre})()`), "pow.clap_push_ups");
+  a.run("S.profile.birthYear=2013;");
+  assert.equal(a.run(`(()=>{const b=${blocks};ladderApply(b,'gym',[],'2026-11-02',false);return !!b[0].items[0].pre})()`), false);
+  a.run("S.profile.birthYear=1992;");
+  // "harder" on an open unit: the step is kept and the exercise changes
+  a.run(`(()=>{const s={date:'2026-11-03',type:'S',loc:'gym',eq:[],blocks:[{key:'str',sets:'3× 8–10',items:[{kind:'ex',id:'str.push_ups'}]}]};S.sessions['2026-11-03']=s;ui.sel='2026-11-03';})()`);
+  a.run("ladderAction('0.0.1')");
+  assert.equal(a.run("S.sessions['2026-11-03'].blocks[0].items[0].id"), "str.close_push_ups");
+  assert.equal(a.run("S.profile.ladders.push.i"), 3);
+  // a broken ladder state is dropped on load, a good one kept
+  a.run("S.profile.ladders={push:{i:99,d:'2026-11-01'},nope:{i:1,d:'2026-11-01'},squat:{i:1,d:'2026-11-01'}};");
+  const san = a.run("(()=>{const d=JSON.parse(JSON.stringify({profile:S.profile,sessions:{},log:[],tests:[]}));return JSON.stringify(sanitizeData(d).data.profile.ladders)})()");
+  assert.deepEqual(JSON.parse(san), { squat: { i: 1, d: "2026-11-01" } });
+  // the mat note: at home with jumps in the unit
+  const notes = JSON.parse(a.run("JSON.stringify([0,1,2,3,4,5].map(i=>buildSession('2026-11-0'+(i+2),'K','home',['rope'],{sport:'kickboxing',min:45})).filter(s=>s.blocks.some(b=>b.items.some(it=>it.id&&EX[it.id]&&HOME_JUMP.test(EX[it.id].key)))).map(s=>s.notes.join('|')))"));
+  for (const n of notes) assert.match(n, /Matte unterlegen/);
 });

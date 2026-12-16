@@ -292,3 +292,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 15.12. | Teil 117 – Coach-Ansagen (Ausdauer und freier Rundentimer) höchstens alle 10 s, längere Kombis 2,5–3 s je Aktion | 411 |
 | 15.12. | Teil 118 – Ursache gefunden: im Trainingsmodus lief die Ausdauer als Runde mit 3–5 s Abstand; jetzt auch dort mind. 10 s, dazu eine gemeinsame 10-s-Sperre für alle Coach-Ansagen | 412 |
 | 15.12. | Teil 119 – freier Rundentimer getrennt: Coach-Kombis höchstens 3 Aktionen, 2–2,5 s je Aktion, mind. 5 s; Ausdauer bleibt bei mind. 10 s | 412 |
+| 16.12. | Teil 120 – „Zuhause / Garage“ und „Halle / Trainingsraum“, Stuhl/Couch und kleine Gewichte zu Hause, Stuhl-Dips, Körpergewicht in Stufenleitern mit Fitnesstest und „Leichter/Schwerer“, Kontrast Sprung → Kraft, Matten-Hinweis | 413 |

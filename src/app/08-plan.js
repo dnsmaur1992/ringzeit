@@ -514,7 +514,8 @@
   // leg stretches in the cool-down – the stretching happens every time, not only in the mobility unit
   const KICK_COOL = ["cool.adductors_and_splits", "cool.hamstrings", "cool.hip_flexor_stretch"];
   const kickMobOn = () => !isBox() && !isTkd() && ["lc", "fc"].includes(discOf());
-  const IV_ONLY = (e) => e.key.startsWith("cond.iv_") || KICK_MOB_ONLY.has(e.key);
+  // (Teil 120) the new forms of the bodyweight ladders come only through their ladder (12b-ladders.js)
+  const IV_ONLY = (e) => e.key.startsWith("cond.iv_") || KICK_MOB_ONLY.has(e.key) || LADDER_ONLY.has(e.key);
   const NO_STUDIO = new Set(["cond.bear_crawl", "cond.sprints", "pow.broad_jumps", "cond.shuttle_runs"]);
   // Teil 91: the ITF fundamental exercises and the stance drill only in ITF units
   const ITF_ONLY_EX = new Set(["warm.saju_jirugi", "warm.saju_makgi", "warm.itf_stances"]);
@@ -2236,10 +2237,11 @@
   }
   /* Equipment that is relevant per session type – everything else the user selected is ignored */
   const EQ_FOR = {
-    T: ["partner", "group", "bag", "pads", "rope", "weights", "kb", "bb", "bands", "bar"],
-    C: ["partner", "group", "bag", "pads", "rope", "weights", "kb", "bb", "bands", "bar"],
+    // (Teil 120: + a stable chair / the couch and small weights – only at home, see setupFields)
+    T: ["partner", "group", "bag", "pads", "rope", "weights", "kb", "bb", "bands", "bar", "chair", "light"],
+    C: ["partner", "group", "bag", "pads", "rope", "weights", "kb", "bb", "bands", "bar", "chair", "light"],
     P: ["partner", "group", "bag"],
-    S: ["rope", "weights", "kb", "bb", "bands", "bar"],
+    S: ["rope", "weights", "kb", "bb", "bands", "bar", "chair", "light"],
     K: ["rope", "weights", "kb", "bands", "bar"],
     M: ["bands"],
   };
@@ -2693,6 +2695,8 @@
       .join("")}</div></div>`;
   }
   /* A built session carries its sport (default: main sport) and a stable id that links it to its log entry */
+  // (Teil 120) exercises with jumps or landings (rope, hops, jumps, burpees)
+  const HOME_JUMP = /^plyo\.|jump|rope|skater|burpee|pogo|hop|bounce/;
   function buildSession(dateStr, type, loc, eqIn, opts = {}) {
     buildSport = opts.sport || mainSport();
     buildDate = dateStr; // Federn & Antritt: the deload week of this date lowers the limits
@@ -2703,6 +2707,8 @@
     let s;
     try {
       s = buildSessionCore(dateStr, type, loc, eqIn, opts);
+      // (Teil 120) at home or in the garage the floor is often hard – with jumps in the unit, a mat goes underneath
+      if (loc === "home" && s.blocks.some((b) => b.items.some((it) => it.id && EX[it.id] && HOME_JUMP.test(EX[it.id].key)))) (s.notes = s.notes || []).push(t("matNote"));
       // (Teil 105) the unit carries the chosen goal: marked (for the two-of-three turn), its touches on the rounds
       if (sfBuild) {
         s.sfoc = sfBuild;
@@ -3439,6 +3445,8 @@
     if (hipLim() && theme) notes.push(t("hipNote"));
     if (elbLim() && theme && !isTkd()) notes.push(t("elbNote"));
     if (kneeAnk() && EXTRA[discOf()] && theme && !isTkd()) notes.push(t("noLowNote")(discOf()));
+    // (Teil 120) the step of each bodyweight ladder and the contrast form before push-ups and squats – before the targets
+    ladderApply(blocks, loc, eq, dateStr, load.deload || soft || work === "phys");
     return progressSession({
       date: dateStr,
       type,

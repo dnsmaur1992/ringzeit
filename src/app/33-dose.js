@@ -41,6 +41,13 @@
     "mob.adductor_rockbacks": ["je Seite 8, hinten 2 s halten", "8 per side, hold 2 s at the back"],
     "str.nordic_curls": ["3–6 Wdh., 3–5 s langsam absenken", "3–6 reps, lower over 3–5 s"],
     "str.band_external_rotation": ["12–15 Wdh., langsam", "12–15 reps, slowly"],
+    // Teil 120: at home with chair, couch and small weights
+    "str.chair_step_ups": ["8–12 pro Bein, langsam herunter", "8–12 per leg, step down slowly"],
+    "str.feet_elevated_push_ups": ["6–12 Wdh.", "6–12 reps"],
+    "str.couch_hip_thrust": ["12–15 Wdh., oben 2 s halten", "12–15 reps, hold 2 s at the top"],
+    "str.light_external_rotation": ["12–15 Wdh. je Arm, langsam", "12–15 reps per arm, slowly"],
+    "str.light_ytw_raises": ["je Buchstabe 8 Wdh., langsam", "8 reps per letter, slowly"],
+    "str.light_wrist_curls": ["15–20 Wdh. je Richtung", "15–20 reps each way"],
     "str.tibialis_raises": ["15–20 Wdh.", "15–20 reps"],
     // Federn & Antritt: landings that are counted, not timed
     "plyo.hop_stick": ["3 × 5 pro Bein · 2 s halten · 60 s Pause", "3 × 5 per leg · hold 2 s · 60 s rest"],
@@ -80,6 +87,7 @@
     "pow.lateral_bounds",
     "str.side_plank",
     "str.bird_dog",
+    "str.archer_push_ups",
   ]);
   /* one-legged exercises: the dose is per leg ("pro Bein") instead of "je Seite" */
   const DOSE_LEG = new Set([
@@ -94,6 +102,11 @@
     "str.single_leg_rdl",
     // Teil 99: per leg, logged left and right
     "str.band_side_kick",
+    // Teil 120
+    "str.chair_step_ups",
+    "str.split_squats",
+    "str.half_pistol_squats",
+    "str.single_leg_glute_bridge",
   ]);
   /* Teil 96 (Betreiber 09.12.2026): holds done once per side (side plank, Copenhagen plank) run like the one-leg exercises:
      side 1 → change → side 2, both entered (left/right), the weaker side counts. The change gets 10 s – you have to lie

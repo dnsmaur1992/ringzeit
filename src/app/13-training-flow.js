@@ -529,7 +529,7 @@
     const chips =
       ty === "P" || runOnly || studio || simpleView()
         ? []
-        : EQ_FOR[ty].filter((k) => t("equip")[k] && (k !== "pads" || has("partner")) && (!low || k === "bar"));
+        : EQ_FOR[ty].filter((k) => t("equip")[k] && (k !== "pads" || has("partner")) && (!low || k === "bar") && (!["chair", "light"].includes(k) || setup.loc === "home"));
     if (chips.length)
       h += `<div class="field"><span class="lab">${ty === "T" || ty === "C" ? t("suppEq") : t("equipQ")}</span><div class="chips">${chips.map((k) => `<button type="button" class="chip" data-eq="${k}" aria-pressed="${has(k)}">${t("equip")[k]}</button>`).join("")}</div></div>`;
     return h;
@@ -763,7 +763,7 @@ ${setupFields(setup, ty)}
         const x = exText(it.id),
           tr = tracksSets(it.id) && b.key !== "warm" && b.key !== "cool";
         const dz = it.target ? targetText(it.target, it.id) : doseTxt(it.id, b);
-        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr}>${tr ? `<span class="num">${pad(n + 1)}</span>` : checkButton(sess, bi, n, pad(n + 1), preview)}<div class="tx">${exName(it.id, x.name)}${dz ? `<br><span class="dose">${esc(dz)}</span>` : ""}${altBtn(sess, bi, n, preview)}<div>${esc(x.desc)}</div>${isFocusPrep(it) ? `<ol class="prepl">${prepLines(sess, it).map((l) => `<li>${esc(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>` : ""}${tr ? setsHtml(sess, bi, n, b, it.id, false, preview) : hasKg(it.id) ? setsHtml(sess, bi, n, b, it.id, true, preview) : ""}</div></div>`;
+        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr}>${tr ? `<span class="num">${pad(n + 1)}</span>` : checkButton(sess, bi, n, pad(n + 1), preview)}<div class="tx">${ladderPreHtml(it)}${exName(it.id, x.name)}${dz ? `<br><span class="dose">${esc(dz)}</span>` : ""}${altBtn(sess, bi, n, preview)}${ladderHtml(sess, bi, n, preview)}<div>${esc(x.desc)}</div>${isFocusPrep(it) ? `<ol class="prepl">${prepLines(sess, it).map((l) => `<li>${esc(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>` : ""}${tr ? setsHtml(sess, bi, n, b, it.id, false, preview) : hasKg(it.id) ? setsHtml(sess, bi, n, b, it.id, true, preview) : ""}</div></div>`;
       }
       if (!preview && !b.rounds) h += exerciseTimerHtml(sess, bi, n);
     });

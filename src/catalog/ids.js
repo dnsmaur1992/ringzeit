@@ -163,6 +163,34 @@ export const EX_KEYS = [
   "warm.skip_step_footwork", // 149
   "str.band_side_kick", // 150
   "cond.iv_shadow_range", // 151
+  // Teil 120 (16.12.2026): at home with a stable chair / the couch and small weights (water bottles)
+  "str.chair_step_ups", // 152
+  "str.feet_elevated_push_ups", // 153
+  "str.couch_hip_thrust", // 154
+  "str.light_external_rotation", // 155
+  "str.light_ytw_raises", // 156
+  "str.light_wrist_curls", // 157
+  // Teil 120: chair dips and the bodyweight step ladders with their plyometric forms
+  "str.chair_dips", // 158
+  "str.wall_push_ups", // 159
+  "str.knee_push_ups", // 160
+  "str.close_push_ups", // 161
+  "str.archer_push_ups", // 162
+  "str.bw_squats", // 163
+  "str.split_squats", // 164
+  "str.half_pistol_squats", // 165
+  "str.chin_ups", // 166
+  "str.close_pull_ups", // 167
+  "str.close_chin_ups", // 168
+  "str.single_leg_glute_bridge", // 169
+  "str.tabletop_bridge", // 170
+  "str.full_bridge", // 171
+  "str.lying_leg_raises", // 172
+  "str.hanging_leg_raises", // 173
+  "pow.chest_clap_push_ups", // 174
+  "pow.back_clap_push_ups", // 175
+  "pow.split_jumps", // 176
+  "pow.jump_squat_180", // 177
 ];
 const LEGACY = new Map(EX_KEYS.map((k, i) => [k, i]));
 /** old numeric id → stable id (anything else is returned unchanged) */

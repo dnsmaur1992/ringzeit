@@ -2576,6 +2576,7 @@
           "kind": "ex",
           "id": 22,
           "basic": true,
+          "pre": "pow.explosive_push_ups",
           "target": {
            "kind": "lc:0:S:regular:gym::8-12:3:r",
            "cycle": "base:2026-11-02",
@@ -7990,7 +7991,8 @@
          },
          {
           "kind": "ex",
-          "id": 54
+          "id": 54,
+          "pre": "pow.split_jumps"
          }
         ],
         "sets": "3×",
@@ -27410,7 +27412,8 @@
          },
          {
           "kind": "ex",
-          "id": 22
+          "id": 22,
+          "pre": "pow.clap_push_ups"
          }
         ],
         "sets": "3×",
@@ -47588,7 +47591,8 @@
          },
          {
           "kind": "ex",
-          "id": 54
+          "id": 54,
+          "pre": "pow.split_jumps"
          }
         ],
         "sets": "3×",
@@ -61712,7 +61716,8 @@
          {
           "kind": "ex",
           "id": 22,
-          "basic": true
+          "basic": true,
+          "pre": "pow.clap_push_ups"
          },
          {
           "kind": "ex",
@@ -61947,7 +61952,8 @@
          {
           "kind": "ex",
           "id": 22,
-          "basic": true
+          "basic": true,
+          "pre": "pow.clap_push_ups"
          },
          {
           "kind": "ex",

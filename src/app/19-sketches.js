@@ -37,7 +37,7 @@
   const skPolyBase = (pts, w, col) =>
     `<polyline points="${pts.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   /* equipment held in the hands is drawn in front of the figure, everything else behind it */
-  const SK_FRONT = new Set(["plate", "db", "kb", "handle", "band2", "towel"]);
+  const SK_FRONT = new Set(["plate", "db", "kb", "handle", "band2", "towel", "bottle"]);
   function skProp(pr) {
     const [k, a, b] = pr,
       L = SK.LINE;
@@ -51,6 +51,9 @@
     if (k === "pullbar")
       return `<line x1="70" y1="${a}" x2="170" y2="${a}" stroke="${L}" stroke-width="5" stroke-linecap="round"/><line x1="70" y1="${a}" x2="70" y2="2" stroke="${L}" stroke-width="3"/><line x1="170" y1="${a}" x2="170" y2="2" stroke="${L}" stroke-width="3"/>`;
     if (k === "rect") return `<rect x="${a[0]}" y="${a[1]}" width="${b[0]}" height="${b[1]}" rx="4" fill="#2a2e35"/>`;
+    // (Teil 120) a small water bottle: body and cap
+    if (k === "bottle")
+      return `<rect x="${a[0] - 4}" y="${a[1] - 9}" width="8" height="18" rx="3" fill="${SK.BRASS}"/><rect x="${a[0] - 2}" y="${a[1] - 13}" width="4" height="4" rx="1" fill="${L}"/>`;
     if (k === "cable")
       return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${L}" stroke-width="2"/><circle cx="${a[0]}" cy="${a[1]}" r="4" fill="${L}"/>`;
     if (k === "band")

@@ -133,6 +133,14 @@
         .map((x) => ({ k: x.k, start: x.start, end: x.end, ...sfR(x), ...(sfMet(x.met) ? { met: sfMet(x.met) } : {}) }))
         .slice(-20);
     if (p.sfocMig != null && p.sfocMig !== 1) delete p.sfocMig;
+    // (Teil 120) the step of each bodyweight ladder: { push: { i, d } } – an unknown ladder, a step outside it or a bad date goes
+    if (p.ladders != null) {
+      const o = {};
+      if (sanObj(p.ladders))
+        for (const [k, v] of Object.entries(p.ladders))
+          if (LADDERS[k] && sanObj(v) && Number.isInteger(v.i) && v.i >= 0 && v.i < LADDERS[k].steps.length && sanDate(v.d)) o[k] = { i: v.i, d: v.d };
+      p.ladders = o;
+    }
     // 6-week focus block (Prüfung 03.12.2026: was not checked – a wrong kind or date crashed the today page)
     if (p.block != null) {
       const b = p.block;

@@ -4,7 +4,7 @@ Zusammengeführt am 15.12.2026 (Teil 116) aus `geraete-checkliste.md`, `release-
 `winterarc-mobility-test.md`. Die beiden Test-Anleitungen `technik-fitness-test.md` und `einheiten-progression-test.md`
 bleiben eigene Dateien, weil sie je Repo verschieden sind (das Release-Werkzeug überträgt sie nicht).
 
-## Offene Handtests seit Teil 95 (Stand 15.12.2026)
+## Offene Handtests seit Teil 95 (Stand 16.12.2026)
 
 Kurz zusammengefasst, was seit Teil 95 nur auf dem iPhone geprüft werden kann – die Details stehen in den Berichten der
 einzelnen Teile (`implementation-status.md`). Automatisch geprüft ist alles andere.
@@ -22,6 +22,8 @@ einzelnen Teile (`implementation-status.md`). Automatisch geprüft ist alles and
 | Einschränkungen | Hüfte, Ellbogen, Knie (Copenhagen kurz) – Hinweise in der Einheit | 108 |
 | Entlastung | Keine automatische Entlastung mehr alle 5 Wochen | 112 |
 | „Was ist neu“ | Erscheint nach dem Update einmal | 113 |
+| Zuhause / Garage | Ortsnamen; Geräte „Stuhl / Couch“ und „Kleine Gewichte“ nur zu Hause; Matten-Hinweis bei Sprüngen | 120 |
+| Stufen | Kraft-Einheit: „Stufe X von Y“, „Leichter/Schwerer“ wechselt die Übung; ⚡-Zeile mit der Sprung-/Klatschform vor Liegestütz bzw. Kniebeuge | 120 |
 
 ## Geräte-Checkliste (Teil 7c)
 

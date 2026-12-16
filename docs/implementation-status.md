@@ -2194,3 +2194,32 @@ den freien Rundentimer eher gesagt maximal 3er-Kombis und dafür schneller. Kann
 - Der Test aus Teil 115 prüft den freien Rundentimer jetzt mit höchstens 3 Aktionen und 5 s Mindestabstand; die Zahl
   der Aktionen liest er aus der App (`callN`) statt aus dem angezeigten Text – beim ersten Prüflauf zählte er
   „Sidekick mit Nachstellschritt“ fälschlich als Schritt. Mit 7 Startwerten geprüft. Tests 412, Baseline unverändert.
+
+## Teil 120: Zuhause/Garage, Stuhl und kleine Gewichte, Körpergewicht in Stufen, Kontrast (16.12.2026)
+
+Betreiber 16.12.2026: Alltagsgegenstände zu Hause nur mit echtem Trainingseffekt (Stuhl, Couch, kleine Wasserflaschen –
+kein Rucksack, kein Ersatz für Springseil oder Klimmzugstange); „Zuhause / Garage“ und „Halle / Trainingsraum“ nach
+Platz; Dips nur mit den Händen auf der Sitzfläche eines Stuhls; „grundsätzlich alle möglichen plyometrischen
+Bewegungsformen … als Steigerungsform“, Klimmzug-Griffe, Brücke; Stufe „automatisch + Knopf … durch den Fitnesstest“;
+„immer zuerst eine Plyo-Übung und danach die jeweilige nicht Plyo-Übung dazu zum Auspumpen“.
+
+- **Ortsnamen:** „Zuhause / Garage“ (wenig Platz) und „Halle / Trainingsraum“ (viel Platz, ab etwa 8–10 m freier
+  Laufstrecke), in der Beschreibung erklärt. Zu Hause mit Sprüngen in der Einheit: Hinweis, auf hartem Boden eine Matte
+  unterzulegen.
+- **Neue Geräte (nur zu Hause):** „Stabiler Stuhl / Couch“ und „Kleine Gewichte (z. B. Wasserflaschen)“. Übungen:
+  Step-ups auf den Stuhl, Hip Thrust an der Couch, Trizeps-Dips am Stuhl (Hände auf der Sitzfläche), Außenrotation im
+  Seitliegen, Y-T-W-Heben, Handgelenk-Curls. Kleine Gewichte: Wiederholungen statt Kilo.
+- **Stufenleitern** (`src/app/12b-ladders.js`): Liegestütz (Wand → kniend → normal → eng → Füße auf dem Stuhl →
+  Archer), Kniebeuge (Körpergewicht → Split Squat → Bulgarian → einbeinig halbe Tiefe), Klimmzug (Hängen → negativ →
+  Klimmzug, oben wöchentlich wechselnd Ober-/Untergriff/eng), Brücke (Glute Bridge → einbeinig → Tischbrücke → Brücke),
+  Beinheben (liegend → hängend Knie → hängend gestreckt), Sprung- und Klatschformen (explosiv → Klatschen → an der Brust
+  → hinter dem Rücken; Sprungkniebeuge → Ausfallschritt-Sprünge → mit halber Drehung). Die Stufe kommt aus der eigenen
+  Wahl („Leichter“/„Schwerer“ an der Übung) oder dem letzten Fitnesstest (Liegestütz-Wert); ein neuerer Test führt
+  wieder. Zweimal hintereinander das Stufenziel geschafft (Anstrengung nicht zu hoch) → Vorschlag der nächsten Stufe.
+  Ohne Test und ohne Wahl bleibt die Auswahl der Planung unverändert. Die neuen Formen kommen nur über ihre Leiter.
+- **Kontrast:** Vor Liegestützen und Kniebeugen im Kraftblock steht die passende Sprung- bzw. Klatschform (3–5
+  explosiv, direkt danach die Kraftsätze). Nicht für Kinder und Jugendliche, nicht in Entlastung, Tapering, Erholung oder
+  bei körperlicher Arbeit, nicht wenn die Einschränkungen den Sprung ausschließen.
+- 26 neue Übungen (IDs 152–177, angehängt), alle mit Skizze und Technikhinweisen. Tests: der ID-Test erwartet 178
+  statt 152, der Onboarding-Test den neuen Ortsnamen; neuer Test „Teil 120“. Tests 413. **Baseline geändert:** in 6
+  Einheiten steht vor Liegestütz bzw. Kniebeuge jetzt die Kontrastform (`pre`), sonst identisch.
