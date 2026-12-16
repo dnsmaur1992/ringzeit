@@ -3082,18 +3082,22 @@
         // the finisher keeps its minutes („nicht ersetzen, nur ergänzen“) – the new parts come out of the strength part, whose
         // number of exercises follows its minutes (about 5 min each)
         // (Teil 122, Betreiber 16.12.2026: „überall umsetzen“) the fitness gym too – the jumps with bodyweight, the weights after
-        plyoMax = adultS && !load.deload && !soft && work !== "phys" ? plyoMaxPick(loc, eq).slice(0, rest >= 55 ? 2 : rest >= 25 ? 1 : 0) : [],
+        // (Teil 123, Betreiber 16.12.2026: „Kleiner Plyo-Teil bei Entlastung“, „Plyo auch bei Erholung“) in a deload week and in
+        // the recovery after a tournament a small plyo part keeps the speed: one exercise, two sets. Not in the taper right
+        // before the tournament (its strength sets are already explosive) and never after a KO.
+        plyoLite = load.deload || ph.phase === "recover",
+        plyoMax = adultS && !taper && !ko && work !== "phys" ? plyoMaxPick(loc, eq).slice(0, plyoLite ? (rest >= 25 ? 1 : 0) : rest >= 55 ? 2 : rest >= 25 ? 1 : 0) : [],
         plyo = !adultS && !low && !studio && !load.deload && ageGroup() !== "kids" && Math.random() < 0.5 ? plyoPick(2, loc, eq, used, "pow") : [],
         actMin = adultS && rest >= 30 ? 3 : 0,
         isoMin = adultS ? (rest >= 30 ? 4 : 3) : 0,
-        plyoMin = 3 * plyo.length + 4 * plyoMax.length,
+        plyoMin = 3 * plyo.length + (plyoLite ? 3 : 4) * plyoMax.length,
         pre = actMin + isoMin + plyoMin;
       if (actMin) {
         const act = actPick(loc, eq, used);
         if (act.length) blocks.push({ key: "warm", lbl: "act", min: actMin, items: act, sets: t("blk").sets.act });
       }
       if (plyo.length) blocks.push({ key: "plyo", lbl: "plyo", min: 3 * plyo.length, items: plyo });
-      if (plyoMax.length) blocks.push({ key: "pow", lbl: "plyoMax", min: 4 * plyoMax.length, items: plyoMax, sets: "3× " + t("blk").sets.max });
+      if (plyoMax.length) blocks.push({ key: "pow", lbl: "plyoMax", min: (plyoLite ? 3 : 4) * plyoMax.length, items: plyoMax, sets: (plyoLite ? "2× " : "3× ") + t("blk").sets.max });
       // boxing: a longer strength-endurance finisher (≈ 24 / 15 min of 39, 7b B7)
       const main = adultS ? rest - pre - (rest - Math.round(rest * (box ? 24 / 39 : 0.7))) : Math.round((rest - pre) * (box ? 24 / 39 : 0.7)),
         fin = rest - pre - main,

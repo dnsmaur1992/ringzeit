@@ -295,3 +295,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 16.12. | Teil 120 – „Zuhause / Garage“ und „Halle / Trainingsraum“, Stuhl/Couch und kleine Gewichte zu Hause, Stuhl-Dips, Körpergewicht in Stufenleitern mit Fitnesstest und „Leichter/Schwerer“, Kontrast Sprung → Kraft, Matten-Hinweis | 413 |
 | 16.12. | Teil 121 – Kraft-Einheit: Aktivierung → Plyo (so viele saubere Wdh. wie möglich, passend zur Kraftübung) → Kraft → Finisher unverändert → Halten zum Abschluss | 414 |
 | 16.12. | Teil 122 – Plyo-Teil der Kraft-Einheit auch im Fitnessstudio (Körpergewicht vor Langhantel/Geräten, gepaart); zwei Plyo-Übungen erst ab 55 min Hauptteil | 414 |
+| 16.12. | Teil 123 – kleiner Plyo-Teil (1 Übung, 2 Sätze) auch in Entlastungswochen und in der Erholung nach Turnieren; nicht im Tapering, nie nach KO | 415 |

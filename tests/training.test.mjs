@@ -2877,7 +2877,14 @@ test("17.11.2026 Federn & Antritt in the plan: strength first while fresh, one c
   plyoSet(a, "kickboxing", "", "lc", 1, "S.profile.birthYear=2016;");
   for (let i = 0; i < 12; i++) assert.ok(!plyoBuild(a, "S", "kickboxing", "", "lc").s.blocks.some((b) => b.key === "plyo" || b.lbl === "plyoMax"));
   plyoSet(a, "kickboxing", "", "lc", 1);
-  for (let i = 0; i < 12; i++) assert.ok(!plyoBuild(a, "S", "kickboxing", "", "lc", "2026-11-02").s.blocks.some((b) => b.key === "plyo" || b.lbl === "plyoMax"), "deload week");
+  // (Teil 123, Betreiber 16.12.2026: „Kleiner Plyo-Teil bei Entlastung“) a deload week keeps a small plyo part – one exercise,
+  // two sets – and no Federn & Antritt drills
+  for (let i = 0; i < 12; i++) {
+    const bl = plyoBuild(a, "S", "kickboxing", "", "lc", "2026-11-02").s.blocks;
+    assert.ok(!bl.some((b) => b.key === "plyo"), "deload week: no drills");
+    const pm = bl.find((b) => b.lbl === "plyoMax");
+    assert.ok(pm && pm.items.length === 1 && /^2×/.test(pm.sets), "deload week: a small plyo part");
+  }
 });
 test("17.11.2026 focus Federn & Antritt: guiding sentence, bounce rounds with commands, closing block of jump drills within the cap – not with knee or ankle limits", () => {
   const a = app();
@@ -10205,4 +10212,33 @@ test("Teil 121 (16.12.2026): the strength unit – warm-up, activation, plyo par
   assert.equal(a.run("blkName({key:'warm',lbl:'act'})"), "Aktivierung");
   assert.equal(a.run("blkName({key:'core',lbl:'iso'})"), "Halten zum Abschluss");
   assert.equal(a.run("blkName({key:'pow',lbl:'plyoMax'})"), "Plyo – explosiv");
+});
+
+test("Teil 123 (16.12.2026): a small plyo part in deload weeks and in the recovery after a tournament – none in the taper or after a KO", () => {
+  const a = app();
+  a.run("S.profile.level=1;S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.limits=[];S.profile.birthYear=1992;");
+  const unit = (ds) => JSON.parse(a.run(`JSON.stringify(buildSession('${ds}','S','gym',[],{sport:'kickboxing',min:75}))`));
+  const pmOf = (s) => s.blocks.find((b) => b.lbl === "plyoMax");
+  // recovery after a tournament (the days right after it)
+  a.run("S.profile.comps=[{date:'2026-11-07',name:'Cup',kind:'comp'}];");
+  const phases = JSON.parse(a.run("JSON.stringify(['2026-11-03','2026-11-05','2026-11-09','2026-11-10'].map(d=>[d,phaseInfo(d).phase]))"));
+  let rec = 0,
+    tap = 0;
+  for (const [ds, ph] of phases) {
+    const pm = pmOf(unit(ds));
+    if (ph === "recover") {
+      rec++;
+      assert.ok(pm && pm.items.length === 1 && /^2×/.test(pm.sets), ds + " recovery: one exercise, two sets");
+      assert.match(a.run(`doseTxt('${pm.items[0].id}',${JSON.stringify(pm)})`), /^2 × so viele saubere Wdh\./);
+    }
+    if (ph === "taper") {
+      tap++;
+      assert.ok(!pm, ds + " taper: no plyo part");
+    }
+  }
+  assert.ok(rec > 0 && tap > 0, JSON.stringify(phases));
+  a.run("S.profile.comps=[];");
+  // after a KO: none
+  a.run("S.profile.ko={date:'2026-11-01'};");
+  if (a.run("koLock('2026-11-04')")) assert.ok(!pmOf(unit("2026-11-04")), "after a KO: no plyo part");
 });

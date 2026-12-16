@@ -2269,3 +2269,18 @@ danach die Geräte?“
 - Tests: Teil-121-Test prüft jetzt den Plyo-Teil im Studio (Körpergewicht, direkt vor der Kraft) und die Paarung mit
   Langhantel und Bankdrücken; im Studio-Test (18.11.) nur ein Kommentar. Tests 414. **Baseline geändert:** die
   Kraft-Einheiten im Studio (Plyo-Teil) und in der Halle (eine statt zwei Plyo-Übungen, eine Kraftübung mehr).
+
+## Teil 123: Kleiner Plyo-Teil auch bei Entlastung und Erholung (16.12.2026)
+
+Betreiber 16.12.2026 (Bild: Kraft-Einheit „2× 8–10 · Heute ohne Steigerung“ ohne Plyo-Teil): „Kleiner Plyo-Teil bei
+Entlastung“, „Plyo auch bei Erholung“.
+
+- In einer **Entlastungswoche** und in der **Erholung nach einem Turnier** hat die Kraft-Einheit jetzt einen kleinen
+  Plyo-Teil: **1 Übung, 2 Sätze** („2 × so viele saubere Wdh. wie möglich …“, 3 min), damit die Schnellkraft erhalten
+  bleibt. Kein Plyo-Teil im **Tapering** direkt vor dem Turnier (die Kraftsätze sind dort schon explosiv) und **nie nach
+  einem KO**.
+- Hinweis: Schon geplante Einheiten bleiben, wie sie sind (vom Betreiber so gewählt) – eine vor dem Update geplante
+  Einheit bekommt den neuen Aufbau über „Einheit anpassen“ → neu erstellen.
+- Tests: Federn-&-Antritt-Test (Entlastungswoche: jetzt ein kleiner Plyo-Teil statt keiner, weiter keine Drills);
+  neuer Test „Teil 123“. Tests 415. **Baseline geändert:** die Kraft-Einheiten der Profile in der Entlastungswoche
+  („+history“) haben jetzt den kleinen Plyo-Teil.
