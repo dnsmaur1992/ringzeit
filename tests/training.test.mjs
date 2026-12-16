@@ -1491,7 +1491,9 @@ test("player: strength steps show the set table; a circuit lap shows only its ow
   if (lapIdx >= 0) {
     a.run(`playerGo(${lapIdx})`);
     const lap = a.run("workoutHtml()");
-    assert.equal((lap.match(/data-f="r"/g) || []).length, 1);
+    // (Teil 121) the first lap can be the isometric close: a side plank has one set with a field per side (rL, rR)
+    const f = lap.match(/data-f="r[LR]?"/g) || [];
+    assert.ok(f.length === 1 || (f.length === 2 && f.includes('data-f="rL"') && f.includes('data-f="rR"')), f.join());
     assert.match(lap, /data-i="1"/);
   }
 });
@@ -2817,7 +2819,10 @@ test("17.11.2026 Federn & Antritt: no drill text (name, description, form cues; 
 });
 test("17.11.2026 Federn & Antritt in the plan: strength first while fresh, one command round in conditioning, one drill before the circuit of technique & conditioning, never over the cap", () => {
   const a = app({ every: 5 });
-  const seen = { S: 0, K: 0, C: 0 };
+  // (Teil 121, Betreiber 16.12.2026) adult strength units have their own plyo part (jump and clap forms, plyoMax) right after
+  // the activation; Federn & Antritt drills stay in strength units for teens – checked below
+  const seen = { S: 0, K: 0, C: 0 },
+    seenMax = { n: 0 };
   for (const [sp, sty, disc] of PLYO_UNITS)
     for (const lv of [0, 2]) {
       plyoSet(a, sp, sty, disc, lv);
@@ -2826,6 +2831,16 @@ test("17.11.2026 Federn & Antritt in the plan: strength first while fresh, one c
           const { s, load, L } = plyoBuild(a, ty, sp, sty, disc);
           assert.ok(within(load, L), `${sp}/${sty || disc} L${lv} ${ty}: ${JSON.stringify([load, L])}`);
           const pl = s.blocks.flatMap((b, bi) => b.items.map((it) => ({ ...it, bi, key: b.key }))).filter((it) => it.id && it.id.startsWith("plyo."));
+          if (ty === "S") {
+            const pm = s.blocks.findIndex((b) => b.lbl === "plyoMax");
+            assert.ok(!pl.length, "adults: no Federn & Antritt drills in strength units");
+            if (pm >= 0) {
+              seenMax.n++;
+              assert.equal(s.blocks[pm - 1].key, "warm", "after the warm-up and the activation");
+              assert.equal(s.blocks[pm + 1].key, "str", "right before the strength part");
+              assert.ok(s.blocks[pm].items.every((it) => a.run(`EX['${it.id}'].cat`) === "pow"));
+            }
+          }
           if (!pl.length) continue;
           seen[ty]++;
           if (ty === "S") {
@@ -2847,12 +2862,22 @@ test("17.11.2026 Federn & Antritt in the plan: strength first while fresh, one c
           }
         }
     }
-  for (const ty of "SKC") assert.ok(seen[ty] > 10, `${ty} gets drills now and then (${seen[ty]})`);
+  for (const ty of "KC") assert.ok(seen[ty] > 10, `${ty} gets drills now and then (${seen[ty]})`);
+  assert.ok(seenMax.n > 10, `adult strength units get the plyo part (${seenMax.n})`);
+  // teens keep Federn & Antritt in strength units now and then
+  plyoSet(a, "kickboxing", "", "lc", 1, "S.profile.birthYear=2010;");
+  let teen = 0;
+  for (let i = 0; i < 20; i++) {
+    const s = plyoBuild(a, "S", "kickboxing", "", "lc").s;
+    if (s.blocks[1].key === "plyo") teen++;
+    assert.ok(!s.blocks.some((b) => b.lbl === "plyoMax"), "teens: no max-rep plyo part");
+  }
+  assert.ok(teen > 3, `teens: Federn & Antritt (${teen})`);
   // children and deload weeks: no jump block in strength units
   plyoSet(a, "kickboxing", "", "lc", 1, "S.profile.birthYear=2016;");
-  for (let i = 0; i < 12; i++) assert.ok(!plyoBuild(a, "S", "kickboxing", "", "lc").s.blocks.some((b) => b.key === "plyo"));
+  for (let i = 0; i < 12; i++) assert.ok(!plyoBuild(a, "S", "kickboxing", "", "lc").s.blocks.some((b) => b.key === "plyo" || b.lbl === "plyoMax"));
   plyoSet(a, "kickboxing", "", "lc", 1);
-  for (let i = 0; i < 12; i++) assert.ok(!plyoBuild(a, "S", "kickboxing", "", "lc", "2026-11-02").s.blocks.some((b) => b.key === "plyo"), "deload week");
+  for (let i = 0; i < 12; i++) assert.ok(!plyoBuild(a, "S", "kickboxing", "", "lc", "2026-11-02").s.blocks.some((b) => b.key === "plyo" || b.lbl === "plyoMax"), "deload week");
 });
 test("17.11.2026 focus Federn & Antritt: guiding sentence, bounce rounds with commands, closing block of jump drills within the cap – not with knee or ankle limits", () => {
   const a = app();
@@ -3254,6 +3279,7 @@ test("18.11.2026 fitness gym strength unit: cardio warm-up, machines per pattern
         const tag = `${sp} F${fb} #${i}`;
         assert.equal(s.loc, "studio", tag);
         assert.deepEqual(s.blocks.find((b) => b.key === "warm").items.map((x) => x.id), ["warm.cardio_machine", "warm.joint_mobility", "warm.dynamic_stretching"], tag);
+        // (Teil 122: no Federn & Antritt drills and no hardening; the bodyweight plyo part before the weights is wanted here too)
         assert.ok(!s.blocks.some((b) => ["plyo", "hard", "wrist"].includes(b.key)), tag + " " + s.blocks.map((b) => b.key));
         const ids = s.blocks.flatMap((b) => b.items.map((x) => x.id));
         for (const id of ids) assert.ok(a.run(`okEx(EX['${id}'],'studio',['weights','kb','bb','bar','studio'])`), `${tag}: ${id}`);
@@ -5644,7 +5670,9 @@ test("7b B7: boxing conditioning in 3-minute rounds (≈33 min), strength 24 + f
   assert.ok(c.min >= 31 && c.min <= 34, String(c.min));
   assert.ok(blk(k, (b) => b.key === "core").min <= 8);
   const s = sess7(a, "boxing", "S");
-  assert.equal(blk(s, (b) => b.key === "str").min, 24);
+  // (Teil 121) the finisher keeps its 15 min; the 24 strength minutes now hold activation, plyo part, strength and holds
+  const mins = (f) => s.blocks.filter(f).reduce((x, b) => x + b.min, 0);
+  assert.equal(mins((b) => b.key === "str" || b.key === "pow" || ["act", "iso"].includes(b.lbl)), 24);
   assert.equal(blk(s, (b) => b.key === "cond").min, 15);
   const m = sess7(a, "boxing", "M", { min: 45 });
   assert.equal(blk(m, (b) => b.key === "mob").min, 22);
@@ -5654,7 +5682,9 @@ test("7b B7: boxing conditioning in 3-minute rounds (≈33 min), strength 24 + f
   // kickboxing keeps its blocks
   const kk = sess7(a, "kickboxing", "K");
   assert.equal(blk(kk, (b) => b.key === "cond").w, 120);
-  assert.equal(blk(sess7(a, "kickboxing", "S"), (b) => b.key === "str").min, 27);
+  // (Teil 121) the 27 strength minutes now hold activation, plyo part, strength and holds; the finisher keeps its minutes
+  const kS = sess7(a, "kickboxing", "S");
+  assert.equal(kS.blocks.filter((b) => b.key === "str" || b.key === "pow" || ["act", "iso"].includes(b.lbl)).reduce((x, b) => x + b.min, 0), 27);
   // (Teil 77: light and full contact get the fixed kicker mobility with its phases; Kick-Light keeps its plain mobility)
   a.run("S.profile.disc='kl'");
   assert.ok(!blk(sess7(a, "kickboxing", "M", { min: 45 }), (b) => b.lbl));
@@ -5834,7 +5864,8 @@ test("7b-2: strength, conditioning and mobility picks follow the main sport; bas
   const pick = (sp, st, ty, o = {}) => {
     a.run(`S.profile.sport='${sp}';S.profile.birthYear=1995;S.profile.level=1;S.profile.limits=${JSON.stringify(o.lim || [])};${st ? `S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${st}'});` : ""}`);
     const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-02','${ty}','gym',['bag','rope','weights','kb','bands'],{sport:'${sp}',min:${ty === "M" ? 45 : 60}${st ? `,tstyle:'${st}'` : ""}}))`));
-    const items = s.blocks.filter((b) => !["warm", "cool", "main", "hard", "wrist"].includes(b.key)).flatMap((b) => b.items).filter((it) => it.kind === "ex");
+    // (Teil 121) the plyo part and the isometric close of the strength unit have their own short lists – not sport picks
+    const items = s.blocks.filter((b) => !["warm", "cool", "main", "hard", "wrist"].includes(b.key) && !["plyoMax", "iso"].includes(b.lbl)).flatMap((b) => b.items).filter((it) => it.kind === "ex");
     return { s, extra: items.filter((it) => !it.basic).map((it) => it.id), basic: items.filter((it) => it.basic).map((it) => it.id) };
   };
   for (const [sp, st, k] of [["boxing", "", "boxing"], ["taekwondo", "wt", "wt"], ["taekwondo", "itf", "itf"]]) {
@@ -5845,10 +5876,14 @@ test("7b-2: strength, conditioning and mobility picks follow the main sport; bas
       for (let i = 0; i < 20; i++) {
         const r = pick(sp, st, ty);
         r.extra.forEach((id) => { n++; if (all.has(id)) f++; seen.add(id); });
-        if (ty === "S") assert.ok(r.basic.length >= 3, "basic lifts stay");
+        if (ty === "S") assert.ok(r.basic.length >= 2, "basic lifts stay");
       }
+      // (Teil 121) the strength part of a 60-min strength unit is now as long as its basic lifts (activation, plyo part and
+      // holds take the other minutes) – the sport picks are checked where there are any
+      if (ty === "S" && n === 0) continue;
       assert.ok(f / n >= 0.7, `${k} ${ty}: focus share ${f}/${n}`);
-      assert.ok(seen.size >= 4, `${k} ${ty}: variety ${[...seen].join()}`);
+      // (Teil 121) a strength unit has fewer free slots next to its basic lifts: three different picks in 20 units
+      assert.ok(seen.size >= (ty === "S" ? 3 : 4), `${k} ${ty}: variety ${[...seen].join()}`);
     }
   }
   // the basic lifts are the same in every sport
@@ -6669,9 +6704,9 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    // („Was ist neu“ 15, 16.12.2026: the changes of Teil 114–120 – the text of 14 was replaced, so the check follows it)
-    assert.equal(a.run('t("news").pts.length'),6);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Körpergewicht in Stufen[\s\S]*Kontrast[\s\S]*Zuhause \/ Garage/:/Bodyweight in steps[\s\S]*Contrast[\s\S]*Home \/ garage/);
+    // („Was ist neu“ 16, 16.12.2026: the new order of the strength unit (Teil 121) – the text of 15 was replaced, so the check follows it)
+    assert.equal(a.run('t("news").pts.length'),2);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Neuer Aufbau der Kraft-Einheit[\s\S]*Ausfallschritt-Sprünge/:/New order of the strength unit[\s\S]*split jumps/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);
@@ -10076,6 +10111,13 @@ test("Teil 120 (16.12.2026): at home with chair and small weights, the place nam
         assert.equal(a.run(`LADDERS[LADDERS[LADDER_OF.get('${it.id}')].plyo].steps.includes('${it.pre}')`), true);
       }
   }
+  // (Teil 121) a strength unit has its own plyo part instead of the contrast line – shorter units still get the line
+  assert.equal(pre, 0, "no contrast line next to the plyo part");
+  for (let i = 0; i < 12 && !pre; i++) {
+    const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-0${(i % 7) + 2}','S','gym',[],{sport:'kickboxing',min:30}))`));
+    if (s.blocks.some((b) => b.lbl === "plyoMax")) continue;
+    for (const b of s.blocks) for (const it of b.items) if (it.pre) pre++;
+  }
   assert.ok(pre > 0, "contrast form before push-ups or squats");
   // no contrast in a soft unit or for children and teens
   const blocks = "[{key:'str',sets:'3× 8–10',items:[{kind:'ex',id:'str.push_ups'}]}]";
@@ -10096,4 +10138,71 @@ test("Teil 120 (16.12.2026): at home with chair and small weights, the place nam
   // the mat note: at home with jumps in the unit
   const notes = JSON.parse(a.run("JSON.stringify([0,1,2,3,4,5].map(i=>buildSession('2026-11-0'+(i+2),'K','home',['rope'],{sport:'kickboxing',min:45})).filter(s=>s.blocks.some(b=>b.items.some(it=>it.id&&EX[it.id]&&HOME_JUMP.test(EX[it.id].key)))).map(s=>s.notes.join('|')))"));
   for (const n of notes) assert.match(n, /Matte unterlegen/);
+});
+
+test("Teil 121 (16.12.2026): the strength unit – warm-up, activation, plyo part (as many clean reps as possible, matching the strength exercises), strength, finisher kept, holds to close", () => {
+  const a = app();
+  a.run("S.profile.level=1;S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.limits=[];S.profile.birthYear=1992;");
+  let n = 0;
+  for (let i = 0; i < 14; i++) {
+    const ds = `2026-11-${String(3 + (i % 5)).padStart(2, "0")}`;
+    const s = JSON.parse(a.run(`JSON.stringify(buildSession('${ds}','S','gym',['bar'],{sport:'kickboxing',min:60}))`));
+    const tag = s.blocks.map((b) => b.key + (b.lbl ? "/" + b.lbl : ""));
+    const at = (x) => tag.indexOf(x);
+    if (at("pow/plyoMax") < 0) continue;
+    n++;
+    // the order: warm-up → activation → plyo → strength → finisher → holds → (hardening) → cool-down
+    assert.ok(at("warm") === 0 && at("warm/act") === 1 && at("pow/plyoMax") === 2 && at("str") === 3, tag.join());
+    assert.ok(at("cond") > at("str") && at("core/iso") > at("cond") && at("cool") > at("core/iso"), tag.join());
+    // the plyo part: the jump or clap form that fits a strength exercise of the unit
+    const pm = s.blocks[at("pow/plyoMax")],
+      st = s.blocks[at("str")].items.map((it) => it.id);
+    for (const it of pm.items) {
+      assert.ok(a.run(`['plyoLeg','plyoPush'].includes(LADDER_OF.get('${it.id}'))`), it.id);
+      assert.ok(st.some((x) => a.run(`(LADDERS[LADDER_OF.get('${x}')]||{}).plyo||PLYO_OF['${x}']||''`) === a.run(`LADDER_OF.get('${it.id}')`)), it.id + " pairs with " + st.join());
+    }
+    assert.match(a.run(`doseTxt('${pm.items[0].id}',${JSON.stringify(pm)})`), /so viele saubere Wdh\. wie möglich.*Schluss, sobald Höhe, Tempo oder Landung nachlassen/);
+    // the holds close the unit and are holds
+    for (const it of s.blocks[at("core/iso")].items) assert.ok(a.run(`TIMED.has('${it.id}')`), it.id);
+    // no contrast line next to the plyo part
+    assert.ok(!s.blocks.some((b) => b.items.some((it) => it.pre)));
+    // the finisher keeps its minutes (≈ 30 % of the main part), strength gets about 5 min per exercise
+    const stb = s.blocks[at("str")];
+    assert.ok(stb.items.length <= Math.max(2, Math.floor(stb.min / 5)), JSON.stringify([stb.min, stb.items.length]));
+  }
+  assert.ok(n > 5, "adult strength units get the plyo part");
+  // the split squat gets the split jump
+  assert.equal(a.run("plyoFor('str.split_squats','gym',[],'2026-11-04',new Set())"), "pow.split_jumps");
+  assert.equal(a.run("plyoFor('str.bulgarian_split_squats','gym',[],'2026-11-04',new Set())"), "pow.split_jumps");
+  // a knee limit: no jumps – the push-up keeps its clap form
+  a.run("S.profile.limits=['knee'];");
+  assert.equal(a.run("plyoFor('str.split_squats','gym',[],'2026-11-04',new Set())"), null);
+  for (let i = 0; i < 6; i++) {
+    const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-0${3 + (i % 5)}','S','gym',[],{sport:'kickboxing',min:60}))`));
+    for (const b of s.blocks.filter((x) => x.lbl === "plyoMax")) for (const it of b.items) assert.equal(a.run(`LADDER_OF.get('${it.id}')`), "plyoPush");
+  }
+  a.run("S.profile.limits=[];");
+  // (Teil 122, Betreiber: „überall umsetzen“) the fitness gym too: bodyweight jumps first, then the weights – paired with the
+  // barbell squat, the leg press, the bench press; physical work and deload weeks have no plyo part
+  let gymMax = 0;
+  for (let i = 0; i < 6; i++) {
+    const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-0${3 + (i % 5)}','S','studio',['weights','kb','bb','bar','studio'],{sport:'kickboxing',min:60}))`));
+    const pm = s.blocks.find((b) => b.lbl === "plyoMax");
+    if (pm) {
+      gymMax++;
+      for (const it of pm.items) assert.ok(a.run(`EX['${it.id}'].eq===''`), it.id + ": bodyweight");
+      assert.equal(s.blocks[s.blocks.indexOf(pm) + 1].key, "str");
+    }
+    assert.ok(s.blocks.some((b) => b.lbl === "iso"), "the holds close the unit in the fitness gym too");
+  }
+  assert.ok(gymMax >= 5, "the fitness gym gets the plyo part");
+  assert.equal(a.run("plyoFor('str.barbell_back_squat','studio',['bb','studio'],'2026-11-04',new Set())"), "pow.jump_squats");
+  assert.ok(a.run("LADDERS.plyoPush.steps.includes(plyoFor('str.bench_press','studio',['bb','studio'],'2026-11-04',new Set()))"));
+  a.run("S.profile.work='phys';");
+  for (let i = 0; i < 6; i++) assert.ok(!JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-0${3 + (i % 5)}','S','gym',[],{sport:'kickboxing',min:60}))`)).blocks.some((b) => b.lbl === "plyoMax"));
+  a.run("delete S.profile.work;");
+  // labels
+  assert.equal(a.run("blkName({key:'warm',lbl:'act'})"), "Aktivierung");
+  assert.equal(a.run("blkName({key:'core',lbl:'iso'})"), "Halten zum Abschluss");
+  assert.equal(a.run("blkName({key:'pow',lbl:'plyoMax'})"), "Plyo – explosiv");
 });

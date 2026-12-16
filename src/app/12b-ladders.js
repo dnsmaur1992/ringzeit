@@ -89,11 +89,58 @@
     }
     return null;
   }
+  /* (Teil 121) the jump or clap form that fits a strength exercise: the split squat gets the split jump, the single-leg
+     squat the half turn; otherwise the step of the jump/clap ladder (or its first one) */
+  const PLYO_PAIR = {
+    "str.bw_squats": "pow.jump_squats",
+    "str.split_squats": "pow.split_jumps",
+    "str.bulgarian_split_squats": "pow.split_jumps",
+    "str.half_pistol_squats": "pow.jump_squat_180",
+  };
+  // strength exercises outside the ladders with the same pattern
+  // (Teil 122) with weights and machines too: the plyo form stays bodyweight – the weight comes after the jumps
+  const PLYO_OF = {
+    "str.lunges": "plyoLeg",
+    "str.goblet_squats": "plyoLeg",
+    "str.barbell_back_squat": "plyoLeg",
+    "str.leg_press": "plyoLeg",
+    "str.bench_press": "plyoPush",
+    "str.dumbbell_press": "plyoPush",
+    "str.chest_press_machine": "plyoPush",
+  };
+  PLYO_PAIR["str.lunges"] = "pow.split_jumps";
+  function plyoFor(key, loc, eq, ds, used) {
+    const k = LADDER_OF.get(key),
+      pk = (k && LADDERS[k].plyo) || PLYO_OF[key];
+    if (!pk) return null;
+    const pair = PLYO_PAIR[key];
+    if (pair && !used.has(pair) && okEx(EX[pair], loc, eq)) return pair;
+    return ladderPick(pk, ladderWant(pk) ?? (pair ? ladderStepOf(pk, pair) : 0), loc, eq, ds, used);
+  }
+  /* (Teil 121) the strength unit: placeholders for the plyo part (their forms follow the strength exercises in
+     ladderApply), the activation and the isometric close */
+  function plyoMaxPick(loc, eq) {
+    return ["pow.jump_squats", "pow.explosive_push_ups"].filter((k) => okEx(EX[k], loc, eq)).map((id) => ({ kind: "ex", id }));
+  }
+  const ACT_EX = ["str.glute_bridges", "str.band_external_rotation", "str.band_face_pulls", "str.light_external_rotation", "str.bird_dog", "str.dead_bugs", "str.tibialis_raises"],
+    ISO_EX = ["str.plank", "str.side_plank", "str.hollow_hold", "str.copenhagen_plank", "str.dead_hang", "str.single_leg_kick_hold"];
+  function fromList(list, n, loc, eq, used) {
+    const out = shuffle(list.filter((k) => EX[k] && !used.has(k) && okEx(EX[k], loc, eq))).slice(0, n);
+    out.forEach((k) => used.add(k));
+    return out.map((id) => ({ kind: "ex", id }));
+  }
+  // the bands first when they are there (shoulder and hip awake), then the floor
+  const actPick = (loc, eq, used) => {
+    const band = fromList(ACT_EX.filter((k) => /band/.test(k)), 1, loc, eq, used);
+    return band.concat(fromList(ACT_EX, 3 - band.length, loc, eq, used));
+  };
+  const isoPick = (loc, eq, used, n) => fromList(ISO_EX, n, loc, eq, used);
   /* applied to a freshly built unit before its targets are set (buildSessionCore) */
   function ladderApply(blocks, loc, eq, ds, soft) {
     const used = new Set(blocks.flatMap((b) => b.items.map((it) => it.id).filter(Boolean)));
     for (const b of blocks) {
-      if (b.rounds || ["warm", "cool"].includes(b.key)) continue;
+      // the activation, the holds at the close and the plyo part keep their own choice
+      if (b.rounds || ["warm", "cool"].includes(b.key) || ["iso", "plyoMax"].includes(b.lbl)) continue;
       for (const it of b.items) {
         const k = it.id && LADDER_OF.get(it.id);
         if (!k) continue;
@@ -105,17 +152,51 @@
         used.add(it.id);
       }
     }
-    // contrast: the matching jump or clap form before push-ups and squats in a strength block
-    if (soft || young()) return;
+    // (Teil 121) the plyo part of the strength unit: the forms that fit its strength exercises, at most two
+    const pm = blocks.find((b) => b.lbl === "plyoMax");
+    if (pm) {
+      // with room for one form: legs and arms in turn by the day
+      const strAll = blocks.filter((b) => b.key === "str" && !b.rounds).flatMap((b) => b.items),
+        odd = Math.floor(parse(ds).getTime() / 864e5) % 2 === 1,
+        strIt = pm.items.length === 1 && odd ? [...strAll].reverse() : strAll,
+        u = new Set(used),
+        out = [];
+      pm.items.forEach((it) => u.delete(it.id));
+      for (const it of strIt) {
+        if (out.length >= pm.items.length) break;
+        const f = it.id && plyoFor(it.id, loc, eq, ds, u);
+        if (f && !out.some((x) => LADDER_OF.get(x) === LADDER_OF.get(f))) {
+          out.push(f);
+          u.add(f);
+        }
+      }
+      // nothing to pair with: the placeholders at the step of their ladder
+      if (!out.length)
+        for (const it of pm.items) {
+          const k = LADDER_OF.get(it.id),
+            f = ladderPick(k, ladderWant(k) ?? 0, loc, eq, ds, u);
+          if (f) out.push(f), u.add(f);
+        }
+      if (out.length) {
+        pm.min = Math.round((pm.min / Math.max(1, pm.items.length)) * out.length);
+        pm.items = out.map((id) => ({ kind: "ex", id }));
+      } else {
+        const st = blocks.find((b) => b.key === "str" && !b.rounds);
+        if (st) st.min += pm.min;
+        blocks.splice(blocks.indexOf(pm), 1);
+      }
+    }
+    // contrast: the matching jump or clap form before push-ups and squats in a strength block – not when the unit has its
+    // own plyo part (Teil 121)
+    if (soft || young() || pm) return;
     const inUnit = new Set(blocks.flatMap((b) => b.items.map((it) => it.id).filter(Boolean)));
     for (const b of blocks) {
       if (b.key !== "str" || b.rounds || /contrast|kontrast/i.test(b.sets || "")) continue;
       for (const it of b.items) {
         const k = it.id && LADDER_OF.get(it.id),
-          pk = k && LADDERS[k].plyo;
+          pk = (k && LADDERS[k].plyo) || PLYO_OF[it.id];
         if (!pk || LADDERS[pk].steps.some((x) => inUnit.has(x))) continue;
-        const want = ladderWant(pk) ?? Math.min(fitnessLevel(), 1);
-        const pre = ladderPick(pk, want, loc, eq, ds, new Set());
+        const pre = plyoFor(it.id, loc, eq, ds, new Set());
         if (pre) {
           it.pre = pre;
           inUnit.add(pre);

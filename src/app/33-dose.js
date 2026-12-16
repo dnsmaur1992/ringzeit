@@ -178,6 +178,11 @@
     }
     // strength, core and power
     if (e.cat === "pow") {
+      // (Teil 121) the plyo part of the strength unit: as many clean reps as possible
+      if (b.lbl === "plyoMax")
+        return de
+          ? `3 × so viele saubere Wdh. wie möglich${side} · Schluss, sobald Höhe, Tempo oder Landung nachlassen · 60–90 s Pause`
+          : `3 × as many clean reps as possible${side} · stop as soon as height, speed or landing drop · 60–90 s rest`;
       const one = (m && m[2] ? m[2] : "5") + (de ? " Wdh." : " reps") + side;
       if (circ) return one;
       if (/^Kontrast|^Contrast/.test(b.sets || ""))

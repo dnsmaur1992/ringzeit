@@ -2223,3 +2223,49 @@ Bewegungsformen … als Steigerungsform“, Klimmzug-Griffe, Brücke; Stufe „a
 - 26 neue Übungen (IDs 152–177, angehängt), alle mit Skizze und Technikhinweisen. Tests: der ID-Test erwartet 178
   statt 152, der Onboarding-Test den neuen Ortsnamen; neuer Test „Teil 120“. Tests 413. **Baseline geändert:** in 6
   Einheiten steht vor Liegestütz bzw. Kniebeuge jetzt die Kontrastform (`pre`), sonst identisch.
+
+## Teil 121: Aufbau der Kraft-Einheit – Aktivierung, Plyo, Kraft, Finisher, Halten (16.12.2026)
+
+Betreiber 16.12.2026: „Warm-up, dann kurze Aktivierung, dann Plyo-Teil mit so viel Wdh. wie möglich, dann normale
+Kraftübung, am Ende isometrisch zum Abschluss“; „Ausdauer-Finisher nicht ersetzen, nur ergänzen“; „Plyo-Dosis so viele
+wie möglich mit richtiger Technik“.
+
+- **Kraft-Einheit (Typ „Kraft“), Erwachsene:** Aufwärmen → **Aktivierung** (3 min, 3 leichte Übungen, mit Band zuerst)
+  → **Plyo-Teil** (1 Übung ab 25 min Hauptteil, 2 ab 45 min; „3 × so viele saubere Wdh. wie möglich – Schluss, sobald
+  Höhe, Tempo oder Landung nachlassen · 60–90 s Pause“) → Kraft → Ausdauer-Finisher (Minuten unverändert) → **Halten zum
+  Abschluss** (3–4 min, 2–3 Halteübungen als Zirkel) → Abhärtung/Cool-down wie bisher.
+- **Plyo passend zur Kraftübung:** Split Squats, Bulgarian und Ausfallschritte → Ausfallschritt-Sprünge; Kniebeugen →
+  Sprungkniebeugen; einbeinige Kniebeuge → mit halber Drehung; Liegestütz und Drücken → die Klatsch-Form der eigenen
+  Stufe. Mit nur einer Plyo-Übung wechseln Beine und Arme von Tag zu Tag. Die ⚡-Zeile aus Teil 120 entfällt in diesen
+  Einheiten; kürzere Einheiten und Kraftteile anderer Einheiten behalten sie (jetzt ebenfalls passend gepaart).
+- **Nicht:** für Kinder und Jugendliche (Jugendliche behalten „Federn & Antritt“ wie bisher), in Entlastung, Tapering,
+  Erholung, bei körperlicher Arbeit, im Fitnessstudio (E60) und wenn die Einschränkungen die Sprünge ausschließen.
+  Bei wenig Zeit bleibt die bisherige Kurz-Einheit.
+- Die Zeit kommt aus dem Kraftteil; die Zahl der Kraftübungen folgt seinen Minuten (etwa 5 min je Übung).
+- **Tests geändert (mit Begründung):** Spieler-Zirkel (der erste Zirkel kann jetzt der Halte-Abschluss mit Seitstütz
+  links/rechts sein), Federn & Antritt (Erwachsene haben in Kraft-Einheiten den Plyo-Teil statt der Drills; Jugendliche
+  weiter geprüft), Boxen/Kickboxen B7 (die Kraft-Minuten umfassen jetzt Aktivierung, Plyo, Kraft und Halten; Finisher
+  unverändert), Sportbezug 7b-2 (Plyo- und Halteteil haben eigene Listen; Kraft-Einheiten haben weniger freie Plätze –
+  mind. 3 verschiedene statt 4), Teil 120 (Kontrastzeile nur noch ohne Plyo-Teil), „Was ist neu“ 16. Neuer Test
+  „Teil 121“. Tests 414.
+- **Baseline geändert:** alle Kraft-Einheiten der Erwachsenen (Aufbau wie oben), dazu 3 Technik-/Pratzen-Einheiten mit
+  der gepaarten ⚡-Zeile vor Ausfallschritten. Die Kurz-Einheiten sind unverändert.
+- Sprachpakete: 70 neue Sätze (Namen der neuen Übungen, Plyo-Dosis); alle bisherigen Clips unverändert.
+
+## Teil 122: Der neue Aufbau der Kraft-Einheit auch im Fitnessstudio (16.12.2026)
+
+Betreiber 16.12.2026: „Das mit der Krafteinheit soll überall sein, nicht nur in der Halle … vielleicht wäre es sinnvoller,
+im Fitnessstudio bzw. bei der Nutzung von Langhantel das daran anzupassen? Oder ist es mit Körpergewicht besser und erst
+danach die Geräte?“
+
+- Halle, Zuhause/Garage und Draußen hatten den Aufbau schon seit Teil 121; jetzt hat auch das **Fitnessstudio** den
+  Plyo-Teil (die frühere Regel E60 „kein Sprungblock im Studio“ gilt weiter für die „Federn & Antritt“-Drills).
+- **Fachlich:** Plyo bleibt Körpergewicht und kommt vor den Gewichten – springen mit Zusatzlast bringt kaum mehr und
+  belastet Knie und Rücken bei der Landung deutlich stärker; die schwere Übung danach profitiert von der Aktivierung.
+  Gepaart wird mit der Geräteübung: Langhantel-Kniebeuge, Beinpresse und Goblet Squat → Sprungkniebeugen bzw. die Stufe
+  der Sprung-Leiter; Bankdrücken, Kurzhantel-Drücken und Brustpresse → die Klatsch-Form der Stufe.
+- **Zeit:** zwei Plyo-Übungen erst ab 55 min Hauptteil (vorher 45), sonst eine – so bleiben in einer 60- bzw.
+  75-min-Einheit vier Kraftübungen (im Studio inkl. Hüftstreckung: Beinbeuger, rumänisches Kreuzheben oder Hip Thrust).
+- Tests: Teil-121-Test prüft jetzt den Plyo-Teil im Studio (Körpergewicht, direkt vor der Kraft) und die Paarung mit
+  Langhantel und Bankdrücken; im Studio-Test (18.11.) nur ein Kommentar. Tests 414. **Baseline geändert:** die
+  Kraft-Einheiten im Studio (Plyo-Teil) und in der Halle (eine statt zwei Plyo-Übungen, eine Kraftübung mehr).

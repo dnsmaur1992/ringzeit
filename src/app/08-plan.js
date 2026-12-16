@@ -3072,12 +3072,31 @@
     if (type === "S") {
       // Federn & Antritt (Betreiber 17.11.2026): in about every second strength unit a short block of jumps first, while fresh
       // not in the fitness gym: the minutes go to strength (E60)
-      const plyo = !low && !studio && !load.deload && ageGroup() !== "kids" && Math.random() < 0.5 ? plyoPick(2, loc, eq, used, "pow") : [],
-        plyoMin = 3 * plyo.length;
-      if (plyo.length) blocks.push({ key: "plyo", lbl: "plyo", min: plyoMin, items: plyo });
+      /* (Teil 121, Betreiber 16.12.2026: „Warm-up, dann kurze Aktivierung, dann Plyo-Teil mit so viel Wdh. wie möglich,
+         dann normale Kraftübung, am Ende isometrisch zum Abschluss“; „Ausdauer-Finisher nicht ersetzen, nur ergänzen“)
+         adults: activation → plyo (the jump or clap form of the strength exercises, as many clean reps as possible) →
+         strength → finisher → isometric holds. No plyo part in the fitness gym (E60), in deload, taper or recovery, with
+         physical work or when the limits rule the jumps out; children and teens keep Federn & Antritt as before. */
+      const adultS = !low && !young() && !(bk === "pow" && bi.st > 0 && !load.deload) && !((taper || prep) && !/weights|kb|bb/.test(eq.join(",")) && !studio),
+        // the time: activation 3 min (from 30 min main part), plyo 4 min per exercise (two from 55, one from 25), holds 3–4 min;
+        // the finisher keeps its minutes („nicht ersetzen, nur ergänzen“) – the new parts come out of the strength part, whose
+        // number of exercises follows its minutes (about 5 min each)
+        // (Teil 122, Betreiber 16.12.2026: „überall umsetzen“) the fitness gym too – the jumps with bodyweight, the weights after
+        plyoMax = adultS && !load.deload && !soft && work !== "phys" ? plyoMaxPick(loc, eq).slice(0, rest >= 55 ? 2 : rest >= 25 ? 1 : 0) : [],
+        plyo = !adultS && !low && !studio && !load.deload && ageGroup() !== "kids" && Math.random() < 0.5 ? plyoPick(2, loc, eq, used, "pow") : [],
+        actMin = adultS && rest >= 30 ? 3 : 0,
+        isoMin = adultS ? (rest >= 30 ? 4 : 3) : 0,
+        plyoMin = 3 * plyo.length + 4 * plyoMax.length,
+        pre = actMin + isoMin + plyoMin;
+      if (actMin) {
+        const act = actPick(loc, eq, used);
+        if (act.length) blocks.push({ key: "warm", lbl: "act", min: actMin, items: act, sets: t("blk").sets.act });
+      }
+      if (plyo.length) blocks.push({ key: "plyo", lbl: "plyo", min: 3 * plyo.length, items: plyo });
+      if (plyoMax.length) blocks.push({ key: "pow", lbl: "plyoMax", min: 4 * plyoMax.length, items: plyoMax, sets: "3× " + t("blk").sets.max });
       // boxing: a longer strength-endurance finisher (≈ 24 / 15 min of 39, 7b B7)
-      const main = Math.round((rest - plyoMin) * (box ? 24 / 39 : 0.7)),
-        fin = rest - plyoMin - main,
+      const main = adultS ? rest - pre - (rest - Math.round(rest * (box ? 24 / 39 : 0.7))) : Math.round((rest - pre) * (box ? 24 / 39 : 0.7)),
+        fin = rest - pre - main,
         light = fitnessLevel() === 0 || young(),
         B = t("blk").sets;
       if (low && !taper && !prep) {
@@ -3099,7 +3118,9 @@
           sets: light ? "3× 8–10" : "3× 4–6 · " + B.heavy,
         });
       } else {
-        const nStr = (taper ? 3 : fitnessLevel() === 0 ? 4 : 5) - (work === "phys" ? 1 : 0),
+        const nStr0 = (taper ? 3 : fitnessLevel() === 0 ? 4 : 5) - (work === "phys" ? 1 : 0),
+          // (Teil 121) the strength part of the new order: about 5 min per exercise
+          nStr = adultS ? Math.max(2, Math.min(nStr0, Math.floor(main / 5))) : nStr0,
           // explosive sets (taper / tournament preparation) without weights: only exercises that are explosive by nature,
           // so "3–5 explosive reps" is never asked of a plank or a slow push-up (docs/data-load-concept.md A10)
           explNoWeights = (taper || prep) && !(bk === "pow" && !load.deload) && !/weights|kb|bb/.test(eq.join(",")) && loc !== "studio";
@@ -3123,6 +3144,11 @@
           id: x.id,
         })),
       });
+      // (Teil 121) the close: isometric holds
+      if (isoMin) {
+        const iso = isoPick(loc, eq, used, isoMin >= 4 ? 3 : 2);
+        if (iso.length) blocks.push({ key: "core", lbl: "iso", min: isoMin, items: iso, sets: "2×" });
+      }
     } else if (type === "K" && endu && endu.k !== "fight") {
       // basic endurance or a fixed interval protocol (29.11.2026): the pauses belong to the protocol – no density
       // progression on them; what is left of the main part goes to the trunk

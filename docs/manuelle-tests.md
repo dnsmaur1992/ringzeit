@@ -24,6 +24,7 @@ einzelnen Teile (`implementation-status.md`). Automatisch geprüft ist alles and
 | „Was ist neu“ | Erscheint nach dem Update einmal | 113 |
 | Zuhause / Garage | Ortsnamen; Geräte „Stuhl / Couch“ und „Kleine Gewichte“ nur zu Hause; Matten-Hinweis bei Sprüngen | 120 |
 | Stufen | Kraft-Einheit: „Stufe X von Y“, „Leichter/Schwerer“ wechselt die Übung; ⚡-Zeile mit der Sprung-/Klatschform vor Liegestütz bzw. Kniebeuge | 120 |
+| Kraft-Einheit | Reihenfolge Aufwärmen → Aktivierung → Plyo → Kraft → Finisher → Halten; Plyo-Dosis „so viele saubere Wdh. wie möglich“; Seitstütz im Halte-Zirkel links/rechts | 121 |
 
 ## Geräte-Checkliste (Teil 7c)
 

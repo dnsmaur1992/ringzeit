@@ -293,3 +293,5 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 15.12. | Teil 118 – Ursache gefunden: im Trainingsmodus lief die Ausdauer als Runde mit 3–5 s Abstand; jetzt auch dort mind. 10 s, dazu eine gemeinsame 10-s-Sperre für alle Coach-Ansagen | 412 |
 | 15.12. | Teil 119 – freier Rundentimer getrennt: Coach-Kombis höchstens 3 Aktionen, 2–2,5 s je Aktion, mind. 5 s; Ausdauer bleibt bei mind. 10 s | 412 |
 | 16.12. | Teil 120 – „Zuhause / Garage“ und „Halle / Trainingsraum“, Stuhl/Couch und kleine Gewichte zu Hause, Stuhl-Dips, Körpergewicht in Stufenleitern mit Fitnesstest und „Leichter/Schwerer“, Kontrast Sprung → Kraft, Matten-Hinweis | 413 |
+| 16.12. | Teil 121 – Kraft-Einheit: Aktivierung → Plyo (so viele saubere Wdh. wie möglich, passend zur Kraftübung) → Kraft → Finisher unverändert → Halten zum Abschluss | 414 |
+| 16.12. | Teil 122 – Plyo-Teil der Kraft-Einheit auch im Fitnessstudio (Körpergewicht vor Langhantel/Geräten, gepaart); zwei Plyo-Übungen erst ab 55 min Hauptteil | 414 |
