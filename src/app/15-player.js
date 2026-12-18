@@ -801,10 +801,12 @@
       hold = true;
     } else {
       // Federn & Antritt: the prescription with the drill's progression step (same numbers as the text)
-      const rx = EX[it.id]?.cat === "plyo" ? plyoRx(name, it) : RX[name];
+      // (Teil 126) conditioning under the base load of its block: work +5 %, rest −5 % (the same numbers as the text)
+      const ld = EX[it.id]?.cat === "cond" && b.load > 1 ? b.load : 1,
+        rx = EX[it.id]?.cat === "plyo" ? plyoRx(name, it) : rxLoad(RX[name], ld);
       if (rx) fromRx(rx);
       else if (EX[it.id]?.cat === "cond" && !DOSE_FIX[name] && !repDose(it.id, b)) {
-        phases = interval(1, [30, 40, 45][doseLevel(b)], [30, 20, 15][doseLevel(b)]);
+        phases = interval(1, Math.round([30, 40, 45][doseLevel(b)] * ld), Math.round([30, 20, 15][doseLevel(b)] / ld));
       } else if (["cool", "mob"].includes(b.key) && !DOSE_FIX[name]) {
         choices = b.key === "mob" ? [60, 90] : [45, 60];
         seconds = choices.includes(choice) ? choice : choices[0];

@@ -226,8 +226,8 @@
   }
   /* ---- commands: one list gives the word on the screen and the word that is said ---- */
   const CMD_W = {
-    de: { fwd: "Vor", back: "Zurück", left: "Links", right: "Rechts", stop: "Stopp", sw: "Wechsel", sw2: "Doppelwechsel", fwd2: "Doppelt vor", back2: "Doppelt zurück", slip: "Slip", roll: "Rollen" },
-    en: { fwd: "Forward", back: "Back", left: "Left", right: "Right", stop: "Stop", sw: "Switch", sw2: "Double switch", fwd2: "Double forward", back2: "Double back", slip: "Slip", roll: "Roll" },
+    de: { fwd: "Vor", back: "Zurück", left: "Links", right: "Rechts", stop: "Stopp", sw: "Wechsel", sw2: "Doppelwechsel", fwd2: "Doppelt vor", back2: "Doppelt zurück", slip: "Slip", roll: "Rollen", pfwd: "Nach vorne", pup: "Nach oben", pdown: "Nach unten" },
+    en: { fwd: "Forward", back: "Back", left: "Left", right: "Right", stop: "Stop", sw: "Switch", sw2: "Double switch", fwd2: "Double forward", back2: "Double back", slip: "Slip", roll: "Roll", pfwd: "Punch forward", pup: "Punch up", pdown: "Punch down" },
   };
   /* the gap between two commands (seconds) by technique level */
   const CMD_GAP = [
@@ -257,6 +257,9 @@
         return ["roll", "roll", ["roll", ["hook"]], ["roll", ["cross"]]];
       case "round":
         return [...bounce, ...burst];
+      // (Teil 125) skippings with punches: the direction – no punches over the head with a shoulder limit
+      case "skip":
+        return (S.profile.limits || []).includes("shoulder") ? ["pfwd", "pdown"] : ["pfwd", "pup", "pdown"];
     }
     return [];
   }
@@ -269,6 +272,7 @@
     if (it.k === "bounce") return "round";
     const e = it.id && EX[it.id];
     if (e && COACH_EX.has(e.key)) return "coach";
+    if (e && e.key === "cond.skip_punches") return "skip";
     return (e && PLYO[e.key] && PLYO[e.key].cmd) || null;
   }
   /* runs fn in the sport (and taekwondo style) of a unit, so names and levels are those of the unit */
@@ -337,6 +341,8 @@
      „Federn & Antritt“ commands (3–5 s) instead of the coach gap. Besides the fix, one guard for every coach call – the
      endurance part as exercise or as round: never two within 10 s by the clock (Teil 119: the free round timer has its
      own, quicker pace) */
+  // (Teil 125, Betreiber 17.12.2026: „eher alle 20–30 Sekunden“) skippings with punches: a new direction every 20–30 s
+  const skipGap = () => 20 + Math.floor(Math.random() * 11);
   // (Teil 119) the free round timer: short combos, quicker – 2–2.5 s per action, at least 5 s
   const ftGap = (n) => Math.max(5, Math.round((n || 2) * (2 + Math.random() * 0.5)));
   let coachLastAt = -Infinity;
@@ -409,7 +415,7 @@
       const c = cmdPick(set, sess, tm.cmdTxt || tm.cmdLast);
       tm.cmdTxt = tm.cmdLast = c.show;
       cmdSay(c);
-      tm.cmdAt = el + (set === "coach" ? enduGap(c.n) : cmdGap(sess, it)) * 1000;
+      tm.cmdAt = el + (set === "coach" ? enduGap(c.n) : set === "skip" ? skipGap() : cmdGap(sess, it)) * 1000;
     }
   }
   /* round timer (one call per timer second): the same in the work phase of a round with commands */
@@ -434,6 +440,6 @@
       tm.cmdTxt = tm.cmdLast = c.show;
       cmdSay(c);
       // (Teil 118) the coach calls of an endurance round: the coach gap, not the one of the commands
-      tm.cmdNext = tm.left - (set === "coach" ? coachGap(c.n) : cmdGap(sess));
+      tm.cmdNext = tm.left - (set === "coach" ? coachGap(c.n) : set === "skip" ? skipGap() : cmdGap(sess));
     }
   }

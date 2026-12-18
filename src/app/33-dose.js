@@ -166,10 +166,13 @@
     if (b.key === "cool" || e.cat === "cool" || e.cat === "mob")
       return fix || (de ? "45–60 s halten" : "hold 45–60 s");
     if (e.cat === "cond") {
-      if (fix) return DOSE_REPEAT.has(e.key) && !circ && n > 1 ? `${n} × ${/×/.test(fix) ? `(${fix})` : fix}` : fix;
+      // (Teil 126) the base load of the block: interval work +5 %, its rest −5 %
+      const ld = b && b.load > 1 ? b.load : 1,
+        rxl = ld > 1 && RX[e.key] && ["iv", "alt"].includes(RX[e.key].k) ? rxText(rxLoad(RX[e.key], ld), de ? "de" : "en") : fix;
+      if (rxl) return DOSE_REPEAT.has(e.key) && !circ && n > 1 ? `${n} × ${/×/.test(rxl) ? `(${rxl})` : rxl}` : rxl;
       if (e.key === "cond.burpees") return ["6", "10", "15"][L] + reps;
-      const W = [30, 40, 45][L],
-        R = [30, 20, 15][L];
+      const W = Math.round([30, 40, 45][L] * ld),
+        R = Math.round([30, 20, 15][L] / ld);
       if (e.key === "cond.bear_crawl")
         return de
           ? `${W} s (ca. 10 m hin und zurück), ${R} s Pause`

@@ -1921,6 +1921,19 @@ const X = [
     "kah",
     2,
   ],
+  // Teil 125 (Betreiber 17.12.2026: „Skippings – auf der Stelle laufen und währenddessen nach vorne, oben oder unten
+  // schlagen“, Richtungswechsel „alle 20–30 Sekunden“)
+  [
+    "cond",
+    "Skippings mit Schlägen",
+    "High knees with punches",
+    "Auf der Stelle schnelle, kurze Schritte auf den Fußballen, die Knie halbhoch. Dazu ohne Pause schnelle Schläge in die angesagte Richtung: nach vorne (Geraden auf Kopfhöhe), nach oben (über den Kopf stoßen) oder nach unten (Richtung Hüfte). Die App sagt alle 20–30 s eine neue Richtung an. Nach jedem Schlag kommt die Faust zurück zur Deckung.",
+    "Quick, short steps on the balls of the feet on the spot, knees half high. Punch fast and without a break in the called direction: forward (straight punches at head height), up (drive over your head) or down (towards the hips). The app calls a new direction every 20–30 s. After every punch the fist comes back to the guard.",
+    "",
+    "gho",
+    "kah",
+    0,
+  ],
 ];
 export const EX = X.map((r, i) => ({
   id: EX_KEYS[i],

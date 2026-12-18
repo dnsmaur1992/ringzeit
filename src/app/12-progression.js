@@ -449,9 +449,30 @@
           return lr.length ? Math.min(...lr) : r && r.r;
         });
       if (!reps.length || !reps.every((v) => Number.isFinite(v) && v > 0)) continue;
-      best = { date: e.date, minR: Math.min(...reps), hard: e.rpe > e.tHi || p.effort === "hard" };
+      best = { date: e.date, minR: Math.min(...reps), hard: e.rpe > e.tHi || p.effort === "hard", bl: !!(p.target && p.target.bl) };
     }
     return best;
+  }
+  /* (Teil 126, Betreiber 18.12.2026: „die Grundbelastung für alles um 5 % erhöhen … die Einheiten etwas anstrengender“,
+     „Umfang + Dichte“, „fest für alle“) a unit that may progress (not deload, taper, recovery, KO, a hard week …, not under
+     18) carries 5 % more: rep and hold targets +5 % (from the base of the target, never compounding), interval work +5 %
+     with its rest −5 %, round and set rests −5 %. The length of the unit stays the same. */
+  const BASE_LOAD = 1.05;
+  // with weights the reps and the weight keep their own way up (the shorter set rest carries the extra load there);
+  // bodyweight reps and holds +5 %
+  const baseUp = (tg, id) => {
+    if (!tg || tg.reason === "keep" || (hasKg(id) && !tg.timed)) return tg;
+    return { ...tg, baseR: tg.baseR ?? tg.r, bl: 1, r: Math.max(tg.r, Math.round(tg.r * BASE_LOAD)) };
+  };
+  // interval prescriptions (core/prescription.js) under the base load: work +5 %, its rest −5 % (alternating: the same total)
+  function rxLoad(rx, f) {
+    if (!rx || !(f > 1)) return rx;
+    if (rx.k === "iv") return { ...rx, on: Math.round(rx.on * f), off: rx.off ? Math.max(5, Math.round(rx.off / f)) : rx.off };
+    if (rx.k === "alt") {
+      const on = Math.round(rx.on * f);
+      return { ...rx, on, off: Math.max(5, rx.on + rx.off - on) };
+    }
+    return rx;
   }
   function strengthTarget(sess, b, it, keep = false) {
     const pr = sess.progression,
@@ -530,7 +551,8 @@
       return ok
         ? {
             x,
-            minR: Math.min(...sets.map((r) => r.r)),
+            // (Teil 126) reps done on a day with the base load count without it – the +5 % never adds up
+            minR: x.perf.target?.bl ? Math.round(Math.min(...sets.map((r) => r.r)) / BASE_LOAD) : Math.min(...sets.map((r) => r.r)),
             minKg: kgEx ? Math.min(...sets.map((r) => r.kg)) : null,
             hard: x.e.rpe > x.e.tHi || x.perf.effort === "hard",
             tooHard: x.e.rpe >= x.e.tHi + 2 || x.perf.effort === "hard",
@@ -546,8 +568,10 @@
       atLoad = (v) => !kgEx || target.kg == null || v.minKg >= target.kg;
     const waveTarget = () => {
       // Teil 85: done more last time (not above the effort target) – the target follows at once, also beyond the range
-      if (bwLast && !bwLast.hard && target.reason !== "down" && bwLast.minR > target.r) {
-        target.r = Math.min(top, bwLast.minR);
+      // (Teil 126) what was done on a day with the base load counts without it – the +5 % never adds up from day to day
+      const did = bwLast ? (bwLast.bl ? Math.round(bwLast.minR / BASE_LOAD) : bwLast.minR) : 0;
+      if (bwLast && !bwLast.hard && target.reason !== "down" && did > target.r) {
+        target.r = Math.min(top, did);
         target.reason = "follow";
       }
       let off = pr.block || !exerciseReady || pr.data?.level === "collecting" ? 0 : [-1, 0, 1, 2, 0][pr.week - 1] * (timed ? 5 : 1);
@@ -767,7 +791,7 @@
         const old = b.b,
           factor = (sess.effortDose?.active
             ? sess.effortDose.eligible ? sess.effortDose.factor : Math.min(1, sess.effortDose.factor, 1 + pr.step * 0.05)
-            : 1 + pr.step * 0.05) * wave;
+            : 1 + pr.step * 0.05) * wave * BASE_LOAD;
         b.b = Math.max(30, Math.round(old / factor));
         const maxRounds = Math.max(1, Math.floor((b.min * 60 + b.b) / (b.w + b.b)));
         // partner theme blocks (Teil 43): none falls out – the blocks get shorter so the unit keeps its time
@@ -786,11 +810,15 @@
         if ((prev || old) !== b.b) sess.notes.push(txt.density(prev || old, b.b));
       }
     }
+    // (Teil 126) the base load: conditioning intervals carry it on their block (dose text and timer read it)
+    sess.blocks.forEach((b) => {
+      if (b.key === "cond") b.load = BASE_LOAD;
+    });
     sess.blocks.forEach((b) => {
       if (S.profile.work === "phys" || ["warm", "cool"].includes(b.key) || b.rounds) return;
       b.items.forEach((it) => {
         const target = strengthTarget(sess, b, it);
-        if (target) it.target = target;
+        if (target) it.target = baseUp(target, it.id);
       });
     });
     applyStrengthRestDose(sess);
@@ -815,24 +843,29 @@
   }
   function applyStrengthRestDose(sess) {
     const d = sess.effortDose;
+    // (Teil 126) the base load: set rest 57 s instead of 60, lap rest 86 instead of 90
+    if (sess.type === "S" && sess.progression?.eligible && !young()) {
+      sess.setRest = Math.round(60 / BASE_LOAD);
+      sess.lapRest = Math.round(90 / BASE_LOAD);
+    }
     if (!d?.active || !d.eligible || sess.type !== "S") return;
     // one lever at a time: on a day with higher reps or weight the set rest goes back to 60 s and the rating starts
     // from there again (factor 1); otherwise the rating shortens or lengthens the rests
     if (sess.blocks.some((b) => b.items.some((it) => it.target?.reason === "up" || it.target?.loadUp))) {
-      sess.setRest = 60;
-      sess.lapRest = 90;
-      d.setRest = 60;
+      sess.setRest = Math.round(60 / BASE_LOAD);
+      sess.lapRest = Math.round(90 / BASE_LOAD);
+      d.setRest = sess.setRest;
       d.factor = 1;
       d.loadUp = true;
       sess.notes.push(S.profile.lang === "de"
-        ? "Heute steigen Wiederholungen oder Gewicht – die Satzpause bleibt dafür bei 60 s."
-        : "Reps or weight go up today – the set rest stays at 60 s for it.");
+        ? `Heute steigen Wiederholungen oder Gewicht – die Satzpause bleibt dafür bei ${sess.setRest} s.`
+        : `Reps or weight go up today – the set rest stays at ${sess.setRest} s for it.`);
       return;
     }
-    sess.setRest = Math.max(45, Math.min(90, Math.round(60 / d.factor)));
-    sess.lapRest = Math.max(60, Math.min(135, Math.round(90 / d.factor)));
+    sess.setRest = Math.max(45, Math.min(90, Math.round(60 / d.factor / BASE_LOAD)));
+    sess.lapRest = Math.max(60, Math.min(135, Math.round(90 / d.factor / BASE_LOAD)));
     d.setRest = sess.setRest;
-    if (sess.setRest !== 60) sess.notes.push(S.profile.lang === "de"
-      ? `Abschlussbewertung: Satzpause 60 → ${sess.setRest} s. Gewichte und Wiederholungen richten sich nach deinen eingetragenen Sätzen.`
-      : `Final effort rating: set rest 60 → ${sess.setRest} s. Weights and reps follow your logged sets.`);
+    if (sess.setRest !== Math.round(60 / BASE_LOAD)) sess.notes.push(S.profile.lang === "de"
+      ? `Abschlussbewertung: Satzpause ${Math.round(60 / BASE_LOAD)} → ${sess.setRest} s. Gewichte und Wiederholungen richten sich nach deinen eingetragenen Sätzen.`
+      : `Final effort rating: set rest ${Math.round(60 / BASE_LOAD)} → ${sess.setRest} s. Weights and reps follow your logged sets.`);
   }

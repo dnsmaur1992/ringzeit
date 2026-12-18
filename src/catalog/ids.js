@@ -191,6 +191,8 @@ export const EX_KEYS = [
   "pow.back_clap_push_ups", // 175
   "pow.split_jumps", // 176
   "pow.jump_squat_180", // 177
+  // Teil 125 (17.12.2026): skippings with punches – the direction is called every 20–30 s
+  "cond.skip_punches", // 178
 ];
 const LEGACY = new Map(EX_KEYS.map((k, i) => [k, i]));
 /** old numeric id → stable id (anything else is returned unchanged) */

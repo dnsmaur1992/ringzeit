@@ -491,12 +491,13 @@ test("15.11.2026 strength targets follow logged performance – also with the ef
   // idempotent: the same log gives the same target, however often the plan is built
   const once = a.run(`mk([[11,11,10],[12,11,11],[9,9,9]]);JSON.stringify([tg(),tg(),tg()].map(x=>[x.baseR,x.kg,x.reason]))`);
   assert.equal(once, JSON.stringify([[10, 16, "up"], [10, 16, "up"], [10, 16, "up"]]));
-  // one lever: on a day with an increase the set rest goes back to 60 s and the rating starts from factor 1 again
+  // one lever: on a day with an increase the set rest goes back to its base and the rating starts from factor 1 again
+  // (Teil 126: the base load makes the base set rest 57 s instead of 60, and every rest 5 % shorter)
   a.run(`mk([[11,11,10],[12,11,11],[9,9,9]]);globalThis.RS={...mkSess(),notes:[],blocks:[{key:'str',sets:'3× 8–12',items:[{id:SID,target:tg()}]}]};applyStrengthRestDose(RS);`);
-  assert.deepEqual([a.run("RS.setRest"), a.run("RS.effortDose.factor"), a.run("RS.effortDose.loadUp")], [60, 1, true]);
+  assert.deepEqual([a.run("RS.setRest"), a.run("RS.effortDose.factor"), a.run("RS.effortDose.loadUp")], [57, 1, true]);
   assert.match(a.run("RS.notes.join(' ')"), /steigen Wiederholungen oder Gewicht/);
   a.run(`globalThis.RS2={...mkSess(),notes:[],blocks:[{key:'str',sets:'3× 8–12',items:[{id:SID,target:{reason:'repeat'}}]}]};applyStrengthRestDose(RS2);`);
-  assert.deepEqual([a.run("RS2.setRest"), a.run("RS2.effortDose.factor")], [50, 1.2]);
+  assert.deepEqual([a.run("RS2.setRest"), a.run("RS2.effortDose.factor")], [48, 1.2]);
   assert.match(a.run("RS2.notes.join(' ')"), /richten sich nach deinen eingetragenen Sätzen/);
   a.run("weekLoad=_wl;waveHold=_wh");
 });
@@ -556,11 +557,13 @@ test("15.11.2026 step 2: a fitness test that changes the rep range carries the l
   t = T();
   assert.equal(t.loadUp, true);
   a.run(`globalThis.RC={...mkSess(),effortDose:{v:1,active:true,eligible:true,factor:1.2},notes:[],blocks:[{key:'str',sets:'3× 8–12',items:[{id:SID,target:${JSON.stringify(t)}}]}]};applyStrengthRestDose(RC);`);
-  assert.deepEqual([a.run("RC.setRest"), a.run("RC.effortDose.factor")], [60, 1]);
+  // (Teil 126: base set rest 57 s)
+  assert.deepEqual([a.run("RC.setRest"), a.run("RC.effortDose.factor")], [57, 1]);
   t = T({ rpe: 8 });
   assert.equal(t.loadUp, undefined, "no rise, no lever");
   a.run(`globalThis.RC2={...mkSess(),effortDose:{v:1,active:true,eligible:true,factor:1.2},notes:[],blocks:[{key:'str',sets:'3× 8–12',items:[{id:SID,target:${JSON.stringify(t)}}]}]};applyStrengthRestDose(RC2);`);
-  assert.equal(a.run("RC2.setRest"), 50);
+  // (Teil 126: 60 s ÷ 1.2 ÷ the base load 1.05 = 48 s)
+  assert.equal(a.run("RC2.setRest"), 48);
   // (3) time order: an older target in the new range does not beat a newer complete performance in the other range
   const mixed = (oldDate) =>
     JSON.parse(
@@ -6619,14 +6622,15 @@ test('emoji control: poor readiness, hard club load and protected phases keep pr
 test('emoji control: strength uses one set-rest prescription in label and timer; no per-exercise questions remain',async()=>{
   const a=app();finalEffortSetup(a);
   a.run("el(eb('2026-11-02','S'),2);ui.sel='2026-11-04';S.sessions[ui.sel]=eb(ui.sel,'S');startWorkout();");
-  assert.equal(a.run('S.sessions[ui.sel].setRest'),55);
+  // (Teil 126: 60 s ÷ 1.1 ÷ the base load 1.05 = 52 s)
+  assert.equal(a.run('S.sessions[ui.sel].setRest'),52);
   const index=a.run("playerSteps(S.sessions[ui.sel]).findIndex(st=>st.kind==='sets'&&!timedSets(st,S.sessions[ui.sel]))");
   a.run(`playerGo(${index})`);
-  assert.match(a.run('playerHtml()'),/Satzpause 0:55/);
+  assert.match(a.run('playerHtml()'),/Satzpause 0:52/);
   assert.doesNotMatch(a.run('playerHtml()'),/data-exercise-effort/);
   const key=a.run("playerStep().bi+'.'+playerStep().ni");
   await a.click({dataset:{exerciseTimer:'rest',key}});
-  assert.equal(a.run('ui.exerciseTimer.phases[0].seconds'),55);
+  assert.equal(a.run('ui.exerciseTimer.phases[0].seconds'),52);
 });
 test('emoji control UI: RPE is mandatory, only higher faces show one conditional question, and face changes clear the old answer',async()=>{
   const a=app();finalEffortSetup(a);
@@ -6711,9 +6715,9 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    // („Was ist neu“ 16, 16.12.2026: the new order of the strength unit (Teil 121) – the text of 15 was replaced, so the check follows it)
-    assert.equal(a.run('t("news").pts.length'),2);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Neuer Aufbau der Kraft-Einheit[\s\S]*Ausfallschritt-Sprünge/:/New order of the strength unit[\s\S]*split jumps/);
+    // („Was ist neu“ 17, 18.12.2026: base load, skippings, kick chains (Teil 125/126) – the text of 16 was replaced, so the check follows it)
+    assert.equal(a.run('t("news").pts.length'),3);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Etwas anstrengender[\s\S]*Skippings mit Schlägen[\s\S]*Kickfolgen/:/A bit harder[\s\S]*High knees with punches[\s\S]*Kicks in a row/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);
@@ -10076,7 +10080,8 @@ test("Teil 120 (16.12.2026): at home with chair and small weights, the place nam
   assert.match(a.run("t('locs').gym"), /Halle \/ Trainingsraum/);
   assert.match(a.run("t('onbx').locDesc.gym"), /8–10 m/);
   // every new exercise has a drawing and its coaching
-  const keys = JSON.parse(a.run("JSON.stringify(EX.slice(152).map(e=>e.key))"));
+  // (the 26 of Teil 120 – later exercises are checked by their own tests)
+  const keys = JSON.parse(a.run("JSON.stringify(EX.slice(152,178).map(e=>e.key))"));
   assert.equal(keys.length, 26);
   for (const k of keys) assert.ok(a.run(`!!(SKETCH['${k}'] && EXTIPS['${k}'] && EXTIPS['${k}'].length===4)`), k);
   // the forms of the ladders never come as a random pick
@@ -10254,4 +10259,92 @@ test("Teil 124 (16.12.2026): split jumps switch the legs in the animation (lunge
   // the still pictures (reduced motion) show the two lunges
   assert.deepEqual([k.a.f, k.b.F], [l1.f, l2.F]);
   assert.match(a.run("sketchSvg('pow.split_jumps')"), /data-mv="pow.split_jumps"/);
+});
+
+test("Teil 125 (17.12.2026): skippings with punches – the direction (forward, up, down) is called every 20–30 s", () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.limits=[];S.profile.birthYear=1992;");
+  assert.equal(a.run("EX['cond.skip_punches'].cat"), "cond");
+  assert.equal(a.run("cmdOf({kind:'round',k:'ex',id:'cond.skip_punches'})"), "skip");
+  assert.ok(a.run("!!(SKETCH['cond.skip_punches']&&EXTIPS['cond.skip_punches'])"));
+  // the three directions, never the same twice in a row; no punches over the head with a shoulder limit
+  const seen = new Set();
+  let last = null;
+  for (let i = 0; i < 40; i++) {
+    const c = JSON.parse(a.run(`JSON.stringify(cmdPick('skip',null,${JSON.stringify(last)}))`));
+    assert.notEqual(c.show, last);
+    seen.add(c.show);
+    last = c.show;
+  }
+  assert.deepEqual([...seen].sort(), ["Nach oben", "Nach unten", "Nach vorne"]);
+  a.run("S.profile.limits=['shoulder'];");
+  for (let i = 0; i < 20; i++) assert.notEqual(JSON.parse(a.run("JSON.stringify(cmdPick('skip',null,null))")).show, "Nach oben");
+  a.run("S.profile.limits=[];");
+  // every 20–30 s
+  for (let i = 0; i < 40; i++) {
+    const g = a.run("skipGap()");
+    assert.ok(g >= 20 && g <= 30, String(g));
+  }
+  // limits: not with knee, ankle or hip
+  for (const l of ["knee", "ankle", "hip"]) {
+    a.run(`S.profile.limits=['${l}'];`);
+    assert.equal(a.run("okEx(EX['cond.skip_punches'],'gym',[])"), false, l);
+  }
+  a.run("S.profile.limits=[];");
+  assert.equal(a.run("okEx(EX['cond.skip_punches'],'home',[])"), true);
+});
+
+test("Teil 126 (18.12.2026): the animation of kicks in a row (orange frame) – the kick sets down forward and the next one follows without a stop", () => {
+  const a = app();
+  // two kicks: one landing step between them, no return into the stance and no pause
+  const chain = JSON.parse(a.run("JSON.stringify(cbTimeline(['round','roundh'],['L','R']))"));
+  const keys0 = chain.keys.filter((k) => k.i === 0);
+  const last0 = keys0[keys0.length - 1].q;
+  assert.ok(last0.F[0] > 145, "the front kick sets down forward");
+  assert.ok(last0.p[0] > 115, "the weight goes over the landing foot");
+  // a kick followed by a punch: back into the stance as before
+  const sep = JSON.parse(a.run("JSON.stringify(cbTimeline(['round','cross'],['L','R']))"));
+  const k0 = sep.keys.filter((k) => k.i === 0);
+  assert.deepEqual(k0[k0.length - 1].q.F, [139, 148]);
+  // the kick chain is shorter: no pause between the two kicks
+  const two = JSON.parse(a.run("JSON.stringify(cbTimeline(['round','cross','roundh'],['L','R','R']))"));
+  assert.ok(chain.T < two.T);
+  assert.equal(a.run("cbChain('round','roundh')"), true);
+  assert.equal(a.run("cbChain('round','cross')"), false);
+});
+
+test("Teil 126 (18.12.2026): the base load +5 % – bodyweight reps and holds, interval work, shorter rests; never adding up, not on protected days or for teens", () => {
+  const a = app();
+  a.run("S.profile.level=1;S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.limits=[];S.profile.birthYear=1992;");
+  // the target: +5 % on the base, the base itself stays
+  const tg = JSON.parse(a.run("JSON.stringify(baseUp({r:20,lo:8,hi:12,timed:false,reason:'repeat'},'str.push_ups'))"));
+  assert.deepEqual([tg.baseR, tg.r, tg.bl], [20, 21, 1]);
+  const hold = JSON.parse(a.run("JSON.stringify(baseUp({r:40,lo:30,hi:45,timed:true,reason:'repeat'},'str.plank'))"));
+  assert.equal(hold.r, 42);
+  // with weights the reps keep their range
+  const kg = JSON.parse(a.run("JSON.stringify(baseUp({r:10,lo:8,hi:12,kg:20,timed:false,reason:'repeat'},'str.goblet_squats'))"));
+  assert.equal(kg.r, 10);
+  // a protected day keeps its level
+  assert.equal(JSON.parse(a.run("JSON.stringify(baseUp({r:20,reason:'keep'},'str.push_ups'))")).r, 20);
+  // what was done under the base load counts without it (no adding up)
+  a.run(`S.log=[{id:'x1',date:'2026-10-28',src:'own',type:'S',completed:true,inputConfirmed:true,rpe:6,tHi:7,perf:[{id:'str.push_ups',sets:[{r:21},{r:21},{r:21}],target:{r:21,baseR:20,bl:1}}]}];`);
+  assert.equal(a.run("lastBwPerf('str.push_ups','2026-11-04').bl"), true);
+  // intervals: work +5 %, rest −5 % – the text and the timer from the same numbers
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(rxLoad({k:'iv',n:3,on:20,off:10},1.05))")).on, 21);
+  const alt = JSON.parse(a.run("JSON.stringify(rxLoad({k:'alt',total:120,on:30,off:30},1.05))"));
+  assert.deepEqual([alt.on, alt.off], [32, 28]);
+  const s = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-04','C','gym',['bag'],{sport:'kickboxing',min:75}))"));
+  const cb = s.blocks.find((b) => b.key === "cond");
+  if (s.progression.eligible && cb) {
+    assert.equal(cb.load, 1.05);
+    const it = cb.items.find((x) => a.run(`(RX[EX['${x.id}'].key]||{}).k==='iv'`));
+    if (it) assert.match(a.run(`doseTxt('${it.id}',${JSON.stringify(cb)})`), /\b(21|16|32) s/);
+  }
+  // strength unit: set rest 57 s
+  const st = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-04','S','gym',['weights'],{sport:'kickboxing',min:60}))"));
+  if (st.progression.eligible) assert.equal(st.setRest, 57);
+  // teens: nothing changes
+  a.run("S.profile.birthYear=2011;");
+  const ys = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-04','C','gym',['bag'],{sport:'kickboxing',min:60}))"));
+  assert.ok(!ys.blocks.some((b) => b.load));
 });

@@ -366,3 +366,18 @@
       "Landing with a twisted knee because the turn isn't finished",
     ],
   });
+  /* Teil 125 (Betreiber 17.12.2026): skippings with punches – knees half high in turn, the opposite fist punches */
+  Object.assign(SKETCH, {
+    "cond.skip_punches": {
+      a: { ...STAND, f: [140, 128], ka: [0, -1], w: [166, 58], ea: [1, 0], W: [124, 64], EA: [-1, 1] },
+      b: { ...STAND, F: [140, 128], KA: [0, -1], W: [166, 58], EA: [1, 0], w: [124, 64], ea: [-1, 1] },
+    },
+  });
+  Object.assign(EXTIPS, {
+    "cond.skip_punches": [
+      ["Schnelle, kurze Schritte auf den Fußballen, Knie halbhoch", "Schläge ohne Pause in die angesagte Richtung", "Nach jedem Schlag die Faust zurück zur Deckung"],
+      ["Quick, short steps on the balls of the feet, knees half high", "Punch without a break in the called direction", "After every punch the fist back to the guard"],
+      "Mit den Füßen stehen bleiben, sobald die Arme schlagen",
+      "Stopping the feet as soon as the arms punch",
+    ],
+  });

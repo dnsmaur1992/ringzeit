@@ -54,8 +54,9 @@
         sub: "Die Neuerungen der letzten Updates",
         h: "Was ist neu",
         pts: [
-          "<b>Neuer Aufbau der Kraft-Einheit</b> – an jedem Ort, auch im Fitnessstudio: Aufwärmen → kurze Aktivierung → Plyo-Teil mit so vielen sauberen Wiederholungen wie möglich → Kraftübungen → Ausdauer-Finisher wie bisher → Halteübungen zum Abschluss.",
-          "<b>Plyo passend zur Kraftübung, immer mit Körpergewicht:</b> vor Split Squats Ausfallschritt-Sprünge mit Beinwechsel, vor Kniebeugen mit der Langhantel oder der Beinpresse Sprungkniebeugen, vor Liegestützen und Bankdrücken die Klatsch-Form deiner Stufe. Nicht für Kinder und Jugendliche, nicht in Entlastungswochen und nicht, wenn eine Einschränkung die Sprünge ausschließt.",
+          "<b>Etwas anstrengender:</b> Wiederholungsziele mit Körpergewicht und Halteübungen +5 %, Intervalle 5 % länger mit kürzerer Pause, Satz- und Rundenpausen 5 % kürzer. Nicht in Entlastung, Tapering, Erholung und nicht für Kinder und Jugendliche.",
+          "<b>Neue Übung „Skippings mit Schlägen“:</b> die App sagt alle 20–30 s die Richtung an – nach vorne, oben oder unten.",
+          "<b>Kickfolgen in der Animation:</b> Im orangen Rahmen setzt der erste Kick vorne ab und der zweite folgt sofort – ohne Pause dazwischen.",
         ],
         ok: "Verstanden",
       },
@@ -1774,8 +1775,9 @@
         sub: "The changes of the last updates",
         h: "What's new",
         pts: [
-          "<b>New order of the strength unit</b> – everywhere, the fitness gym too: warm-up → short activation → plyo part with as many clean reps as possible → strength exercises → endurance finisher as before → holds to finish.",
-          "<b>Plyo that fits the strength exercise, always bodyweight:</b> split jumps with a leg switch before split squats, jump squats before barbell squats or the leg press, the clap form of your step before push-ups and the bench press. Not for children and teens, not in deload weeks and not when a limit rules the jumps out.",
+          "<b>A bit harder:</b> bodyweight rep and hold targets +5 %, intervals 5 % longer with a shorter rest, set and round rests 5 % shorter. Not in deload, taper or recovery and not for children and teens.",
+          "<b>New exercise “High knees with punches”:</b> the app calls the direction every 20–30 s – forward, up or down.",
+          "<b>Kicks in a row in the animation:</b> in the orange frame the first kick sets down in front and the second follows at once – no pause in between.",
         ],
         ok: "Got it",
       },

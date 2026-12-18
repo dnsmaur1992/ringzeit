@@ -293,6 +293,8 @@
       }
     }
   }
+  // two kickboxing kicks in a row (the orange frame of the chips) – taekwondo series keep their own frames
+  const cbChain = (x, y) => !!y && KICKS.has(x) && KICKS.has(y) && !tkm().TECH[x] && !tkm().TECH[y];
   /* the whole loop of a combination: keyframes with their times (the stance between the techniques, a rest at the end) */
   const CB_SLOW = 1.35;
   function cbTimeline(c, sd) {
@@ -300,7 +302,8 @@
     let t = 0.6;
     keys.push({ q: CB_G, t, i: -1 });
     c.forEach((x, i) => {
-      const fr = cbFrames(x, sd[i] || (FIXED[x] || DEF[x] || "L"));
+      const side = sd[i] || (FIXED[x] || DEF[x] || "L"),
+        fr = cbFrames(x, side);
       if (!fr.length) return;
       for (const f of fr) {
         t += f.d * CB_SLOW;
@@ -311,6 +314,14 @@
           t += f.hold * CB_SLOW;
           keys.push({ q, t, i });
         }
+      }
+      /* (Teil 125, Betreiber 18.12.2026: the orange frame – kicks in a row) the kick sets down forward and the next kick
+         follows at once: the weight goes over the landing foot, no return into the stance and no pause in between */
+      if (cbChain(x, c[i + 1])) {
+        const Ft = side === "L" ? "F" : "f";
+        t += 0.22 * CB_SLOW;
+        keys.push({ q: { ...CB_G, [Ft]: side === "L" ? [151, 148] : CB_G.f, s: [125, 66], h: [131, 44], p: [120, 100] }, t, i });
+        return;
       }
       t += 0.32 * CB_SLOW;
       keys.push({ q: CB_G, t, i });

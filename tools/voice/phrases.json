@@ -6359,6 +6359,90 @@
   "sprungkniebeugen mit halber drehung": [
    "Sprungkniebeugen mit halber Drehung",
    ""
+  ],
+  "dann sidekick kopf": [
+   "dann Sidekick Kopf",
+   ""
+  ],
+  "gesprungener backkick gedreht körper – nach jeder zurück in die kampfstellung": [
+   "Gesprungener Backkick gedreht Körper – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
+  "gesprungener backkick gedreht körper verbunden": [
+   "Gesprungener Backkick gedreht Körper verbunden",
+   ""
+  ],
+  "gesprungener spinning hook kick kopf – nach jeder zurück in die kampfstellung": [
+   "Gesprungener Spinning Hook Kick Kopf – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
+  "gesprungener spinning hook kick kopf verbunden": [
+   "Gesprungener Spinning Hook Kick Kopf verbunden",
+   ""
+  ],
+  "hook-kick kopf – nach jeder zurück in die kampfstellung": [
+   "Hook-Kick Kopf – nach jeder zurück in die Kampfstellung",
+   ""
+  ],
+  "hook-kick kopf verbunden": [
+   "Hook-Kick Kopf verbunden",
+   ""
+  ],
+  "schritte und calf kick wade": [
+   "Schritte und Calf Kick Wade",
+   ""
+  ],
+  "skippings mit schlägen": [
+   "Skippings mit Schlägen",
+   ""
+  ],
+  "vor": [
+   "Vor",
+   ""
+  ],
+  "zurück": [
+   "Zurück",
+   ""
+  ],
+  "stopp": [
+   "Stopp",
+   ""
+  ],
+  "wechsel": [
+   "Wechsel",
+   ""
+  ],
+  "doppelwechsel": [
+   "Doppelwechsel",
+   ""
+  ],
+  "doppelt vor": [
+   "Doppelt vor",
+   ""
+  ],
+  "doppelt zurück": [
+   "Doppelt zurück",
+   ""
+  ],
+  "slip": [
+   "Slip",
+   ""
+  ],
+  "rollen": [
+   "Rollen",
+   ""
+  ],
+  "nach vorne": [
+   "Nach vorne",
+   ""
+  ],
+  "nach oben": [
+   "Nach oben",
+   ""
+  ],
+  "nach unten": [
+   "Nach unten",
+   ""
   ]
  },
  "en": {
@@ -12632,6 +12716,86 @@
   ],
   "180° jump squats": [
    "180° jump squats",
+   ""
+  ],
+  "high knees with punches": [
+   "High knees with punches",
+   ""
+  ],
+  "hook kick head – back into your stance after each": [
+   "Hook kick head – back into your stance after each",
+   ""
+  ],
+  "hook kick head linked": [
+   "Hook kick head linked",
+   ""
+  ],
+  "jumping spinning back kick body – back into your stance after each": [
+   "Jumping spinning back kick body – back into your stance after each",
+   ""
+  ],
+  "jumping spinning back kick body linked": [
+   "Jumping spinning back kick body linked",
+   ""
+  ],
+  "jumping spinning hook kick head – back into your stance after each": [
+   "Jumping spinning hook kick head – back into your stance after each",
+   ""
+  ],
+  "jumping spinning hook kick head linked": [
+   "Jumping spinning hook kick head linked",
+   ""
+  ],
+  "steps and calf kick": [
+   "Steps and Calf kick",
+   ""
+  ],
+  "then side kick head": [
+   "then Side kick head",
+   ""
+  ],
+  "forward": [
+   "Forward",
+   ""
+  ],
+  "back": [
+   "Back",
+   ""
+  ],
+  "stop": [
+   "Stop",
+   ""
+  ],
+  "switch": [
+   "Switch",
+   ""
+  ],
+  "double switch": [
+   "Double switch",
+   ""
+  ],
+  "double forward": [
+   "Double forward",
+   ""
+  ],
+  "double back": [
+   "Double back",
+   ""
+  ],
+  "roll": [
+   "Roll",
+   ""
+  ],
+  "punch forward": [
+   "Punch forward",
+   ""
+  ],
+  "punch up": [
+   "Punch up",
+   ""
+  ],
+  "punch down": [
+   "Punch down",
    ""
   ]
  }

@@ -259,9 +259,10 @@ import { RX, RX_HARD, rxOf, rxText, rxPlan, rxSeconds, rxMinutes } from "../src/
 
 // (Teil 99: three appended – skip-step footwork, side kick against a band, long-range shadow fighting)
 // Teil 120: 26 new exercises (chair and small weights at home, chair dips, the bodyweight step ladders) – appended at the end
-test("ids: 178 unique text ids, row order = legacy index, EX reachable by id and by old number", () => {
-  assert.equal(EX_KEYS.length, 178);
-  assert.equal(new Set(EX_KEYS).size, 178);
+// Teil 125: skippings with punches appended (179)
+test("ids: 179 unique text ids, row order = legacy index, EX reachable by id and by old number", () => {
+  assert.equal(EX_KEYS.length, 179);
+  assert.equal(new Set(EX_KEYS).size, 179);
   EX_KEYS.forEach((k, i) => {
     assert.match(k, /^(warm|cond|str|mob|cool|pow|pre|plyo)\.[a-z0-9_]+$/);
     assert.equal(keyOfLegacy(i), k);

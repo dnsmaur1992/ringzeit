@@ -2293,3 +2293,42 @@ Betreiber 16.12.2026: „Bei den Ausfallschritt-Sprüngen werden auf der Animati
   anderen Bein vorn → in der Luft → zurück. Neu dafür: Skizzen mit mehr als zwei Bildern (`seq`, 19b-motion.js); bei
   reduzierter Bewegung zeigen die beiden Standbilder die zwei Ausfallschritte.
 - Neuer Test „Teil 124“. Tests 416. Baseline unverändert.
+
+## Teil 125: Skippings mit Schlägen (17.12.2026)
+
+Betreiber 17.12.2026: „Skippings – auf der Stelle laufen und währenddessen nach vorne, oben oder unten schlagen“,
+Richtungswechsel „eher alle 20–30 Sekunden“.
+
+- Neue Übung **„Skippings mit Schlägen“** (`cond.skip_punches`, ID 178, angehängt): schnelle, kurze Schritte auf den
+  Fußballen am Ort, dazu ohne Pause Schläge in die angesagte Richtung. Kommt in Kondition, Intervallen und Finishern vor
+  (etwa jede fünfte Einheit).
+- Die App sagt die Richtung an – „Nach vorne“, „Nach oben“, „Nach unten“ – alle **20–30 s**, nie zweimal dieselbe
+  hintereinander; bei Schulter-Einschränkung ohne „Nach oben“. Gesperrt bei Knie-, Sprunggelenk- und Hüft-Einschränkung.
+  Skizze und Technikhinweise dabei.
+- Sprachpakete: die Richtungen und der Name, dazu die Kommando-Wörter von „Federn & Antritt“ (Vor, Zurück, Stopp,
+  Wechsel …), die bisher über Musik fehlten; 41 neue Sätze, alle bisherigen Clips unverändert.
+- Tests: ID-Test 179 statt 178, der Teil-120-Test zählt nur noch seine 26 Übungen; neuer Test „Teil 125“. Tests 417.
+  **Baseline geändert:** die neue Übung liegt im Konditions-Pool, dadurch fallen die Zufallszüge in 90 Einheiten anders
+  aus (andere Konditionsübungen in anderer Reihenfolge); Aufbau und Minuten unverändert.
+
+## Teil 126: Kickfolgen-Animation und Grundbelastung +5 % (18.12.2026)
+
+Betreiber 18.12.2026: Das orange Kästchen (Kickfolge) „bitte die Animation dementsprechend anpassen“; „die
+Grundbelastung für alles um 5 % erhöhen … die Einheiten etwas anstrengender“ – „Umfang + Dichte“, „fest für alle“.
+
+- **Kickfolgen-Animation:** Zwei Kickbox-Kicks direkt hintereinander (das orange Kästchen) werden ohne Rückkehr in die
+  Kampfstellung und ohne Pause gezeigt: Der erste Kick setzt vorne ab (Gewicht über dem Landefuß), der zweite folgt
+  sofort. Kick → Schlag bleibt wie bisher. Taekwondo-Serien unverändert.
+- **Grundbelastung +5 %** (`BASE_LOAD`, 12-progression.js) – in jeder Einheit, die steigern darf (nicht in Entlastung,
+  Tapering, Erholung, nach KO, schwerer Woche …, nicht unter 18), Dauer der Einheit unverändert:
+  - Wiederholungsziele mit Körpergewicht und Halteziele +5 % (auf den Grundwert des Ziels; Gewichtsübungen behalten
+    ihren Weg über Wiederholungsbereich und Gewicht).
+  - **Kein Aufschaukeln:** Was an einem Tag mit Grundbelastung geschafft wurde, zählt für die Steigerung ohne die 5 %
+    (Merker `bl` am Ziel) – die Steigerung läuft so schnell wie bisher.
+  - Konditions-Intervalle: Arbeit +5 %, Pause −5 % (im Wechsel: gleiche Gesamtzeit) – Text und Timer aus denselben Zahlen.
+  - Rundenpausen (Technik/Kondition/Kampf) −5 %, Satzpause 57 statt 60 s, Zirkelpause 86 statt 90 s; die
+    Abschlussbewertung wirkt zusätzlich wie bisher.
+- „Was ist neu“ 17 (Grundbelastung, Skippings, Kickfolgen).
+- **Tests geändert (mit Begründung):** Satzpausen 60 → 57, 50 → 48, 55 → 52 s (Grundbelastung), „Was ist neu“ 17;
+  neue Tests „Teil 126“ (Animation) und „Teil 126“ (Grundbelastung). Tests 419. **Baseline geändert:** alle
+  steigerungsfähigen Einheiten (kürzere Pausen, Intervall-Zeiten, Ziele, z. T. eine Runde mehr in derselben Zeit).

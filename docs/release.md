@@ -297,3 +297,5 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 16.12. | Teil 122 – Plyo-Teil der Kraft-Einheit auch im Fitnessstudio (Körpergewicht vor Langhantel/Geräten, gepaart); zwei Plyo-Übungen erst ab 55 min Hauptteil | 414 |
 | 16.12. | Teil 123 – kleiner Plyo-Teil (1 Übung, 2 Sätze) auch in Entlastungswochen und in der Erholung nach Turnieren; nicht im Tapering, nie nach KO | 415 |
 | 16.12. | Teil 124 – Ausfallschritt-Sprünge: Beinwechsel in der Animation (Skizzen mit mehreren Bildern) | 416 |
+| 17.12. | Teil 125 – Skippings mit Schlägen: Richtung (vorne/oben/unten) alle 20–30 s angesagt; Kommando-Wörter über Musik | 417 |
+| 18.12. | Teil 126 – Kickfolgen-Animation ohne Pause; Grundbelastung +5 % (Körpergewichts-/Halteziele, Intervalle, kürzere Pausen) ohne Aufschaukeln | 419 |
