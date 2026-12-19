@@ -2400,6 +2400,9 @@ Betreiber 19.12.2026: „Kannst du noch mehr Fighter als Referenz nehmen, und vl
   Wiedereinstieg nach einer Pause. Beendete geplante: die nächste kommt im nächsten Zyklus (wie bisher). Offene Einheiten
   der Woche werden neu geplant. Backups: `dlOn` wird wie `dlSkip` geprüft (nur gültige Daten). Der Profil-Entwurf erfährt
   beide Änderungen mit (vorher konnte „Diese Woche normal trainieren“ bei offenem Profil-Entwurf überschrieben werden).
+- **Darstellung der Antworten** (Betreiber mit Bildschirmfoto: „sieht bisschen doof aus“ – sieben Techniken nebeneinander,
+  Wörter in Silben zerbrochen): nebeneinander nur, solange die Beschriftungen passen; vier und mehr Antworten in zwei
+  Spalten, lange Beschriftungen eine pro Zeile (`stySegCls`).
 - „Was ist neu“ 19: die drei Punkte aus 18 bleiben (Teil 127 kam am selben Abend), der Stil-Punkt erweitert, dazu
   „Entlastungswoche selbst steuern“.
 - **Tests geändert (mit Begründung):** Test „Teil 127“ liest Name und „Abschauen“ über die neuen Felder (`f.n`,
