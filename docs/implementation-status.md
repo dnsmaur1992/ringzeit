@@ -2332,3 +2332,37 @@ Grundbelastung für alles um 5 % erhöhen … die Einheiten etwas anstrengender�
 - **Tests geändert (mit Begründung):** Satzpausen 60 → 57, 50 → 48, 55 → 52 s (Grundbelastung), „Was ist neu“ 17;
   neue Tests „Teil 126“ (Animation) und „Teil 126“ (Grundbelastung). Tests 419. **Baseline geändert:** alle
   steigerungsfähigen Einheiten (kürzere Pausen, Intervall-Zeiten, Ziele, z. T. eine Runde mehr in derselben Zeit).
+
+## Teil 127: Kombis der Woche, Set-ups, Sparring-Hinweis, „Kämpfer mit ähnlichem Stil“ (19.12.2026)
+
+Betreiber 19.12.2026 zu „10 Dirty Striking Secrets“: übernommen 3 (3 Kombis 30× statt 30 Kombis 3×), 8 (Set-ups, nicht
+nur Kombos), 4 (leicht sparren außerhalb, härter in der Vorbereitung) und 2 (Kämpfer mit ähnlichem Stil – „extra Punkt
+beim Ratgeber mit Fragenkatalog und Vorschlägen“); 6 (Kombis filmen) und 7 (20 Min. früher) nicht.
+
+- **Kombis der Woche auf jeder Stufe:** Was „Grundlagen festigen“ seit dem 01.12. macht (drei Kombinationen pro
+  Einheit, die in der Woche wiederkommen), gilt jetzt auch ab „Kurze Kombinationen sicher“ (`wkOn`). Kinder behalten
+  ihre Runden. Die übrigen Eigenheiten von „Grundlagen festigen“ (keine Winkelrunde) bleiben bei Stufe 0 (`repOn`).
+- **Set-ups:** Ab „Kurze Kombinationen sicher“ trägt jede Kombination der Woche ein festes Set-up davor – Finte, Weg
+  abschneiden oder Kick antäuschen (Boxen und bei Knie-/Sprunggelenk-Einschränkung ohne Kick antäuschen); dieselbe
+  Kombination bekommt immer dasselbe (`setupFor`). Ein Schwerpunkt mit eigenem Set-up behält seins. Nicht im Taekwondo.
+- **Fehler behoben:** Die Kick-Absenkung (`lowerFlow`, Eröffnungsrunde bei 70 %) zählte ein Set-up als Aktion – die
+  Ersatz-Kombination wurde eine Aktion zu lang und verlor das Set-up. Jetzt zählt sie ohne und behält es.
+- **Sparring-Hinweis:** In Sparring-Einheiten mit Partner: außerhalb der Wettkampfvorbereitung „technisch und leicht
+  (etwa 50–60 %)“, in der Vorbereitung (Aufbau/Spitze) „wettkampfnah, aber nur mit Trainer, voller Schutzausrüstung und
+  einem Partner deiner Klasse“ (Kinder immer leicht). Nur ein Hinweis – die Härte bleibt Sache des Trainers.
+- **Ratgeber „Kämpfer mit ähnlichem Stil“** (`34i-styles.js`): bis zu sieben Fragen (Distanz, Druck/Konter, Hände/Kicks,
+  vordere Seite, Körperbau, Tempo, Abwehr – je nach Sportart), ab drei Antworten drei Kämpfer mit Übereinstimmung,
+  „Abschauen“, Suchbegriff und passendem Ringzeit-Schwerpunkt, dazu „So schaust du richtig“ und „Frag deinen Trainer“.
+  **Gewicht** (Betreiber: „sollte Größe und Gewichtsklasse eine Rolle spielen?“): jeder Kämpfer mit seinem bekannten
+  Gewichtsbereich (bis ~64 / 64–80 / über 80 kg); das eigene aus dem letzten Gewichtseintrag bzw. der Klasse des nächsten
+  Turniers, sonst eine Frage mehr; zählt so viel wie Distanz oder Druck/Konter. Die Größe steckt in „Körperbau“.
+  Listen: Boxen 14, Kickboxen 12 (K1/Kick Light zuerst passend zur Disziplin; Vollkontakt/Leichtkontakt), Taekwondo WT 5
+  (ITF mit Hinweis). Stilbeschreibungen in eigenen Worten nach allgemein bekannten Merkmalen; keine Bilder, keine Links;
+  nichts wird gespeichert.
+- „Was ist neu“ 18 (Kombis der Woche, Kämpfer mit ähnlichem Stil, Sparring).
+- **Tests geändert (mit Begründung):** Ratgeber-Kette (neuer Artikel zwischen Begriffe und Ausrüstung), taktische
+  Schwerpunkte (das Set-up ist keine Eröffnung – geprüft wird der erste Schlag), Federn & Antritt Jugend (40 statt 20
+  Einheiten, damit der Zufall die Prüfung nicht unterschreitet), Grundlagen festigen („Kurze Kombinationen sicher“
+  wiederholt jetzt – vorher „bleibt abwechslungsreich“, Betreiber-Entscheidung geändert), „Was ist neu“ 18; neuer
+  Test „Teil 127“. Tests 420. **Baseline geändert:** Technik- und Pratzen-Einheiten ab Stufe 1 (wiederkehrende
+  Kombinationen mit Set-up) und die Sparring-Hinweise.

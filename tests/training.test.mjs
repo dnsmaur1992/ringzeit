@@ -1977,7 +1977,10 @@ test("guide: twelve articles in German and English, each opens and leads to the 
   // (Teil 97: "Ausrüstung anschaffen" comes before the energy topic; Teil 100: "Begriffe" before it)
   assert.match(a.run("guideSheetHtml(ui.sheet)"), /Handschuhe erklärt[\s\S]*data-guide="kbterms"/);
   await a.click({ dataset: { guide: "kbterms" } });
-  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Begriffe[\s\S]*Nachstellschritt[\s\S]*data-guide="gearbuy"/);
+  // (Teil 127: „Kämpfer mit ähnlichem Stil“ between the terms and the equipment)
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Begriffe[\s\S]*Nachstellschritt[\s\S]*data-guide="styles"/);
+  await a.click({ dataset: { guide: "styles" } });
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Kämpfer mit ähnlichem Stil[\s\S]*data-sty="d:l"[\s\S]*data-guide="gearbuy"/);
   await a.click({ dataset: { guide: "gearbuy" } });
   assert.match(a.run("guideSheetHtml(ui.sheet)"), /Ausrüstung anschaffen[\s\S]*data-guide="energy"/);
   await a.click({ dataset: { guide: "energy" } });
@@ -2589,7 +2592,8 @@ test("16.11.2026 tactical foci: taller/smaller opponent, kick vs punch counters,
   assert.ok(share(r, (x) => x.combo[x.combo.length - 1] === "step") >= 0.4, "out");
   // smaller opponent: open long, nothing from close range
   r = att(rounds("kickboxing", "shortOpp"));
-  assert.ok(share(r, (x) => ["jab", "front", "side"].includes(x.combo[0])) >= 0.55, "long opener");
+  // (Teil 127: a set-up in front – feint, cut, hinted kick – is no opener; the first strike counts)
+  assert.ok(share(r, (x) => ["jab", "front", "side"].includes(a.run(`noPre(${JSON.stringify(x.combo)})[0]`))) >= 0.55, "long opener");
   assert.ok(share(r, (x) => !x.combo.some((t) => ["upper", "knee"].includes(t))) >= 0.8, "no close range");
   // counters: kick → punches, punch → kick
   r = rounds("kickboxing", "kickVsPunch").filter((x) => x.k === "evade");
@@ -2598,9 +2602,9 @@ test("16.11.2026 tactical foci: taller/smaller opponent, kick vs punch counters,
   assert.ok(r.length >= 12 && r.every((x) => x.combo.length === 1 && ["round", "front", "roundh", "side", "lowk"].includes(x.combo[0])), JSON.stringify(r.slice(0, 3)));
   // stances
   r = att(rounds("kickboxing", "sameStance"));
-  assert.ok(share(r, (x) => x.combo[0] === "jab") >= 0.55);
+  assert.ok(share(r, (x) => a.run(`noPre(${JSON.stringify(x.combo)})[0]`) === "jab") >= 0.55);
   r = att(rounds("boxing", "openStance"));
-  assert.ok(share(r, (x) => x.combo[0] === "cross") >= 0.55);
+  assert.ok(share(r, (x) => a.run(`noPre(${JSON.stringify(x.combo)})[0]`) === "cross") >= 0.55);
   // taekwondo: the preferred techniques in most combos
   r = rounds("taekwondo", "shortOpp").filter((x) => ["shadow", "bag", "partner"].includes(x.k) && x.combo);
   assert.ok(share(r, (x) => x.combo.some((t) => ["ap", "yeop", "mireo", "stepb"].includes(t))) >= 0.55, "long kicks");
@@ -2870,12 +2874,13 @@ test("17.11.2026 Federn & Antritt in the plan: strength first while fresh, one c
   // teens keep Federn & Antritt in strength units now and then
   plyoSet(a, "kickboxing", "", "lc", 1, "S.profile.birthYear=2010;");
   let teen = 0;
-  for (let i = 0; i < 20; i++) {
+  // (half of the units by chance – 40 units so the random stream cannot fall below the check by bad luck)
+  for (let i = 0; i < 40; i++) {
     const s = plyoBuild(a, "S", "kickboxing", "", "lc").s;
     if (s.blocks[1].key === "plyo") teen++;
     assert.ok(!s.blocks.some((b) => b.lbl === "plyoMax"), "teens: no max-rep plyo part");
   }
-  assert.ok(teen > 3, `teens: Federn & Antritt (${teen})`);
+  assert.ok(teen > 8, `teens: Federn & Antritt (${teen})`);
   // children and deload weeks: no jump block in strength units
   plyoSet(a, "kickboxing", "", "lc", 1, "S.profile.birthYear=2016;");
   for (let i = 0; i < 12; i++) assert.ok(!plyoBuild(a, "S", "kickboxing", "", "lc").s.blocks.some((b) => b.key === "plyo" || b.lbl === "plyoMax"));
@@ -6715,9 +6720,9 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    // („Was ist neu“ 17, 18.12.2026: base load, skippings, kick chains (Teil 125/126) – the text of 16 was replaced, so the check follows it)
+    // („Was ist neu“ 18, 19.12.2026: combinations of the week, style finder, sparring (Teil 127) – the text of 17 was replaced)
     assert.equal(a.run('t("news").pts.length'),3);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Etwas anstrengender[\s\S]*Skippings mit Schlägen[\s\S]*Kickfolgen/:/A bit harder[\s\S]*High knees with punches[\s\S]*Kicks in a row/);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Kombis der Woche[\s\S]*Kämpfer mit ähnlichem Stil[\s\S]*Sparring/:/Combinations of the week[\s\S]*similar style[\s\S]*Sparring/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);
@@ -8162,7 +8167,9 @@ test("Schritt A (01.12.2026): Grundlagen festigen – familiar combinations come
   assert.ok(Math.max(...r.distinct) <= 5 && r.distinct.reduce((x, y) => x + y, 0) / r.distinct.length <= 4, "a few combinations per unit " + r.distinct);
   assert.ok(r.week >= r.units * 0.75, "the next unit of the week takes them up again " + r.week + "/" + r.units);
   assert.equal(r.cover, r.units, "head kick, body shot (and the low kick in Kick Light/K1) in every unit");
-  assert.ok(r.lv1dup <= 1, "Kurze Kombinationen sicher: new combinations " + r.lv1dup);
+  // (Teil 127, Betreiber 19.12.2026: „3 Kombis 30× statt 30 Kombis 3×“ – Kurze Kombinationen sicher repeats its combinations
+  // now too; before it stayed varied)
+  assert.ok(r.lv1dup >= 5, "Kurze Kombinationen sicher: the combinations come back " + r.lv1dup);
 });
 
 test("Schritt A (01.12.2026): partner and group blocks – Grundlagen festigen builds 2 → 3 with one announced counter at the end; Kurze Kombinationen sicher has no counter while the first combination is built up", () => {
@@ -10347,4 +10354,60 @@ test("Teil 126 (18.12.2026): the base load +5 % – bodyweight reps and holds, i
   a.run("S.profile.birthYear=2011;");
   const ys = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-04','C','gym',['bag'],{sport:'kickboxing',min:60}))"));
   assert.ok(!ys.blocks.some((b) => b.load));
+});
+
+test("Teil 127 (19.12.2026): fighters with a similar style (guide), the week's combinations at every level with a fixed set-up, the sparring hint by phase", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='boxing';S.profile.limits=[];S.profile.birthYear=1992;");
+  // the style finder: questions, at least three answers, three fighters with what to watch and the matching focus
+  await a.click({ dataset: { guide: "styles" } });
+  let h = a.run("guideSheetHtml(ui.sheet)");
+  assert.match(h, /Kämpfer mit ähnlichem Stil[\s\S]*Welche Distanz liegt dir\?/);
+  assert.doesNotMatch(h, /Womit triffst du am liebsten/, "boxing: no hands-or-kicks question");
+  assert.match(h, /mindestens drei Fragen/);
+  for (const v of ["d:n", "r:p", "a:k"]) await a.click({ dataset: { sty: v } });
+  h = a.run("guideSheetHtml(ui.sheet)");
+  assert.match(h, /Diese Kämpfer passen zu dir/);
+  assert.equal((h.match(/Abschauen:/g) || []).length, 3);
+  assert.match(h, /Joe Frazier|Mike Tyson/);
+  assert.match(h, /Passender Schwerpunkt in Ringzeit: Infight/);
+  // the weight: from the last entry (then no question), otherwise asked; a fighter of a similar weight comes first
+  a.run("S.weights=[{date:'2026-11-01',kg:62}];");
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Gewicht aus deinem letzten Eintrag: bis etwa 64 kg/);
+  assert.doesNotMatch(a.run("guideSheetHtml(ui.sheet)"), /Dein Gewicht\?/);
+  assert.equal(JSON.parse(a.run("JSON.stringify(styleMatch({d:'m',r:'c',a:'k'}).map(m=>m.f[0]))"))[0], "Pernell Whitaker");
+  a.run("S.weights=[];");
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Dein Gewicht\?/);
+  // a second tap clears an answer
+  await a.click({ dataset: { sty: "a:k" } });
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /mindestens drei Fragen/);
+  // every sport has its list; the descriptions exist in both languages
+  for (const sp of ["boxing", "kickboxing", "taekwondo"]) {
+    const L = JSON.parse(a.run(`JSON.stringify(STY_F['${sp}'])`));
+    assert.ok(L.length >= 5);
+    for (const f of L) assert.ok(f[8][0] && f[8][1], f[0]);
+  }
+  // the week's combinations at „Kurze Kombinationen sicher“: they come back in the week, each with its fixed set-up
+  a.run("S.profile.sport='kickboxing';S.profile.disc='kl';S.profile.level=1;S.sessions={};");
+  const units = JSON.parse(a.run(`JSON.stringify(['2026-11-02','2026-11-04','2026-11-06'].map(ds=>{const s=buildSession(ds,'T','gym',['bag'],{sport:'kickboxing',min:60});S.sessions[ds]=s;return s.blocks.flatMap(b=>b.items).filter(it=>it.combo&&['shadow','bag'].includes(it.k)&&!it.mine&&!it.dist).map(it=>it.combo.join('-'))}))`));
+  const core = (c) => c.replace(/^(feint|cut|fakek)-/, "");
+  assert.ok(units[1].some((c) => units[0].map(core).includes(core(c))) || units[2].some((c) => units[0].concat(units[1]).map(core).includes(core(c))), JSON.stringify(units));
+  const all = units.flat();
+  assert.ok(all.filter((c) => /^(feint|cut|fakek)-/.test(c)).length >= all.length * 0.5, "most combinations carry a set-up");
+  // the same combination always gets the same set-up
+  for (const c of all.slice(0, 6)) {
+    const x = JSON.stringify(core(c).split("-"));
+    assert.equal(a.run(`setupFor(${x})`), a.run(`setupFor(${x})`));
+    assert.equal(a.run(`setupFor(['feint',...${x}])`), a.run(`setupFor(${x})`), "the set-up does not count");
+  }
+  // with a knee limit no hinted kick
+  a.run("S.profile.limits=['knee'];");
+  assert.ok(["feint", "cut", null].includes(a.run("setupFor(['jab','cross'])")));
+  a.run("S.profile.limits=[];");
+  // the sparring hint: light outside competition preparation, close to the fight in it
+  let n = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-05','P','gym',['partner'],{sport:'kickboxing',min:60}).notes)"));
+  assert.ok(n.some((x) => /technisch und leicht/.test(x)), JSON.stringify(n));
+  a.run("S.profile.comps=[{date:'2026-11-26',name:'Cup',kind:'comp'}];");
+  n = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-05','P','gym',['partner'],{sport:'kickboxing',min:60}).notes)"));
+  assert.ok(n.some((x) => /wettkampfnah, aber nur mit Trainer/.test(x)), JSON.stringify(n));
 });

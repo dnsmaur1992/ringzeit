@@ -546,7 +546,8 @@
       sp = buildSport || mainSport(),
       cnt = new Map();
     for (const [ds, s] of Object.entries(S.sessions)) {
-      if (ds < from || ds > to || ds === buildDate || !s || !Array.isArray(s.blocks) || s.techniqueLevel !== 0) continue;
+      // (Teil 127: the units of the same level – every level has its combinations of the week now)
+      if (ds < from || ds > to || ds === buildDate || !s || !Array.isArray(s.blocks) || (s.techniqueLevel ?? 0) !== techSpec().lvl) continue;
       if ((s.sport || mainSport()) !== sp) continue;
       if (sp === "taekwondo" && (s.tstyle || tkdStyle()) !== tkdUnitStyle()) continue;
       if (sp === "kickboxing" && (s.disc || S.profile.disc) !== discOf()) continue;
@@ -689,9 +690,13 @@
   function lowerFlow(c, kind, theme, mine) {
     const m = c.map((x) => LOWER[x] || x);
     if (mine || isTkd() || m.join() === c.join() || flowOk(m)) return m;
-    const n = c[c.length - 1] === "step" ? c.length - 1 : c.length;
+    // (Teil 127: a set-up in front is no action – it stays in front of the new one)
+    const pre = PRE.has(c[0]) ? c[0] : null,
+      c0 = noPre(c),
+      n = c0[c0.length - 1] === "step" ? c0.length - 1 : c0.length;
     // (a body shot it had stays in the new one)
     const body = (x) => x.some((y) => FT[y] && FT[y].body),
-      keep = body(c);
-    return flowCombo(kind === "bag" || kind === "shadow" ? kind : "pads", theme, { noHead: true, len: [Math.max(2, n), Math.max(2, n)], mustFn: (x) => !keep || body(x) });
+      keep = body(c0);
+    const nc = flowCombo(kind === "bag" || kind === "shadow" ? kind : "pads", theme, { noHead: true, len: [Math.max(2, n), Math.max(2, n)], mustFn: (x) => !keep || body(x) });
+    return pre && nc && !PRE.has(nc[0]) ? [pre, ...nc] : nc;
   }

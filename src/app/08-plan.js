@@ -903,6 +903,19 @@
     const sp = techSpec();
     return sp.lvl === 0 && !sp.kid;
   };
+  // (Teil 127, Betreiber 19.12.2026: „3 Kombis 30× statt 30 Kombis 3×“) the week's combinations come back at every level
+  // now, not only at Grundlagen festigen; children keep their own playful rounds. What else Grundlagen festigen changes in
+  // the unit (no angle round) stays with repOn.
+  const wkOn = () => !!repPool && !techSpec().kid;
+  /* (Teil 127, „Set-ups, nicht nur Kombos“) from „Kurze Kombinationen sicher“ every combination of the week carries a fixed
+     set-up in front – a feint, cutting the way off or a hinted kick; the same combination always gets the same one.
+     A focus that brings its own set-up keeps it. Not in taekwondo (its series have their own openings). */
+  function setupFor(c) {
+    if (isTkd() || techSpec().lvl < 1) return null;
+    const opts = isBox() ? ["feint", "cut"] : kneeAnk() ? ["feint", "cut"] : ["feint", "fakek", "cut"],
+      h = noPre(c).join().split("").reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+    return opts[h % opts.length];
+  }
   function repNeeds() {
     if (isTkd()) return [];
     const ka = kneeAnk(),
@@ -914,7 +927,7 @@
     return out;
   }
   function repCombo(kind, theme, gen, noHead) {
-    if (!repOn()) return gen();
+    if (!wkOn()) return gen();
     if (!repPool.week) repPool.week = weekCombos();
     const key = kind + (noHead ? "-" : ""),
       M = isTkd() ? tkm() : null,
@@ -942,7 +955,9 @@
       if (c && (!P.list.length || !P.list.some((x) => x.join() === noPre(c).join()))) P.list.push(noPre(c));
     }
     // (Teil 87: the feint or the cut-off of this unit's focus in front – a combination of another unit never brings its own)
-    return withPre(P.list[P.i++ % P.list.length].slice(), theme);
+    const c = withPre(P.list[P.i++ % P.list.length].slice(), theme),
+      su = !PRE.has(c[0]) && setupFor(c);
+    return su ? [su, ...c] : c;
   }
   /* a defence needs a reason: the generated own combos (shadow, bag, partner, coach) hold no slip or block at all –
      defending happens only against a real counter action of the partner; a side step only as the exit at the end.
@@ -1943,7 +1958,7 @@
     for (const r of out) {
       if (!r.combo || r.k === "evade") continue;
       // (Grundlagen festigen: the repetition is wanted)
-      for (let t = 0; t < (repOn() ? 0 : 6) && seen.has(r.combo.join()); t++) r.combo = tkdCombo(r.k === "partner" ? "pads" : r.k, out.indexOf(r) < warm, theme);
+      for (let t = 0; t < (wkOn() ? 0 : 6) && seen.has(r.combo.join()); t++) r.combo = tkdCombo(r.k === "partner" ? "pads" : r.k, out.indexOf(r) < warm, theme);
       seen.add(r.combo.join());
     }
     // partner rounds build up from short to long
@@ -1996,7 +2011,7 @@
     const seen = new Set();
     for (const r of out) {
       if (!r.combo || r.k === "evade") continue;
-      for (let t = 0; t < (repOn() ? 0 : 6) && seen.has(r.combo.join()); t++) r.combo = combo(r.k === "partner" ? "pads" : r.k, theme);
+      for (let t = 0; t < (wkOn() ? 0 : 6) && seen.has(r.combo.join()); t++) r.combo = combo(r.k === "partner" ? "pads" : r.k, theme);
       seen.add(r.combo.join());
     }
     // every session has punches to the body
@@ -2111,7 +2126,7 @@
       }
       r.combo = lcShort(r.combo);
       if (PARTNER_K.has(r.k)) r.combo = partnerClean(r.combo);
-      for (let t = 0; t < (repOn() ? 0 : 6) && seen.has(r.combo.join()); t++) {
+      for (let t = 0; t < (wkOn() ? 0 : 6) && seen.has(r.combo.join()); t++) {
         const kk = r.k === "bag" || r.k === "shadow" ? r.k : r.k === "dist" ? "shadow" : "pads",
           c = combo(kk, theme);
         r.combo = lcShort(PARTNER_K.has(r.k) ? partnerClean(c) : c);
@@ -3305,6 +3320,9 @@
         // what "complete protective gear" means in this sport (7e; boxing keeps its own note below)
         if (!box) notes.push(t(isTkd() ? (tkdUnitStyle() === "itf" ? "gearItf" : "gearWt") : "gearKb"));
         if (isTkd() && tkdUnitStyle() === "wt") notes.push(t("wtSparNote"));
+        /* (Teil 127, Betreiber 19.12.2026: „leicht sparren außerhalb, härter in der Vorbereitung“) a hint only – how hard
+           the sparring is stays the coach's call; children never get the hard one */
+        if (!soft && ph.phase !== "grade") notes.push(t(["build", "peak"].includes(ph.phase) && ageGroup() !== "kids" ? "sparCamp" : "sparLight"));
       }
       // partner rounds in technique units: mouthguard, firm pads, guards when there is contact (7e)
       if ((type === "T" || type === "C") && eq.includes("partner") && kAge == null) notes.push(t("gearPartner"));

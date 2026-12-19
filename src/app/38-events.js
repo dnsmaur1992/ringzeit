@@ -155,6 +155,7 @@
     if (ds.upd) return ds.upd === "go" ? updReload() : updCheck();
     if (ds.undo) return undoAction(ds.undo);
     if (ds.en) return energyAction(ds);
+    if (ds.sty) return styleAction(ds);
     if (ds.alt) return altAction(ds.alt);
     if (ds.ladder) return ladderAction(ds.ladder);
     if (ds.ld || ds.ldon != null || ds.hday != null) return loadAction(ds);

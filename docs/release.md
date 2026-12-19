@@ -299,3 +299,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 16.12. | Teil 124 – Ausfallschritt-Sprünge: Beinwechsel in der Animation (Skizzen mit mehreren Bildern) | 416 |
 | 17.12. | Teil 125 – Skippings mit Schlägen: Richtung (vorne/oben/unten) alle 20–30 s angesagt; Kommando-Wörter über Musik | 417 |
 | 18.12. | Teil 126 – Kickfolgen-Animation ohne Pause; Grundbelastung +5 % (Körpergewichts-/Halteziele, Intervalle, kürzere Pausen) ohne Aufschaukeln | 419 |
+| 19.12. | Teil 127 – Kombis der Woche auf jeder Stufe mit festem Set-up, Sparring-Hinweis nach Phase, Ratgeber „Kämpfer mit ähnlichem Stil“ (Fragen + Vorschläge); Fix Kick-Absenkung mit Set-up | 420 |
