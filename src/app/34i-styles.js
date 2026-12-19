@@ -234,6 +234,14 @@
       return { t: STY_TXT.en.t, sub: STY_TXT.en.sub, secs: STY_TXT.en.intro, src: STY_TXT.en.src };
     },
   });
+  /* (Teil 128, Betreiber 19.12.2026 mit Bildschirmfoto: „sieht bisschen doof aus“) the layout of an answer row: side by side
+     only while the labels fit; many options in two columns, long labels one per row – never words broken into syllables */
+  function stySegCls(labels) {
+    const n = labels.length,
+      m = Math.max(...labels.map((l) => l.length));
+    if (m > 24 || (n === 3 && m > 14) || (n === 2 && m > 18)) return " g1";
+    return n >= 4 ? " g2" : "";
+  }
   function styleSheetHtml(o, nx) {
     const lg = styLg(),
       T = STY_TXT[lg],
@@ -243,7 +251,7 @@
       qs = styQs(lg, sp);
     let h = `<h3>${esc(T.t)}</h3><p class="sub">${esc(T.sub)}</p>` + T.intro.map(([a, b]) => `<div class="gsec"><b>${esc(a)}</b><p>${esc(b)}</p></div>`).join("");
     qs.forEach(([k, q, opts]) => {
-      h += `<div class="field"><span class="lab">${esc(q)}</span><div class="seg">${Object.entries(opts)
+      h += `<div class="field"><span class="lab">${esc(q)}</span><div class="seg${stySegCls(Object.values(opts))}">${Object.entries(opts)
         .map(([ok, l]) => `<button type="button" data-sty="${k}:${ok}" aria-pressed="${v[k] === ok}">${esc(l)}</button>`)
         .join("")}</div></div>`;
     });
