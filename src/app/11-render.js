@@ -25,6 +25,31 @@
   }
   /* Hinweise, die man mit × dauerhaft ausblendet (Betreiber 01.12.2026); zurück im Profil unter App & Daten › Hinweise.
      "learn" nutzt dazu das alte progressInfoSeen, "starter" das alte starterHide – so bleibt ein früheres Ausblenden gültig. */
+  // the reason of this week's deload (Teil 128: also started by hand)
+  const dlWhyTxt = (why) => (why === "rpe" ? t("deloadRpe") : why === "acwr" ? t("deloadAcwr") : why === "proj" ? t("deloadProj") : why === "man" ? t("deloadMan") : t("deloadPlan"));
+  /* (Teil 128, Betreiber 19.12.2026) the profile: this week's deload state, end it or start one by hand, the next planned one –
+     always there, also when the note on Today is hidden */
+  function dlProfHtml() {
+    const D = t("dlSkip"),
+      load = weekLoad(),
+      nx = deloadNext();
+    let h = `<div class="panel"><div class="field"><span class="lab">${esc(D.lab)}</span>`;
+    if (load.deload) {
+      h += `<b>${esc(D.now)}</b><span class="sub">${esc(dlWhyTxt(load.why))}</span>`;
+      h +=
+        load.why === "man"
+          ? `<button type="button" class="btn sec" data-dlskip="manoff" style="align-self:flex-start">${esc(D.end)}</button>`
+          : ui.dlAsk && load.why !== "plan"
+            ? `<b>${esc(D.ask)}</b><span class="minirow"><button type="button" class="btn ghost" data-dlskip="force">${esc(D.force)}</button><button type="button" class="btn ghost" data-dlskip="cancel">${esc(D.cancel)}</button></span>`
+            : `<button type="button" class="btn sec" data-dlskip="on" style="align-self:flex-start">${esc(D.end)}</button>`;
+    } else if (load.skipped) h += `<b>${esc(D.offS)}</b><button type="button" class="btn sec" data-dlskip="undo" style="align-self:flex-start">${esc(D.undo)}</button>`;
+    else {
+      h += `<b>${esc(D.none)}</b>`;
+      h += deloadCanStart() ? `<button type="button" class="btn sec" data-dlskip="start" style="align-self:flex-start">${esc(D.start)}</button>` : `<span class="sub">${esc(D.soft)}</span>`;
+    }
+    if (nx) h += `<span class="sub">${esc(D.next(fmtDate(nx)))}</span>`;
+    return h + `<span class="sub">${esc(D.how)}</span></div></div>`;
+  }
   const HINT_KEYS = ["deload", "relax", "why", "learn", "starter"];
   function hintOn(k) {
     const p = S.profile;
@@ -325,8 +350,10 @@
     if (load.deload && hintOn("deload")) {
       const D = t("dlSkip");
       cards.push(
-        `<div class="note warn hint">${hintX("deload")}<span>${load.why === "rpe" ? t("deloadRpe") : load.why === "acwr" ? t("deloadAcwr") : load.why === "proj" ? t("deloadProj") : t("deloadPlan")}</span>${
-          ui.dlAsk && load.why !== "plan"
+        `<div class="note warn hint">${hintX("deload")}<span>${dlWhyTxt(load.why)}</span>${
+          load.why === "man"
+            ? `<span class="minirow"><button type="button" class="btn ghost" data-dlskip="manoff">${esc(D.end)}</button></span>`
+            : ui.dlAsk && load.why !== "plan"
             ? `<br><b>${esc(D.ask)}</b><span class="minirow"><button type="button" class="btn ghost" data-dlskip="force">${esc(D.force)}</button><button type="button" class="btn ghost" data-dlskip="cancel">${esc(D.cancel)}</button></span>`
             : `<span class="minirow"><button type="button" class="btn ghost" data-dlskip="on">${esc(D.btn)}</button></span>`
         }</div>`,

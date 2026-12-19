@@ -392,8 +392,11 @@
         .map((c) => c.date)
         .sort()
         .pop(),
-      after = last ? iso(monday(addDays(parse(last), 7))) : "";
-    return after > ps ? after : ps;
+      after = last ? iso(monday(addDays(parse(last), 7))) : "",
+      // (Teil 128) a deload week started by hand: the cycle counts again from the week after it
+      man = (S.profile.dlOn || []).filter((x) => x < ds).sort().pop(),
+      manAfter = man ? iso(addDays(parse(man), 7)) : "";
+    return [ps, after, manAfter].sort().pop();
   }
   // weeks to the planned deload (core PLAN_WEEKS = 26); tests of other topics may set the old 5 as a fixture
   let DELOAD_EVERY = 26;
@@ -401,6 +404,9 @@
     const ds = iso(mon),
       cur = ds === iso(monday(today())),
       log = loadLog(ds);
+    // (Teil 128, Betreiber 19.12.2026: „manuell die Entlastungswoche beenden … oder durch manuelles Auswählen startet“)
+    // started by hand for this week – not in taper or recovery (lighter there anyway)
+    if ((S.profile.dlOn || []).includes(ds) && !["taper", "recover"].includes(phaseInfo(ds).phase)) return { deload: true, why: "man" };
     const r = deloadFor({
       log,
       mon,
@@ -419,8 +425,42 @@
     return changeLog(() => {
       const l = (S.profile.dlSkip || []).filter((x) => x !== key && x >= iso(addDays(today(), -60)));
       S.profile.dlSkip = on ? l.concat(key) : l;
+      if (draft) draft.dlSkip = S.profile.dlSkip.slice();
       loadCache = {};
     });
+  }
+  /* (Teil 128) start a deload week by hand for this week, and end it again; open sessions of the week are rebuilt.
+     Ending a planned or protective one is "train normally this week" (deloadSkip) – the next planned one then comes in
+     the next cycle anyway; a started one moves the cycle: the next planned one comes half a year after it. */
+  function deloadMan(on) {
+    const key = iso(monday(today()));
+    return changeLog(() => {
+      const l = (S.profile.dlOn || []).filter((x) => x !== key);
+      S.profile.dlOn = on ? l.concat(key).slice(-12) : l;
+      if (on) S.profile.dlSkip = (S.profile.dlSkip || []).filter((x) => x !== key);
+      if (draft) Object.assign(draft, { dlOn: S.profile.dlOn.slice(), dlSkip: (S.profile.dlSkip || []).slice() });
+      loadCache = {};
+    });
+  }
+  // can a deload be started this week? (not in taper or recovery, not while easing back in after a break)
+  const deloadCanStart = () => {
+    const ds = iso(monday(today()));
+    return !weekLoad().deload && !["taper", "recover"].includes(phaseInfo(ds).phase) && !rampOn(ds) && !rampOn(iso(addDays(parse(ds), 3)));
+  };
+  /* the Monday of the next planned deload (expected: a tournament in between moves it); counted from next week when this
+     week is a deload, was set aside or started by hand */
+  function deloadNext() {
+    const cur = iso(monday(today())),
+      w0 = weekLoad();
+    let mon = w0.deload || w0.skipped ? addDays(parse(cur), 7) : parse(cur);
+    for (let i = 0; i < 2 * DELOAD_EVERY + 2; i++, mon = addDays(mon, 7)) {
+      const ds = iso(mon),
+        A = loadAnchor(ds);
+      if (!A) return null;
+      const w = Math.round((mon - parse(A)) / (7 * 864e5));
+      if (w > 0 && (w + 1) % DELOAD_EVERY === 0) return ds;
+    }
+    return null;
   }
   /* Planned own and club sessions from today to Sunday that have no entry yet. Planned values only – never entries.
      Own: planned minutes × middle of the base target effort; club: planned minutes × 6. */

@@ -165,6 +165,7 @@
       p.hide = h;
     }
     if (p.dlSkip != null) p.dlSkip = sanArr(p.dlSkip).filter((x) => typeof x === "string" && sanDate(x)).slice(-12);
+    if (p.dlOn != null) p.dlOn = sanArr(p.dlOn).filter((x) => typeof x === "string" && sanDate(x)).slice(-12); // (Teil 128) started by hand
     p.comps = sanArr(p.comps).filter((c) => {
       if (!sanObj(c) || !sanDate(c.date)) return cnt.n++, false;
       if (typeof c.id !== "string") c.id = "c" + c.date.replace(/-/g, "");

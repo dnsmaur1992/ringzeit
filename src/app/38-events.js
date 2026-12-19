@@ -725,6 +725,18 @@
     // deload week set aside by hand: planned ones directly, protective ones (effort, load jump) only after the question
     if (ds.dlskip) {
       const w = weekLoad();
+      // (Teil 128) started by hand: start and end directly
+      if (ds.dlskip === "start" || ds.dlskip === "manoff" || (ds.dlskip === "on" && w.why === "man")) {
+        ui.dlAsk = false;
+        const on = ds.dlskip === "start";
+        if (!on || deloadCanStart()) {
+          const reset = deloadMan(on);
+          store.save();
+          if (reset) toast(on ? t("dlSkip").started : t("dlSkip").done);
+        }
+        render();
+        return;
+      }
       if (ds.dlskip === "on" && w.why !== "plan") ui.dlAsk = true;
       else if (ds.dlskip === "cancel") ui.dlAsk = false;
       else {
