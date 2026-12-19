@@ -2366,3 +2366,43 @@ beim Ratgeber mit Fragenkatalog und Vorschlägen“); 6 (Kombis filmen) und 7 (2
   wiederholt jetzt – vorher „bleibt abwechslungsreich“, Betreiber-Entscheidung geändert), „Was ist neu“ 18; neuer
   Test „Teil 127“. Tests 420. **Baseline geändert:** Technik- und Pratzen-Einheiten ab Stufe 1 (wiederkehrende
   Kombinationen mit Set-up) und die Sparring-Hinweise.
+
+## Teil 128: Kämpfer-Stil genauer und „Training danach ausrichten“, Entlastungswoche von Hand (19.12.2026)
+
+Betreiber 19.12.2026: „Kannst du noch mehr Fighter als Referenz nehmen, und vllt noch ein bisschen genauer fragen“.
+
+- **Vier neue Fragen:** Lieblingstechnik (je Sportart: Boxen Jab / Gerade der Schlaghand / Haken / Körperhaken;
+  Kickboxen Schläge / Low Kick / Mittelkick / High Kick / Front-Kick / Knie / Drehtechniken; Taekwondo Cut-Kick /
+  Kopftritt / Rückwärts- oder Drehtritt), Trefferziel (Körper/Kopf), nach dem Angriff (raus oder zur Seite /
+  dranbleiben) und Auslagenwechsel (nicht im Taekwondo, dort ist Wechseln normal). Gewichtung: Technik und „nach dem
+  Angriff“ wie Tempo (2), Ziel und Auslagenwechsel 1. Wo ein Merkmal bei einem Kämpfer nicht klar ist, zählt es nicht.
+  Jede angebotene Technik hat mindestens einen Kämpfer.
+- **Mehr Kämpfer:** Boxen 14 → 24 (u. a. Sugar Ray Leonard, Roy Jones Jr., Marvin Hagler, Bernard Hopkins, Tyson Fury,
+  Terence Crawford, Lennox Lewis, Ricky Hatton, Errol Spence Jr., Dmitry Bivol), Kickboxen 12 → 21 (u. a. Semmy Schilt,
+  Rico Verhoeven, Sitthichai, Superbon, Masato, Nieky Holzken, Marat Grigorian, Yodsanklai, Andy Hug), Taekwondo WT 5 → 12
+  (u. a. Cheick Sallah Cissé, Jaouad Achab, Zhao Shuai, Bianca Walkden, Kim Tae-hun, Hadi Saei, Ulugbek Rashitov).
+- Datenform: ein Objekt je Kämpfer (Merkmale, Gewichtsbereich `kg`, Disziplin, „Abschauen“ de/en) statt Liste plus
+  eigener Gewichtstabelle. „Gemeinsam“ nennt auch Technik, Ziel, Verhalten nach dem Angriff und Auslage.
+- **Training danach ausrichten** (Betreiber: „anhand der Fighter-Auswahl auch sein Training umstellen“): jeder
+  vorgeschlagene Kämpfer hat einen Knopf, der den passenden Schwerpunkt für 4 Wochen setzt – auf dem üblichen Weg (`sfAction`
+  mit Selbsteinschätzung, laufender Schwerpunkt oder Athletik-Block endet, offene Einheiten neu). Der Schwerpunkt ist das
+  erste Merkmal des Kämpfers, dessen Schwerpunkt dir offensteht (Sportart, Stufe, Einschränkungen, Alter): Signatur-Kick
+  (High Kick/Kopftritt → Höhere Kicks, Low Kick → Low Kicks), Nah → Infight, Lang → Ferndistanz, Kopfbewegung →
+  Headmovement, Konter → Ring-IQ, Druck → Ringkontrolle, Auslagenwechsel → Schwache Seite, sonst Distanzmanagement. Läuft
+  der Schwerpunkt schon, steht das statt des Knopfs.
+- **Entlastungswoche von Hand** (Betreiber: „manuell die Entlastungswoche beenden können, damit sie erst nach dem nächsten
+  Zyklus anfängt oder durch manuelles Auswählen startet“): Im Profil (Training) immer ein Feld „Entlastungswoche“ – auch
+  wenn der Hinweis auf Heute ausgeblendet ist: Zustand der Woche, „Entlastung beenden“ (wie „Diese Woche normal
+  trainieren“: geplante direkt, schützende nach der Rückfrage) bzw. „Rückgängig“, „Entlastungswoche jetzt starten“ und die
+  voraussichtlich nächste geplante. Selbst gestartet (`S.profile.dlOn`, Montage, höchstens 12): Die Woche ist eine
+  Entlastung (`why: "man"`), der Zyklus zählt ab der Woche danach neu (`loadAnchor`) – die nächste geplante kommt ein halbes
+  Jahr später; wieder beenden stellt den alten Zyklus her. Nicht in Turniervorbereitung (Taper), Erholung oder beim
+  Wiedereinstieg nach einer Pause. Beendete geplante: die nächste kommt im nächsten Zyklus (wie bisher). Offene Einheiten
+  der Woche werden neu geplant. Backups: `dlOn` wird wie `dlSkip` geprüft (nur gültige Daten). Der Profil-Entwurf erfährt
+  beide Änderungen mit (vorher konnte „Diese Woche normal trainieren“ bei offenem Profil-Entwurf überschrieben werden).
+- „Was ist neu“ 19: die drei Punkte aus 18 bleiben (Teil 127 kam am selben Abend), der Stil-Punkt erweitert, dazu
+  „Entlastungswoche selbst steuern“.
+- **Tests geändert (mit Begründung):** Test „Teil 127“ liest Name und „Abschauen“ über die neuen Felder (`f.n`,
+  `f.watch`) statt über Listenplätze – gleiche Prüfung, neue Datenform. „Was ist neu“ 4 statt 3 Punkte (neuer Punkt).
+  Neue Tests „Teil 128“ (Fragen/Kämpfer, Entlastungswoche von Hand, Training danach ausrichten). Tests 423.
+  Baseline unverändert (weder Ratgeber noch das neue Feld ändern Einheiten ohne Antippen).
