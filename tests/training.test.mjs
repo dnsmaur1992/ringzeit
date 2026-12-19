@@ -10453,6 +10453,10 @@ test("Teil 128 (19.12.2026): the style finder asks in more detail (favourite tec
   a.run("S.profile.sport='kickboxing';S.profile.disc='lc';ui.sheet.sty={};");
   h = a.run("guideSheetHtml(ui.sheet)");
   assert.match(h, /Mittelkick[\s\S]*Drehtechniken/);
+  // the layout (Betreiber-Foto 19.12.2026): seven techniques in two columns, long labels one per row, short ones side by side
+  assert.match(h, /<div class="seg g2"><button type="button" data-sty="x:punch"/);
+  assert.match(h, /<div class="seg g1"><button type="button" data-sty="a:f"/);
+  assert.match(h, /<div class="seg"><button type="button" data-sty="w:h"/);
   assert.match(top({ d: "l", x: "spin", w: "k", o: "o" }, "kickboxing")[0], /Raymond Daniels|Bill Wallace/);
   // the body kick from southpaw → Yodsanklai or Sitthichai
   assert.match(top({ x: "midk", s: "s", b: "k", w: "k" }, "kickboxing")[0], /Yodsanklai|Sitthichai/);
@@ -10461,6 +10465,7 @@ test("Teil 128 (19.12.2026): the style finder asks in more detail (favourite tec
   h = a.run("guideSheetHtml(ui.sheet)");
   assert.doesNotMatch(h, /Wechselst du die Auslage|Welche Seite ist vorn/);
   assert.match(h, /Rückwärts- oder Drehtritt/);
+  assert.match(h, /<div class="seg g1"><button type="button" data-sty="x:cut"/);
   assert.match(top({ r: "c", x: "back", t: "s" }, "taekwondo")[0], /Cissé|Tazegül/);
   // English labels
   a.run("S.profile.lang='en';S.profile.sport='boxing';ui.sheet.sty={};");
