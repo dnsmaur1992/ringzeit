@@ -6720,9 +6720,10 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    // („Was ist neu“ 18, 19.12.2026: combinations of the week, style finder, sparring (Teil 127) – the text of 17 was replaced)
-    assert.equal(a.run('t("news").pts.length'),3);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Kombis der Woche[\s\S]*Kämpfer mit ähnlichem Stil[\s\S]*Sparring/:/Combinations of the week[\s\S]*similar style[\s\S]*Sparring/);
+    // („Was ist neu“ 19, 19.12.2026: the points of 18 (Teil 127, uploaded the same evening) stay, the deload week by hand
+    // (Teil 128) comes as a fourth point – 4 instead of 3)
+    assert.equal(a.run('t("news").pts.length'),4);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Kombis der Woche[\s\S]*Kämpfer mit ähnlichem Stil[\s\S]*Sparring[\s\S]*Entlastungswoche/:/Combinations of the week[\s\S]*similar style[\s\S]*Sparring[\s\S]*deload week/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);
@@ -10375,7 +10376,7 @@ test("Teil 127 (19.12.2026): fighters with a similar style (guide), the week's c
   a.run("S.weights=[{date:'2026-11-01',kg:62}];");
   assert.match(a.run("guideSheetHtml(ui.sheet)"), /Gewicht aus deinem letzten Eintrag: bis etwa 64 kg/);
   assert.doesNotMatch(a.run("guideSheetHtml(ui.sheet)"), /Dein Gewicht\?/);
-  assert.equal(JSON.parse(a.run("JSON.stringify(styleMatch({d:'m',r:'c',a:'k'}).map(m=>m.f[0]))"))[0], "Pernell Whitaker");
+  assert.equal(JSON.parse(a.run("JSON.stringify(styleMatch({d:'m',r:'c',a:'k'}).map(m=>m.f.n))"))[0], "Pernell Whitaker");
   a.run("S.weights=[];");
   assert.match(a.run("guideSheetHtml(ui.sheet)"), /Dein Gewicht\?/);
   // a second tap clears an answer
@@ -10385,7 +10386,7 @@ test("Teil 127 (19.12.2026): fighters with a similar style (guide), the week's c
   for (const sp of ["boxing", "kickboxing", "taekwondo"]) {
     const L = JSON.parse(a.run(`JSON.stringify(STY_F['${sp}'])`));
     assert.ok(L.length >= 5);
-    for (const f of L) assert.ok(f[8][0] && f[8][1], f[0]);
+    for (const f of L) assert.ok(f.watch[0] && f.watch[1], f.n);
   }
   // the week's combinations at „Kurze Kombinationen sicher“: they come back in the week, each with its fixed set-up
   a.run("S.profile.sport='kickboxing';S.profile.disc='kl';S.profile.level=1;S.sessions={};");
@@ -10410,4 +10411,134 @@ test("Teil 127 (19.12.2026): fighters with a similar style (guide), the week's c
   a.run("S.profile.comps=[{date:'2026-11-26',name:'Cup',kind:'comp'}];");
   n = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-05','P','gym',['partner'],{sport:'kickboxing',min:60}).notes)"));
   assert.ok(n.some((x) => /wettkampfnah, aber nur mit Trainer/.test(x)), JSON.stringify(n));
+});
+
+test("Teil 128 (19.12.2026): the style finder asks in more detail (favourite technique, target, after the attack, stance switching) and knows more fighters", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='boxing';S.profile.limits=[];S.profile.birthYear=1992;S.weights=[];");
+  await a.click({ dataset: { guide: "styles" } });
+  let h = a.run("guideSheetHtml(ui.sheet)");
+  // the new questions; the technique list belongs to the sport
+  for (const q of ["Deine Lieblingstechnik\\?", "Wohin triffst du am liebsten\\?", "Was machst du nach deinem Angriff\\?", "Wechselst du die Auslage\\?"]) assert.match(h, new RegExp(q));
+  assert.match(h, /Körperhaken/);
+  assert.doesNotMatch(h, /Low Kick|Kopftritt/);
+  // the lists: at least 20 fighters in boxing and kickboxing and 10 in taekwondo, every entry complete, names unique
+  const n = { boxing: 20, kickboxing: 20, taekwondo: 10 };
+  const keys = ["d", "r", "w", "s", "z", "t", "a", "x", "b", "o", "y"];
+  for (const sp of Object.keys(n)) {
+    const L = JSON.parse(a.run(`JSON.stringify(STY_F['${sp}'])`));
+    assert.ok(L.length >= n[sp], `${sp}: ${L.length}`);
+    assert.equal(new Set(L.map((f) => f.n)).size, L.length);
+    const xo = JSON.parse(a.run(`JSON.stringify(styQs('de','${sp}').find(q=>q[0]==='x')[2])`));
+    for (const f of L) {
+      for (const k of keys) assert.ok(k in f, `${f.n} ${k}`);
+      assert.ok(["l", "m", "h"].includes(f.kg), f.n);
+      if (f.x) assert.ok(xo[f.x], `${f.n}: technique ${f.x} is offered in ${sp}`);
+    }
+    // every offered technique has at least one fighter
+    for (const x of Object.keys(xo)) assert.ok(L.some((f) => f.x === x), `${sp}: ${x}`);
+  }
+  // the finer answers decide between fighters of the same kind: inside pressure with the body hook → Hatton or Chávez
+  // first, with the hook to the head and the guard → not them; stance switching brings Hagler, Crawford or Fury
+  const top = (o, sp = "boxing") => JSON.parse(a.run(`JSON.stringify(styleMatch(${JSON.stringify(o)},'${sp}').map(m=>m.f.n))`));
+  assert.ok(["Ricky Hatton", "Julio César Chávez"].includes(top({ d: "n", r: "p", x: "body", b: "k", g: "l" })[0]));
+  assert.match(top({ d: "n", r: "p", x: "hook", a: "k", g: "h" })[0], /Tyson|Frazier/);
+  assert.ok(top({ d: "m", y: "y", o: "s", r: "p" }).includes("Marvin Hagler"));
+  assert.ok(top({ d: "l", y: "y", z: "g", g: "h" }).includes("Tyson Fury"));
+  // the matching answers are named
+  for (const v of ["d:n", "r:p", "x:body", "b:k"]) await a.click({ dataset: { sty: v } });
+  h = a.run("guideSheetHtml(ui.sheet)");
+  assert.match(h, /Gemeinsam:<\/i>[^<]*Körperhaken[^<]*Treffer zum Körper/);
+  // kickboxing: the technique list of kickboxing, the spinning kick and long range bring Daniels or Wallace (light contact)
+  a.run("S.profile.sport='kickboxing';S.profile.disc='lc';ui.sheet.sty={};");
+  h = a.run("guideSheetHtml(ui.sheet)");
+  assert.match(h, /Mittelkick[\s\S]*Drehtechniken/);
+  assert.match(top({ d: "l", x: "spin", w: "k", o: "o" }, "kickboxing")[0], /Raymond Daniels|Bill Wallace/);
+  // the body kick from southpaw → Yodsanklai or Sitthichai
+  assert.match(top({ x: "midk", s: "s", b: "k", w: "k" }, "kickboxing")[0], /Yodsanklai|Sitthichai/);
+  // taekwondo: no stance questions, the spinning kick as a counter → Cissé or Tazegül
+  a.run("S.profile.sport='taekwondo';ui.sheet.sty={};");
+  h = a.run("guideSheetHtml(ui.sheet)");
+  assert.doesNotMatch(h, /Wechselst du die Auslage|Welche Seite ist vorn/);
+  assert.match(h, /Rückwärts- oder Drehtritt/);
+  assert.match(top({ r: "c", x: "back", t: "s" }, "taekwondo")[0], /Cissé|Tazegül/);
+  // English labels
+  a.run("S.profile.lang='en';S.profile.sport='boxing';ui.sheet.sty={};");
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Your favourite technique\?[\s\S]*Body hook[\s\S]*Do you switch stances\?/);
+});
+
+test("Teil 128 (19.12.2026): the deload week by hand – end it or start one in the profile; a started one moves the planned cycle", async () => {
+  const a = app();
+  // plan start 22 weeks ago: the planned deload is in plan week 25 (the week from 23.11.)
+  a.run("S.profile.lang='de';S.profile.planStart='2026-06-01';S.profile.comps=[];S.log=[];S.pauses=[];loadCache={};ui.profSec='train';draft=null;");
+  assert.equal(a.run("weekLoad().deload"), false);
+  assert.equal(a.run("deloadNext()"), "2026-11-23");
+  let h = a.run("renderProfile()");
+  assert.match(h, /Entlastungswoche[\s\S]*Diese Woche: normales Training[\s\S]*data-dlskip="start"/);
+  assert.match(h, new RegExp("voraussichtlich in der Woche ab " + a.run("fmtDate('2026-11-23')").replace(/\./g, "\\.")));
+  // start: this week is a deload, the open sessions are lighter, the planned one moves to half a year after it
+  const before = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-04','T','gym',['bag'],{sport:'kickboxing',min:60}))"));
+  await a.click({ dataset: { dlskip: "start" } });
+  assert.equal(a.run("weekLoad().deload"), true);
+  assert.equal(a.run("weekLoad().why"), "man");
+  assert.equal(a.run("JSON.stringify(S.profile.dlOn)"), '["2026-11-02"]');
+  assert.equal(a.run("JSON.stringify(draft.dlOn)"), '["2026-11-02"]', "the profile draft knows it too");
+  assert.equal(a.run("weekLoad('2026-11-23').deload"), false, "the planned one moved");
+  assert.equal(a.run("deloadNext()"), "2027-05-03");
+  const after = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-04','T','gym',['bag'],{sport:'kickboxing',min:60}))"));
+  assert.ok(after.rpe[1] < before.rpe[1] || after.rpe < before.rpe, "lighter target");
+  assert.match(a.run("renderWeek()"), /von dir gestartet[\s\S]*data-dlskip="manoff"/);
+  h = a.run("renderProfile()");
+  assert.match(h, /Diese Woche: Entlastung[\s\S]*data-dlskip="manoff"/);
+  // end it again: back to the old cycle
+  await a.click({ dataset: { dlskip: "manoff" } });
+  assert.equal(a.run("weekLoad().deload"), false);
+  assert.equal(a.run("deloadNext()"), "2026-11-23");
+  // a planned one: ended in the profile directly, also when the note on Today is hidden; the next comes in the next cycle
+  a.run("S.profile.planStart='2026-05-11';S.profile.hide={deload:true};loadCache={};");
+  assert.equal(a.run("weekLoad().why"), "plan");
+  assert.doesNotMatch(a.run("renderWeek()"), /data-dlskip="on"/);
+  h = a.run("renderProfile()");
+  assert.match(h, /Diese Woche: Entlastung[\s\S]*data-dlskip="on"[^>]*>Entlastung beenden/);
+  await a.click({ dataset: { dlskip: "on" } });
+  assert.equal(a.run("weekLoad().deload"), false);
+  assert.equal(a.run("weekLoad().skipped"), "plan");
+  assert.equal(a.run("deloadNext()"), "2027-05-03");
+  assert.match(a.run("renderProfile()"), /Diese Woche ausgesetzt[\s\S]*data-dlskip="undo"/);
+  // no start while easing back in after a break
+  a.run("S.profile.planStart='2026-06-01';S.profile.dlSkip=[];S.pauses=[{from:'2026-10-20',to:'2026-10-31'}];loadCache={};");
+  assert.equal(a.run("deloadCanStart()"), false);
+  assert.doesNotMatch(a.run("renderProfile()"), /data-dlskip="start"/);
+  await a.click({ dataset: { dlskip: "start" } });
+  assert.equal(a.run("JSON.stringify(S.profile.dlOn)"), "[]");
+  // backups: only valid dates are kept
+  assert.equal(a.run("JSON.stringify(sanProfile({dlOn:['2026-11-02','x',5]},{n:0}).dlOn)"), '["2026-11-02"]');
+  // English
+  a.run("S.profile.lang='en';S.pauses=[];loadCache={};");
+  assert.match(a.run("renderProfile()"), /Deload week[\s\S]*Start a deload week now/);
+});
+
+test("Teil 128 (19.12.2026): train like the fighter – the matching focus in one tap, only foci open to you", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='boxing';S.profile.limits=[];S.profile.birthYear=1992;S.weights=[];S.profile.sfoc=null;S.profile.block=null;");
+  await a.click({ dataset: { guide: "styles" } });
+  for (const v of ["d:n", "r:p", "a:k"]) await a.click({ dataset: { sty: v } });
+  let h = a.run("guideSheetHtml(ui.sheet)");
+  assert.match(h, /data-sty="sf:inf"[^>]*>Training danach ausrichten/);
+  assert.match(h, /setzt den passenden Schwerpunkt für 4 Wochen/);
+  await a.click({ dataset: { sty: "sf:inf" } });
+  assert.equal(a.run("S.profile.sfoc.k"), "inf");
+  assert.match(a.run("ui.sheet.html||''"), /data-sf="r0:/, "the usual rating question of a new focus");
+  // shown as running when the finder is opened again
+  await a.click({ dataset: { guide: "styles" } });
+  for (const v of ["d:n", "r:p", "a:k"]) await a.click({ dataset: { sty: v } });
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Läuft gerade als dein Schwerpunkt/);
+  // a focus that is not open is never offered: low kicks with a knee limit → the next trait of the fighter
+  a.run("S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.limits=['knee'];");
+  const hoost = "STY_F.kickboxing.find(f=>f.n==='Ernesto Hoost')";
+  assert.notEqual(a.run(`styFocus(${hoost},'kickboxing')`), "lowk");
+  a.run("S.profile.limits=[];");
+  assert.equal(a.run(`styFocus(${hoost},'kickboxing')`), "lowk");
+  await a.click({ dataset: { sty: "sf:forms" } });
+  assert.equal(a.run("S.profile.sfoc.k"), "inf", "a focus of another sport is ignored");
 });
