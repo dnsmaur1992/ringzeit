@@ -278,6 +278,11 @@
     },
   };
   const xpT = () => XP_TXT[kpLg()];
+  function xpChipBtn(sess) {
+    const X = xpT(),
+      on = !!(sess && sess.xp);
+    return `<button type="button" class="btn sec lowchip" data-xp="${on ? "off" : "on"}" aria-pressed="${on}"><span class="lowic" aria-hidden="true">⚡</span><span>${esc(on ? X.on : X.chip)}</span></button>`;
+  }
   function xpChipHtml(ds, sess) {
     const X = xpT(),
       on = !!(sess && sess.xp);

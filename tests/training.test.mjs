@@ -1378,10 +1378,12 @@ test("an early finish with the untouched planned duration asks about the duratio
   assert.doesNotMatch(a.run("JSON.stringify(ui.sheet.lines)"), /Minuten sind|Eingetragen sind/);
 });
 
-test("simplified start: six-step tour, compact first steps, profile split into about me and training week", async () => {
+// (Teil 130, Betreiber 21.12.2026: „Tutorial stärker … Längere Tour“ – the tour has ten steps instead of six: the week
+// strip, adjusting a session, finishing and the help were added; the rest of the test is unchanged)
+test("simplified start: ten-step tour, compact first steps, profile split into about me and training week", async () => {
   const a = app();
-  assert.equal(a.run("TOUR.length"), 6);
-  assert.deepEqual(JSON.parse(a.run("JSON.stringify(TOUR.map(x=>x.k))")), ["intro", "today", "timer", "ftimer", "prof", "end"]);
+  assert.equal(a.run("TOUR.length"), 10);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(TOUR.map(x=>x.k))")), ["intro", "today", "strip", "setup", "timer", "finish", "ftimer", "prof", "help", "end"]);
   assert.ok(a.run("TOUR.every(x=>Array.isArray(L.de.tour[x.k])&&Array.isArray(L.en.tour[x.k]))"));
   a.run("S.profile.starterHide=false");
   const compact = a.run("starterHtml()");
@@ -6720,10 +6722,10 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    // („Was ist neu“ 20, 21.12.2026: the holiday package of Teil 129 replaces the points of 19 – Teil 128 has been on the
-    // phone since 19.12.; still 4 points)
+    // („Was ist neu“ 21, 21.12.2026: the tidied-up pages of Teil 130 join the holiday package of Teil 129 – both reach the
+    // phones in the same week; the express unit and easy movement share one point, still 4 points)
     assert.equal(a.run('t("news").pts.length'),4);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Form halten[\s\S]*Nur 15 Minuten[\s\S]*Lockere Bewegung[\s\S]*Jahresrückblick/:/Keep your form[\s\S]*Just 15 minutes[\s\S]*Easy movement[\s\S]*Year in review/);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Form halten[\s\S]*Aufgeräumt[\s\S]*Nur 15 Minuten[\s\S]*lockere Bewegung[\s\S]*Jahresrückblick/:/Keep your form[\s\S]*Tidied up[\s\S]*Just 15 minutes[\s\S]*easy movement[\s\S]*Year in review/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);
@@ -10726,4 +10728,87 @@ test("Teil 129 (21.12.2026): easy movement, the year in review and the new start
   // backups: an unknown movement goes, a known one stays
   assert.equal(a.run("JSON.stringify(sanEntry({date:'2026-12-28',src:'own',type:'K',act:'fly',minutes:20},{n:0}).act)"), undefined);
   assert.equal(a.run("sanEntry({date:'2026-12-28',src:'own',type:'K',act:'walk',minutes:20},{n:0}).act"), "walk");
+});
+
+test("Teil 130 (21.12.2026): simpler pages – folded unit parts, the week list and rarely used profile areas; page tips once; the first week; everything extra can be switched off", async () => {
+  const a = app();
+  a.setDate("2026-11-02");
+  a.run("S.profile.lang='de';S.profile.example=false;S.profile.toured=true;S.profile.newsSeen=NEWS_V;S.profile.simple=true;S.profile.days=[0,2,4];S.log=[];S.tests=[];S.profile.tipsSeen={};S.profile.starterHide=false;loadCache={};");
+  // the unit: every part folded with its name, minutes and the exercises in one line; the start button stays
+  a.run("ui.tab='session';ui.sel='2026-11-02';ui.setup=null;S.sessions['2026-11-02']=buildSession('2026-11-02','T','gym',['bag']);");
+  let h = a.run("renderSession()");
+  const n = a.run("S.sessions['2026-11-02'].blocks.length");
+  assert.equal((h.match(/<details class="block bfold"/g) || []).length, n);
+  assert.doesNotMatch(h, /<details class="block bfold"[^>]* open/);
+  assert.match(h, /<summary class="bhead"><b>[^<]+<\/b><span>\d+ min[^<]*<\/span><small class="bnames">[^<]+<\/small><\/summary>/);
+  assert.match(h, /data-workout="start"/);
+  // the two quick switches in one row; their explanation only while one is on
+  assert.match(h, /<div class="lowrow"><button[^>]*data-low="on"[\s\S]*?<button[^>]*data-xp="on"/);
+  assert.doesNotMatch(h, /class="sub lowsub"/);
+  // a part opened stays open over a re-render
+  a.run("ui.bOpen={[S.sessions['2026-11-02'].id+':1']:true};");
+  assert.match(a.run("renderSession()"), /data-block="1"[^>]*open/);
+  // page tips: once per page, after the tour; „Verstanden“ for one page, „Keine Tipps mehr“ for all
+  assert.match(h, /class="note act ptip"[\s\S]*Die Abschnitte der Einheit sind gefaltet/);
+  await a.click({ dataset: { tipok: "session" } });
+  assert.doesNotMatch(a.run("renderSession()"), /ptip/);
+  a.run("ui.tab='week';");
+  h = a.run("renderWeek()");
+  assert.match(h, /ptip[\s\S]*nächste Einheit/);
+  // the simple view: the week list folded under the strip; the first week right on top
+  assert.match(h, /<details class="more wlist"[^>]*><summary>Die Woche als Liste<\/summary>[\s\S]*data-open="2026-11-02"/);
+  assert.match(h, /Deine erste Woche/);
+  assert.ok(h.indexOf("Deine erste Woche") < h.indexOf("Die Woche als Liste"));
+  assert.ok(JSON.parse(a.run("JSON.stringify(starterSteps().map(x=>x.k))")).includes("backup"));
+  assert.ok(!JSON.parse(a.run("JSON.stringify(starterSteps().map(x=>x.k))")).includes("combo"), "no own combos in the simple view");
+  await a.click({ dataset: { hidehint: "tips" } });
+  a.run("ui.tab='profile';ui.profSec=null;draft=null;");
+  assert.doesNotMatch(a.run("renderProfile()"), /ptip/);
+  // the profile: the everyday areas on top, guide and app folded under „Mehr“
+  h = a.run("renderProfile()");
+  const more = h.indexOf('<details class="more pmore2"');
+  assert.ok(more > 0);
+  for (const k of ["me", "train", "goals", "life"]) assert.ok(h.indexOf(`data-psec="${k}"`) < more, k);
+  for (const k of ["guide", "app"]) assert.ok(h.indexOf(`data-psec="${k}"`) > more, k);
+  // Hinweise & Extras: every extra can be switched off – and on again
+  a.run("ui.profSec='app';draft=null;");
+  h = a.run("renderProfile()");
+  for (const k of ["tips", "starter", "chips", "weekcheck", "season", "news"]) assert.match(h, new RegExp(`data-hinton="${k}"`), k);
+  for (const k of ["chips", "weekcheck", "season", "news", "starter"]) await a.click({ dataset: { hinton: k } });
+  a.run("ui.tab='session';ui.setup=null;");
+  assert.doesNotMatch(a.run("renderSession()"), /data-low="on"|data-xp="on"/);
+  a.setDate("2026-12-20");
+  a.run("ui.tab='week';loadCache={};");
+  h = a.run("renderWeek()");
+  assert.doesNotMatch(h, /Die Feiertage kommen|Wie wird deine Woche|Deine erste Woche/);
+  a.run("S.profile.newsSeen=0;");
+  assert.equal(a.run("needNews()"), false);
+  await a.click({ dataset: { hinton: "season" } });
+  assert.match(a.run("renderWeek()"), /Die Feiertage kommen/);
+  // English
+  a.run("S.profile.lang='en';S.profile.hide={};S.profile.tipsSeen={};ui.tab='week';");
+  assert.match(a.run("renderWeek()"), /Your next session is at the top[\s\S]*The week as a list/);
+});
+
+test("Teil 130 (21.12.2026): onboarding with fewer decisions – optional answers and the view choice folded", () => {
+  const a = app();
+  a.run("S.profile.lang='de';ui.onb={step:3,disc:'lc',days:[0,2],minutes:60,clubDays:[1],clubMin:90,sport:'kickboxing'};renderOnb();");
+  let h = a.node("onb").innerHTML;
+  assert.match(h, /<details class="more onbopt"><summary>Optional: Geschlecht und nächstes Turnier<\/summary>[\s\S]*data-osex="m"[\s\S]*id="oComp"/);
+  assert.match(h, /id="oBirth"[\s\S]*data-olim="none"/, "required answers stay visible");
+  a.run("ui.onb.step=4;renderOnb();");
+  h = a.node("onb").innerHTML;
+  assert.match(h, /<details class="more onbopt"><summary>[^<]*Einfach<\/summary>[\s\S]*data-osimple="1" aria-pressed="true"/);
+  assert.match(h, /data-onb="test"[\s\S]*data-onb="done"/);
+  // the tour: ten steps, every text in both languages
+  assert.equal(a.run("TOUR.length"), 10);
+  assert.ok(a.run("TOUR.every(x=>Array.isArray(L.de.tour[x.k])&&Array.isArray(L.en.tour[x.k]))"));
+  assert.match(a.run("L.de.tour.help[1]"), /„\?“ oben auf jeder Seite/);
+  assert.match(a.run("L.de.tour.end[1]"), /Deine erste Woche[\s\S]*Hinweise & Extras/);
+  // the help knows the new places, in both languages, each with a way there
+  for (const k of ["hide", "keep", "quick", "fold", "walk"]) {
+    assert.ok(a.run(`HELP_Q.some(q=>q[0]==='${k}'&&HELP_GO[q[3]])`), k);
+    assert.ok(a.run(`HELP_TXT.de.q.${k}[1].length>20&&HELP_TXT.en.q.${k}[1].length>20`), k);
+  }
+  assert.match(a.run("HELP_TXT.de.q.simple[1]"), /Profil → Mehr → App & Daten/);
 });

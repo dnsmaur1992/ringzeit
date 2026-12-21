@@ -35,6 +35,12 @@
     store.save();
   }
   /* the switch at the unit: one tap, persistent like the one in the profile */
+  // (Teil 130) the compact switch: the button alone (its explanation below only while it is on)
+  function lowChipBtn() {
+    const L = t("life"),
+      on = lowTime();
+    return `<button type="button" class="btn sec lowchip" data-low="${on ? "off" : "on"}" aria-pressed="${on}"><span class="lowic" aria-hidden="true">⏱</span><span>${on ? L.lowChipOn : L.lowChip}</span></button>`;
+  }
   function lowChipHtml(ds) {
     const L = t("life"),
       on = lowTime();

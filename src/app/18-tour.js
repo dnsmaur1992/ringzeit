@@ -1,11 +1,17 @@
   /* ============ App tour: spotlight walk-through on the first start (restartable in the profile) ============ */
   /* tab = view to show, sel = element to highlight, up = enlarge to this ancestor; no match → centred card */
+  // (Teil 130, Betreiber 21.12.2026: „Tutorial stärker … Längere Tour“) ten steps: the week, a session from adjusting to
+  // finishing, the round timer, the profile and the help
   const TOUR = [
     { k: "intro" },
     { k: "today", tab: "week", sel: ".today" },
+    { k: "strip", tab: "week", sel: ".week" },
+    { k: "setup", tab: "session", sel: "[data-session-settings]" },
     { k: "timer", tab: "session", sel: "[data-workout=start]" },
+    { k: "finish" },
     { k: "ftimer", tab: "week", sel: "#tabs .tabft" },
     { k: "prof", tab: "week", sel: "#tabs [data-tab=profile]" },
+    { k: "help", tab: "week", sel: ".helpbtn" },
     { k: "end" },
   ];
   // Block user scrolling without locking the document: scrollIntoView must

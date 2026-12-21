@@ -2445,3 +2445,33 @@ Neue Datei `src/app/36b-keep.js` (Texte de/en dort).
 - **Tests geändert (mit Begründung):** „Was ist neu“ prüft die neuen vier Punkte statt der alten. Neue Tests „Teil 129“
   (Form halten, Express-Einheit, Bewegung/Jahresrückblick/Neustart). Tests 426. Baseline unverändert (ohne Zeitraum und
   mit Standarddauer ändert sich keine Einheit).
+
+## Teil 130: Oberfläche stark vereinfacht, Tutorial und Hilfe ausgebaut (21.12.2026)
+
+Betreiber 21.12.2026: „jetzt wird es Zeit die GUI STARK zu vereinfachen. ich werde die App heute dem ganzen Verein
+veröffentlichen. also GUI leichter. Tutorial stärker und die Hilfen falls nötig ergänzen“ – Antworten: Einheiten-Seite,
+Heute, Profil, Einstieg, „du kannst auch mehr verschachteln“; längere Tour, Tipps beim ersten Öffnen, Erste-Woche-
+Checkliste, „alles was man nicht will soll entfernt werden können“; Zielgruppe Erwachsene und Jugendliche; ein Paket.
+Nichts wurde entfernt – gefaltet oder abschaltbar.
+
+- **Einheit:** jeder Abschnitt der Vorschau gefaltet (`details.block.bfold`): Name, Minuten und die Übungen in einer
+  Zeile; ein Tipp öffnet ihn, offen bleibt er über ein Neuzeichnen (`ui.bOpen`). „Wenig Zeit“ und „Nur 15 Minuten“ als
+  zwei kleine Knöpfe in einer Zeile, die Erklärung nur, solange einer an ist.
+- **Heute (einfache Ansicht):** die Liste der Tage unter der Wochenleiste gefaltet („Die Woche als Liste“); „Deine erste
+  Woche“ zuerst, solange sie offen ist (jetzt auch in der einfachen Ansicht), dann die Feiertagskarten.
+- **Profil:** oben Über mich, Trainingswoche, Termine & Ziele, Alltag & Pausen (einfach: Fitnesstest, Verlauf), darunter
+  gefaltet „Mehr: Ratgeber, App & Daten“.
+- **Einstieg:** kleineres Bild; Geschlecht und nächstes Turnier gefaltet unter „Optional“; die Ansicht „Einfach“ ist
+  gesetzt, die Wahl gefaltet; der Kasten „Training beginnen“ entfällt (die Tour zeigt es gleich danach).
+- **Tour:** zehn statt sechs Schritte – Heute, Wochenleiste, Einheit anpassen, Training beginnen, Abschließen,
+  Rundentimer, Profil, Hilfe „?“, Ende (mit „Deine erste Woche“ und „Hinweise & Extras“).
+- **Seiten-Tipps** (`18b-tips.js`): Heute, Einheit, Profil, Fitnesstest und Verlauf erklären sich nach der Tour einmal in
+  zwei Sätzen unter dem Titel; „Verstanden“ (`tipsSeen`) oder „Keine Tipps mehr“.
+- **Deine erste Woche:** neuer Schritt „Eine Sicherung speichern“; „Eigene Kombi“ nur in der ausführlichen Ansicht.
+- **Hinweise & Extras** (Profil → Mehr → App & Daten): zusätzlich abschaltbar Seiten-Tipps, Schnellschalter, Wochenfrage,
+  Feiertage & Jahreswechsel, „Was ist neu“.
+- **Hilfe:** neue Fragen mit „Hinführen“ – Hinweise ausblenden, Feiertage/Urlaub (Form halten), wenig Zeit, wo die
+  Übungen sind, Bewegung eintragen; Wege mit „Mehr“ korrigiert.
+- „Was ist neu“ 21: „Aufgeräumt“ dazu (Teil 129 und 130 kommen in derselben Woche), 15 Minuten und Bewegung in einem Punkt.
+- **Tests geändert (mit Begründung):** Tour-Test 10 statt 6 Schritte (Betreiber: „Längere Tour“); „Was ist neu“ prüft die
+  neuen Punkte. Neue Tests „Teil 130“ (2). Tests 428. Baseline unverändert (nur Oberfläche).

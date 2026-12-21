@@ -20,13 +20,20 @@
       { k: "session", done: S.log.some(own), tab: "session" },
       { k: "timer", done: (p.ftRounds || 0) > 0, act: "timer" },
       { k: "test", done: S.tests.length > 0, tab: "test", view: "fit" },
-      {
-        k: "combo",
-        done: (p.myc || []).length > 0,
-        tab: "profile",
-        sec: "app",
-        sel: "[data-cact=new]",
-      },
+      // (Teil 130) the backup: the data only live on this phone
+      { k: "backup", done: !!p.lastBackup, tab: "profile", sec: "app", sel: '[data-io="exp"]' },
+      // own club combinations: not in the simple view
+      ...(simpleView()
+        ? []
+        : [
+            {
+              k: "combo",
+              done: (p.myc || []).length > 0,
+              tab: "profile",
+              sec: "app",
+              sel: "[data-cact=new]",
+            },
+          ]),
     ];
   }
   function starterHtml() {

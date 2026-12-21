@@ -2565,6 +2565,32 @@
     cursor: pointer;
     list-style: none;
   }
+  /* (Teil 130) the folded blocks of the plan preview: name, minutes, the exercises in one line */
+  details.bfold > summary.bhead {
+    flex-wrap: wrap;
+    border-bottom: 0;
+  }
+  details.bfold[open] > summary.bhead {
+    border-bottom: 1px solid var(--line);
+  }
+  .bnames {
+    flex-basis: 100%;
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--mist);
+  }
+  details.bfold[open] .bnames {
+    display: none;
+  }
+  details.bfold + details.bfold,
+  details.bfold + .block,
+  .block + details.bfold {
+    margin-top: 10px;
+  }
+  details.wlist,
+  details.pmore2 {
+    margin-top: 12px;
+  }
   details.block summary::-webkit-details-marker {
     display: none;
   }
@@ -5577,10 +5603,17 @@
   /* short on time at the unit and in the profile (21.11.2026): a clear secondary button, symbol and text */
   .lowrow {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
+    flex-wrap: wrap; /* (Teil 130) the two quick switches side by side */
+    align-items: center;
+    gap: 8px;
     margin: -4px 0 12px;
+  }
+  .lowrow > .sub {
+    flex-basis: 100%;
+  }
+  .sub.lowsub {
+    display: block;
+    margin: -6px 2px 12px;
   }
   .btn.sec.lowchip {
     display: inline-flex;

@@ -23,7 +23,8 @@
     // no "skip" any more (15.11.2026): the plan would silently run on default values
     const X = t("onbx");
     let h = `<div class="dots">${[0, 1, 2, 3, 4].map((i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>${step === 0 ? installHtml(true) : ""}`;
-    h += `<svg viewBox="0 0 400 220" style="width:100%;max-width:420px;height:auto;align-self:center;flex-shrink:0" aria-hidden="true"><ellipse cx="200" cy="208" rx="150" ry="10" fill="#C9A86A" opacity=".18"/>${fightPair((o.sport || mainSport()) === "boxing" ? "box" : (o.sport || mainSport()) === "taekwondo" ? "kick" : step === 1 || step === 3 ? "box" : "kick", 14, outfitFor(o.sport || mainSport(), o))}</svg>`;
+    // (Teil 130) a smaller picture: the questions come up without scrolling
+    h += `<svg viewBox="0 0 400 220" style="width:100%;max-width:280px;height:auto;align-self:center;flex-shrink:0" aria-hidden="true"><ellipse cx="200" cy="208" rx="150" ry="10" fill="#C9A86A" opacity=".18"/>${fightPair((o.sport || mainSport()) === "boxing" ? "box" : (o.sport || mainSport()) === "taekwondo" ? "kick" : step === 1 || step === 3 ? "box" : "kick", 14, outfitFor(o.sport || mainSport(), o))}</svg>`;
     if (step === 0) {
       const osp = o.sport || mainSport();
       if (sportChoices().length > 1)
@@ -44,7 +45,7 @@
       const B = t("blk");
       h += `<h1>${B.onbT}</h1><div class="sub">${B.onbS}</div><div class="onbpts">${B.onbPts.map((x) => `<span>${x}</span>`).join("")}</div>`;
     } else {
-      h += `<h1>${t("onbQ3")}</h1><div class="sub">${t("onbQ3s")}</div><input id="oBirth" type="date" min="1950-01-01" max="${birthMax()}" required value="${o.birth || ""}"><span class="lab">${t("sex")}</span><div class="seg g3">${["m", "f", "d"].map((k) => `<button type="button" data-osex="${k}" aria-pressed="${o.sex === k}">${t("sexes")[k]}</button>`).join("")}</div><span class="sub">${t("sexHint")}</span><label class="lab" for="oComp">${t("onbComp")}</label><input id="oComp" type="date" min="${iso(today())}" value="${o.comp || ""}"><span class="lab">${X.limQ}</span><div class="chips">${Object.keys(AV).map((k) => `<button type="button" class="chip" data-olim="${k}" aria-pressed="${(o.limits || []).includes(k)}">${t("lim")[k]}</button>`).join("")}<button type="button" class="chip" data-olim="none" aria-pressed="${!!o.limNone}">${X.limNone}</button></div><span class="sub">${X.limHint}</span>`;
+      h += `<h1>${t("onbQ3")}</h1><div class="sub">${t("onbQ3s")}</div><input id="oBirth" type="date" min="1950-01-01" max="${birthMax()}" required value="${o.birth || ""}"><details class="more onbopt"${o.sex || o.comp ? " open" : ""}><summary>${esc(S.profile.lang === "en" ? "Optional: sex and next tournament" : "Optional: Geschlecht und nächstes Turnier")}</summary><div class="morein"><span class="lab">${t("sex")}</span><div class="seg g3">${["m", "f", "d"].map((k) => `<button type="button" data-osex="${k}" aria-pressed="${o.sex === k}">${t("sexes")[k]}</button>`).join("")}</div><span class="sub">${t("sexHint")}</span><label class="lab" for="oComp">${t("onbComp")}</label><input id="oComp" type="date" min="${iso(today())}" value="${o.comp || ""}"></div></details><span class="lab">${X.limQ}</span><div class="chips">${Object.keys(AV).map((k) => `<button type="button" class="chip" data-olim="${k}" aria-pressed="${(o.limits || []).includes(k)}">${t("lim")[k]}</button>`).join("")}<button type="button" class="chip" data-olim="none" aria-pressed="${!!o.limNone}">${X.limNone}</button></div><span class="sub">${X.limHint}</span>`;
     }
     if (step === 0) {
       const sp = o.sport || mainSport(), st = sp === "taekwondo" ? o.tstyle || "wt" : undefined;
@@ -52,8 +53,9 @@
     }
     if (step === 4) {
       const V = t("view");
-      h += `<span class="lab">${V.onbQ}</span><div class="seg">${V.opts.map((x, i) => `<button type="button" data-osimple="${i ? 0 : 1}" aria-pressed="${(o.simple !== false) === !i}">${x}</button>`).join("")}</div><span class="sub">${V.hint}</span>`;
-      h += `<div class="note"><b>${workoutText().start}</b><div>${esc(workoutText().intro)}</div></div>`;
+      // (Teil 130) one decision less: the simple view is set, the choice folded (changeable in the profile any time);
+      // how a training runs is shown by the tour right after
+      h += `<details class="more onbopt"${o.simple === false ? " open" : ""}><summary>${esc(V.onbQ)} ${esc(V.opts[o.simple === false ? 1 : 0])}</summary><div class="morein"><div class="seg">${V.opts.map((x, i) => `<button type="button" data-osimple="${i ? 0 : 1}" aria-pressed="${(o.simple !== false) === !i}">${x}</button>`).join("")}</div><span class="sub">${V.hint}</span></div></details>`;
     }
     if (step === 4)
       h += `<div class="acts"><button type="button" class="btn sec" data-onb="back">${t("onbBack")}</button><button type="button" class="btn" data-onb="test">${t("blk").onbTest}</button></div><button type="button" class="btn ghost later" data-onb="done">${t("blk").onbLater}</button>`;
@@ -89,9 +91,9 @@
      Raise NEWS_V (and update the texts under "news") only for updates worth telling about. */
   // 14: the changes of 14.–15.12.2026 (new goals and sparring tasks, hip/elbow limits, voice packs offline, deload)
   // 13: the changes of 03.–14.12.2026 (music, timers, focus choice, angle work, animations, long range, self-defence)
-  const NEWS_V = 20; // 20 (Teil 129): Form halten, express unit, easy movement, year in review; 19 (Teil 128): style finder in more detail and „train like this“, deload week by hand; 18 (Teil 127): combinations of the week, style finder, sparring hint; 17 (Teil 126): base load +5 %, skippings, kick chains; 16 (Teil 121): the new order of the strength unit; 15 (Teil 120): steps, contrast, home/garage, another unit, kicks and coach calls, review; 10: independent technique/fitness and final effort control; 11: more feasts, Winter Arc catch-up over 3 days;
+  const NEWS_V = 21; // 21 (Teil 130): simpler pages, what can be switched off; 20 (Teil 129): Form halten, express unit, easy movement, year in review; 19 (Teil 128): style finder in more detail and „train like this“, deload week by hand; 18 (Teil 127): combinations of the week, style finder, sparring hint; 17 (Teil 126): base load +5 %, skippings, kick chains; 16 (Teil 121): the new order of the strength unit; 15 (Teil 120): steps, contrast, home/garage, another unit, kicks and coach calls, review; 10: independent technique/fitness and final effort control; 11: more feasts, Winter Arc catch-up over 3 days;
   // 12: the changes of 25.11.–02.12.2026 (technique level and combinations, group, conditioning, calmer Today, Ringwaage)
-  const needNews = () => !S.profile.example && !!S.profile.toured && (S.profile.newsSeen || 0) < NEWS_V;
+  const needNews = () => !S.profile.example && !!S.profile.toured && hintOn("news") && (S.profile.newsSeen || 0) < NEWS_V;
   const showNews = () => openSheet({ kind: "news" });
   /* an existing profile without a full date of birth (only the year, or skipped setup) is asked for it once */
   const needBirth = () => !S.profile.example && !validBirth(S.profile.birth);

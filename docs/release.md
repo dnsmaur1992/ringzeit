@@ -302,3 +302,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 19.12. | Teil 127 – Kombis der Woche auf jeder Stufe mit festem Set-up, Sparring-Hinweis nach Phase, Ratgeber „Kämpfer mit ähnlichem Stil“ (Fragen + Vorschläge); Fix Kick-Absenkung mit Set-up | 420 |
 | 19.12. | Teil 128 – „Kämpfer mit ähnlichem Stil“: vier genauere Fragen (Lieblingstechnik, Ziel, nach dem Angriff, Auslagenwechsel), Kämpfer-Listen 24/21/12, „Training danach ausrichten“; Entlastungswoche im Profil beenden oder selbst starten | 423 |
 | 21.12. | Teil 129 – Feiertagspaket: „Form halten“ (Feiertage/Urlaub/Reise), Express-Einheit 15 Min., lockere Bewegung, Jahresrückblick, Neustart im Januar | 426 |
+| 21.12. | Teil 130 – Oberfläche vereinfacht (gefaltete Abschnitte, Woche als Liste, Profil „Mehr“, Einstieg), Tour 10 Schritte, Seiten-Tipps, „Deine erste Woche“, Hinweise & Extras abschaltbar, Hilfe ergänzt | 428 |

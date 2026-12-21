@@ -14,8 +14,9 @@
   }
   function header(title) {
     const lg = S.profile.lang;
+    // (Teil 130) the page tip of the first visit right under the title
     return `<div class="top"><div>${eyebrow()}<h1>${esc(title)}</h1></div>
- <div class="topr">${helpBtn()}<div class="lang" role="group" aria-label="${t("lang")}"><button type="button" data-lang="de" aria-pressed="${lg === "de"}">DE</button><button type="button" data-lang="en" aria-pressed="${lg === "en"}">EN</button></div></div></div>`;
+ <div class="topr">${helpBtn()}<div class="lang" role="group" aria-label="${t("lang")}"><button type="button" data-lang="de" aria-pressed="${lg === "de"}">DE</button><button type="button" data-lang="en" aria-pressed="${lg === "en"}">EN</button></div></div></div>` + pageTipHtml();
   }
   function ruleTags() {
     const p = S.profile;
@@ -50,7 +51,9 @@
     if (nx) h += `<span class="sub">${esc(D.next(fmtDate(nx)))}</span>`;
     return h + `<span class="sub">${esc(D.how)}</span></div></div>`;
   }
-  const HINT_KEYS = ["deload", "relax", "why", "learn", "starter"];
+  // (Teil 130, Betreiber: „alles was man nicht will soll entfernt werden können“) also the page tips, the quick switches
+  // of a unit, the week question, the season cards and „Was ist neu“
+  const HINT_KEYS = ["tips", "starter", "chips", "weekcheck", "season", "news", "deload", "relax", "why", "learn"];
   function hintOn(k) {
     const p = S.profile;
     if (k === "starter") return !p.starterHide;
@@ -238,7 +241,7 @@
     {
       const kh = keepTodayHtml();
       if (kh && !pz) (keepOn(td) ? must : list).push(kh);
-      season.push(keepAskHtml(), yearCardHtml(), newYearHtml());
+      if (hintOn("season")) season.push(keepAskHtml(), yearCardHtml(), newYearHtml());
     }
     if (koLock(td)) {
       const until = addDays(parse(S.ko), 27);
@@ -335,7 +338,8 @@
       blockAsk = bh.includes('data-blk="later'),
       simple = simpleView(),
       pr = promptsList();
-    cards.push(...pr.season, blockAsk ? bh : "", sfHtml(), packCardHtml(), weekCheckHtml(), ...pr.list);
+    // (Teil 130) „Deine erste Woche“ first while it is open – in the simple view too; then the season cards
+    cards.push(starterHtml(), ...pr.season, blockAsk ? bh : "", sfHtml(), packCardHtml(), hintOn("weekcheck") ? weekCheckHtml() : "", ...pr.list);
     if (ph.phase !== "base") {
       let extra = "";
       if (isPrep(ph)) {
@@ -373,7 +377,7 @@
         `<div class="note act"><span>${t({ due: "testDue", first: "testFirst", pre: "testPre", post: "testPost" }[ts])}</span><button type="button" class="btn ghost" data-tab="test">${t("toTest")}</button></div>`,
       );
     if (arc && arc.includes("arcoffer")) cards.push(arc);
-    if (!simple) cards.push(starterHtml());
+    // (the first-week list now comes right after the season cards)
     if (!blockAsk) cards.push(bh);
     // 7k: on rest days (nothing left to do today, no break) and in deload weeks a small offer to wind down
     {
@@ -388,6 +392,8 @@
     if (shown.length > top)
       h += `<details class="more"${ui.moreHints ? " open" : ""}><summary>${esc(t("hints").more(shown.length - top))}</summary><div class="morein">${shown.slice(top).join("")}</div></details>`;
     h += weekNavHtml() + weekStrip(null, "data-open");
+    // (Teil 130) the simple view: the strip shows the week – the list of the days is folded below it
+    if (simple) h += `<details class="more wlist" data-wlist="1"${ui.wlistOpen ? " open" : ""}><summary>${esc(S.profile.lang === "en" ? "The week as a list" : "Die Woche als Liste")}</summary><div class="morein">`;
     h += `<div><div class="sub" style="margin:0 2px 8px">${t("phases")[ph.phase]}${ph.days != null ? ` · ${(ph.kind === "grade" ? t("daysToGrade") : t("daysToComp"))(ph.days)}` : ""}</div><div class="panel">`;
     const rows = [];
     for (let i = 0; i < 7; i++) {
@@ -413,6 +419,7 @@
     }
     h += rows.join("") || `<div class="row"><span class="sub">${t("noTraining")}</span></div>`;
     h += `</div></div>`;
+    if (simple) h += `</div></details>`;
     if (!simple) h += pulseHtml();
     return h;
   }

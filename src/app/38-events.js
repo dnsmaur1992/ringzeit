@@ -213,6 +213,7 @@
       return render();
     }
     // hints hidden for good with × and switched back on in the profile (01.12.2026)
+    if (ds.tipok) return tipOk(ds.tipok); // (Teil 130) page tip of the first visit
     if (ds.hidehint) {
       ev.preventDefault?.(); // the × in a summary must not fold the details open
       setHint(ds.hidehint, false);
@@ -1319,6 +1320,11 @@
     "toggle",
     (ev) => {
       const ds = ev.target.dataset?.sessionSettings;
+      // (Teil 130) a folded block of the plan preview stays open across re-renders
+      const bk = ev.target.dataset?.bkey;
+      if (bk) (ui.bOpen = ui.bOpen || {})[bk] = ev.target.open;
+      if (ev.target.dataset?.wlist) ui.wlistOpen = ev.target.open;
+      if (ev.target.dataset?.pmore2) ui.pmore2 = ev.target.open;
       if (ds) {
         ui.sessionSettings = ui.sessionSettings || {};
         ui.sessionSettings[ds] = ev.target.open;

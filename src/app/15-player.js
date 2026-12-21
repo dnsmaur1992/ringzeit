@@ -1634,10 +1634,11 @@
         guide: isTkdMain() ? PS.guideTkd : PS.guide[1],
         app: PS.app[1],
       };
+    // (Teil 130, Betreiber 21.12.2026: „mehr verschachteln“) the everyday areas on top; guide and app settings folded
+    // under „Mehr“ (the guide is also behind the ? at the top)
+    const grow = (k) => `<button type="button" class="grow" data-psec="${k}"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PSEC_ICO[k]}</svg></span><span class="gtx"><b>${PS[k][0]}</b><small>${esc(sum[k])}</small></span><span class="chev">›</span></button>`;
     let h = header(t("profTitle")) + lowProfEntry() + `<div class="panel plist">`;
-    ["me", "train", "goals", "life", "guide", "app"].forEach((k) => {
-      h += `<button type="button" class="grow" data-psec="${k}"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PSEC_ICO[k]}</svg></span><span class="gtx"><b>${PS[k][0]}</b><small>${esc(sum[k])}</small></span><span class="chev">›</span></button>`;
-    });
+    ["me", "train", "goals", "life"].forEach((k) => (h += grow(k)));
     if (simpleView())
       h += ["test", "log"]
         .map(
@@ -1645,7 +1646,8 @@
             `<button type="button" class="grow" data-tab="${k}"><span class="gico">${ICONS[k]}</span><span class="gtx"><b>${t("view").rows[k][0]}</b><small>${t("view").rows[k][1]}</small></span><span class="chev">›</span></button>`,
         )
         .join("");
-    h += `</div><p class="sub" style="text-align:center">${t("autoSave")}</p><p class="foot" style="text-align:center">${APP_NAME} · Version ${APP_VER}</p>`;
+    h += `</div><details class="more pmore2" data-pmore2="1"${ui.pmore2 ? " open" : ""}><summary>${esc(S.profile.lang === "en" ? "More: guide, app & data" : "Mehr: Ratgeber, App & Daten")}</summary><div class="morein"><div class="panel plist">${["guide", "app"].map(grow).join("")}</div></div></details>`;
+    h += `<p class="sub" style="text-align:center">${t("autoSave")}</p><p class="foot" style="text-align:center">${APP_NAME} · Version ${APP_VER}</p>`;
     return h;
   }
   const ICONS = {

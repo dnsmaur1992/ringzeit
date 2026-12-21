@@ -639,9 +639,14 @@
     const ty = setup.type;
     h += `<h2>${t("weekday")[i]} · ${t("types")[ty]} · ${setup.min} ${t("min")}</h2>`;
     // short on time: right at the unit, visible without opening the settings (not for a day already done)
-    if (ds >= iso(today()) && !doneOn(ds)) h += lowChipHtml(ds);
-    // (Teil 129) the express unit: one tap to 15 minutes (not for mobility, not once the unit has begun)
-    if (ds >= iso(today()) && !doneOn(ds) && ty !== "M" && !(sess && (sess.flow || (sess.perf && Object.keys(sess.perf).length)))) h += xpChipHtml(ds, sess);
+    /* (Teil 130: the two quick switches in one compact row right at the unit – the explanation in one line below only
+       while one of them is on; both can be switched off in the profile) */
+    if (ds >= iso(today()) && !doneOn(ds) && hintOn("chips")) {
+      const xpOk = ty !== "M" && !(sess && (sess.flow || (sess.perf && Object.keys(sess.perf).length)));
+      h += `<div class="lowrow">${lowChipBtn()}${xpOk ? xpChipBtn(sess) : ""}</div>`;
+      const on = [lowTime() ? t("life").lowChipOnS : "", sess && sess.xp ? xpT().onS : ""].filter(Boolean);
+      if (on.length) h += `<span class="sub lowsub">${esc(on.join(" "))}</span>`;
+    }
     h += `<details class="panel session-settings" data-session-settings="${ds}" ${!sess || ui.sessionSettings?.[ds]?"open":""}><summary>${flowText().adjust}</summary><div>`;
     h += formHtml(ds, sess);
     // duration options: 30/45/60 and the usual length; mobility never longer than 45 minutes
@@ -723,7 +728,15 @@ ${setupFields(setup, ty)}
     let h = "";
     // Teil 98: a block that could not be read from a backup – kept in place, shown as not available
     if (b.na) return `<div class="block" data-block="${bi}"><div class="ex na"><div class="tx"><b>${esc(t("exNA").t)}</b><div>${esc(t("exNA").d)}</div></div></div></div>`;
-    h += `<div class="block" data-block="${bi}">${blockHead(b, sess)}`;
+    /* (Teil 130, Betreiber 21.12.2026: „GUI stark vereinfachen … mehr verschachteln, damit die Seiten nicht mehr so voll
+       aussehen“) in the plan preview every block is folded: its name, minutes and the exercises in one line – the details
+       open with a tap and come again one by one in the guided training */
+    if (preview) {
+      const key = `${sess.id || sess.date}:${bi}`,
+        names = b.rounds ? "" : [...new Set(b.items.map((it) => (it.id && EX[it.id] ? exText(it.id).name : "")).filter(Boolean))],
+        line = names ? names.slice(0, 4).join(" · ") + (names.length > 4 ? " …" : "") : "";
+      h += `<details class="block bfold" data-block="${bi}" data-bkey="${esc(key)}"${(ui.bOpen || {})[key] ? " open" : ""}>${blockHead(b, sess).replace(/^<div class="bhead">([\s\S]*?)<\/div>/, `<summary class="bhead">$1${line ? `<small class="bnames">${esc(line)}</small>` : ""}</summary>`)}`;
+    } else h += `<div class="block" data-block="${bi}">${blockHead(b, sess)}`;
     // partner theme blocks (Teil 43): the theme of the unit above them
     if (b.pblk) h += `<div class="pbtheme"><span class="sub">${esc(t("pBlk").theme)}</span><b>${esc(pbTheme(sess))}</b></div>`;
     if (b.items.some((it) => it.combo))
@@ -770,6 +783,6 @@ ${setupFields(setup, ty)}
       }
       if (!preview && !b.rounds) h += exerciseTimerHtml(sess, bi, n);
     });
-    h += `</div>`;
+    h += preview ? `</details>` : `</div>`;
     return h;
   }
