@@ -2503,3 +2503,27 @@ Betreiber 21.12.2026: „ich finde die Symbol-Übersicht über die Wochenübersi
   durchgehende Liste und die Wege ohne „Mehr“. Tests, die einen Profil-Bereich direkt aufrufen, öffnen ihn als ganze Seite
   (`ui.profSub='*'`, 27 Stellen in training.test.mjs, 3 in voice.test.mjs) – gleiche Prüfungen, nur die neue Ebene.
   Neue Tests „Teil 131“ (2). Tests 430. Baseline unverändert.
+
+## Teil 132: Eigene Kombis – vorne/hinten bei jeder Technik, alle Abwehr- und Fußarbeitselemente (21.12.2026)
+
+Betreiber 21.12.2026: „Wenn ich selbst Kombis bauen möchte kann ich nicht bei allen Techniken zwischen vorne und hinten
+unterscheiden“ – „Baue auch alle Defensiv- und Fußarbeitselemente dazu, ich möchte komplette Kombis erstellen“.
+
+- **Abwehr** im Baukasten: Abtauchen, Abtauchen nach innen, Abducken, Pendeln, Schulterrolle, Zurücklehnen, Parieren,
+  Block, Doppeldeckung, Ableiten, Checken, Kick mit dem Knie stoppen. **Fußarbeit & Finten:** Seitschritt, Schritt vor,
+  Schritt zurück, Schräg raus (V-Schritt), Drehschritt, Auslage wechseln, Weg abschneiden, Finte, Kick antäuschen. Im
+  Boxen ohne Checken, Knie-Stopp und Kick antäuschen.
+- Neu im Technik-Katalog (nur angehängt): `slipin, duck, weave, roll, lean, parry, cover, deflect, check, jam, stepin,
+  stepbk, angle, pivot, swst` – jede mit Namen de/en, Erklärung („Begriffe“, unter der Animation), eigener Animation und
+  Ansage (12 neue Teile in `tools/voice/phrases.json`, mit `build_voice.py --missing` aufgenommen; die vorhandenen Clips
+  bleiben unverändert, en-Paket 10,80 MB). Die automatisch gebauten Kombis wählen sie nie (keine Bewegungsregel).
+
+- Im Kombi-Baukasten ist jede Technik mit Seite in der Vorschau ein Knopf: ein Tipp wechselt V ↔ H (gestrichelt =
+  automatisch, durchgezogen = von Hand). Die nächste Technik wechselt danach automatisch weiter (Haken hinten → Uppercut
+  vorne). Jetzt auch umstellbar: Sidekick, Hook-Kick, Fußfeger, Sidekick Kopf, Außen-Sichelkick (bisher fest vorne).
+  Fest bleiben nur Techniken, deren Seite die Technik selbst ist: Jab/Cross (ohne Seitenzeichen), Nachstellschritt-Kicks
+  (vorne), Wechselsprung (hinten), Switch-Kicks (vorne), Drehkicks (hinten), Low Kick innen (vorne).
+- Gespeichert als `m.s` neben `m.c` – nur Seiten, die von der automatischen abweichen. `rawSides()` nimmt sie für genau
+  diese Folge überall: Liste, Einheiten, Ansagen (auch „Sidekick hinten“), Animation. Backups: Seiten bleiben bei ihrer
+  Technik, mit einer unbekannten Technik fällt auch deren Seite weg.
+- Neue Tests „Teil 132“ (2). Tests 432. Baseline unverändert (die automatischen Seiten und Kombis sind dieselben).

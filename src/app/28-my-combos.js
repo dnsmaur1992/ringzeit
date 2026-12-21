@@ -32,11 +32,36 @@
       "knee",
       "jknee",
     ],
-    def: ["slip", "step", "block"],
+    // (Teil 132) every defence and every footwork element – complete combos
+    def: ["slip", "slipin", "duck", "weave", "roll", "lean", "parry", "block", "cover", "deflect", "check", "jam"],
+    move: ["step", "stepin", "stepbk", "angle", "pivot", "swst", "cut", "feint", "fakek"],
   };
+  /* (Teil 132, Betreiber 21.12.2026: „Wenn ich selbst Kombis bauen möchte, kann ich nicht bei allen Techniken zwischen
+     vorne und hinten unterscheiden“) in the builder a tap on a technique with V/H switches its side. Locked are only
+     techniques whose side is the technique itself: jab and cross (no side mark), the skip-step kicks (lead), the switch
+     jumps (rear), the switch kicks (lead after the switch), the spinning kicks (rear) and the inside low kick (lead).
+     Saved as m.s next to m.c ("L"/"R"/null = automatic); rawSides() takes them for the same sequence everywhere – the
+     builder preview, the list, the sessions, the calls and the animation. */
+  const SIDE_LOCK = new Set(["skside", "skround", "skroundh", "jround", "jfront", "swfront", "swround", "back", "shook", "jback", "jshook", "lowki"]);
+  const sideFree = (x) => SIDED.has(x) && !SIDE_LOCK.has(x);
+  let mycSideCache = { ref: null, map: null };
+  // the sides of an own combo with exactly this sequence (the last saved one wins), else null
+  function mycSides(c) {
+    const list = S.profile.myc;
+    if (!list || !list.length || !c || c.length < 2) return null;
+    if (mycSideCache.ref !== list) {
+      const map = new Map();
+      for (const m of list) if (m && Array.isArray(m.s) && m.s.some((x) => x === "L" || x === "R") && Array.isArray(m.c)) map.set(m.c.join(","), m.s);
+      mycSideCache = { ref: list, map };
+    }
+    return mycSideCache.map.get(c.join(",")) || null;
+  }
   /* techniques the discipline allows: low kicks only in kick light and K1, knees only in K1 */
+  // (Teil 132) defences against kicks not in boxing
   const discOk = (x, disc = S.profile.disc) =>
-    x === "lowk" || x === "lowki" ? disc === "kl" || disc === "k1" : x === "calf" ? disc === "k1" : x === "knee" || x === "jknee" ? disc === "k1" : x === "dblk" || x === "skside" || x === "skround" || x === "skroundh" || x === "jround" || x === "jfront" ? disc === "lc" || disc === "fc" : true;
+    (x === "check" || x === "jam" || x === "fakek") && mainSport() === "boxing"
+      ? false
+      : x === "lowk" || x === "lowki" ? disc === "kl" || disc === "k1" : x === "calf" ? disc === "k1" : x === "knee" || x === "jknee" ? disc === "k1" : x === "dblk" || x === "skside" || x === "skround" || x === "skroundh" || x === "jround" || x === "jfront" ? disc === "lc" || disc === "fc" : true;
   function myCombos(kind) {
     const p = S.profile,
       ka = kneeAnk();
@@ -65,7 +90,7 @@
       kind: "raw",
       myc: 1,
       title: cb.id ? L.edit : L.new,
-      html: `<div class="cprev">${cb.c.length ? comboHtml(cb.c) : `<span class="sub">${L.tap}</span>`}</div>
+      html: `<div class="cprev">${cb.c.length ? mycPrevHtml(cb) : `<span class="sub">${L.tap}</span>`}</div>${cb.c.some(sideFree) ? `<span class="sub">${esc(L.sideTap)}</span>` : ""}
           <div class="acts2"><button type="button" class="btn sec" data-cact="undo" ${cb.c.length ? "" : "disabled"}>⌫ ${L.undo}</button><button type="button" class="btn sec" data-cact="clear" ${cb.c.length ? "" : "disabled"}>${L.clear}</button></div>
           ${Object.entries(MYC_GROUPS)
             .map(
@@ -83,6 +108,17 @@
       Object.assign(ui.sheet, o);
       renderSheet();
     } else openSheet(o);
+  }
+  /* the builder preview: every technique whose side can change is a button – a tap switches V ↔ H */
+  function mycPrevHtml(cb) {
+    const sd = sides(cb.c, cb.s || []);
+    return `<div class="combo cpick">${cb.c
+      .map((x, i) =>
+        sideFree(x)
+          ? `<button type="button" class="cside${isKickId(x) ? " k" : ""}${cb.s && cb.s[i] ? " set" : ""}" data-cside="${i}" aria-label="${esc(techNm(x))} ${sideLbl(sd[i])}">${esc(techNm(x))}<i>${sideLbl(sd[i])}</i></button>`
+          : techChip(x, sd[i]),
+      )
+      .join("")}</div>`;
   }
   function mycHtml() {
     const L = t("myc"),

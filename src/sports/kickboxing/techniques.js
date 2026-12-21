@@ -52,6 +52,23 @@ export const TECH = {
   incr: ["Innen-Sichelkick Kopf", "Inside crescent kick head"],
   outcr: ["Außen-Sichelkick Kopf", "Outside crescent kick head"],
   swround: ["Switch-Roundhouse Körper (gewechseltes Bein)", "Switch roundhouse body (switched leg)"],
+  /* Teil 132 (Betreiber 21.12.2026: „Baue auch alle Defensiv- und Fußarbeitselemente dazu, ich möchte komplette Kombis
+     erstellen“) – only for own combos: the generated combos never pick them (no movement rule, 08g-flow.js) */
+  slipin: ["Abtauchen nach innen", "Slip inside"],
+  duck: ["Abducken", "Duck"],
+  weave: ["Pendeln", "Bob and weave"],
+  roll: ["Schulterrolle", "Shoulder roll"],
+  lean: ["Zurücklehnen", "Lean back"],
+  parry: ["Parieren", "Parry"],
+  cover: ["Doppeldeckung", "Double guard"],
+  deflect: ["Ableiten", "Deflect"],
+  check: ["Checken", "Check"],
+  jam: ["Kick mit dem Knie stoppen", "Jam the kick"],
+  stepin: ["Schritt vor", "Step in"],
+  stepbk: ["Schritt zurück", "Step back"],
+  angle: ["Schräg raus (V-Schritt)", "Angle off (V-step)"],
+  pivot: ["Drehschritt", "Pivot"],
+  swst: ["Auslage wechseln", "Switch stance"],
 };
 export const KICKS = new Set([
   "front",

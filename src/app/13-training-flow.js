@@ -391,20 +391,21 @@
     "swround",
   ]);
   /* the side of every strike (straight punches too) – the movement rules of the combo builder use it (08g-flow.js) */
-  function rawSides(c) {
+  // (Teil 132) ov: the sides set by hand in an own combo (null = automatic) – the next strike alternates from them
+  function rawSides(c, ov = mycSides(c)) {
     let last = null,
       prev = null;
-    return c.map((x) => {
+    return c.map((x, i) => {
       if (!STRIKE.has(x) && !tkm().SIDED.has(x)) return null;
       // a real double stays on its side: jab–jab, jab–lead hook, body hook–head hook (Teil 43)
-      const s = FIXED[x] || tkm().FIXED[x] || (last ? (FLOW_DBL.has(prev + ">" + x) ? last : last === "L" ? "R" : "L") : DEF[x] || tkm().SIDE_DEF[x]);
+      const s = (ov && SIDED.has(x) && !SIDE_LOCK.has(x) && (ov[i] === "L" || ov[i] === "R") && ov[i]) || FIXED[x] || tkm().FIXED[x] || (last ? (FLOW_DBL.has(prev + ">" + x) ? last : last === "L" ? "R" : "L") : DEF[x] || tkm().SIDE_DEF[x]);
       last = s;
       prev = x;
       return s;
     });
   }
-  function sides(c) {
-    const sd = rawSides(c);
+  function sides(c, ov) {
+    const sd = rawSides(c, ov === undefined ? mycSides(c) : ov);
     return c.map((x, i) => (SIDED.has(x) || tkm().SIDED.has(x) ? sd[i] : null));
   }
   // a single technique outside a combo (partner attack, quick answer): its usual side, so every kick says V or H

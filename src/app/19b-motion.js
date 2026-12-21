@@ -240,6 +240,40 @@
         return [{ q: { ...cbShift(CB_G, 18, 2), h: [146, 48] }, d: 0.32, hold: 0.1 }];
       case "fakek":
         return [{ q: { F: [144, 118], KA: [1, -1] }, d: 0.22, hold: 0.1 }];
+      // (Teil 132) the defences and the footwork of own combos
+      case "slipin":
+        return [{ q: { h: [119, 55], s: [117, 73], p: [114, 104] }, d: 0.22, hold: 0.12 }];
+      case "duck":
+        return [{ q: { h: [127, 64], s: [121, 84], p: [114, 114], w: [131, 70], W: [141, 73] }, d: 0.24, hold: 0.12 }];
+      case "weave":
+        return [
+          { q: { h: [133, 64], s: [125, 84], p: [116, 114], w: [136, 70], W: [146, 73] }, d: 0.22 },
+          { q: { h: [118, 62], s: [116, 82], p: [113, 112], w: [126, 68], W: [136, 71] }, d: 0.24, hold: 0.08 },
+        ];
+      case "roll":
+        return [{ q: { h: [119, 52], s: [115, 70], p: [114, 101], W: [134, 46], w: [128, 54], EA: [0, 1] }, d: 0.24, hold: 0.12 }];
+      case "lean":
+        return [{ q: { h: [111, 46], s: [109, 68], p: [112, 101] }, d: 0.22, hold: 0.12 }];
+      case "parry":
+        return [{ q: { w: [149, 50], ea: [0, 1] }, d: 0.16, hold: 0.1 }];
+      case "cover":
+        return [{ q: { w: [126, 40], W: [131, 41], ea: [0, 1], EA: [0, 1], h: [125, 46] }, d: 0.18, hold: 0.18 }];
+      case "deflect":
+        return [{ q: { W: [151, 72], EA: [0, 1] }, d: 0.18, hold: 0.1 }];
+      case "check":
+        return [{ q: { F: [142, 126], KA: [0.6, -1.2], w: [129, 46], W: [137, 48] }, d: 0.2, hold: 0.18 }];
+      case "jam":
+        return [{ q: { F: [151, 116], KA: [1, -1.1], s: [118, 66], h: [124, 44] }, d: 0.2, hold: 0.15 }];
+      case "stepin":
+        return [{ q: cbShift(CB_G, 16, 0), d: 0.26, hold: 0.05 }];
+      case "stepbk":
+        return [{ q: cbShift(CB_G, -16, 0), d: 0.26, hold: 0.05 }];
+      case "angle":
+        return [{ q: { ...cbShift(CB_G, 10, 0), h: [134, 47] }, d: 0.28, hold: 0.06 }];
+      case "pivot":
+        return [{ q: { h: [118, 46], s: [116, 68], p: [114, 100], f: [104, 146], w: [126, 54], W: [136, 57] }, d: 0.28, hold: 0.06 }];
+      case "swst":
+        return [{ q: { f: [139, 148], F: [97, 148] }, d: 0.24, hop: 5, hold: 0.05 }];
       /* Teil 91 (Betreiber 08.12.2026): the ITF techniques – the kicks and punches take the frames of their kickboxing
          twins, crescent kick, back fist and the steps have their own */
       case "ap":

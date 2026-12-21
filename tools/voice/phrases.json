@@ -6224,6 +6224,10 @@
    "60 bis 90 Sekunden Pause",
    ""
   ],
+  "abtauchen nach innen": [
+   "Abtauchen nach innen",
+   ""
+  ],
   "ausfallschritt-sprünge": [
    "Ausfallschritt-Sprünge",
    ""
@@ -6304,6 +6308,10 @@
    "Archer-Liegestütze",
    ""
   ],
+  "auslage wechseln": [
+   "Auslage wechseln",
+   ""
+  ],
   "kniebeugen (körpergewicht)": [
    "Kniebeugen (Körpergewicht)",
    ""
@@ -6342,6 +6350,10 @@
   ],
   "beinheben liegend": [
    "Beinheben liegend",
+   ""
+  ],
+  "checken": [
+   "Checken",
    ""
   ],
   "hängendes beinheben": [
@@ -6442,6 +6454,14 @@
   ],
   "nach unten": [
    "Nach unten",
+   ""
+  ],
+  "pendeln": [
+   "Pendeln",
+   ""
+  ],
+  "schräg raus (v-schritt)": [
+   "Schräg raus (V-Schritt)",
    ""
   ]
  },
@@ -12762,6 +12782,14 @@
    "Back",
    ""
   ],
+  "bob and weave": [
+   "Bob and weave",
+   ""
+  ],
+  "check": [
+   "Check",
+   ""
+  ],
   "stop": [
    "Stop",
    ""
@@ -12782,6 +12810,14 @@
    "Double back",
    ""
   ],
+  "jam the kick": [
+   "Jam the kick",
+   ""
+  ],
+  "pivot": [
+   "Pivot",
+   ""
+  ],
   "roll": [
    "Roll",
    ""
@@ -12796,6 +12832,18 @@
   ],
   "punch down": [
    "Punch down",
+   ""
+  ],
+  "slip inside": [
+   "Slip inside",
+   ""
+  ],
+  "step in": [
+   "Step in",
+   ""
+  ],
+  "switch stance": [
+   "Switch stance",
    ""
   ]
  }

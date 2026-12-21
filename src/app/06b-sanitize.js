@@ -195,7 +195,14 @@
     });
     if (p.myc != null) p.myc = sanArr(p.myc).filter((m) => {
       if (!sanObj(m)) return cnt.n++, false;
-      m.c = sanArr(m.c).filter((x) => typeof x === "string" && Object.prototype.hasOwnProperty.call(TECH, x));
+      // (Teil 132) the sides set by hand stay with their technique
+      const sd = Array.isArray(m.s) ? m.s : [],
+        keep = sanArr(m.c)
+          .map((x, i) => [x, sd[i] === "L" || sd[i] === "R" ? sd[i] : null])
+          .filter(([x]) => typeof x === "string" && Object.prototype.hasOwnProperty.call(TECH, x));
+      m.c = keep.map(([x]) => x);
+      if (keep.some(([, s]) => s)) m.s = keep.map(([, s]) => s);
+      else delete m.s;
       m.on = !!m.on;
       return true;
     });

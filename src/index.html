@@ -956,6 +956,35 @@
     border-color: #4a2a2e;
     color: #e08a90;
   }
+  /* (Teil 132) the builder preview: a technique with a side is a button – a tap switches V/H */
+  .combo.cpick .cside {
+    font: inherit;
+    font-family: var(--body);
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px dashed var(--ice);
+    border-radius: 8px;
+    padding: 3px 7px;
+    color: var(--frost);
+    background: var(--night);
+    cursor: pointer;
+  }
+  .combo.cpick .cside.k {
+    border-color: #e08a90;
+    color: #e08a90;
+  }
+  .combo.cpick .cside.set {
+    border-style: solid;
+  }
+  .combo.cpick .cside i {
+    font-style: normal;
+    font-weight: 700;
+    margin-left: 6px;
+    color: var(--ice);
+  }
+  .combo.cpick .cside.k i {
+    color: var(--ember);
+  }
   .combo span i {
     font-style: normal;
     font-weight: 500;

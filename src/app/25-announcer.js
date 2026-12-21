@@ -33,7 +33,8 @@
       .map((x, i) => {
         const w = sp[x] || techNm(x, true);
         // the side is only spoken where it isn't obvious (jab and cross are always lead and rear)
-        return sd[i] && !FIXED[x] && !tkm().FIXED[x]
+        // (Teil 132) … or where an own combo turned it to the other side
+        return sd[i] && ((!FIXED[x] && !tkm().FIXED[x]) || (FIXED[x] && sd[i] !== FIXED[x]))
           ? `${w} ${lg === "de" ? (sd[i] === "L" ? "vorne" : "hinten") : sd[i] === "L" ? "lead" : "rear"}`
           : w;
       })

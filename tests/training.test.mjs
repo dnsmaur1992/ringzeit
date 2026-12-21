@@ -10902,3 +10902,90 @@ test("Teil 131 (21.12.2026): the profile one level deeper – every area a list 
   a.run("S.profile.lang='en';ui.profSec='me';ui.profSub=null;draft=null;");
   assert.match(a.run("renderProfile()"), /Sport &amp; belt|Sport & belt/);
 });
+
+test("Teil 132 (21.12.2026): own combos – a tap switches the side of a technique (lead/rear); the sides go with the combo everywhere", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.myc=[];S.profile.limits=[];");
+  await a.click({ dataset: { cact: "new" } });
+  for (const x of ["jab", "cross", "hook", "upper", "side", "jround"]) await a.click({ dataset: { ctech: x } });
+  let h = a.run("ui.sheet.html");
+  // every technique with a free side is a button; jab/cross have no side, the switch jump is always rear
+  assert.match(h, /data-cside="2"[^>]*>Haken<i>V<\/i>/);
+  assert.match(h, /data-cside="3"[^>]*>Uppercut<i>H<\/i>/);
+  assert.match(h, /data-cside="4"[^>]*>Sidekick Körper<i>V<\/i>/, "a side kick can be rear too");
+  assert.doesNotMatch(h, /data-cside="(0|1|5)"/);
+  assert.match(h, /Tipp oben auf eine Technik mit V\/H wechselt die Seite/);
+  // rear hook: the uppercut after it alternates to lead
+  await a.click({ dataset: { cside: "2" } });
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(sides(ui.cb.c, ui.cb.s))")).slice(2, 5), ["R", "L", "L"]);
+  await a.click({ dataset: { cside: "4" } });
+  assert.match(a.run("ui.sheet.html"), /class="cside k set" data-cside="4"[^>]*>Sidekick Körper<i>H<\/i>/);
+  await a.click({ dataset: { cside: "5" } });
+  assert.equal(a.run("ui.cb.s[5] ?? null"), null, "locked");
+  // undo drops the side of the removed technique
+  await a.click({ dataset: { cact: "undo" } });
+  assert.equal(a.run("ui.cb.s.length <= ui.cb.c.length"), true);
+  await a.click({ dataset: { cact: "save" } });
+  const m = JSON.parse(a.run("JSON.stringify(S.profile.myc[0])"));
+  assert.deepEqual(m.c, ["jab", "cross", "hook", "upper", "side"]);
+  assert.deepEqual(m.s, [null, null, "R", null, "R"]);
+  // everywhere: the list, a session combo with the same sequence, the calls
+  assert.match(a.run("mycHtml()"), /Haken<i>H<\/i>[\s\S]*Uppercut<i>V<\/i>[\s\S]*Sidekick Körper<i>H<\/i>/);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(sides(['jab','cross','hook','upper','side']))")), [null, null, "R", "L", "R"]);
+  assert.match(a.run("comboWords(['jab','cross','hook','upper','side'])"), /Haken hinten[\s\S]*hinten$/);
+  // other sequences stay automatic
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(sides(['jab','hook']))")), [null, "L"]);
+  // editing shows the saved sides; a combo without sides set has no s
+  await a.click({ dataset: { cedit: m.id } });
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(ui.cb.s)")), [null, null, "R", null, "R"]);
+  await a.click({ dataset: { cside: "2" } });
+  await a.click({ dataset: { cside: "4" } });
+  await a.click({ dataset: { cact: "save" } });
+  assert.equal(a.run("JSON.stringify(S.profile.myc[0].s)"), undefined);
+  // backups: sides stay with their technique, unknown techniques go with their side
+  const bk = JSON.parse(a.run("JSON.stringify(sanProfile({myc:[{id:'x',c:['jab','zzz','hook'],s:[null,'R','R'],on:true}]},{n:0}).myc[0])"));
+  assert.deepEqual(bk.c, ["jab", "hook"]);
+  assert.deepEqual(bk.s, [null, "R"]);
+});
+
+test("Teil 132 (21.12.2026): own combos with every defence and every footwork element – complete combos; never in the generated ones", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.myc=[];S.profile.limits=[];");
+  await a.click({ dataset: { cact: "new" } });
+  let h = a.run("ui.sheet.html");
+  const DEF = ["slip", "slipin", "duck", "weave", "roll", "lean", "parry", "block", "cover", "deflect", "check", "jam"],
+    MOVE = ["step", "stepin", "stepbk", "angle", "pivot", "swst", "cut", "feint", "fakek"];
+  assert.match(h, /<div class="lab">Abwehr<\/div>[\s\S]*<div class="lab">Fußarbeit &amp; Finten<\/div>|<div class="lab">Abwehr<\/div>[\s\S]*<div class="lab">Fußarbeit & Finten<\/div>/);
+  for (const x of [...DEF, ...MOVE]) assert.match(h, new RegExp(`data-ctech="${x}"`), x);
+  // a complete combo: defend, move, strike
+  for (const x of ["duck", "hook", "cross", "stepbk", "angle", "round"]) await a.click({ dataset: { ctech: x } });
+  await a.click({ dataset: { cact: "save" } });
+  const c = JSON.parse(a.run("JSON.stringify(myCombos('bag')[0])"));
+  assert.deepEqual(c, ["duck", "hook", "cross", "stepbk", "angle", "round"]);
+  assert.match(a.run("comboWords(myCombos('bag')[0])"), /^Abducken, Haken vorne, Cross, Schritt zurück, Schräg raus \(V-Schritt\), Roundhouse Körper/);
+  // every new element: a name in both languages, an explanation, an animation and a recorded call
+  for (const x of [...DEF, ...MOVE]) {
+    assert.ok(a.run(`!!(TECH['${x}']&&TECH['${x}'][0]&&TECH['${x}'][1]&&TERM_TECH['${x}'])`), x);
+    assert.ok(a.run(`cbFrames('${x}','L').length>0`), x);
+  }
+  const clips = (f) => JSON.parse(readFileSync(new URL(`../voice/${f}.json`, import.meta.url), "utf8")).clips;
+  for (const [f, lg] of [["de", 0], ["de-f", 0], ["en", 1]]) {
+    const cl = clips(f);
+    for (const x of [...DEF, ...MOVE]) {
+      const w = a.run(`TECH['${x}'][${lg}]`).toLowerCase();
+      assert.ok(cl[w], `${f}: ${w}`);
+    }
+  }
+  // boxing: no defences against kicks, no kick fake
+  a.run("S.profile.sport='boxing';ui.cb={id:null,c:[],s:[],name:''};mycSheet();");
+  h = a.run("ui.sheet.html");
+  assert.doesNotMatch(h, /data-ctech="(check|jam|fakek)"/);
+  assert.match(h, /data-ctech="weave"/);
+  // the generated combos never pick them
+  a.run("S.profile.sport='kickboxing';S.profile.myc=[];S.profile.level=3;");
+  const own = new Set(["slipin", "duck", "weave", "roll", "lean", "parry", "cover", "deflect", "check", "jam", "stepin", "stepbk", "angle", "pivot", "swst"]);
+  for (let i = 0; i < 60; i++) {
+    const cc = JSON.parse(a.run("JSON.stringify(combo(['shadow','bag','pads'][" + (i % 3) + "]))"));
+    assert.ok(cc.every((x) => !own.has(x)), cc.join());
+  }
+});

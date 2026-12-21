@@ -254,7 +254,7 @@
       }
       return renderFt();
     }
-    if (ds.ctech || ds.cact || ds.cedit || ds.con) {
+    if (ds.ctech || ds.cact || ds.cedit || ds.con || ds.cside != null) {
       const nm = document.getElementById("cName");
       if (ui.cb && nm) ui.cb.name = nm.value.trim().slice(0, 40);
       const list = S.profile.myc || [];
@@ -263,26 +263,45 @@
         if (m) m.on = !m.on;
       } else if (ds.cedit) {
         const m = list.find((x) => x.id === ds.cedit);
-        ui.cb = { id: m.id, c: m.c.slice(), name: m.name || "" };
+        ui.cb = { id: m.id, c: m.c.slice(), s: Array.isArray(m.s) ? m.s.slice(0, m.c.length) : [], name: m.name || "" };
+        return mycSheet();
+      } else if (ds.cside != null) {
+        // (Teil 132) switch the side of one technique: V ↔ H
+        const i = +ds.cside,
+          cb = ui.cb;
+        if (!cb || !sideFree(cb.c[i])) return;
+        cb.s = cb.s || [];
+        const cur = sides(cb.c, cb.s)[i];
+        cb.s[i] = cur === "L" ? "R" : "L";
         return mycSheet();
       } else if (ds.ctech) {
         if (ui.cb.c.length < 8) ui.cb.c.push(ds.ctech);
         return mycSheet();
       } else if (ds.cact === "new") {
-        ui.cb = { id: null, c: [], name: "" };
+        ui.cb = { id: null, c: [], s: [], name: "" };
         return mycSheet();
       } else if (ds.cact === "undo" || ds.cact === "clear") {
-        ds.cact === "undo" ? ui.cb.c.pop() : (ui.cb.c = []);
+        if (ds.cact === "undo") {
+          ui.cb.c.pop();
+          if (ui.cb.s) ui.cb.s.length = Math.min(ui.cb.s.length, ui.cb.c.length);
+        } else (ui.cb.c = []), (ui.cb.s = []);
         return mycSheet();
       } else if (ds.cact === "save") {
         const cb = ui.cb,
+          // (Teil 132) a side is kept only where it differs from the automatic one (after the sides before it)
+          s = cb.c.reduce((acc, x, i) => {
+            const want = cb.s && sideFree(x) && (cb.s[i] === "L" || cb.s[i] === "R") ? cb.s[i] : null;
+            acc.push(want && sides(cb.c, acc.concat(cb.c.slice(i).map(() => null)))[i] !== want ? want : null);
+            return acc;
+          }, []),
           m = {
             id: cb.id || "m" + Date.now().toString(36),
             c: cb.c.slice(),
+            ...(s.some(Boolean) ? { s } : {}),
             name: cb.name,
             on: true,
           };
-        S.profile.myc = cb.id ? list.map((x) => (x.id === cb.id ? { ...x, ...m, on: x.on } : x)) : [...list, m];
+        S.profile.myc = cb.id ? list.map((x) => (x.id === cb.id ? { ...x, ...m, on: x.on, ...(m.s ? {} : { s: undefined }) } : x)) : [...list, m];
         closeSheet();
         toast(t("myc").saved);
       } else if (ds.cact === "del") {
