@@ -87,10 +87,13 @@
   /* Simple view: only what's needed to train; statistics, test and history move into the profile */
   const simpleView = () => S.profile.simple === true;
   // the simple view doesn't ask for extra equipment, so it plans without any (only the partner/bag answer counts)
-  const defaultEq = () => (simpleView() ? ["bag"] : ["bag", "rope"]);
+  // (Teil 129) Form halten at home or outside: no equipment
+  const defaultEq = (ds) => (keepOn(ds) && keepOn(ds).loc !== "norm" ? [] : simpleView() ? ["bag"] : ["bag", "rope"]);
   /* default place for new sessions (onboarding/profile, 15.11.2026); "" = it varies → hall as before.
      The fitness gym only for strength and conditioning, otherwise the hall. Every session can still change it. */
-  const defLoc = (type) => {
+  const defLoc = (type, ds) => {
+    const kp = keepOn(ds);
+    if (kp && kp.loc !== "norm") return kp.loc;
     const l = S.profile.loc;
     if (!["gym", "home", "out", "studio"].includes(l)) return "gym";
     return l === "studio" && type !== "S" && type !== "K" ? "gym" : l;

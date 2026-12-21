@@ -1378,6 +1378,9 @@
     const avg = recent.length ? (recent.reduce((a, e) => a + e.rpe, 0) / recent.length).toFixed(1) : "–";
     h += `<div class="stats"><div class="stat"><div class="v">${byWeek[thisW] || 0}/${planned}</div><div class="k">${t("statWeek")}</div></div><div class="stat ${streak >= 2 ? "hot" : ""}"><div class="v">${streak}</div><div class="k">${t("statStreak")}</div></div><div class="stat"><div class="v">${avg}</div><div class="k">${t("statRpe")}</div></div></div>`;
     h += `<div><h2>${t("last4")}</h2><div class="stats"><div class="stat"><div class="v">${sd.own}</div><div class="k">${t("sum").own}</div></div><div class="stat"><div class="v" style="color:var(--c-V)">${sd.club}</div><div class="k">${t("sum").clubN}</div></div><div class="stat"><div class="v">${sd.mins}</div><div class="k">${t("sum").mins}</div></div></div></div>`;
+    // (Teil 129) the year in review: in December and January also here
+    if ([0, 11].includes(today().getMonth()) && S.log.some((e) => e && e.date && e.date.startsWith(String(yrYear()))))
+      h += `<button type="button" class="btn sec" data-yr="${yrYear()}" style="margin:4px 0 12px">${esc(yrT().prog(yrYear()))}</button>`;
     h += badgesHtml();
     h += heatHtml();
     if (!S.log.length) h += `<div class="empty"><b>${t("emptyLog")}</b>${t("emptyLogT")}</div>`;
@@ -1409,7 +1412,7 @@
           .slice(0, 25)
           .map(
             (e) =>
-              `<div class="logi"><span class="rpe" style="color:${e.rpe >= 8 ? "var(--ember)" : e.rpe >= 5 ? "var(--frost)" : "var(--done)"}">${esc(e.rpe)}</span><div style="flex:1;min-width:0"><b>${t("types")[e.type] || ""}${e.ck ? ` · ${t("clubKinds")[e.ck] || ""}` : ""}${logTag(e)}</b><div class="sub">${fmtDate(e.date)} · ${esc(e.minutes)} ${t("min")}${e.perf ? ` · ${t("exDone")(e.perf.length)}` : ""}${perfVolume(e.perf) ? ` · ${t("volume")} ${Math.round(perfVolume(e.perf)).toLocaleString(S.profile.lang === "de" ? "de-DE" : "en-GB")} kg` : ""}${runInfo(e)}${e.note ? ` · ${esc(e.note)}` : ""}</div></div><button type="button" class="btn ghost" data-edit="${e.id}">${t("edit")}</button><button type="button" class="btn ghost" data-del="${e.id}">${t("del")}</button></div>`,
+              `<div class="logi"><span class="rpe" style="color:${e.rpe >= 8 ? "var(--ember)" : e.rpe >= 5 ? "var(--frost)" : "var(--done)"}">${esc(e.rpe)}</span><div style="flex:1;min-width:0"><b>${esc(moveName(e)) || t("types")[e.type] || ""}${e.ck ? ` · ${t("clubKinds")[e.ck] || ""}` : ""}${logTag(e)}</b><div class="sub">${fmtDate(e.date)} · ${esc(e.minutes)} ${t("min")}${e.perf ? ` · ${t("exDone")(e.perf.length)}` : ""}${perfVolume(e.perf) ? ` · ${t("volume")} ${Math.round(perfVolume(e.perf)).toLocaleString(S.profile.lang === "de" ? "de-DE" : "en-GB")} kg` : ""}${runInfo(e)}${e.note ? ` · ${esc(e.note)}` : ""}</div></div><button type="button" class="btn ghost" data-edit="${e.id}">${t("edit")}</button><button type="button" class="btn ghost" data-del="${e.id}">${t("del")}</button></div>`,
           )
           .join("") +
         `</div></div>`;
@@ -1519,6 +1522,7 @@
     // breaks and KO act on the stored data directly (they are not part of the plan settings above)
     const pz = pausedOn(iso(today())),
       koUntil = S.ko ? addDays(parse(S.ko), 27) : null;
+    life += keepProfHtml(); // (Teil 129) Form halten
     life += `<div class="panel"><div class="field"><span class="lab">${t("pauseSec")}</span>${pz ? `<span class="sub">${esc(t("pauseNow")(t("pauseWhy")[pz.why], fmtDate(pz.from)))}</span><button type="button" class="btn sec" data-pend="${pz.id}">${t("pauseEnd")}</button>` : `<div class="seg">${["ill", "inj", "vac"].map((k) => `<button type="button" data-pnew="${k}">${t("pauseWhy")[k]}</button>`).join("")}</div><span class="sub">${t("pauseHint")}</span>`}</div>${(
       S.pauses || []
     )

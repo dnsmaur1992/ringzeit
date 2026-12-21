@@ -2,7 +2,7 @@
   function ensureExample() {
     const nd = nextTrainingDate(),
       ty = planOn(nd);
-    if (ty && !S.sessions[nd]) S.sessions[nd] = buildSession(nd, ty, defLoc(ty), defaultEq());
+    if (ty && !S.sessions[nd]) S.sessions[nd] = buildSession(nd, ty, defLoc(ty, nd), defaultEq(nd));
   }
   /* Release transition: refresh only untouched legacy previews, keeping their chosen settings.
      Started/done/resumable sessions retain the exact prescriptions the user already saw in training. */

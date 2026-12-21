@@ -230,9 +230,16 @@
       act = (txt, btns) => `<div class="note act"><span>${esc(txt)}</span><span class="minirow">${btns}</span></div>`,
       btn = (attr, v, label) => `<button type="button" class="btn ghost" data-${attr}="${v}">${label}</button>`;
     const must = [],
-      list = [];
+      list = [],
+      season = [];
     const pz = pausedOn(td);
     if (pz) must.push(act(t("pauseNow")(t("pauseWhy")[pz.why], fmtDate(pz.from)), btn("pend", pz.id, t("pauseEnd"))));
+    // (Teil 129) Form halten: a running period always on top; the season's questions first among the hints
+    {
+      const kh = keepTodayHtml();
+      if (kh && !pz) (keepOn(td) ? must : list).push(kh);
+      season.push(keepAskHtml(), yearCardHtml(), newYearHtml());
+    }
     if (koLock(td)) {
       const until = addDays(parse(S.ko), 27);
       must.push(`<div class="note warn">${esc(t("koActive")(fmtDate(iso(until)), daysBetween(today(), until) + 1))}</div>`);
@@ -298,7 +305,7 @@
         }
       }
     }
-    return { must, list: list.concat(late) };
+    return { must, list: list.concat(late), season };
   }
   function renderWeek() {
     const mon = weekMon(),
@@ -328,7 +335,7 @@
       blockAsk = bh.includes('data-blk="later'),
       simple = simpleView(),
       pr = promptsList();
-    cards.push(blockAsk ? bh : "", sfHtml(), packCardHtml(), weekCheckHtml(), ...pr.list);
+    cards.push(...pr.season, blockAsk ? bh : "", sfHtml(), packCardHtml(), weekCheckHtml(), ...pr.list);
     if (ph.phase !== "base") {
       let extra = "";
       if (isPrep(ph)) {

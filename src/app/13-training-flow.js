@@ -544,7 +544,7 @@
     let h = xs
       .map(
         (e) =>
-          `<div class="clubbox xtrabox"><span>+ ${esc(t("types")[e.type] || "")} · ${e.minutes} ${t("min")}${e.rpe ? " · " + esc(effortTxt(e.rpe)) : ""}${e.km ? ` · ${e.km} km` : ""}</span><span class="minirow"><button type="button" class="btn ghost" data-edit="${e.id}">${t("edit")}</button><button type="button" class="btn ghost" data-del="${e.id}">${t("del")}</button></span></div>`,
+          `<div class="clubbox xtrabox"><span>+ ${esc(moveName(e) || t("types")[e.type] || "")} · ${e.minutes} ${t("min")}${e.rpe ? " · " + esc(effortTxt(e.rpe)) : ""}${e.km ? ` · ${e.km} km` : ""}</span><span class="minirow"><button type="button" class="btn ghost" data-edit="${e.id}">${t("edit")}</button><button type="button" class="btn ghost" data-del="${e.id}">${t("del")}</button></span></div>`,
       )
       .join("");
     h += `<div class="minirow" style="justify-content:flex-end"><button type="button" class="btn ghost" data-xtra="${ds}">+ ${t("xtraAdd")}</button></div>`;
@@ -628,22 +628,25 @@
           ? setupOf(sess, ds)
           : {
               ds,
-              loc: defLoc(planned),
-              eq: defaultEq(),
+              loc: defLoc(planned, ds),
+              eq: defaultEq(ds),
               type: planned,
               run: false,
               sport: mainSport(),
-              min: sessMin(planned),
+              min: sessMin(planned, ds),
             };
     ui.setup = setup;
     const ty = setup.type;
     h += `<h2>${t("weekday")[i]} · ${t("types")[ty]} · ${setup.min} ${t("min")}</h2>`;
     // short on time: right at the unit, visible without opening the settings (not for a day already done)
     if (ds >= iso(today()) && !doneOn(ds)) h += lowChipHtml(ds);
+    // (Teil 129) the express unit: one tap to 15 minutes (not for mobility, not once the unit has begun)
+    if (ds >= iso(today()) && !doneOn(ds) && ty !== "M" && !(sess && (sess.flow || (sess.perf && Object.keys(sess.perf).length)))) h += xpChipHtml(ds, sess);
     h += `<details class="panel session-settings" data-session-settings="${ds}" ${!sess || ui.sessionSettings?.[ds]?"open":""}><summary>${flowText().adjust}</summary><div>`;
     h += formHtml(ds, sess);
     // duration options: 30/45/60 and the usual length; mobility never longer than 45 minutes
-    const durs = [...new Set(lowTime() ? [20, 30] : [30, 45, 60, S.profile.minutes])]
+    // (Teil 129) 15 = the express unit; 20 in a Form-halten period
+    const durs = [...new Set([...(ty !== "M" ? [XP_MIN] : []), ...(lowTime() || keepOn(ds) ? [20, 30] : [30, 45, 60, S.profile.minutes])])]
       .filter((m) => (ty !== "M" || m <= 45) && (kidAge() == null || m <= (kidAge() <= 9 ? 30 : 45)))
       .sort((a, b) => a - b);
     h += `<div class="panel">${sportRow("data-usport", setup.sport)}${unitSubRow(setup)}<div class="field"><span class="lab">${t("sessType")}</span><div class="seg g3">${(lowTime() ? ["T", "C", "S", "K", "M"] : ["T", "C", "P", "S", "K", "M"]).map((k) => `<button type="button" data-stype="${k}" aria-pressed="${ty === k}" ${k === "P" && (koLock(ds) || ageGroup() === "kids") ? "disabled" : ""}>${t("types")[k]}${k === planned ? `<small>${t("suggested")}</small>` : ""}</button>`).join("")}</div>${koLock(ds) ? `<span class="sub">${t("koNote")}</span>` : ""}</div>

@@ -66,7 +66,7 @@
       bi = own(e) ? blockRaw(e.date) : null,
       C = 2 * Math.PI * 32,
       title = own(e) ? rnd(t("cheers")) : W.club,
-      sub = `${own(e) ? t("types")[e.type] || "" : t("clubKinds")[e.ck] || t("club")} · ${fmtDate(e.date)}`;
+      sub = `${own(e) ? moveName(e) || t("types")[e.type] || "" : t("clubKinds")[e.ck] || t("club")} · ${fmtDate(e.date)}`;
     const el = document.createElement("div");
     el.className = "win";
     el.setAttribute("role", "dialog");

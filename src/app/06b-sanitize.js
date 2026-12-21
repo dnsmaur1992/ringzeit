@@ -165,6 +165,9 @@
       p.hide = h;
     }
     if (p.dlSkip != null) p.dlSkip = sanArr(p.dlSkip).filter((x) => typeof x === "string" && sanDate(x)).slice(-12);
+    // (Teil 129) Form halten periods and the dates of the questions of the season
+    if (p.keep != null) p.keep = sanArr(p.keep).map(keepSan).filter(Boolean).slice(-8);
+    for (const k of ["keepAsk", "yrSeen", "nyAsk"]) if (p[k] != null && !(Number.isInteger(p[k]) && p[k] > 2000 && p[k] < 2200)) delete p[k];
     if (p.dlOn != null) p.dlOn = sanArr(p.dlOn).filter((x) => typeof x === "string" && sanDate(x)).slice(-12); // (Teil 128) started by hand
     p.comps = sanArr(p.comps).filter((c) => {
       if (!sanObj(c) || !sanDate(c.date)) return cnt.n++, false;
@@ -245,6 +248,8 @@
       });
     // (Teil 114) another unit of the day
     if (e.xtra != null && e.xtra !== true) delete e.xtra;
+    // (Teil 129) easy movement (walk, sledging …)
+    if (e.act != null && !MOVE_ACTS.includes(e.act)) delete e.act;
     // (Teil 114: a free run keeps its marker – before, every reload dropped it, so editing it lost the distance field)
     if (e.run === "free") {
       /* kept */

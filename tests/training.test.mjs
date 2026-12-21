@@ -6720,10 +6720,10 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    // („Was ist neu“ 19, 19.12.2026: the points of 18 (Teil 127, uploaded the same evening) stay, the deload week by hand
-    // (Teil 128) comes as a fourth point – 4 instead of 3)
+    // („Was ist neu“ 20, 21.12.2026: the holiday package of Teil 129 replaces the points of 19 – Teil 128 has been on the
+    // phone since 19.12.; still 4 points)
     assert.equal(a.run('t("news").pts.length'),4);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Kombis der Woche[\s\S]*Kämpfer mit ähnlichem Stil[\s\S]*Sparring[\s\S]*Entlastungswoche/:/Combinations of the week[\s\S]*similar style[\s\S]*Sparring[\s\S]*deload week/);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Form halten[\s\S]*Nur 15 Minuten[\s\S]*Lockere Bewegung[\s\S]*Jahresrückblick/:/Keep your form[\s\S]*Just 15 minutes[\s\S]*Easy movement[\s\S]*Year in review/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);
@@ -10546,4 +10546,184 @@ test("Teil 128 (19.12.2026): train like the fighter – the matching focus in on
   assert.equal(a.run(`styFocus(${hoost},'kickboxing')`), "lowk");
   await a.click({ dataset: { sty: "sf:forms" } });
   assert.equal(a.run("S.profile.sfoc.k"), "inf", "a focus of another sport is ignored");
+});
+
+test("Teil 129 (21.12.2026): Form halten – fewer short units for holidays, vacation or travel, club paused, no return phase, the streak counts the smaller plan", async () => {
+  const a = app();
+  a.setDate("2026-12-21");
+  a.run("S.profile.lang='de';S.profile.example=false;S.profile.days=[0,2,4,5];S.profile.club={days:[1],minutes:90};S.profile.minutes=75;S.profile.keep=[];S.log=[];S.pauses=[];loadCache={};ui.tab='week';");
+  const plan = (from, n) => Array.from({ length: n }, (_, i) => a.run(`(d=>planOn(d)||'-')(iso(addDays(parse('${from}'),${i})))`)).join("");
+  const before = plan("2026-12-21", 14);
+  // the season question on Today (14.–27.12.), with the Christmas days prefilled
+  let h = a.run("renderWeek()");
+  assert.match(h, /Die Feiertage kommen[\s\S]*data-keep="ask"/);
+  await a.click({ dataset: { keep: "ask" } });
+  assert.equal(a.run("ui.sheet.kind"), "keep");
+  assert.equal(a.run("ui.sheet.why"), "fest");
+  assert.equal(a.run("ui.sheet.from"), "2026-12-24");
+  assert.equal(a.run("ui.sheet.to"), "2027-01-01");
+  assert.match(a.run("keepSheetHtml(ui.sheet)"), /Kein Pausieren[\s\S]*Vereinstraining[\s\S]*Pausiert/);
+  await a.click({ dataset: { keep: "save" } });
+  assert.equal(a.run("S.profile.keep.length"), 1);
+  assert.equal(a.run("JSON.stringify(draft ? draft.keep : S.profile.keep)"), a.run("JSON.stringify(S.profile.keep)"));
+  // the plan: before the period unchanged, in it n per full week (fewer in a part week), strength first, no club
+  const after = plan("2026-12-21", 14);
+  assert.equal(after.slice(0, 3), before.slice(0, 3), "Mon–Wed before the period stay");
+  // 9 days with 2 a week: 3 units (1 in the part week before Christmas, 2 between the years)
+  const inK = Array.from({ length: 9 }, (_, i) => a.run(`planOn(iso(addDays(parse('2026-12-24'),${i})))`)).filter((x) => x && x !== "null");
+  assert.equal(inK.length, 3, inK.join());
+  assert.equal(inK[0], "S");
+  assert.ok(!inK.includes("P") && !inK.includes("M"));
+  assert.equal(a.run("JSON.stringify(clubOn('2026-12-29'))"), "null", "club paused");
+  assert.notEqual(a.run("JSON.stringify(clubOn('2027-01-05'))"), "null", "club back after");
+  // the units: 20 minutes, at home without equipment, short-on-time layout, the note; no gentle return afterwards
+  const d0 = a.run("[0,1,2,3,4,5,6,7,8].map(i=>iso(addDays(parse('2026-12-24'),i))).find(d=>planOn(d))");
+  assert.equal(a.run(`sessMin('S','${d0}')`), 20);
+  assert.equal(a.run(`defLoc('S','${d0}')`), "home");
+  assert.equal(a.run(`JSON.stringify(defaultEq('${d0}'))`), "[]");
+  const s = JSON.parse(a.run(`JSON.stringify(buildSession('${d0}','S','home',[]))`));
+  assert.equal(s.min, 20);
+  assert.ok(s.blocks.some((b) => b.lbl === "lowstr"));
+  assert.ok(s.blocks.reduce((x, b) => x + b.min, 0) <= 20);
+  assert.ok(s.notes.some((n) => /Form halten: 2 kurze Einheiten/.test(n)));
+  assert.equal(a.run("rampOn('2027-01-04')"), null);
+  // a running period: on top of Today, with change, end and movement
+  a.setDate("2026-12-28");
+  a.run("loadCache={};");
+  h = a.run("renderWeek()");
+  assert.match(h, /Feiertage: Form halten bis[\s\S]*data-keep="end:[^"]+"[\s\S]*data-xtra="2026-12-28"/);
+  assert.doesNotMatch(h, /Die Feiertage kommen/);
+  // the week streak counts the smaller plan
+  const wk = JSON.parse(a.run("JSON.stringify(weekPlan(parse('2026-12-28')))"));
+  assert.ok(wk.planned <= 3, JSON.stringify(wk));
+  // validation: an end in the past or more than two months
+  await a.click({ dataset: { keep: "new" } });
+  a.run("ui.sheet.from='2026-12-01';ui.sheet.to='2026-12-10';");
+  await a.click({ dataset: { keep: "save" } });
+  assert.match(a.run("ui.sheet.err"), /höchstens zwei Monate/);
+  a.run("ui.sheet.from='2027-02-01';ui.sheet.to='2027-05-01';");
+  await a.click({ dataset: { keep: "save" } });
+  assert.ok(a.run("ui.sheet.err"));
+  a.run("closeSheet()");
+  // ending: the period stops yesterday, the normal plan is back from today
+  const id = a.run("S.profile.keep[0].id");
+  await a.click({ dataset: { keep: "end:" + id } });
+  assert.equal(a.run("S.profile.keep[0].to"), "2026-12-27");
+  assert.equal(a.run("keepOn('2026-12-28')"), null);
+  // the profile panel, backups keep only valid periods
+  a.run("ui.tab='profile';ui.profSec='life';draft=null;");
+  assert.match(a.run("renderProfile()"), /Form halten[\s\S]*data-keep="new"/);
+  assert.equal(a.run("JSON.stringify(sanProfile({keep:[{from:'2027-02-01',to:'2027-02-10',why:'vac',n:3,min:30,loc:'out',club:1},{from:'x'},{from:'2027-03-02',to:'2027-03-01'}],yrSeen:'x'},{n:0}).keep.map(k=>k.why+k.n+k.min+k.loc+k.club))"), '["vac330out1"]');
+  // „Nein danke“: the question does not come back this season
+  a.setDate("2026-12-20");
+  a.run("S.profile.keep=[];ui.tab='week';");
+  await a.click({ dataset: { keep: "no" } });
+  assert.doesNotMatch(a.run("renderWeek()"), /Die Feiertage kommen/);
+  // English
+  a.run("S.profile.lang='en';S.profile.keepAsk=0;");
+  assert.match(a.run("renderWeek()"), /The holidays are coming/);
+});
+
+test("Teil 129 (21.12.2026): the express unit – 15 minutes, jump form before the strength exercise, three short rounds", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.example=false;loading=async()=>{};");
+  for (const ty of ["T", "S", "K", "C", "P"]) {
+    const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-04','${ty}','home',['bag','partner'],{min:15}))`));
+    assert.equal(s.xp, 1);
+    assert.equal(s.type, "T");
+    assert.equal(s.min, 15);
+    assert.deepEqual(s.blocks.map((b) => b.key), ["warm", "str", "main", "cool"]);
+    assert.equal(s.blocks.reduce((x, b) => x + b.min, 0), 15);
+    const m = s.blocks[2];
+    assert.equal(m.items.length, 3);
+    assert.ok(m.items.every((it) => it.k !== "partner"), "solo rounds");
+    assert.ok(s.blocks[1].items.every((it) => !it.pre || /^pow\./.test(it.pre)));
+  }
+  // adults: the jump form before the exercise; children: none
+  const ad = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-04','S','home',[],{min:15}))"));
+  assert.ok(ad.blocks[1].items.some((it) => it.pre));
+  a.run("S.profile.birthYear=2017;S.profile.birth='2017-03-01';");
+  const kid = JSON.parse(a.run("JSON.stringify(buildSession('2026-11-04','S','home',[],{min:15}))"));
+  assert.ok(kid.blocks[1].items.every((it) => !it.pre));
+  assert.equal(kid.blocks[2].w, 60);
+  a.run("S.profile.birthYear=1992;S.profile.birth='';");
+  // the chip on the unit page: on and off again
+  a.run("ui.tab='session';ui.sel='2026-11-02';ui.setup=null;");
+  let h = a.run("renderSession()");
+  assert.match(h, /data-xp="on"[\s\S]*Nur 15 Minuten/);
+  assert.match(h, /data-dur="15"/);
+  await a.click({ dataset: { xp: "on" } });
+  assert.equal(a.run("S.sessions['2026-11-02'].xp"), 1);
+  assert.match(a.run("renderSession()"), /data-xp="off"[\s\S]*Express-Einheit/);
+  await a.click({ dataset: { xp: "off" } });
+  assert.equal(a.run("S.sessions['2026-11-02'].xp"), undefined);
+  assert.equal(a.run("S.sessions['2026-11-02'].min"), a.run("S.profile.minutes"));
+});
+
+test("Teil 129 (21.12.2026): easy movement, the year in review and the new start in January", async () => {
+  const a = app();
+  a.setDate("2026-12-28");
+  a.run("S.profile.lang='de';S.profile.example=false;S.profile.days=[0,2,4];S.log=[];S.tests=[];loadCache={};");
+  // easy movement: one tap in „Weitere Einheit“ fills an easy conditioning unit, logged with its name
+  await a.click({ dataset: { xtra: "2026-12-28" } });
+  assert.match(a.run("moveChipsHtml(ui.sheet)"), /Lockere Bewegung[\s\S]*data-mvact="sled"[^>]*>Rodeln/);
+  await a.click({ dataset: { mvact: "sled" } });
+  assert.equal(a.run("ui.sheet.type"), "K");
+  assert.equal(a.run("ui.sheet.rpe"), 2);
+  assert.equal(a.run("ui.sheet.min"), 30);
+  // (the test DOM does not render the sheet: the fields carry what the sheet shows)
+  a.node("scMin").value = "30";
+  a.node("scRpe").value = "2";
+  await a.click({ dataset: { sx: "freerunsave" } });
+  const e = JSON.parse(a.run("JSON.stringify(S.log[S.log.length-1])"));
+  assert.equal(e.act, "sled");
+  assert.equal(e.xtra, true);
+  assert.equal(a.run("moveName(S.log[S.log.length-1])"), "Rodeln");
+  assert.equal(a.run("doneOn('2026-12-28')"), false, "not the unit of the day");
+  // the year in review: a card from 27.12., the numbers of the year
+  a.run(`S.log.push(
+    {id:'y1',date:'2026-03-02',src:'own',type:'T',minutes:60,rpe:6,rounds:6,completed:true,inputConfirmed:true},
+    {id:'y2',date:'2026-03-04',src:'own',type:'S',minutes:45,rpe:7,completed:true,inputConfirmed:true},
+    {id:'y3',date:'2026-03-05',src:'club',ck:'T',minutes:90,rpe:6},
+    {id:'y0',date:'2025-12-30',src:'own',type:'T',minutes:60,rpe:6});
+    S.tests=[{date:'2026-02-01',scores:{str:2,spd:2,end:2,flx:2,tec:2}},{date:'2026-10-01',scores:{str:3,spd:3,end:2,flx:3,tec:2}}];
+    S.profile.comps=[{id:'c1',kind:'comp',date:'2026-06-01',result:{bouts:2,wins:1}},{id:'c2',kind:'grade',date:'2026-07-01',result:{passed:'y'}}];`);
+  const st = JSON.parse(a.run("JSON.stringify(yearStats(2026))"));
+  assert.equal(st.own, 2);
+  assert.equal(st.club, 1);
+  assert.equal(st.rounds, 6);
+  assert.equal(st.move, 1);
+  assert.equal(st.hours, Math.round(((60 + 45 + 90 + 30) / 60) * 10) / 10);
+  assert.equal(st.month, 2);
+  assert.equal(st.test, 3);
+  assert.equal(st.comps, 1);
+  assert.equal(st.wins, 1);
+  assert.equal(st.grades, 1);
+  let h = a.run("renderWeek()");
+  assert.match(h, /Dein Trainingsjahr 2026[\s\S]*data-yr="2026"/);
+  await a.click({ dataset: { yr: "2026" } });
+  assert.equal(a.run("ui.sheet.kind"), "year");
+  h = a.run("yearSheetHtml(ui.sheet)");
+  assert.match(h, /Dein Jahr 2026[\s\S]*Eigene Einheiten[\s\S]*Stärkster Monat: März[\s\S]*\+3 Punkte[\s\S]*Auf ein starkes 2027/);
+  a.run("closeSheet()");
+  assert.doesNotMatch(a.run("renderWeek()"), /Dein Trainingsjahr 2026/, "seen once");
+  assert.match(a.run("renderLog()"), /data-yr="2026"[^>]*>Jahresrückblick 2026/, "also in the progress view in December and January");
+  // January: the year before; the new start until 14.1. – gone after a test of the new year or „Später“
+  a.setDate("2027-01-05");
+  assert.equal(a.run("yrYear()"), 2026);
+  h = a.run("renderWeek()");
+  assert.match(h, /Neues Jahr, neuer Start[\s\S]*data-tab="test"[\s\S]*data-ny="focus"/);
+  await a.click({ dataset: { ny: "focus" } });
+  assert.equal(a.run("ui.profSec"), "train");
+  a.run("ui.tab='week';");
+  await a.click({ dataset: { ny: "later" } });
+  assert.doesNotMatch(a.run("renderWeek()"), /Neues Jahr, neuer Start/);
+  a.run("S.profile.nyAsk=0;S.tests.push({date:'2027-01-04',scores:{str:3,spd:3,end:3,flx:3}});");
+  assert.doesNotMatch(a.run("renderWeek()"), /Neues Jahr, neuer Start/);
+  a.setDate("2027-01-20");
+  a.run("S.tests.pop();");
+  assert.doesNotMatch(a.run("renderWeek()"), /Neues Jahr, neuer Start/);
+  // backups: an unknown movement goes, a known one stays
+  assert.equal(a.run("JSON.stringify(sanEntry({date:'2026-12-28',src:'own',type:'K',act:'fly',minutes:20},{n:0}).act)"), undefined);
+  assert.equal(a.run("sanEntry({date:'2026-12-28',src:'own',type:'K',act:'walk',minutes:20},{n:0}).act"), "walk");
 });

@@ -38,6 +38,8 @@
       const free = o.xtra ? o.type === "K" : o.kind === "freerun" || o.run === "free",
         own = o.kind === "freerun" || o.src !== "club";
       h += `<h3>${o.xtra && o.kind === "freerun" ? t("xtraTitle") : o.kind === "freerun" ? t("freeRunTitle") : t("edit")} · ${esc(dayLbl(o.ds))}</h3>${o.xtra && o.kind === "freerun" ? `<p class="sub">${esc(t("xtraSub"))}</p>${o.ds === iso(today()) ? `<button type="button" class="btn sec" data-xmob="${o.ds}" style="margin-bottom:8px">${esc(t("xtraMob"))}</button>` : ""}` : ""}${sportRow("data-ssp", o.sport)}`;
+      // (Teil 129) easy movement on a free day: one tap fills in an easy conditioning unit
+      if (o.xtra && o.kind === "freerun") h += moveChipsHtml(o);
       if (o.kind === "edit" || o.xtra)
         h += own
           ? `<div class="lab">${t("sessType")}</div><div class="seg g3">${["T", "C", "P", "S", "K", "M"].map((k) => `<button type="button" data-edt="${k}" aria-pressed="${o.type === k}">${t("types")[k]}</button>`).join("")}</div>`
@@ -63,6 +65,10 @@
       h += `<h3>${t("moveTo")}</h3><div class="mlist">${rows.join("")}</div><div class="acts2">${cancel}</div>`;
     } else if (o.kind === "guide") {
       h += guideSheetHtml(o);
+    } else if (o.kind === "keep") {
+      h += keepSheetHtml(o); // (Teil 129) Form halten
+    } else if (o.kind === "year") {
+      h += yearSheetHtml(o); // (Teil 129) year in review
     } else if (o.kind === "loadask") {
       h += loadAskHtml();
     } else if (o.kind === "loadhard") {
@@ -228,6 +234,7 @@
               minutes: o.min,
               rpe: o.rpe,
               ...(ty === "K" && kmv ? { km: kmv } : {}),
+              ...(ty === "K" && o.act && MOVE_ACTS.includes(o.act) ? { act: o.act } : {}),
               completed: true,
               inputConfirmed: true,
               tHi: rpeRange(ty, o.ds).hi,
@@ -262,6 +269,7 @@
         if (!entry) return closeSheet();
         replanned = changeLog(() => {
           if (entry.xtra && entry.type !== o.type && o.type !== "K") delete entry.km;
+          if (entry.act && o.type !== "K") delete entry.act; // (Teil 129) easy movement is conditioning
           if (entry.src === "club") entry.ck = o.ck;
           else {
             if (entry.type !== o.type) delete entry.reg;

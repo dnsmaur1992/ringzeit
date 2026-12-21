@@ -2409,3 +2409,39 @@ Betreiber 19.12.2026: „Kannst du noch mehr Fighter als Referenz nehmen, und vl
   `f.watch`) statt über Listenplätze – gleiche Prüfung, neue Datenform. „Was ist neu“ 4 statt 3 Punkte (neuer Punkt).
   Neue Tests „Teil 128“ (Fragen/Kämpfer, Entlastungswoche von Hand, Training danach ausrichten). Tests 423.
   Baseline unverändert (weder Ratgeber noch das neue Feld ändern Einheiten ohne Antippen).
+
+## Teil 129: Feiertagspaket – Form halten, Express-Einheit, lockere Bewegung, Jahresrückblick, Neustart (21.12.2026)
+
+Betreiber 21.12.2026: „bald kommen die Feiertage, da ist es mit Training schwer“ → Vorschläge 1–5 – „machen wir alles.
+aber vllt wäre es sinnvoll es nicht nur Feiertags-Zeitraum zu nennen? für Urlaub würde es doch auch zutreffen“.
+Neue Datei `src/app/36b-keep.js` (Texte de/en dort).
+
+- **Form halten** (statt „Feiertags-Zeitraum“; Anlass Feiertage, Urlaub, Reise, Sonstiges): ein Zeitraum (höchstens zwei
+  Monate) mit 2 oder 3 Einheiten pro Woche à 20 oder 30 Minuten, „Zu Hause, ohne Geräte“ / „Draußen, ohne Geräte“ /
+  „Wie immer“, Vereinstraining pausiert oder läuft weiter. `S.profile.keep` (höchstens 8, Backups geprüft).
+  - Plan (`suggestOn`): im Zeitraum nur dessen Einheiten – auf die Trainingstage verteilt, n je 7 Tage über den ganzen
+    Zeitraum gerundet (eine angebrochene Woche bekommt ihren Anteil); Reihenfolge Kraft → Technik → Kondition (Kinder und
+    Jugendliche Technik zuerst); kein Sparring, kein Mobility-Tag. Überschreibungen (verschoben, hinzugefügt) bleiben.
+  - Einheiten: der „Wenig Zeit“-Aufbau (Kraft mit zwei harten Sätzen, Technik mit Intervall-Abschluss) – die Intensität
+    bleibt, nur der Umfang sinkt. Bei 20 Minuten Aufwärmen 7/6 statt 12/10 Minuten (sonst bliebe kein Hauptteil). Ort und
+    Ausrüstung als Vorgabe (`defLoc`, `defaultEq`), Hinweis in der Einheit.
+  - Kein Wiedereinstieg danach (keine Pause), die Wochen-Serie zählt den kleineren Plan.
+  - Heute: der laufende Zeitraum immer oben (Ändern, Beenden, Bewegung eintragen), einer in den nächsten 7 Tagen als
+    Hinweis; vom 14. bis 27.12. einmal die Frage „Die Feiertage kommen …“ (24.12.–1.1. vorbelegt, „Nein danke“ gilt für
+    die Saison). Profil → Alltag & Pausen: Liste und „Zeitraum eintragen“. Beenden: der Zeitraum endet gestern.
+- **Express-Einheit**: bei jeder Einheit (außer Mobility, solange nicht begonnen) „⚡ Nur 15 Minuten“, Dauer 15 auch in
+  der Auswahl. Aufbau: Aufwärmen 3 · Kraft 4 (zwei Grundübungen, Erwachsene mit der Sprung-/Klatschform davor wie in den
+  Krafteinheiten) · drei Runden à 90 s (Kinder bis 9: 60 s), 30 s Pause · Abwärmen 2. Allein (kein Partner), Typ Technik,
+  `xp: 1`. Zurück zur normalen Länge mit demselben Knopf.
+- **Lockere Bewegung**: unter „Weitere Einheit“ Spaziergang, Rodeln, Eislaufen, Wandern, Schwimmen, Radfahren – ein
+  Tipp füllt eine lockere Konditionseinheit (Anstrengung 2, 30 Min.), gespeichert mit `act`; zählt für die Belastung, nicht
+  als Einheit des Tages; im Verlauf mit ihrem Namen.
+- **Jahresrückblick** (27.12.–10.1., im Verlauf im Dezember und Januar): eigene Einheiten, Vereinstrainings, Stunden,
+  Runden, längste Serie, lockere Bewegung, stärkster Monat, Lieblingstag, häufigste Art, Fitnesstest (erster → letzter
+  Test des Jahres), Wettkämpfe und Siege, bestandene Prüfungen. Die Karte auf Heute einmal (`yrSeen`).
+- **Neustart im Januar** (1.–14.1., ab 3 Einträgen): Fitnesstest und Schwerpunkt prüfen; weg nach einem Test im neuen
+  Jahr oder „Später“ (`nyAsk`).
+- „Was ist neu“ 20: die vier Neuerungen (ersetzt die Punkte von 19 – Teil 128 ist seit 19.12. auf dem Handy).
+- **Tests geändert (mit Begründung):** „Was ist neu“ prüft die neuen vier Punkte statt der alten. Neue Tests „Teil 129“
+  (Form halten, Express-Einheit, Bewegung/Jahresrückblick/Neustart). Tests 426. Baseline unverändert (ohne Zeitraum und
+  mit Standarddauer ändert sich keine Einheit).

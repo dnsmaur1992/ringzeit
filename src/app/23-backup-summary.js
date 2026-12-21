@@ -91,7 +91,7 @@
      plan, the exercises with logged sets; then the run or the own note */
   function sumContent(e) {
     const lg = S.profile.lang === "de" ? 0 : 1, // round titles are [de, en, …]
-      label = `${t("types")[e.type] || ""}${e.ck ? ` · ${t("clubKinds")[e.ck] || ""}` : ""}${logTag(e)}`,
+      label = `${moveName(e) || t("types")[e.type] || ""}${e.ck ? ` · ${t("clubKinds")[e.ck] || ""}` : ""}${logTag(e)}`,
       sess = own(e) && S.sessions[e.date],
       plan = sess && sess.blocks && (!sess.type || sess.type === e.type) ? sess.blocks.filter((bl) => bl.key !== "warm" && bl.key !== "cool") : null,
       items = plan ? plan.flatMap((bl) => bl.items || []) : [],

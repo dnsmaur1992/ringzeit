@@ -410,6 +410,19 @@
       return;
     }
     // ----- (Teil 114) another unit of the day: log it, or guided mobility right now
+    // (Teil 129) Form halten, express unit, year in review, new start, easy movement
+    if (ds.keep) return keepAction(ds.keep);
+    if (ds.xp) return xpAction(ds.xp);
+    if (ds.yr) return yearOpen(ds.yr);
+    if (ds.ny) return newYearAction(ds.ny);
+    if (ds.mvact && ui.sheet && ui.sheet.kind === "freerun" && ui.sheet.xtra) {
+      readSheet();
+      const o = ui.sheet;
+      if (o.act === ds.mvact) delete o.act;
+      else Object.assign(o, { act: ds.mvact, type: "K", rpe: o.rpe ?? 2, min: o.min ?? 30 });
+      renderSheet();
+      return;
+    }
     if (ds.xtra) {
       openSheet({ kind: "freerun", xtra: 1, ds: ds.xtra, type: "M", sport: mainSport(), min: null, rpe: null, kmRaw: "", note: "" });
       return;
@@ -762,7 +775,7 @@
     }
     if (ds.stype) {
       ui.setup.type = ds.stype;
-      ui.setup.min = sessMin(ds.stype);
+      ui.setup.min = sessMin(ds.stype, ui.sel);
       if (ui.setup.loc === "studio" && ds.stype !== "S" && ds.stype !== "K") ui.setup.loc = "gym";
       render();
       return;

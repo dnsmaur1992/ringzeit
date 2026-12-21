@@ -33,13 +33,16 @@
     const sc = f.sleep + f.energy;
     return sc <= 1 ? 0 : sc <= 2 ? 1 : 2;
   }
-  const sessMin = (ty) => {
+  const sessMin = (ty, ds) => {
     let m = ty === "M" ? Math.min(45, S.profile.minutes) : S.profile.minutes;
     const ka = kidAge();
     if (ka != null) m = Math.min(ka <= 9 ? 30 : 45, m);
+    // (Teil 129) Form halten: the length of the period
+    const k = keepOn(ds);
+    if (k) m = Math.min(k.min, m);
     return lowTime() ? Math.min(30, m) : m;
   };
-  const sessDur = (ds, ty) => (S.sessions[ds] && S.sessions[ds].min) || sessMin(ty);
+  const sessDur = (ds, ty) => (S.sessions[ds] && S.sessions[ds].min) || sessMin(ty, ds);
   const own = (e) => e.src !== "club";
   /* Numbers with the decimal separator of the chosen language */
   // always escaped: numbers from stored data are shown as text (security review 25.11.2026)
@@ -166,6 +169,11 @@
     return !isPrep(ph) && !["taper", "peak", "grade", "recover"].includes(ph.phase);
   };
   function suggestOn(ds, raw) {
+    // (Teil 129) Form halten: the few short units of the period instead of the week (no sparring, no mobility day)
+    if (!raw && keepOn(ds)) {
+      const kt = keepType(ds);
+      return kt === "K" && ramadanOn(ds) ? "T" : kt;
+    }
     const bi = blockInfo(ds);
     let ty = dayTypes(bi && bi.k)[wd(ds)];
     if (!ty) return null;
@@ -198,6 +206,9 @@
       cl = S.profile.club || {};
     if (c && c.off) return null;
     if (c && c.on) return { min: c.min || cl.minutes || 90 };
+    // (Teil 129) Form halten: club training pauses unless it goes on (a club training moved in or added still counts)
+    const kp = keepOn(ds);
+    if (kp && !kp.club) return null;
     return (cl.days || []).includes(wd(ds)) ? { min: cl.minutes || 90 } : null;
   }
   const HARD_T = new Set(["P", "C", "K"]);
@@ -2844,7 +2855,8 @@
     repPool = { by: {} }; // Grundlagen festigen: every unit starts its own pool (filled from the week, 01.12.2026)
     // short on time (21.11.2026): body weight only – a bag or a pull-up bar if chosen, nothing else, no partner anywhere;
     // sparring needs a partner, so it becomes technique; the fitness gym brings no machines along
-    const low = lowTime();
+    // (Teil 129) Form halten builds the short-on-time units: what keeps the most in a short time
+    const low = lowTime() || !!keepOn(dateStr);
     if (low && type === "P") type = "T";
     if (low && loc === "studio") loc = "gym";
     // the fitness gym only exists for strength and conditioning; it brings its standard equipment along
@@ -2864,7 +2876,7 @@
     if (ko) eq = eq.filter((x) => x !== "partner" && x !== "pads" && x !== "group");
     if (low) eq = eq.filter((x) => x === "bag" || x === "bar");
     const p = S.profile,
-      D = Math.min(opts.min || sessMin(type), type === "M" ? 45 : 240),
+      D = Math.min(opts.min || sessMin(type, dateStr), type === "M" ? 45 : 240),
       used = new Set(),
       blocks = [],
       notes = [];
@@ -2917,6 +2929,7 @@
         if (form < 2) notes.push(form === 0 ? N.formLow : N.formMid);
       }
       if (lowTime()) notes.push(N.low);
+      if (keepOn(dateStr) && type !== "M") notes.push(keepNote(dateStr));
       if (work === "sit" && type !== "M") notes.push(N.sit);
       if (work === "phys" && (type === "S" || type === "K")) notes.push(N.phys);
     }
@@ -3069,9 +3082,18 @@
         created: Date.now(),
       });
     }
-    // short on time: the warm-up is never cut – 12 minutes before kicking (incl. the preparation), 10 otherwise
-    const warmMin = low ? (["T", "C", "P"].includes(type) ? 12 : 10) : Math.max(8, Math.round(D * 0.15)),
-      coolMin = (low ? 4 : Math.max(5, Math.round(D * 0.1))) + (bk === "mob" ? 5 : 0),
+    // (Teil 129) the express unit: 15 minutes, its own short layout (36b-keep.js)
+    if (D <= XP_MIN) {
+      notes.unshift(xpT().note);
+      if (ramp) notes.unshift(t("rampNote")(ramp.left));
+      if (ko) notes.unshift(t(box ? "koNoteBox" : isTkd() ? "koNoteTkd" : "koNote"));
+      return progressSession({ date: dateStr, type: "T", loc, eq, blocks: xpBlocks(dateStr, loc, eq.filter((x) => !["partner", "pads", "group"].includes(x)), used, machines, soft), notes, rpe: rpe.txt, tHi: rpe.hi, min: D, xp: 1, created: Date.now() });
+    }
+    // short on time: the warm-up is never cut – 12 minutes before kicking (incl. the preparation), 10 otherwise;
+    // (Teil 129) Form halten with 20 minutes: 7 / 6 minutes, otherwise nothing would be left for the main part
+    const kp20 = !lowTime() && !!keepOn(dateStr) && D <= 20,
+      warmMin = kp20 ? (["T", "C", "P"].includes(type) ? 7 : 6) : low ? (["T", "C", "P"].includes(type) ? 12 : 10) : Math.max(8, Math.round(D * 0.15)),
+      coolMin = (kp20 ? 3 : low ? 4 : Math.max(5, Math.round(D * 0.1))) + (bk === "mob" ? 5 : 0),
       // 30-minute sessions skip the hardening block, so the main part keeps enough time; in the fitness gym the strength
       // unit has none at all – shin taps and knuckle push-ups belong to the hall and home (Betreiber 18.11.2026)
       hardMin = D <= 30 || (ageGroup() === "kids" && !box) || (studio && type === "S") ? 0 : 6,
