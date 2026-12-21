@@ -10989,3 +10989,56 @@ test("Teil 132 (21.12.2026): own combos with every defence and every footwork el
     assert.ok(cc.every((x) => !own.has(x)), cc.join());
   }
 });
+
+test("Teil 133 (21.12.2026): combos in the style of a fighter – one tap puts them into „Meine Kombis“", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='boxing';S.profile.limits=[];S.profile.birthYear=1992;S.weights=[];S.profile.myc=[];");
+  // every boxer and kickboxer brings two combos: known techniques, boxing without kicks, names short enough to edit
+  for (const sp of ["boxing", "kickboxing"]) {
+    const L = JSON.parse(a.run(`JSON.stringify(STY_F['${sp}'].map(f=>f.n))`));
+    for (const n of L) {
+      const cs = JSON.parse(a.run(`JSON.stringify(STY_CB[${JSON.stringify(n)}]||null)`));
+      assert.ok(cs && cs.length === 2, n);
+      for (const [c, s, nm] of cs) {
+        assert.ok(c.length >= 2 && c.every((x) => a.run(`!!TECH['${x}']`)), n + " " + c);
+        if (sp === "boxing") assert.ok(c.every((x) => !a.run(`KICKS.has('${x}')`)), n + " kick");
+        if (s) assert.equal(s.length, c.length, n);
+        for (const lg of [0, 1]) assert.ok(a.run(`styCbName(${JSON.stringify(n)},${JSON.stringify(nm[lg])}).length<=40`), n + nm[lg]);
+      }
+    }
+  }
+  // the finder: the button on every proposal; a tap saves both, switched on, with their sides
+  await a.click({ dataset: { guide: "styles" } });
+  for (const v of ["d:n", "r:p", "a:k"]) await a.click({ dataset: { sty: v } });
+  let h = a.run("guideSheetHtml(ui.sheet)");
+  assert.match(h, /data-sty="cb:Mike Tyson"[^>]*>Seine Kombis übernehmen \(2\)/);
+  assert.match(h, /typische Muster im Stil des Kämpfers/);
+  await a.click({ dataset: { sty: "cb:Joe Frazier" } });
+  const my = JSON.parse(a.run("JSON.stringify(S.profile.myc)"));
+  assert.equal(my.length, 2);
+  assert.deepEqual(my.map((m) => m.name), ["Frazier: Pendeln und Haken", "Frazier: Doppelter Haken Körper-Kopf"]);
+  assert.ok(my.every((m) => m.on));
+  assert.deepEqual(my[1].s, [null, "L", "L"]);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(sides(S.profile.myc[1].c))")), [null, "L", "L"]);
+  assert.equal(a.run("myCombos('bag').length"), 2, "they come up in the rounds");
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /Seine Kombis sind in „Meine Kombis“/);
+  // no doubles
+  await a.click({ dataset: { sty: "cb:Joe Frazier" } });
+  assert.equal(a.run("S.profile.myc.length"), 2);
+  // kickboxing light contact: combos with low kicks or knees are left out
+  a.run("S.profile.sport='kickboxing';S.profile.disc='lc';ui.sheet.sty={};S.profile.myc=[];");
+  assert.equal(a.run("styCombos('Ernesto Hoost').length"), 0);
+  assert.match(a.run("styCbBtn(STY_F.kickboxing.find(f=>f.n==='Ernesto Hoost'),'kickboxing')"), /passen nicht zu deiner Disziplin/);
+  assert.equal(a.run("styCombos('Bill Wallace').length"), 2);
+  a.run("S.profile.disc='k1';");
+  await a.click({ dataset: { guide: "styles" } });
+  await a.click({ dataset: { sty: "cb:Mirko Cro Cop" } });
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(S.profile.myc.map(m=>m.c.join()))")), ["lowk,roundh", "jab,cross,roundh"]);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(sides(['lowk','roundh']))")), ["R", "R"]);
+  // taekwondo: no combo button
+  a.run("S.profile.sport='taekwondo';");
+  assert.equal(a.run("styCbBtn(STY_F.taekwondo[0],'taekwondo')"), "");
+  // English
+  a.run("S.profile.lang='en';S.profile.sport='boxing';S.profile.myc=[];");
+  assert.match(a.run("styCbBtn(STY_F.boxing[0],'boxing')"), /Take his combos \(2\)/);
+});

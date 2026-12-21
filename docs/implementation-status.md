@@ -2527,3 +2527,17 @@ unterscheiden“ – „Baue auch alle Defensiv- und Fußarbeitselemente dazu, i
   diese Folge überall: Liste, Einheiten, Ansagen (auch „Sidekick hinten“), Animation. Backups: Seiten bleiben bei ihrer
   Technik, mit einer unbekannten Technik fällt auch deren Seite weg.
 - Neue Tests „Teil 132“ (2). Tests 432. Baseline unverändert (die automatischen Seiten und Kombis sind dieselben).
+
+## Teil 133: Kombis im Stil eines Kämpfers → „Meine Kombis“ (21.12.2026)
+
+Betreiber 21.12.2026: „könnte man vllt durch die Auswahl eines Fighters auch bestimmte Kombinationen, für die die Fighter
+bekannt sind, in seinen eigenen Kombinationen-Speicher reinpacken?“
+
+- Jeder Boxer und Kickboxer des Stil-Finders bringt zwei kurze Kombis in seinem Stil mit (`34j-style-combos.js`,
+  `STY_CB`) – typische Muster in eigenen Worten, keine Originalfolgen; V/H beziehen sich auf die eigene Auslage (z. B.
+  Frazier: Pendeln und Haken; Cro Cop: Low Kick, High Kick hinten; Wallace: Sidekick und Hook-Kick mit dem vorderen Bein).
+- Im Vorschlag „Seine Kombis übernehmen (2)“: legt sie eingeschaltet in „Meine Kombis“ (Name „Frazier: Pendeln und
+  Haken“, höchstens 40 Zeichen, mit Seiten), doppelte nicht noch einmal. Boxen ohne Kicks; Kombis mit in der Disziplin
+  verbotenen Techniken (Low Kick, Knie) fallen weg – passt keine, steht das da. Taekwondo: kein Knopf (kein eigener
+  Kombi-Baukasten).
+- Neuer Test „Teil 133“. Tests 433. Baseline unverändert.

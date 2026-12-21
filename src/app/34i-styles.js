@@ -270,9 +270,11 @@
           // (Teil 128, Betreiber 19.12.2026: „anhand der Fighter-Auswahl auch sein Training umstellen“) the focus in one tap
           run = fk && sfOn(iso(today())) === fk,
           btn = fk ? (run ? `<p class="sub">${esc(T.sfRun)}</p>` : `<button type="button" class="btn sec" data-sty="sf:${fk}" style="align-self:flex-start">${esc(T.sfSet)}</button>`) : "";
-        h += `<div class="gsec"><b>${esc(f.n)}</b> <small>${m.pct} %</small>${same.length ? `<p><i>${esc(T.same)}:</i> ${esc(same.join(", "))}</p>` : ""}<p><i>${esc(T.watch)}:</i> ${esc(f.watch[lg === "de" ? 0 : 1])}</p><p class="sub">${esc(T.search(f.n))}${fn ? ` · ${esc(T.focus)}: ${esc(fn)}` : ""}</p>${btn}</div>`;
+        h += `<div class="gsec"><b>${esc(f.n)}</b> <small>${m.pct} %</small>${same.length ? `<p><i>${esc(T.same)}:</i> ${esc(same.join(", "))}</p>` : ""}<p><i>${esc(T.watch)}:</i> ${esc(f.watch[lg === "de" ? 0 : 1])}</p><p class="sub">${esc(T.search(f.n))}${fn ? ` · ${esc(T.focus)}: ${esc(fn)}` : ""}</p>${btn}${styCbBtn(f, sp)}</div>`;
       }
       h += `<p class="sub">${esc(T.sfHow)}</p>`;
+      // (Teil 133) the combos in the style of the fighters
+      if (sp !== "taekwondo") h += `<p class="sub">${esc(stycT().how)}</p>`;
       if (sp === "taekwondo" && tkdStyle() === "itf") h += `<div class="note">${esc(T.itf)}</div>`;
       h += `<div class="gsec"><b>${esc(T.how)}</b><p>${esc(T.howT)}</p></div>`;
     }
@@ -285,6 +287,8 @@
     const [k, val] = String(ds.sty).split(":");
     // (Teil 128) train like him: the matching focus for 4 weeks – the usual way of setting a focus (with its rating question)
     if (k === "sf") return sfAvail().some((x) => x.k === val) ? sfAction("pick:" + val) : undefined;
+    // (Teil 133) his combos into „Meine Kombis“ (the name may hold a colon? – no: everything after the first colon)
+    if (k === "cb") return styCbAdd(String(ds.sty).slice(3));
     if (!STY_KEYS.includes(k) && k !== "g") return;
     o.sty = o.sty || {};
     if (o.sty[k] === val) delete o.sty[k];
