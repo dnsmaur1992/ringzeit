@@ -168,6 +168,7 @@
     // (Teil 129) Form halten periods and the dates of the questions of the season
     if (p.keep != null) p.keep = sanArr(p.keep).map(keepSan).filter(Boolean).slice(-8);
     for (const k of ["keepAsk", "yrSeen", "nyAsk"]) if (p[k] != null && !(Number.isInteger(p[k]) && p[k] > 2000 && p[k] < 2200)) delete p[k];
+    if (p.codes != null && typeof p.codes !== "boolean") delete p.codes; // (Teil 131) week overview: letter codes
     if (p.dlOn != null) p.dlOn = sanArr(p.dlOn).filter((x) => typeof x === "string" && sanDate(x)).slice(-12); // (Teil 128) started by hand
     p.comps = sanArr(p.comps).filter((c) => {
       if (!sanObj(c) || !sanDate(c.date)) return cnt.n++, false;

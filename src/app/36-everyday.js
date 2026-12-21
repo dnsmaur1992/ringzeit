@@ -135,4 +135,14 @@
       return render();
     }
   }
-
+  /* (Teil 131) the week overview: symbols (standard) or letter codes */
+  function codesFieldHtml() {
+    const de = S.profile.lang !== "en",
+      on = S.profile.codes === true;
+    return `<div class="field"><span class="lab">${de ? "Wochenübersicht" : "Week overview"}</span><div class="seg">${[
+      [0, de ? "Symbole" : "Symbols"],
+      [1, de ? "Kürzel" : "Codes"],
+    ]
+      .map(([v, l]) => `<button type="button" data-codes="${v}" aria-pressed="${on === !!v}">${l}</button>`)
+      .join("")}</div><span class="sub">${esc(["T", "C", "P", "S", "K", "M"].map((k) => `${on ? CODE[k] : TYPE_ICO[k]} ${t("types")[k]}`).join(" · "))}</span></div>`;
+  }

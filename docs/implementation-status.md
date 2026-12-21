@@ -2475,3 +2475,31 @@ Nichts wurde entfernt – gefaltet oder abschaltbar.
 - „Was ist neu“ 21: „Aufgeräumt“ dazu (Teil 129 und 130 kommen in derselben Woche), 15 Minuten und Bewegung in einem Punkt.
 - **Tests geändert (mit Begründung):** Tour-Test 10 statt 6 Schritte (Betreiber: „Längere Tour“); „Was ist neu“ prüft die
   neuen Punkte. Neue Tests „Teil 130“ (2). Tests 428. Baseline unverändert (nur Oberfläche).
+
+## Teil 131: Symbole in der Wochenübersicht als Standard, Ratgeber und App & Daten wieder sichtbar (21.12.2026)
+
+Betreiber 21.12.2026: „ich finde die Symbol-Übersicht über die Wochenübersicht besser, bitte als Standard verwenden“ –
+„außerdem dürfen Ratgeber und App & Daten dauerhaft im Profil bleiben“.
+
+- **Profil:** kein „Mehr“ mehr – alle Bereiche in einer Liste (Über mich, Trainingswoche, Termine & Ziele, Alltag &
+  Pausen, Ratgeber, App & Daten; einfach: dazu Fitnesstest und Verlauf). Tour, Seiten-Tipp, Hilfe und „Was ist neu“
+  nennen die Wege wieder ohne „Mehr“ (Profil → App & Daten → …).
+- **Profil eine Ebene tiefer** (Betreiber: „lieber dann unter dem Profil in ‚Über mich‘ da drunter weiter verschachteln.
+  also auch Punkte auswählen um dann eine Ebene tiefer zu kommen“, `15d-profsub.js`): jeder Bereich ist eine Liste von
+  Punkten, ein Punkt öffnet seine eigene Seite mit „‹ Bereich“ zurück. Über mich: Sport & Gürtel, Technikniveau,
+  Persönliches, Einschränkungen. Trainingswoche: Vereinstage, Ringzeit-Tage & Dauer, Trainingsort, Belastung verteilen,
+  Schwerpunkt & Block, Entlastungswoche. Termine & Ziele: Turniere & Prüfungen (Winter Arc). Alltag & Pausen: Entspannen,
+  Woche/Zeit/Arbeit, Form halten, Pausen & K.o. (Fastenmonat). App & Daten: Ansicht, Stimme & Ton, Meine Kombis,
+  Sicherung & Daten, Update, Ringwaage, Hinweise & Extras, Über die App. Die Bedienelemente sind unverändert – jedes steht
+  auf genau einer Seite (Test). Sprünge der Hilfe und von „Deine erste Woche“ zu einer Stelle zeigen den ganzen Bereich
+  (`ui.profSub = "*"`), damit die markierte Stelle da ist.
+
+- Wochenleiste, Tagesliste und Vereinskasten zeigen in jeder Ansicht die Symbole (🥊 ⚡ 🤼 🏋️ 🏃 🧘 👥) statt der Kürzel
+  (TEC, MIX, SPA, STR, CON, MOB, VER) – bisher nur in der einfachen Ansicht.
+- Die Kürzel bleiben wählbar: Profil → Mehr → App & Daten → Ansicht → „Wochenübersicht: Symbole / Kürzel“
+  (`S.profile.codes`, Backups prüfen nur true/false).
+- **Tests geändert (mit Begründung):** „simple view: pictures instead of codes“ erwartete in der ausführlichen Ansicht
+  „TEC“ – jetzt das Symbol, „TEC“ nur mit der Wahl „Kürzel“. Test „Teil 130“ prüft statt der gefalteten Profil-Bereiche die
+  durchgehende Liste und die Wege ohne „Mehr“. Tests, die einen Profil-Bereich direkt aufrufen, öffnen ihn als ganze Seite
+  (`ui.profSub='*'`, 27 Stellen in training.test.mjs, 3 in voice.test.mjs) – gleiche Prüfungen, nur die neue Ebene.
+  Neue Tests „Teil 131“ (2). Tests 430. Baseline unverändert.

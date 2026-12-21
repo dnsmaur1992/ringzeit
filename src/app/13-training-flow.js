@@ -574,7 +574,7 @@
       if (ds >= iso(today()))
         acts += `<button type="button" class="btn ghost" data-cmove="${ds}">${t("move")}</button><button type="button" class="btn ghost" data-ccancel="${ds}">${t("clubCancel")}</button>`;
     }
-    return `<div class="panel clubbox" style="--tc:var(--c-V)"><div class="sess"><span class="code V${simpleView() ? " ico" : ""}" aria-hidden="true">${codeOf("V")}</span><span class="lbl"><b>${t("club")}</b><div class="sub">${esc(body)}</div></span></div><div class="minirow" style="padding:0 12px 10px;justify-content:flex-end">${acts}</div></div>`;
+    return `<div class="panel clubbox" style="--tc:var(--c-V)"><div class="sess"><span class="code V${codeIco() ? " ico" : ""}" aria-hidden="true">${codeOf("V")}</span><span class="lbl"><b>${t("club")}</b><div class="sub">${esc(body)}</div></span></div><div class="minirow" style="padding:0 12px 10px;justify-content:flex-end">${acts}</div></div>`;
   }
   /* Teil 95: a form with a knee or ankle limit – jumps only hinted, stances a little higher (Taegeuk 8 and several Tul
      have jumping kicks; the limit says "keine Sprünge") */

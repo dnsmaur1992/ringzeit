@@ -1492,38 +1492,37 @@
     const sec = ui.profSec,
       PS = t("psec");
     if (!sec) return profOverview(p);
-    let h = header(PS[sec][0]) + `<button type="button" class="pback" data-psec="">‹ ${PS.back}</button>`;
     let me = "",
       train = "",
       goals = "",
       life = "",
       app = "";
     // 7i: about me = sport & belt (by choice of sport) + person; training week = club, own days, focus block; dates & goals
-    me += profSportHtml(p) + profPersonHtml(p);
+    me += profMeParts(p); // (Teil 131) sport, technique level, person, limits – each a point of its own
     const cl = p.club || { days: [], minutes: 90 },
       overlap = cl.days.some((d) => p.days.includes(d));
-    train += `<div class="panel"><div class="field"><span class="lab">${t("clubDays")}</span><div class="chips">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<button type="button" class="chip cday" data-cday="${i}" aria-pressed="${cl.days.includes(i)}">${t("dayNames")[i]}</button>`).join("")}</div><span class="sub">${t("clubDaysHint")}</span></div>${cl.days.length ? `<div class="field"><span class="lab">${t("clubMin")}</span><div class="seg">${[60, 75, 90, 120].map((m) => `<button type="button" data-cmin="${m}" aria-pressed="${cl.minutes === m}">${m} ${t("min")}</button>`).join("")}</div>${overlap ? `<span class="sub">${t("clubOverlap")}</span>` : ""}</div>` : ""}</div>`;
+    train += psm("club") + `<div class="panel"><div class="field"><span class="lab">${t("clubDays")}</span><div class="chips">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<button type="button" class="chip cday" data-cday="${i}" aria-pressed="${cl.days.includes(i)}">${t("dayNames")[i]}</button>`).join("")}</div><span class="sub">${t("clubDaysHint")}</span></div>${cl.days.length ? `<div class="field"><span class="lab">${t("clubMin")}</span><div class="seg">${[60, 75, 90, 120].map((m) => `<button type="button" data-cmin="${m}" aria-pressed="${cl.minutes === m}">${m} ${t("min")}</button>`).join("")}</div>${overlap ? `<span class="sub">${t("clubOverlap")}</span>` : ""}</div>` : ""}</div>`;
     const cap = 120,
       mv = Math.min(p.minutes, cap);
-    train += `<div class="panel"><div class="field"><span class="lab">${t("days")} · ${p.days.length}</span><div class="chips">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<button type="button" class="chip${(p.club || { days: [] }).days.includes(i) ? " clubday" : ""}" data-day="${i}" aria-pressed="${p.days.includes(i)}">${t("dayNames")[i]}</button>`).join("")}</div><span class="sub">${t("ownHint")}</span></div>
+    train += psm("days") + `<div class="panel"><div class="field"><span class="lab">${t("days")} · ${p.days.length}</span><div class="chips">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<button type="button" class="chip${(p.club || { days: [] }).days.includes(i) ? " clubday" : ""}" data-day="${i}" aria-pressed="${p.days.includes(i)}">${t("dayNames")[i]}</button>`).join("")}</div><span class="sub">${t("ownHint")}</span></div>
  <div class="field"><label class="lab" for="pMin">${t("minutes")}: <span id="pMinV">${esc(mv)}</span></label><input id="pMin" type="range" min="30" max="${cap}" step="15" value="${esc(mv)}"><span class="sub">${t("minCap")}</span></div>
  </div>`;
     {
       const X = t("onbx");
-      train += `<div class="panel"><div class="field"><span class="lab">${X.locLbl}</span><div class="seg g2">${["gym", "studio", "home", "out", ""].map((k) => `<button type="button" data-ploc="${k}" aria-pressed="${(p.loc || "") === k}">${k ? t("locs")[k] : X.locAny}</button>`).join("")}</div><span class="sub">${X.locDesc[p.loc || ""]} ${X.locHint}</span></div></div>`;
+      train += psm("loc") + `<div class="panel"><div class="field"><span class="lab">${X.locLbl}</span><div class="seg g2">${["gym", "studio", "home", "out", ""].map((k) => `<button type="button" data-ploc="${k}" aria-pressed="${(p.loc || "") === k}">${k ? t("locs")[k] : X.locAny}</button>`).join("")}</div><span class="sub">${X.locDesc[p.loc || ""]} ${X.locHint}</span></div></div>`;
     }
-    train += loadProfHtml(p);
-    train += sfProfHtml() + blockProfHtml() + dlProfHtml();
-    goals += profGoalsHtml(p) + arcProfileHtml();
+    train += psm("load") + loadProfHtml(p);
+    train += psm("focus") + sfProfHtml() + blockProfHtml() + psm("deload") + dlProfHtml();
+    goals += psm("comps") + profGoalsHtml(p) + psm("arc") + arcProfileHtml();
     const note = `<p class="sub" style="text-align:center;margin:-4px 0 0">${p.days.length ? t("autoSave") : t("needDay")}</p>`;
-    me += note;
-    train += note;
-    goals += note;
+    me += psm("_note") + note;
+    train += psm("_note") + note;
+    goals += psm("_note") + note;
     // breaks and KO act on the stored data directly (they are not part of the plan settings above)
     const pz = pausedOn(iso(today())),
       koUntil = S.ko ? addDays(parse(S.ko), 27) : null;
-    life += keepProfHtml(); // (Teil 129) Form halten
-    life += `<div class="panel"><div class="field"><span class="lab">${t("pauseSec")}</span>${pz ? `<span class="sub">${esc(t("pauseNow")(t("pauseWhy")[pz.why], fmtDate(pz.from)))}</span><button type="button" class="btn sec" data-pend="${pz.id}">${t("pauseEnd")}</button>` : `<div class="seg">${["ill", "inj", "vac"].map((k) => `<button type="button" data-pnew="${k}">${t("pauseWhy")[k]}</button>`).join("")}</div><span class="sub">${t("pauseHint")}</span>`}</div>${(
+    life += psm("keep") + keepProfHtml(); // (Teil 129) Form halten
+    life += psm("pause") + `<div class="panel"><div class="field"><span class="lab">${t("pauseSec")}</span>${pz ? `<span class="sub">${esc(t("pauseNow")(t("pauseWhy")[pz.why], fmtDate(pz.from)))}</span><button type="button" class="btn sec" data-pend="${pz.id}">${t("pauseEnd")}</button>` : `<div class="seg">${["ill", "inj", "vac"].map((k) => `<button type="button" data-pnew="${k}">${t("pauseWhy")[k]}</button>`).join("")}</div><span class="sub">${t("pauseHint")}</span>`}</div>${(
       S.pauses || []
     )
       .slice(-3)
@@ -1540,20 +1539,20 @@
         F = t("fast");
       if (hj && hj.m === 9) {
         const on = !!(S.profile.fast && S.profile.fast.y === hj.y && S.profile.fast.on);
-        life += `<div class="panel"><div class="field"><span class="lab">${F.lbl}</span><div class="seg">${[0, 1].map((i) => `<button type="button" data-fast="${i ? "off" : "on"}" aria-pressed="${on === !i}">${t("onOff")[i]}</button>`).join("")}</div><span class="sub">${F.hint}</span></div></div>`;
+        life += psm("fast") + `<div class="panel"><div class="field"><span class="lab">${F.lbl}</span><div class="seg">${[0, 1].map((i) => `<button type="button" data-fast="${i ? "off" : "on"}" aria-pressed="${on === !i}">${t("onOff")[i]}</button>`).join("")}</div><span class="sub">${F.hint}</span></div></div>`;
       }
     }
-    life = relaxPanelHtml() + lifePanelHtml() + life; // 7k: relaxing comes first
-    app += `<div class="panel"><div class="field"><span class="lab">${t("seasonLbl")}</span><div class="seg">${[0, 1].map((i) => `<button type="button" data-season="${i ? "off" : "on"}" aria-pressed="${!!S.profile.seasonOff === !!i}">${t("onOff")[i]}</button>`).join("")}</div><span class="sub">${t("seasonHint")}</span></div></div>`;
+    life = psm("relax") + relaxPanelHtml() + psm("week") + lifePanelHtml() + life; // 7k: relaxing comes first
+    app += psm("view") + `<div class="panel"><div class="field"><span class="lab">${t("seasonLbl")}</span><div class="seg">${[0, 1].map((i) => `<button type="button" data-season="${i ? "off" : "on"}" aria-pressed="${!!S.profile.seasonOff === !!i}">${t("onOff")[i]}</button>`).join("")}</div><span class="sub">${t("seasonHint")}</span></div></div>`;
     {
       const V = t("view");
-      app = `<div class="panel"><div class="field"><span class="lab">${V.lbl}</span><div class="seg">${V.opts.map((x, i) => `<button type="button" data-simple="${i ? 0 : 1}" aria-pressed="${simpleView() === !i}">${x}</button>`).join("")}</div><span class="sub">${V.hint}</span></div></div>` + app;
+      app = psm("view") + `<div class="panel"><div class="field"><span class="lab">${V.lbl}</span><div class="seg">${V.opts.map((x, i) => `<button type="button" data-simple="${i ? 0 : 1}" aria-pressed="${simpleView() === !i}">${x}</button>`).join("")}</div><span class="sub">${V.hint}</span></div>${codesFieldHtml()}</div>` + app;
     }
     {
       // the built-in voice (Teil 80/84): male or female (German), its state and a test call
       const M = t("music"),
         CV = t("cvoice");
-      app += `<div class="panel"><div class="field"><span class="lab">${CV.lbl}</span><span class="sub">${CV.hint}</span>${
+      app += psm("voice") + `<div class="panel"><div class="field"><span class="lab">${CV.lbl}</span><span class="sub">${CV.hint}</span>${
         S.profile.lang === "de"
           ? `<div class="seg g1">${M.vWhoOpts.map((x, i) => `<button type="button" data-cvoice="${i ? "f" : "m"}" aria-pressed="${(S.profile.callVoice === "f") === !!i}">${x}</button>`).join("")}</div>`
           : ""
@@ -1570,13 +1569,13 @@
         row = (id, name, tag) =>
           `<div class="vrow"><button type="button" class="chip" data-vpick="${esc(id)}" aria-pressed="${id ? !!has && pick.id === id : !has}">${esc(name)}${tag ? ` <small>${tag}</small>` : ""}</button>${id ? `<button type="button" class="btn ghost" data-vprobe="${esc(id)}" aria-label="${V.test}">▶</button>` : ""}</div>`;
       // (Teil 84) the iPhone voice is the reserve now: folded, it steps in where the built-in voice has no recording
-      app += `<div class="panel"><details class="vres"><summary class="lab">${V.lbl}</summary><div class="field"><span class="sub">${V.res}</span><span class="sub">${pick && !has ? esc(V.missing(pick.name, bv ? bv.name : "–")) : has ? esc(V.chosen(pick.name)) : bv ? esc(V.now(bv.name)) : V.none}</span>${speechFail ? `<span class="sub">${esc(V.fail(speechFail.code, speechFail.voice))}</span>` : ""}<div class="vlist">${row("", V.auto, "")}${list
+      app += psm("voice") + `<div class="panel"><details class="vres"><summary class="lab">${V.lbl}</summary><div class="field"><span class="sub">${V.res}</span><span class="sub">${pick && !has ? esc(V.missing(pick.name, bv ? bv.name : "–")) : has ? esc(V.chosen(pick.name)) : bv ? esc(V.now(bv.name)) : V.none}</span>${speechFail ? `<span class="sub">${esc(V.fail(speechFail.code, speechFail.voice))}</span>` : ""}<div class="vlist">${row("", V.auto, "")}${list
         .slice(0, 16)
         .map((v) => row(voiceKey(v), v.name, (new RegExp(V.q[voiceQual(v)], "i").test(v.name) ? "" : V.q[voiceQual(v)]) + (v.localService === false ? " · online" : "")))
         .join("")}</div><span class="sub">${isIOS() ? V.ios : isAndroid() ? V.android : V.other}</span>${isIOS() ? `<span class="sub">${V.iosWeb}</span>` : ""}<button type="button" class="btn sec" data-vtest="1">${V.test}</button></div></details></div>`;
     }
     if (audioSessionOk())
-      app += `<div class="panel"><div class="field"><span class="lab">${t("music").lbl}</span><div class="seg g1">${t(
+      app += psm("voice") + `<div class="panel"><div class="field"><span class="lab">${t("music").lbl}</span><div class="seg g1">${t(
         "music",
       )
         .opts.map(
@@ -1584,18 +1583,17 @@
             `<button type="button" data-mix="${i}" aria-pressed="${!!S.profile.mixMusic === !!i}">${x}</button>`,
         )
         .join("")}</div><span class="sub">${t("music").hint}</span></div></div>`;
-    app = mycHtml() + app;
-    app += updPanelHtml(); // update on request (21.11.2026)
-    app += undoPanelHtml(); // back to the data before the last loaded backup (25.11.2026)
-    app += rwPanelHtml(); // Abgleich mit Ringwaage (01.12.2026)
-    app += hintsPanelHtml(); // ausgeblendete Hinweise wieder einschalten (01.12.2026)
-    app += `<div class="panel"><div class="field"><span class="lab">${t("dataSec")}</span><span class="sub">${t("expHint")}</span><div class="acts2"><button type="button" class="btn sec" data-io="exp">${t("exp")}</button><button type="button" class="btn sec" data-io="imp">${t("imp")}</button></div><input id="impFile" type="file" accept=".json,application/json" hidden></div><div class="field"><span class="lab">${t("sumTitle")}</span><span class="sub">${t("sumHint")}</span><div class="acts2"><button type="button" class="btn sec" data-io="img">${t("sumImg")}</button><button type="button" class="btn sec" data-io="txt">${t("sumTxt")}</button></div></div>${installable() ? `<div class="field"><span class="lab">${t("inst").share}</span><span class="sub">${t("inst").shareHint}</span><button type="button" class="btn sec" data-inst="share">${t("inst").share}</button></div>` : ""}<div class="field"><span class="lab">${t("fb").lbl}</span><span class="sub">${t("fb").hint}</span><a class="btn sec" data-fb="1" href="${esc(feedbackUrl())}" target="_blank" rel="noopener">${t("fb").btn}</a></div><div class="field"><span class="lab">${t("tourLbl")}</span><span class="sub">${t("tourHint")}</span><button type="button" class="btn sec" data-restart-tour="1">${t("tourStart")}</button></div><div class="field"><span class="lab">${t("resetLbl")}</span><span class="sub">${t("resetHint")}</span><button type="button" class="btn ghost danger" data-reset-all="1">${t("resetBtn")}</button></div></div>`;
-    app += `<div class="panel"><button type="button" class="row legal-entry" data-news="1"><span class="legal-entry-text"><b>${t("news").row}</b><span class="sub">${t("news").sub}</span></span><span class="chev" aria-hidden="true">›</span></button></div>`;
-    app += `<div class="panel"><button type="button" class="row legal-entry" data-legal="1"><span class="legal-entry-text"><b>${t("legal").row}</b><span class="sub">${t("legal").sub}</span></span><span class="chev" aria-hidden="true">›</span></button></div>`;
-    app += rulesPanelHtml(); // Regeln & Haftung, früher unter dem Wochenplan (01.12.2026)
-    app += `<div class="panel"><div class="row"><span style="flex:1">${t("storage")}</span><span class="sub">${store.mode === "cloud" ? t("cloud") : t("local")}</span></div></div>`;
-    h += { me, train, goals, life, guide: guidePanelHtml(), app }[sec] || "";
-    return h;
+    app = psm("combos") + mycHtml() + app;
+    app += psm("update") + updPanelHtml(); // update on request (21.11.2026)
+    app += psm("data") + undoPanelHtml(); // back to the data before the last loaded backup (25.11.2026)
+    app += psm("rw") + rwPanelHtml(); // Abgleich mit Ringwaage (01.12.2026)
+    app += psm("hints") + hintsPanelHtml(); // ausgeblendete Hinweise wieder einschalten (01.12.2026)
+    app += psm("data") + `<div class="panel"><div class="field"><span class="lab">${t("dataSec")}</span><span class="sub">${t("expHint")}</span><div class="acts2"><button type="button" class="btn sec" data-io="exp">${t("exp")}</button><button type="button" class="btn sec" data-io="imp">${t("imp")}</button></div><input id="impFile" type="file" accept=".json,application/json" hidden></div><div class="field"><span class="lab">${t("sumTitle")}</span><span class="sub">${t("sumHint")}</span><div class="acts2"><button type="button" class="btn sec" data-io="img">${t("sumImg")}</button><button type="button" class="btn sec" data-io="txt">${t("sumTxt")}</button></div></div>${installable() ? `<div class="field"><span class="lab">${t("inst").share}</span><span class="sub">${t("inst").shareHint}</span><button type="button" class="btn sec" data-inst="share">${t("inst").share}</button></div>` : ""}<div class="field"><span class="lab">${t("fb").lbl}</span><span class="sub">${t("fb").hint}</span><a class="btn sec" data-fb="1" href="${esc(feedbackUrl())}" target="_blank" rel="noopener">${t("fb").btn}</a></div><div class="field"><span class="lab">${t("tourLbl")}</span><span class="sub">${t("tourHint")}</span><button type="button" class="btn sec" data-restart-tour="1">${t("tourStart")}</button></div><div class="field"><span class="lab">${t("resetLbl")}</span><span class="sub">${t("resetHint")}</span><button type="button" class="btn ghost danger" data-reset-all="1">${t("resetBtn")}</button></div></div>`;
+    app += psm("about") + `<div class="panel"><button type="button" class="row legal-entry" data-news="1"><span class="legal-entry-text"><b>${t("news").row}</b><span class="sub">${t("news").sub}</span></span><span class="chev" aria-hidden="true">›</span></button></div>`;
+    app += psm("about") + `<div class="panel"><button type="button" class="row legal-entry" data-legal="1"><span class="legal-entry-text"><b>${t("legal").row}</b><span class="sub">${t("legal").sub}</span></span><span class="chev" aria-hidden="true">›</span></button></div>`;
+    app += psm("about") + rulesPanelHtml(); // Regeln & Haftung, früher unter dem Wochenplan (01.12.2026)
+    app += psm("about") + `<div class="panel"><div class="row"><span style="flex:1">${t("storage")}</span><span class="sub">${store.mode === "cloud" ? t("cloud") : t("local")}</span></div></div>`;
+    return profSubPage(sec, { me, train, goals, life, guide: guidePanelHtml(), app }[sec] || "");
   }
   /* Profile overview: six sections (7i) like the iPhone settings, each with a one-line summary */
   const PSEC_ICO = {
@@ -1634,11 +1632,11 @@
         guide: isTkdMain() ? PS.guideTkd : PS.guide[1],
         app: PS.app[1],
       };
-    // (Teil 130, Betreiber 21.12.2026: „mehr verschachteln“) the everyday areas on top; guide and app settings folded
-    // under „Mehr“ (the guide is also behind the ? at the top)
+    // (Teil 130/131: the everyday areas on top; guide and app settings stay in the list – Betreiber 21.12.2026: „Ratgeber
+    // und App & Daten dürfen dauerhaft im Profil bleiben“ – fitness test and history after them in the simple view)
     const grow = (k) => `<button type="button" class="grow" data-psec="${k}"><span class="gico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${PSEC_ICO[k]}</svg></span><span class="gtx"><b>${PS[k][0]}</b><small>${esc(sum[k])}</small></span><span class="chev">›</span></button>`;
     let h = header(t("profTitle")) + lowProfEntry() + `<div class="panel plist">`;
-    ["me", "train", "goals", "life"].forEach((k) => (h += grow(k)));
+    ["me", "train", "goals", "life", "guide", "app"].forEach((k) => (h += grow(k)));
     if (simpleView())
       h += ["test", "log"]
         .map(
@@ -1646,7 +1644,7 @@
             `<button type="button" class="grow" data-tab="${k}"><span class="gico">${ICONS[k]}</span><span class="gtx"><b>${t("view").rows[k][0]}</b><small>${t("view").rows[k][1]}</small></span><span class="chev">›</span></button>`,
         )
         .join("");
-    h += `</div><details class="more pmore2" data-pmore2="1"${ui.pmore2 ? " open" : ""}><summary>${esc(S.profile.lang === "en" ? "More: guide, app & data" : "Mehr: Ratgeber, App & Daten")}</summary><div class="morein"><div class="panel plist">${["guide", "app"].map(grow).join("")}</div></div></details>`;
+    h += `</div>`;
     h += `<p class="sub" style="text-align:center">${t("autoSave")}</p><p class="foot" style="text-align:center">${APP_NAME} · Version ${APP_VER}</p>`;
     return h;
   }

@@ -499,6 +499,7 @@
     if (v === "focus") {
       ui.tab = "profile";
       ui.profSec = "train";
+      ui.profSub = "focus";
       draft = null;
       render(true);
       window.scrollTo(0, 0);

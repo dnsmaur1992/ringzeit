@@ -100,7 +100,7 @@
     ui.focus = false;
     if (st.tab && (ui.tab !== st.tab || (st.tab === "profile" && (ui.profSec || null) !== (st.sec || null)))) {
       ui.tab = st.tab;
-      if (st.tab === "profile") ui.profSec = st.sec || null;
+      if (st.tab === "profile") (ui.profSec = st.sec || null), (ui.profSub = null);
       if (st.tab === "session") ui.sel = nextTrainingDate();
       render();
     }

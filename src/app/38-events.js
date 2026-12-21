@@ -329,6 +329,12 @@
       if (sh) sh.scrollTop = 0;
       return;
     }
+    if (ds.codes != null) {
+      S.profile.codes = ds.codes === "1";
+      if (draft) draft.codes = S.profile.codes;
+      store.save();
+      return render();
+    }
     if (ds.simple != null) {
       S.profile.simple = ds.simple === "1";
       if (draft) draft.simple = S.profile.simple;
@@ -619,8 +625,16 @@
       window.scrollTo(0, y);
       return;
     }
+    // (Teil 131) one level deeper in a profile area
+    if (ds.psub != null) {
+      ui.profSub = ds.psub || null;
+      render(true);
+      window.scrollTo(0, 0);
+      return;
+    }
     if (ds.psec != null) {
       ui.profSec = ds.psec || null;
+      ui.profSub = null;
       render(true);
       window.scrollTo(0, 0);
       return;
@@ -630,6 +644,7 @@
       // the profile tab always opens on its overview
       if (ds.tab === "profile") {
         ui.profSec = null;
+        ui.profSub = null;
         ui.psport = null;
         ui.pedit = null;
       }
@@ -1324,7 +1339,6 @@
       const bk = ev.target.dataset?.bkey;
       if (bk) (ui.bOpen = ui.bOpen || {})[bk] = ev.target.open;
       if (ev.target.dataset?.wlist) ui.wlistOpen = ev.target.open;
-      if (ev.target.dataset?.pmore2) ui.pmore2 = ev.target.open;
       if (ds) {
         ui.sessionSettings = ui.sessionSettings || {};
         ui.sessionSettings[ds] = ev.target.open;

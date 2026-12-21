@@ -1392,11 +1392,11 @@ test("simplified start: ten-step tour, compact first steps, profile split into a
   a.run("ui.starterAll=true");
   assert.ok((a.run("starterHtml()").match(/data-start=/g) || []).length > 1);
   // 7i: training week holds the days, about me the person and the sport – nothing folded away any more
-  a.run("ui.tab='profile';ui.profSec='train';draft=JSON.parse(JSON.stringify(S.profile))");
+  a.run("ui.tab='profile';ui.profSec='train';ui.profSub='*';draft=JSON.parse(JSON.stringify(S.profile))");
   const prof = a.run("renderProfile()");
   assert.match(prof, /data-cday=/);
   assert.doesNotMatch(prof, /data-pmore="1"|data-p="level"|id="pBirth"/);
-  a.run("ui.profSec='me';");
+  a.run("ui.profSec='me';ui.profSub='*';");
   const me = a.run("renderProfile()");
   assert.match(me, /data-techlevel="0"/);
   assert.match(me, /id="pBirth"/);
@@ -1415,7 +1415,7 @@ test("what's new appears once for existing users, not for new ones, and stays re
   assert.equal(a.run("needNews()"), false);
   a.run(`S=hydrate(JSON.parse(localStorage.getItem(LS)));`);
   assert.equal(a.run("S.profile.newsSeen"), a.run("NEWS_V"));
-  assert.match(a.run("ui.tab='profile';ui.profSec='app';renderProfile()"), /data-news="1"/);
+  assert.match(a.run("ui.tab='profile';ui.profSec='app';ui.profSub='*';renderProfile()"), /data-news="1"/);
   const b = app();
   b.run(
     `S.profile.ackSafe='2026-11-02';S.profile.toured=true;delete S.profile.newsSeen;ui.onb={step:4,disc:'lc',days:[0],minutes:60,clubDays:[],clubMin:90}; loading=async()=>{};`,
@@ -2521,7 +2521,7 @@ test("15.11.2026 onboarding: nothing important can be skipped by accident – no
   a.run("S.profile.loc=''");
   assert.equal(a.run("defLoc('T')"), "gym");
   // profile: training week shows the default place with its explanation and changes it
-  a.run("S.profile.loc='out';draft=null;ui.tab='profile';ui.profSec='train';");
+  a.run("S.profile.loc='out';draft=null;ui.tab='profile';ui.profSec='train';ui.profSub='*';");
   let p = a.run("renderProfile()");
   assert.match(p, /Standard-Trainingsort[\s\S]*data-ploc="out" aria-pressed="true"[\s\S]*Draußen: viel Platz/);
   await a.click({ dataset: { ploc: "gym" } });
@@ -3085,7 +3085,7 @@ test("17.11.2026 focus order keeps 'more boxing/kicks' and the own build: prefer
 });
 test("17.11.2026 height in the profile: optional, 120–230 cm, estimate shown only with a weight or class; empty removes it", async () => {
   const a = app();
-  a.run("S.profile.lang='de';S.weights=[];S.profile.comps=[];ui.tab='profile';ui.profSec='me';");
+  a.run("S.profile.lang='de';S.weights=[];S.profile.comps=[];ui.tab='profile';ui.profSec='me';ui.profSub='*';");
   await a.emit("change", { id: "pHeight", value: "182" });
   assert.equal(a.run("S.profile.height"), 182);
   assert.match(a.run("profPersonHtml(S.profile)"), /Körpergröße \(freiwillig\)[\s\S]*fehlt noch ein Gewicht/);
@@ -3711,7 +3711,12 @@ test("simple view: pictures instead of codes, sparring choice (since 7d), club l
   assert.doesNotMatch(a.run("clubPanel(iso(addDays(today(),-1)))"), /data-clublog/, "no club logging without club days");
   a.run("S.profile.club={days:[0,1,2,3,4,5,6],minutes:90}");
   a.run("S.profile.simple=false");
+  // (Teil 131, Betreiber 21.12.2026: „die Symbol-Übersicht … bitte als Standard verwenden“ – the detailed view shows the
+  // symbols too; the letter codes are a choice of their own now)
+  assert.equal(a.run("codeOf('T')"), "🥊");
+  a.run("S.profile.codes=true");
   assert.equal(a.run("codeOf('T')"), "TEC");
+  a.run("S.profile.codes=false");
   a.run("ui.setup=null");
   assert.match(a.run("renderSession()"), /data-stype="P"/);
 });
@@ -4259,11 +4264,11 @@ test("3-U case 8: a tournament of another sport drives the phases; a belt exam o
 
 test("3-U case 10: full contact / K1 are not tied to the level any more; the age limit stays", () => {
   const a = app();
-  a.run("S.profile.level=0;S.profile.birthYear=2001;draft=null;ui.profSec='me';");
+  a.run("S.profile.level=0;S.profile.birthYear=2001;draft=null;ui.profSec='me';ui.profSub='*';");
   let h = a.run("renderProfile()");
   assert.doesNotMatch(h, /data-lock="disc"/);
   assert.match(h, /data-p="disc" data-v="fc"/);
-  a.run("S.profile.birthYear=2012;draft=null;ui.profSec='me';");
+  a.run("S.profile.birthYear=2012;draft=null;ui.profSec='me';ui.profSub='*';");
   h = a.run("renderProfile()");
   assert.match(h, /data-lock="age"/);
   assert.doesNotMatch(h, /data-p="disc" data-v="fc"/);
@@ -4283,7 +4288,7 @@ test("3-U case 11: a backup round trip restores exactly the exported state – n
 
 test("technical choices are available without a fitness-test lock", async () => {
   const a = app();
-  a.run("S.profile.level=0;S.tests=[];draft=null;ui.profSec='me';");
+  a.run("S.profile.level=0;S.tests=[];draft=null;ui.profSec='me';ui.profSub='*';");
   const h = a.run("renderProfile()");
   assert.doesNotMatch(h, /data-lock="level"/);
   for (const k of [0,1,2]) assert.match(h, new RegExp(`data-techlevel="${k}"`));
@@ -4635,7 +4640,7 @@ test("4a-U fix: no kick exercise (Kick-Intervalle, Kick-Halten, …) in any boxi
 
 test("4a-U: main sport Boxen (development preview) in the profile – no discipline/focus, plan sessions are boxing, label says Boxen", () => {
   const a = app();
-  a.run("draft=null;ui.profSec='me';ui.psport=null;");
+  a.run("draft=null;ui.profSec='me';ui.profSub='*';ui.psport=null;");
   let h = a.run("renderProfile()");
   assert.match(h, /data-psport="boxing"[^>]*>Boxen</);
   assert.match(h, /data-p="disc"/, "kickboxing: discipline row");
@@ -5168,7 +5173,7 @@ test("6b: Mobility uses the brought resistance bands (any sport)", () => {
 test("6b: boxing has no belt exam entry under dates; kickboxing and taekwondo keep it", async () => {
   const a = app();
   // 7i: one form for all dates – a grading offers only the sports with belts
-  a.run("S.profile.sport='boxing';draft=null;ui.tab='profile';ui.profSec='goals';ui.csport=null;ui.ckind='grade';");
+  a.run("S.profile.sport='boxing';draft=null;ui.tab='profile';ui.profSec='goals';ui.profSub='*';ui.csport=null;ui.ckind='grade';");
   let h = a.run("renderProfile()");
   assert.doesNotMatch(h, /data-csport="boxing"/, "no boxing grading");
   assert.match(h, /data-csport="kickboxing"/);
@@ -6064,7 +6069,7 @@ test("7i: profile – six sections; about me asks only the chosen sport's questi
   assert.deepEqual((ov.match(/data-psec="(\w+)"/g) || []).map((x) => x.slice(11, -1)), ["me", "train", "goals", "life", "guide", "app"]);
   assert.match(ov, /Über mich[\s\S]*Trainingswoche[\s\S]*Termine &amp; Ziele|Über mich[\s\S]*Trainingswoche[\s\S]*Termine & Ziele/);
   // kickboxing: discipline, focus, belt – nothing of taekwondo
-  a.run("ui.profSec='me';");
+  a.run("ui.profSec='me';ui.profSub='*';");
   let h = a.run("renderProfile()");
   assert.match(h, /data-p="disc"/);
   assert.match(h, /data-pedit="belt"/);
@@ -6081,7 +6086,7 @@ test("7i: profile – six sections; about me asks only the chosen sport's questi
   await a.click({ dataset: { pedit: "grade" } });
   assert.match(a.run("renderProfile()"), /data-tk="grade" data-tv="k3"/);
   // dates & goals: a planned taekwondo exam is listed with the tournaments and starts the grading preparation
-  a.run("S.profile.sport='taekwondo';draft=null;ui.profSec='goals';ui.ckind='grade';ui.csport='taekwondo';");
+  a.run("S.profile.sport='taekwondo';draft=null;ui.profSec='goals';ui.profSub='*';ui.ckind='grade';ui.csport='taekwondo';");
   h = a.run("renderProfile()");
   assert.match(h, /id="tkTarget"/);
   const d = a.run("iso(addDays(today(),20))");
@@ -6155,7 +6160,7 @@ test("7k relax: breathing plans, voice hand-over after three cycles, meditation 
   a.run("relaxClose()");
   assert.equal(a.run("ui.relax"), null);
   // entries: everyday life section, Today on a rest day; the evening preselects falling asleep
-  a.run("draft=null;ui.tab='profile';ui.profSec='life';");
+  a.run("draft=null;ui.tab='profile';ui.profSec='life';ui.profSub='*';");
   assert.match(a.run("renderProfile()"), /data-rx="open" data-rv="breath"/);
   a.run("S.profile.days=[];S.profile.club=null;S.sessions={};draft=null;");
   assert.match(a.run("renderWeek()"), /data-rx="quick"/, "rest day card");
@@ -6176,7 +6181,7 @@ test("7l voice choice: the chosen voice comes first; missing or failing it falls
   assert.equal(a.run("bestVoice().name"), "Anna", "automatic: enhanced first");
   assert.deepEqual(JSON.parse(a.run("JSON.stringify(voiceList().map(v=>v.name))")), ["Anna", "Markus"], "German voices, novelty voices left out, enhanced first");
   // choose Markus via the list (with a sample in exactly that voice)
-  a.run("draft=null;ui.tab='profile';ui.profSec='app';");
+  a.run("draft=null;ui.tab='profile';ui.profSec='app';ui.profSub='*';");
   assert.match(a.run("renderProfile()"), /data-vpick="com\.apple\.voice\.compact\.de-DE\.Markus"/);
   await a.click({ dataset: { vpick: "com.apple.voice.compact.de-DE.Markus" } });
   assert.equal(a.run("S.profile.voicePick.de.name"), "Markus");
@@ -6318,7 +6323,7 @@ test("7n Winter Arc: season, chosen blocks, weekly goals with club and relax, ti
   await a.click({ dataset: { arc: "archive" } });
   assert.equal(a.run("S.profile.arc"), null);
   assert.equal(a.run("S.profile.arcs.length"), 1);
-  a.run("draft=null;ui.tab='profile';ui.profSec='goals';");
+  a.run("draft=null;ui.tab='profile';ui.profSec='goals';ui.profSub='*';");
   assert.match(a.run("renderProfile()"), /Frühere Arcs/);
   // ending early keeps the review of the weeks done so far
   a.run("S.profile.arc={start:iso(addDays(monday(today()),-7)),weeks:8,pick:['train'],train:2,relax:2,checks:{},paused:[]};ui.tab='week';");
@@ -6529,7 +6534,7 @@ test("separation: weak fitness cannot demote familiar techniques; high fitness c
 
 test("separation: profile sport/style choices persist; migration, backup and started dose snapshots retain values", async () => {
   const a=app();
-  a.run("S=hydrate({profile:{...DEFAULT_PROFILE,level:2,sport:'kickboxing',example:false}});draft=null;ui.profSec='me';renderProfile();");
+  a.run("S=hydrate({profile:{...DEFAULT_PROFILE,level:2,sport:'kickboxing',example:false}});draft=null;ui.profSec='me';ui.profSub='*';renderProfile();");
   assert.equal(a.run("S.profile.fitnessBase"),2,"old dose is preserved independently");
   await a.click({dataset:{p:'sport',v:'boxing'}});
   assert.equal(a.run("S.profile.level"),0);
@@ -6566,7 +6571,7 @@ test("separation: beginner onboarding is conservative, technical selection works
   await a.click({dataset:{osport:'boxing'}});
   assert.equal(a.run("ui.onb.techLevel"),0);
   for(const lang of ['de','en']) {
-    a.run(`S.profile.lang='${lang}';renderOnb();draft=null;ui.profSec='me';`);
+    a.run(`S.profile.lang='${lang}';renderOnb();draft=null;ui.profSec='me';ui.profSub='*';`);
     const ui=a.run("renderProfile()+fitnessSummaryHtml()+document.getElementById('onb').innerHTML");
     assert.doesNotMatch(ui,/undefined|NaN|data-lock="level"/);
     assert.match(ui,/data-otech="2"/);
@@ -8045,7 +8050,7 @@ test("Teil 57: hints hidden with × stay hidden and come back in Profile › App
   a.run(`S=hydrate(JSON.parse(localStorage.getItem(LS)));`);
   assert.equal(a.run("S.profile.hide.relax"), true, "kept after a reload");
   // the profile lists every hint with a switch; switching on brings it back
-  const prof = a.run("draft=null;ui.tab='profile';ui.profSec='app';renderProfile()");
+  const prof = a.run("draft=null;ui.tab='profile';ui.profSec='app';ui.profSub='*';renderProfile()");
   for (const k of ["deload", "relax", "why", "learn", "starter"]) assert.match(prof, new RegExp(`data-hinton="${k}"`));
   assert.match(prof, /aria-checked="false" data-hinton="relax"/);
   await a.click({ dataset: { hinton: "relax" } });
@@ -8077,7 +8082,7 @@ test("Teil 57: the deload note can be hidden; rules, disclaimer and the Ringwaag
   a.run("setHint('deload',false)");
   assert.doesNotMatch(a.run("renderWeek()"), /data-dlskip=|Geplante Entlastungswoche/);
   // (02.12.2026: the sync part only for those who use Ringwaage)
-  const prof = a.run("draft=null;S.profile.rwSync={on:true};ui.tab='profile';ui.profSec='app';renderProfile()");
+  const prof = a.run("draft=null;S.profile.rwSync={on:true};ui.tab='profile';ui.profSec='app';ui.profSub='*';renderProfile()");
   assert.match(prof, /data-rwsync="run"[\s\S]*href="https:\/\/dnsmaur1992\.github\.io\/ringwaage\/" target="_blank" rel="noopener">Ringwaage öffnen/);
   assert.match(prof, /Regeln &amp; Haftung|Regeln & Haftung/);
   assert.match(prof, new RegExp(a.run("t('disclaimer')").slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
@@ -8256,7 +8261,7 @@ test("Schritt A (01.12.2026): backup and import keep the planner's marks and dro
 
 test("Ringwaage (02.12.2026): the sync is offered only to those who use Ringwaage – switch, automatic detection, manual off stays off", async () => {
   const a = app();
-  const prof = () => a.run("draft=null;ui.tab='profile';ui.profSec='app';renderProfile()");
+  const prof = () => a.run("draft=null;ui.tab='profile';ui.profSec='app';ui.profSub='*';renderProfile()");
   // a new user: only the switch, off – no sync button, no link, no banner
   a.run("delete S.profile.rwSync;try{localStorage.removeItem('ringwaage.v1')}catch(e){}");
   let h = prof();
@@ -8398,7 +8403,7 @@ test("Musik hat Vorrang (Teil 73/75): bell and countdown only from Web Audio und
   a.run("S.profile.mixMusic=false;fx.length=0;musicFx('count','3')");
   assert.equal(a.run("fx.length"), 0, "with interrupt the beep is enough");
   // the profile offers two choices; older backups („mit Ansagen“ true, „nur Glocke“ 2) become „Musik hat Vorrang“
-  a.run("draft=null;S.profile.mixMusic=true;ui.timer=null;ui.tab='profile';ui.profSec='app'");
+  a.run("draft=null;S.profile.mixMusic=true;ui.timer=null;ui.tab='profile';ui.profSec='app';ui.profSub='*'");
   const h = a.run("renderProfile()");
   assert.match(h, /data-mix="0" aria-pressed="false">Unterbrechen<\/button><button type="button" data-mix="1" aria-pressed="true">Musik hat Vorrang<\/button><\/div>/);
   assert.match(h, /Gong, Countdown und Ansagen klingen über deiner Musik/);
@@ -9700,7 +9705,7 @@ test("Teil 105 (14.12.2026): a focus chosen for 4 weeks – about two of three t
   assert.equal(a.run("S.profile.block"), null);
   assert.match(a.run("sfSheetHtml()"), /Technik &amp; Taktik · 4 Wochen.*Sportartspezifisch · 4 Wochen.*Athletik · 6-Wochen-Block.*data-sf="blk:pow"/);
   // the profile: no „more kicks“ switch any more, the focus field instead
-  a.run("ui.tab='profile';ui.profSec='train';draft=JSON.parse(JSON.stringify(S.profile))");
+  a.run("ui.tab='profile';ui.profSec='train';ui.profSub='*';draft=JSON.parse(JSON.stringify(S.profile))");
   const prof = a.run("renderProfile()");
   assert.match(prof, /data-sf="open"/);
   assert.doesNotMatch(prof, /data-p="focus"/);
@@ -9808,7 +9813,7 @@ test("Teil 108 (14.12.2026): limits across all areas – new hip and elbow limit
   a.setDate("2026-11-04");
   seedRandom(a, 10819);
   assert.deepEqual(JSON.parse(a.run("JSON.stringify(Object.keys(AV))")), ["knee", "shoulder", "wrist", "back", "ankle", "hip", "elbow"]);
-  a.run("S.profile.lang='de';ui.tab='profile';ui.profSec='me';draft=JSON.parse(JSON.stringify(S.profile))");
+  a.run("S.profile.lang='de';ui.tab='profile';ui.profSec='me';ui.profSub='*';draft=JSON.parse(JSON.stringify(S.profile))");
   assert.match(a.run("renderProfile()"), /data-lim="hip"[^>]*>Hüfte.*data-lim="elbow"[^>]*>Ellbogen/);
   const r = JSON.parse(a.run(`JSON.stringify((()=>{const bad=[];let n=0;S.profile.birthYear=1992;S.log=[];
     const kbBad={knee:[...RISKY],ankle:[...RISKY],hip:[...HIGHK,...HIP_OUT]},tkdHigh=new Set(['dolh','nae','dhu','ttdol','ttyeop','dwi']);
@@ -10477,7 +10482,7 @@ test("Teil 128 (19.12.2026): the style finder asks in more detail (favourite tec
 test("Teil 128 (19.12.2026): the deload week by hand – end it or start one in the profile; a started one moves the planned cycle", async () => {
   const a = app();
   // plan start 22 weeks ago: the planned deload is in plan week 25 (the week from 23.11.)
-  a.run("S.profile.lang='de';S.profile.planStart='2026-06-01';S.profile.comps=[];S.log=[];S.pauses=[];loadCache={};ui.profSec='train';draft=null;");
+  a.run("S.profile.lang='de';S.profile.planStart='2026-06-01';S.profile.comps=[];S.log=[];S.pauses=[];loadCache={};ui.profSec='train';ui.profSub='*';draft=null;");
   assert.equal(a.run("weekLoad().deload"), false);
   assert.equal(a.run("deloadNext()"), "2026-11-23");
   let h = a.run("renderProfile()");
@@ -10613,7 +10618,7 @@ test("Teil 129 (21.12.2026): Form halten – fewer short units for holidays, vac
   assert.equal(a.run("S.profile.keep[0].to"), "2026-12-27");
   assert.equal(a.run("keepOn('2026-12-28')"), null);
   // the profile panel, backups keep only valid periods
-  a.run("ui.tab='profile';ui.profSec='life';draft=null;");
+  a.run("ui.tab='profile';ui.profSec='life';ui.profSub='*';draft=null;");
   assert.match(a.run("renderProfile()"), /Form halten[\s\S]*data-keep="new"/);
   assert.equal(a.run("JSON.stringify(sanProfile({keep:[{from:'2027-02-01',to:'2027-02-10',why:'vac',n:3,min:30,loc:'out',club:1},{from:'x'},{from:'2027-03-02',to:'2027-03-01'}],yrSeen:'x'},{n:0}).keep.map(k=>k.why+k.n+k.min+k.loc+k.club))"), '["vac330out1"]');
   // „Nein danke“: the question does not come back this season
@@ -10764,14 +10769,18 @@ test("Teil 130 (21.12.2026): simpler pages – folded unit parts, the week list 
   await a.click({ dataset: { hidehint: "tips" } });
   a.run("ui.tab='profile';ui.profSec=null;draft=null;");
   assert.doesNotMatch(a.run("renderProfile()"), /ptip/);
-  // the profile: the everyday areas on top, guide and app folded under „Mehr“
+  // the profile: all areas in one list – guide and app stay visible (Teil 131, Betreiber 21.12.2026: „Ratgeber und
+  // App & Daten dürfen dauerhaft im Profil bleiben“ – before, Teil 130 folded them under „Mehr“)
   h = a.run("renderProfile()");
-  const more = h.indexOf('<details class="more pmore2"');
-  assert.ok(more > 0);
-  for (const k of ["me", "train", "goals", "life"]) assert.ok(h.indexOf(`data-psec="${k}"`) < more, k);
-  for (const k of ["guide", "app"]) assert.ok(h.indexOf(`data-psec="${k}"`) > more, k);
+  assert.doesNotMatch(h, /<details/);
+  let at = -1;
+  for (const k of ["me", "train", "goals", "life", "guide", "app"]) {
+    const i = h.indexOf(`data-psec="${k}"`);
+    assert.ok(i > at, k);
+    at = i;
+  }
   // Hinweise & Extras: every extra can be switched off – and on again
-  a.run("ui.profSec='app';draft=null;");
+  a.run("ui.profSec='app';ui.profSub='*';draft=null;");
   h = a.run("renderProfile()");
   for (const k of ["tips", "starter", "chips", "weekcheck", "season", "news"]) assert.match(h, new RegExp(`data-hinton="${k}"`), k);
   for (const k of ["chips", "weekcheck", "season", "news", "starter"]) await a.click({ dataset: { hinton: k } });
@@ -10804,11 +10813,92 @@ test("Teil 130 (21.12.2026): onboarding with fewer decisions – optional answer
   assert.equal(a.run("TOUR.length"), 10);
   assert.ok(a.run("TOUR.every(x=>Array.isArray(L.de.tour[x.k])&&Array.isArray(L.en.tour[x.k]))"));
   assert.match(a.run("L.de.tour.help[1]"), /„\?“ oben auf jeder Seite/);
-  assert.match(a.run("L.de.tour.end[1]"), /Deine erste Woche[\s\S]*Hinweise & Extras/);
+  assert.match(a.run("L.de.tour.end[1]"), /Deine erste Woche[\s\S]*Profil → App & Daten → Hinweise & Extras/);
   // the help knows the new places, in both languages, each with a way there
   for (const k of ["hide", "keep", "quick", "fold", "walk"]) {
     assert.ok(a.run(`HELP_Q.some(q=>q[0]==='${k}'&&HELP_GO[q[3]])`), k);
     assert.ok(a.run(`HELP_TXT.de.q.${k}[1].length>20&&HELP_TXT.en.q.${k}[1].length>20`), k);
   }
-  assert.match(a.run("HELP_TXT.de.q.simple[1]"), /Profil → Mehr → App & Daten/);
+  assert.match(a.run("HELP_TXT.de.q.simple[1]"), /Profil → App & Daten/);
+  assert.doesNotMatch(a.run("JSON.stringify(HELP_TXT)"), /Mehr →|More →/, "(Teil 131) no „Mehr“ any more");
+});
+
+test("Teil 131 (21.12.2026): symbols in the week overview as the standard – in every view; letter codes as a choice", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.example=false;S.profile.simple=false;S.profile.days=[0,2,4];S.profile.club={days:[1],minutes:90};delete S.profile.codes;loadCache={};");
+  let strip = a.run("weekStrip(null,'data-open')");
+  assert.match(strip, /class="k ico">🥊|class="k ico">🏋️|class="k ico">🏃|class="k ico">⚡|class="k ico">🤼/);
+  assert.match(strip, /class="k ico">👥/);
+  assert.doesNotMatch(strip, />(TEC|STR|CON|MIX|SPA|VER)</);
+  assert.match(a.run("renderWeek()"), /class="code [A-Z] ico"/);
+  // the choice in the profile (App & Daten → Ansicht)
+  a.run("ui.tab='profile';ui.profSec='app';ui.profSub='*';draft=null;");
+  let h = a.run("renderProfile()");
+  assert.match(h, /Wochenübersicht[\s\S]*data-codes="0" aria-pressed="true">Symbole[\s\S]*data-codes="1" aria-pressed="false">Kürzel/);
+  await a.click({ dataset: { codes: "1" } });
+  assert.equal(a.run("S.profile.codes"), true);
+  strip = a.run("weekStrip(null,'data-open')");
+  assert.match(strip, />(TEC|STR|CON|MIX|SPA)</);
+  assert.match(strip, />VER</);
+  await a.click({ dataset: { codes: "0" } });
+  assert.equal(a.run("codeOf('S')"), "🏋️");
+  // backups: only true/false
+  assert.equal(a.run("JSON.stringify(sanProfile({codes:'x'},{n:0}).codes)"), undefined);
+  assert.equal(a.run("sanProfile({codes:true},{n:0}).codes"), true);
+});
+
+test("Teil 131 (21.12.2026): the profile one level deeper – every area a list of points, a point its own page; jumps of the help show the whole area", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.example=false;S.profile.toured=true;S.profile.tipsSeen={profile:1};S.profile.birthYear=1992;S.profile.days=[0,2,4];ui.tab='profile';ui.profSec=null;ui.profSub=null;draft=null;");
+  // the six areas stay in the overview
+  assert.deepEqual((a.run("renderProfile()").match(/data-psec="(\w+)"/g) || []).map((x) => x.slice(11, -1)), ["me", "train", "goals", "life", "guide", "app"]);
+  await a.click({ dataset: { psec: "me" } });
+  let h = a.run("renderProfile()");
+  assert.deepEqual((h.match(/data-psub="(\w+)"/g) || []).map((x) => x.slice(11, -1)), ["sport", "tech", "person", "limits"]);
+  assert.doesNotMatch(h, /id="pBirth"|data-psport=/, "the list only");
+  assert.match(h, /data-psec=""[^>]*>‹ Profil/);
+  await a.click({ dataset: { psub: "person" } });
+  h = a.run("renderProfile()");
+  assert.match(h, /<h1>Persönliches<\/h1>/);
+  assert.match(h, /id="pBirth"/);
+  assert.doesNotMatch(h, /data-lim=|data-techlevel=/);
+  assert.match(h, /data-psub=""[^>]*>‹ Über mich/);
+  await a.click({ dataset: { psub: "limits" } });
+  assert.match(a.run("renderProfile()"), /data-lim="knee"|data-p="lim"|Knie/);
+  await a.click({ dataset: { psub: "tech" } });
+  assert.match(a.run("renderProfile()"), /data-techlevel="0"/);
+  await a.click({ dataset: { psub: "" } });
+  assert.match(a.run("renderProfile()"), /data-psub="sport"/);
+  // the other areas: their points
+  const keys = (sec) => {
+    a.run(`ui.profSec='${sec}';ui.profSub=null;draft=null;`);
+    return (a.run("renderProfile()").match(/data-psub="(\w+)"/g) || []).map((x) => x.slice(11, -1));
+  };
+  assert.deepEqual(keys("train"), ["club", "days", "loc", "load", "focus", "deload"]);
+  assert.ok(["comps"].every((k) => keys("goals").includes(k)));
+  assert.ok(["relax", "week", "keep", "pause"].every((k) => keys("life").includes(k)));
+  assert.ok(["view", "voice", "combos", "update", "data", "hints", "about"].every((k) => keys("app").includes(k)));
+  // every control of an area is on exactly one of its pages – nothing got lost
+  for (const sec of ["me", "train", "life", "app"]) {
+    a.run(`ui.profSec='${sec}';ui.profSub='*';draft=null;`);
+    const all = (a.run("renderProfile()").match(/data-[a-z0-9]+="[^"]*"/g) || []).filter((x) => !/^data-(psec|psub|help|lang|tipok|hidehint)=/.test(x)).length;
+    let sum = 0;
+    for (const k of keys(sec)) {
+      a.run(`ui.profSub='${k}';`);
+      sum += (a.run("renderProfile()").match(/data-[a-z0-9]+="[^"]*"/g) || []).filter((x) => !/^data-(psec|psub|help|lang|tipok|hidehint)=/.test(x)).length;
+    }
+    assert.equal(sum, all, sec);
+  }
+  // a jump of the help (or „Deine erste Woche“) to one control: the whole area, so the spot is there
+  a.run("ui.profSec=null;ui.profSub=null;");
+  a.run("helpGo('backup')");
+  assert.equal(a.run("ui.profSec"), "app");
+  assert.equal(a.run("ui.profSub"), "*");
+  assert.match(a.run("renderProfile()"), /data-io="exp"/);
+  // a new area always opens on its list
+  await a.click({ dataset: { psec: "life" } });
+  assert.equal(a.run("ui.profSub"), null);
+  // English
+  a.run("S.profile.lang='en';ui.profSec='me';ui.profSub=null;draft=null;");
+  assert.match(a.run("renderProfile()"), /Sport &amp; belt|Sport & belt/);
 });

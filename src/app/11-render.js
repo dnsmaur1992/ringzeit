@@ -88,8 +88,11 @@
     `<div class="panel"><div class="field"><span class="lab">${t("hints").rules}</span>${ruleTags()}<p class="foot">${t("disclaimer")}${rulesLink()}</p></div></div>`;
   /* simple view: a picture per session type instead of the short English codes (TEC, STR …) */
   const TYPE_ICO = { T: "🥊", C: "⚡", P: "🤼", S: "🏋️", K: "🏃", M: "🧘", V: "👥" };
+  /* (Teil 131, Betreiber 21.12.2026: „ich finde die Symbol-Übersicht über die Wochenübersicht besser, bitte als Standard
+     verwenden“) symbols in every view; the letter codes stay as a choice in the profile (App & Daten → Ansicht) */
+  const codeIco = () => S.profile.codes !== true;
   const codeOf = (ty) =>
-    simpleView() ? TYPE_ICO[ty] || "" : ty === "V" ? (S.profile.lang === "de" ? "VER" : "CLB") : CODE[ty];
+    codeIco() ? TYPE_ICO[ty] || "" : ty === "V" ? (S.profile.lang === "de" ? "VER" : "CLB") : CODE[ty];
   const dayLbl = (ds) => `${t("weekday")[wd(ds)]}, ${parse(ds).getDate()}.${parse(ds).getMonth() + 1}.`;
   /* Week at a glance: progress ring (own + club sessions), week streak, next tournament */
   function pulseHtml() {
@@ -168,7 +171,7 @@
             ds === selDs ? "sel" : "",
           ].join(" ");
           const k = done ? "✓" : ty ? codeOf(ty) : cl ? codeOf("V") : pausedOn(ds) ? "–" : "·";
-          return `<button type="button" class="${cls}" ${attr}="${ds}"${tc ? ` style="--tc:var(--c-${tc})"` : ""} aria-label="${t("weekday")[i]}${ty ? " · " + t("types")[ty] : ""}${cl ? " · " + t("club") : ""}"><span class="d">${t("dayNames")[i]}</span><span class="n">${d.getDate()}</span><span class="m${d.getDate() === 1 ? " first" : ""}">${i === 0 || d.getDate() === 1 ? esc(monShort(d)) : ""}</span><span class="k${simpleView() && (ty || cl) && !done ? " ico" : ""}">${k}</span>${ty && cl ? `<i class="cl"></i>` : ""}</button>`;
+          return `<button type="button" class="${cls}" ${attr}="${ds}"${tc ? ` style="--tc:var(--c-${tc})"` : ""} aria-label="${t("weekday")[i]}${ty ? " · " + t("types")[ty] : ""}${cl ? " · " + t("club") : ""}"><span class="d">${t("dayNames")[i]}</span><span class="n">${d.getDate()}</span><span class="m${d.getDate() === 1 ? " first" : ""}">${i === 0 || d.getDate() === 1 ? esc(monShort(d)) : ""}</span><span class="k${codeIco() && (ty || cl) && !done ? " ico" : ""}">${k}</span>${ty && cl ? `<i class="cl"></i>` : ""}</button>`;
         })
         .join("") +
       `</div>`
@@ -406,7 +409,7 @@
         oty = ty || (lg && lg.type);
       if (oty)
         rows.push(
-          `<button type="button" class="sess" data-open="${ds}" style="--tc:var(--c-${oty})"><span class="code ${oty}${simpleView() ? " ico" : ""}" aria-hidden="true">${codeOf(oty)}</span><span class="lbl"><b>${t("weekday")[i]}</b><div class="sub">${t("types")[oty]} · ${sessDur(ds, oty)} ${t("min")}${lg || simpleView() ? "" : ` · RPE ${rpeRange(oty, ds).txt}`}${ow.from ? ` · ${t("movedFrom")(t("dayNames")[wd(ow.from)])}` : ""}</div></span>${lg ? `<span class="check">✓ ${t("doneTag")}</span>` : `<span class="chev">→</span>`}</button>`,
+          `<button type="button" class="sess" data-open="${ds}" style="--tc:var(--c-${oty})"><span class="code ${oty}${codeIco() ? " ico" : ""}" aria-hidden="true">${codeOf(oty)}</span><span class="lbl"><b>${t("weekday")[i]}</b><div class="sub">${t("types")[oty]} · ${sessDur(ds, oty)} ${t("min")}${lg || simpleView() ? "" : ` · RPE ${rpeRange(oty, ds).txt}`}${ow.from ? ` · ${t("movedFrom")(t("dayNames")[wd(ow.from)])}` : ""}</div></span>${lg ? `<span class="check">✓ ${t("doneTag")}</span>` : `<span class="chev">→</span>`}</button>`,
         );
       else if (ow.off === "moved")
         rows.push(
@@ -414,7 +417,7 @@
         );
       if (cl || cd)
         rows.push(
-          `<button type="button" class="sess" data-open="${ds}" style="--tc:var(--c-V)"><span class="code V${simpleView() ? " ico" : ""}" aria-hidden="true">${codeOf("V")}</span><span class="lbl"><b>${t("weekday")[i]}</b><div class="sub">${t("club")}${cd ? ` · ${t("clubKinds")[cd.ck] || ""} · ${cd.minutes} ${t("min")}` : ` · ${cl.min} ${t("min")}`}</div></span>${cd ? `<span class="check">✓ ${t("doneTag")}</span>` : `<span class="chev">→</span>`}</button>`,
+          `<button type="button" class="sess" data-open="${ds}" style="--tc:var(--c-V)"><span class="code V${codeIco() ? " ico" : ""}" aria-hidden="true">${codeOf("V")}</span><span class="lbl"><b>${t("weekday")[i]}</b><div class="sub">${t("club")}${cd ? ` · ${t("clubKinds")[cd.ck] || ""} · ${cd.minutes} ${t("min")}` : ` · ${cl.min} ${t("min")}`}</div></span>${cd ? `<span class="check">✓ ${t("doneTag")}</span>` : `<span class="chev">→</span>`}</button>`,
         );
     }
     h += rows.join("") || `<div class="row"><span class="sub">${t("noTraining")}</span></div>`;

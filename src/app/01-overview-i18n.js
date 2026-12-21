@@ -55,7 +55,7 @@
         h: "Was ist neu",
         pts: [
           "<b>Form halten:</b> Feiertage, Urlaub oder Reise im Profil (Alltag & Pausen) eintragen – Ringzeit plant dann nur 2–3 kurze Einheiten pro Woche, zu Hause ohne Geräte. Danach geht es normal weiter.",
-          "<b>Aufgeräumt:</b> Die Abschnitte einer Einheit, die Woche als Liste und Selten-Genutztes im Profil sind gefaltet. Was du nicht brauchst, schaltest du unter Profil → Mehr → App & Daten → Hinweise & Extras aus.",
+          "<b>Aufgeräumt:</b> Die Abschnitte einer Einheit und die Woche als Liste sind gefaltet, die Seiten kürzer. Was du nicht brauchst, schaltest du unter Profil → App & Daten → Hinweise & Extras aus.",
           "<b>Nur 15 Minuten</b> bei jeder Einheit – und <b>lockere Bewegung</b> (Spaziergang, Rodeln & Co.) unter „Weitere Einheit“ mit einem Tipp eintragen.",
           "<b>Jahresrückblick</b> zwischen den Jahren und im Januar ein Vorschlag für den Neustart mit Fitnesstest.",
         ],
@@ -859,7 +859,7 @@
         ],
         prof: [
           "Profil",
-          "Hier stellst du alles ein: über dich, deine Trainingswoche mit Vereinstagen, Turniere und Prüfungen, Alltag und Pausen – auch „Form halten“ für Feiertage und Urlaub. Unter „Mehr“ liegen die Einstellungen, dazu Ratgeber, Sicherung und diese Tour. Änderungen gelten sofort. Fitnesstest und Verlauf findest du unten in der Leiste.",
+          "Hier stellst du alles ein: über dich, deine Trainingswoche mit Vereinstagen, Turniere und Prüfungen, Alltag und Pausen – auch „Form halten“ für Feiertage und Urlaub. Unter „App & Daten“ liegen die Einstellungen, dazu Ratgeber, Sicherung und diese Tour. Änderungen gelten sofort. Fitnesstest und Verlauf findest du unten in der Leiste.",
         ],
         help: [
           "Hilfe",
@@ -867,7 +867,7 @@
         ],
         end: [
           "Bereit",
-          "Das war's. Auf Heute führt dich „Deine erste Woche“ durch die ersten Schritte. Was du nicht brauchst, blendest du unter Profil → Mehr → App & Daten → Hinweise & Extras aus. Viel Spaß beim Training!",
+          "Das war's. Auf Heute führt dich „Deine erste Woche“ durch die ersten Schritte. Was du nicht brauchst, blendest du unter Profil → App & Daten → Hinweise & Extras aus. Viel Spaß beim Training!",
         ],
       },
       afterLbl: "Danach",
@@ -1800,7 +1800,7 @@
         h: "What's new",
         pts: [
           "<b>Keep your form:</b> add holidays, vacation or travel in the profile (Everyday life & breaks) – Ringzeit then plans just 2–3 short sessions a week, at home without equipment. Afterwards training goes on normally.",
-          "<b>Tidied up:</b> the parts of a session, the week as a list and rarely used things in the profile are folded. Whatever you don't need, you switch off under Profile → More → App & data → Hints & extras.",
+          "<b>Tidied up:</b> the parts of a session and the week as a list are folded, the pages shorter. Whatever you don't need, you switch off under Profile → App & data → Hints & extras.",
           "<b>Just 15 minutes</b> at any session – and log <b>easy movement</b> (a walk, sledging and the like) with one tap under “Another unit”.",
           "<b>Year in review</b> between the years, and in January a suggestion for a new start with the fitness test.",
         ],
@@ -2585,13 +2585,13 @@
         ],
         prof: [
           "Profile",
-          "Set everything up here: about you, your training week with club days, tournaments and gradings, everyday life and breaks – also “Keep your form” for holidays and vacation. Under “More” are the settings, plus guide, backup and this tour. Changes apply at once. Fitness test and history are in the bar at the bottom.",
+          "Set everything up here: about you, your training week with club days, tournaments and gradings, everyday life and breaks – also “Keep your form” for holidays and vacation. Under “App & data” are the settings, plus guide, backup and this tour. Changes apply at once. Fitness test and history are in the bar at the bottom.",
         ],
         help: [
           "Help",
           "The “?” at the top of every page answers the most common questions and shows you the right place in the app. You can restart this tour there too.",
         ],
-        end: ["Ready", "That's it. On Today, “Your first week” takes you through the first steps. Whatever you don't need, you switch off under Profile → More → App & data → Hints & extras. Enjoy training!"],
+        end: ["Ready", "That's it. On Today, “Your first week” takes you through the first steps. Whatever you don't need, you switch off under Profile → App & data → Hints & extras. Enjoy training!"],
       },
       afterLbl: "After that",
       skHold: "Hold",

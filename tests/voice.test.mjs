@@ -84,7 +84,7 @@ test("voice parts: the app cuts a call the same way the clips are keyed", () => 
 
 test("Teil 81: the music setting shows the state of the voice and offers a test call", () => {
   const a = app();
-  a.run("navigator.audioSession={type:'ambient'};S.profile.lang='de';S.profile.mixMusic=true;draft=null;ui.tab='profile';ui.profSec='app';clipPack.de=null;clipErr=''");
+  a.run("navigator.audioSession={type:'ambient'};S.profile.lang='de';S.profile.mixMusic=true;draft=null;ui.tab='profile';ui.profSec='app';ui.profSub='*';clipPack.de=null;clipErr=''");
   assert.match(a.run("renderProfile()"), /noch nicht geladen[\s\S]*data-cliptest="1">Ansage testen/);
   a.run("clipPack.de={idx:{'runde 1':[0,1],'jab':[1,1],'cross':[2,1]},bin:new ArrayBuffer(3),dec:new Map()}");
   assert.match(a.run("renderProfile()"), /Stimme für die Ansagen ist bereit \(3 Bausteine\)/);
@@ -104,7 +104,7 @@ test("Teil 81: the music setting shows the state of the voice and offers a test 
 
 test("Teil 83: German calls with a male or a female voice – chosen under the music setting, kept in the backup", () => {
   const a = app();
-  a.run("navigator.audioSession={type:'ambient'};S.profile.lang='de';S.profile.mixMusic=true;draft=null;ui.tab='profile';ui.profSec='app'");
+  a.run("navigator.audioSession={type:'ambient'};S.profile.lang='de';S.profile.mixMusic=true;draft=null;ui.tab='profile';ui.profSec='app';ui.profSub='*'");
   assert.equal(a.run("clipLang()"), "de");
   let h = a.run("renderProfile()");
   assert.match(h, /Stimme der Ansagen[\s\S]*data-cvoice="m" aria-pressed="true">Männlich[\s\S]*data-cvoice="f" aria-pressed="false">Weiblich/);
@@ -139,7 +139,7 @@ test("Teil 84: the built-in voice speaks everywhere – training with „Unterbr
   a.run("mobSay('Unbekannte Übung.')");
   assert.equal(a.run("globalThis.sys"), 2);
   // the voice panel first, the iPhone voice folded as the reserve
-  a.run("draft=null;ui.tab='profile';ui.profSec='app'");
+  a.run("draft=null;ui.tab='profile';ui.profSec='app';ui.profSub='*'");
   const h = a.run("renderProfile()");
   assert.ok(h.indexOf("Stimme der Ansagen") < h.indexOf("iPhone-Stimme (Reserve)"), "order");
   assert.match(h, /<details class="vres"><summary class="lab">iPhone-Stimme \(Reserve\)<\/summary>/);

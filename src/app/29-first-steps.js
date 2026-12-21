@@ -61,6 +61,7 @@
     if (x.tab === "session") ui.sel = nextTrainingDate();
     if (x.view) ui.testView = x.view;
     if (x.tab === "profile") ui.profSec = x.sec || null;
+    ui.profSub = x.sel ? "*" : null; // (Teil 131) the whole area on one page, so the marked spot is there
     // the year of birth sits in the folded "more" part of the training section
     ui.tab = x.tab;
     if (x.tab !== "profile") draft = null;
