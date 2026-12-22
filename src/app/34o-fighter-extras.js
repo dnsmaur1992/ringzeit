@@ -86,7 +86,9 @@
       nm = (k) => (EX[k] ? exText(k).name : ""),
       ex = (FD_EX[n] || []).filter(([a, b]) => EX[a] && EX[b]),
       op = FD_OPT[n] || [];
-    let h = ex.length
+    // (Teil 141) his athletic profile first
+    let h = fdApHtml(n);
+    h += ex.length
       ? `<ul class="fdl">${ex.map(([a, b]) => `<li><b>${esc(nm(a))}</b><small>${esc(T.alt)}: ${esc(nm(b))}</small></li>`).join("")}</ul><p class="sub">${esc(T.exHow)}</p>`
       : `<p class="sub">${esc(T.exNone)}</p>`;
     if (op.length)
@@ -170,3 +172,67 @@
       "Throwing the weight onto the standing leg first or brushing the chair",
     ],
   });
+  /* ---- (Teil 141, Betreiber 22.12.2026: „je nach Fighter … eine Priorisierung, was für Art von Trainingseinheiten am
+     ehesten zur Verbesserung geeignet sind … Infight mehr Krafttraining, Beinarbeit mehr Ausdauer, Beweglichkeit mehr
+     Mobility“) the athletic profile of a fighter, taken from his traits in the finder (abgeleitet, no source of its own):
+     kicks to the head or spinning techniques → high kicks & flexibility (mo); close range, or pressure that stays in front
+     with the hands → strength & core (kr); everybody else → footwork & endurance (fw). The unit of its kind gets up to two
+     exercises of its kind (fdTilt: strength units for kr, conditioning for fw, flexibility for mo) and his profile names
+     the 6-week block that fits afterwards (the real shift, e.g. heavier sets in „Explosiver Antritt“). Technique units
+     stay as they are – their end is the strength of their own technique focus. Nothing changes in calm weeks; the number
+     and kinds of units stay. ---- */
+  const FD_AP_HK = new Set(["highk", "spin", "axe", "head", "back"]);
+  function fdAp(n) {
+    const f = Object.values(STY_F)
+      .flat()
+      .find((x) => x.n === n);
+    if (!f) return "fw";
+    if (f.w === "k" && (FD_AP_HK.has(f.x) || f.b === "h")) return "mo";
+    if (f.d === "n" || (f.r === "p" && f.o === "s" && f.w !== "k")) return "kr";
+    return "fw";
+  }
+  // which unit gets one exercise, of which kind, from which list; and the 6-week block that fits afterwards
+  const FD_AP = {
+    kr: { types: ["S"], blk: "pow", l: ["str.farmers_carry", "str.pallof_press", "str.cable_woodchop", "str.plank_shoulder_taps", "str.russian_twists", "str.side_plank", "str.band_rows", "str.close_push_ups"] },
+    fw: { types: ["C", "K"], blk: "end", l: ["cond.shadow_sprints", "plyo.stance_bounce", "cond.stepping_and_light_footwork", "plyo.boxer_skip", "cond.skip_punches", "plyo.shuffle", "cond.speed_rounds", "plyo.line_jumps"] },
+    mo: { types: ["M", "S"], blk: "mob", l: ["mob.kick_holds", "str.single_leg_kick_hold", "mob.active_leg_raises", "str.copenhagen_plank", "mob.slow_motion_kicks", "mob.cossack_squats"] },
+  };
+  function fdTilt(s, loc, eq, ds) {
+    const f = fighterNow(ds);
+    if (!f || !s || !Array.isArray(s.blocks) || fdCalm(ds)) return;
+    const P = FD_AP[fdAp(f)];
+    if (!P.types.includes(s.type)) return;
+    const keep = new Set([...FD_KEEP, ...((s.theme && FOCUS_STR[s.theme]) || [])]),
+      // not the warm-up (its activation stays light), not the preparation, not the fixed kicker mobility
+      items = s.blocks.flatMap((b) => (b.key === "warm" || b.key === "prep" || b.lbl === "lowstr" || KICK_MOB_LBL.has(b.lbl) ? [] : b.items || [])),
+      have = new Set(s.blocks.flatMap((b) => b.items || []).filter((it) => it && it.id).map((it) => it.id)),
+      day = Math.round(new Date(ds + "T12:00:00").getTime() / 864e5);
+    // from day to day another one first; up to two, the first that fit win
+    let n = 0;
+    for (let j = 0; j < P.l.length && n < 2; j++) {
+      const key = P.l[(day + j) % P.l.length],
+        e = EX[key];
+      if (!e || have.has(key) || !okEx(e, loc, eq)) continue;
+      const it = items.find((x) => x && (x.kind === "ex" || (x.kind === "round" && x.k === "ex")) && !x.fx && EX[x.id] && EX[x.id].cat === e.cat && !keep.has(EX[x.id].key) && !IV_ONLY(EX[x.id]));
+      if (!it) continue;
+      it.id = key;
+      it.fx = f;
+      have.add(key);
+      n++;
+    }
+  }
+  // the line in his profile, and the 6-week block that fits when the focus is over
+  function fdApHtml(n) {
+    const T = fdT(),
+      k = fdAp(n),
+      b = SF_BY[FD_AP[k].blk];
+    return `<p><b>${esc(T.apLbl)}: ${esc(T.ap[k][0])}</b><br><span class="sub">${esc(T.ap[k][1])} ${esc(T.apBlk(b ? b.nm[sfL()] : ""))}</span></p>`;
+  }
+  function fdApNextHtml() {
+    const n = S.profile.sfF;
+    if (!fdKnown(n) || S.profile.block) return "";
+    const T = fdT(),
+      k = FD_AP[fdAp(n)].blk,
+      b = SF_BY[k];
+    return b ? `<p class="sub">${esc(T.apNext(b.nm[sfL()]))}</p><div class="acts2"><button type="button" class="btn sec" data-sf="blk:${k}">${esc(T.apGo)}</button></div>` : "";
+  }

@@ -560,3 +560,20 @@ Grundlage ist das Konzeptdokument „Fighter-Vertiefung“. Freigegeben am 22.12
   - Das Profil hat 6 Abschnitte: dazu kommen „Fighterspezifische Trainingsübungen“ (jeweils mit Ausweichübung und den Möglichkeiten) und „Quellen“ (Links mit `rel="noopener noreferrer"`, belegt/prüfen).
   - Nach der ersten Fighter-Wahl erscheint einmal ein Satz dazu.
 - **Lesetext WAKO-Disziplinen:** K1 Style ab 01.01.2027 ohne Clinch und Halten (Beschluss vom 20.03.2026).
+
+## Teil 141: Athletik-Profil des Fighters (22.12.2026)
+
+Auftrag des Betreibers vom 22.12.2026 (20:07/20:09): Je nach Fighter sollen die Einheiten Vorrang bekommen, die am meisten bringen. Infight heißt mehr Kraft, Beinarbeit mehr Ausdauer, Beweglichkeit mehr Mobility. Kein Konzeptdokument, direkt umsetzen.
+
+- **Profil aus den Merkmalen (`fdAp`), abgeleitet, ohne eigene Quelle:**
+  - Kicker mit Kopftreffern oder Dreh-, Axt- und Rückwärtstechnik als Markenzeichen: **Hohe Kicks & Beweglichkeit** (mo).
+  - Nahdistanz oder Druck, der mit den Händen vorne stehen bleibt: **Kraft & Rumpf** (kr).
+  - Alle anderen, auch unbekannte und ITF-Profile: **Beinarbeit & Ausdauer** (fw).
+- **Einheiten (`fdTilt`):** Die Einheit seiner Art bekommt bis zu zwei Übungen seiner Liste (`FD_AP`), getauscht innerhalb derselben Art:
+  - kr: die Krafteinheiten (Kraftausdauer und Rumpf);
+  - fw: die Konditions- und Kick-Einheiten (Ausdauer, federnde Füße);
+  - mo: die Beweglichkeits- und Krafteinheiten (Kraft in der Endposition).
+  - Jeden Tag kommt eine andere Übung zuerst.
+- **Was unangetastet bleibt:** die Aufwärmung, die Vorbereitung, die Grundübungen, die Kraft des Technik-Schwerpunkts, die Kicker-Beweglichkeit und die Intervallformen. Technik-Einheiten bleiben wie bisher, denn ihr Ende ist die Kraft des eigenen Technik-Schwerpunkts. Anzahl und Arten der Einheiten ändern sich nicht. In ruhigen Wochen (`fdCalm`) gibt es nichts davon. Ohne Fighter-Schwerpunkt plant alles wie bisher (Baseline unverändert).
+- **Der eigentliche Schwerpunkt danach:** Sein Profil nennt den passenden 6-Wochen-Block: kr „Explosiver Antritt“, fw „Kondition für die letzten Runden“, mo „Beweglichkeit“. Nach den 4 Wochen schlägt die Abschlusskarte diesen Block mit einem Knopf vor, aber nicht, wenn schon ein Block läuft.
+

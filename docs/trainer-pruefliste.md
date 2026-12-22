@@ -33,6 +33,7 @@ Antwort bitte je Punkt: **passt** / **ändern: …** / **unklar**.
 | B13 | **ITF-Freigabe (7g)**: Rückwärts- und Drehhakentritt ab Fortgeschritten **oder** 4. Kup, Sprungtritte ab Fortgeschritten **oder** 2. Kup | seit 7g | |
 | B8 | **Belastungsbereiche** (eigene Festlegung, keine Quelle): WT Beine 0,50 · Arme 0,15 · Rumpf 0,15 · Ausdauer 0,20; ITF 0,40 · 0,25 · 0,15 · 0,20; Kickboxen 0,35 · 0,35 · 0,10 · 0,20 | seit 7b | |
 | B15 | **Fighter-Schwerpunkt (Teil 140)**: Seine Kombis kommen in etwa 2 von 3 Technik-Einheiten, reihum. Seine Drills kommen in Sparring-Einheiten (Woche 1 solo, 2 Sandsack, ab 3 Partner, höchstens 3 Drills). Ab und zu kommt eine seiner Übungen, aber nur, wenn sie dem Ziel dient, sonst die Ausweichübung. In Entlastung, Taper, Erholung und „Form halten“ gibt es nichts davon. Neue Übung: Sidekick über den Stuhl (Wallace). | seit Teil 140 | |
+| B16 | **Athletik-Profil des Fighters (Teil 141)**: Infighter (z. B. Tyson) bekommen in Krafteinheiten bis zu zwei Rumpf- und Kraftausdauer-Übungen, Beinarbeiter (z. B. Ali) in Konditionseinheiten Ausdauer und federnde Füße, Kicker (z. B. Wallace) in Beweglichkeits- und Krafteinheiten Kraft in der Endposition. Nach den 4 Wochen wird der passende 6-Wochen-Block vorgeschlagen. Passt die Zuordnung der Fighter? | seit Teil 141 | |
 
 ## C. Ratgeber (allgemeine Praxis, ohne Quelle)
 

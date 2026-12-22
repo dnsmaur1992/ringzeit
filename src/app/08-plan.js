@@ -2794,6 +2794,8 @@
       s = buildSessionCore(dateStr, type, loc, eqIn, opts);
       // (Teil 140) the fighter focus: the marks of the turn, one exercise of his, a focus point in the preparation
       if (fdBuild) Object.assign(s, fdBuild);
+      // (Teil 141) his athletic profile: one exercise in the unit of its kind
+      fdTilt(s, loc, s.eq || eqIn || [], dateStr);
       fdSwapEx(s, loc, s.eq || eqIn || [], dateStr);
       // (Teil 120) at home or in the garage the floor is often hard – with jumps in the unit, a mat goes underneath
       if (loc === "home" && s.blocks.some((b) => b.items.some((it) => it.id && EX[it.id] && HOME_JUMP.test(EX[it.id].key)))) (s.notes = s.notes || []).push(t("matNote"));

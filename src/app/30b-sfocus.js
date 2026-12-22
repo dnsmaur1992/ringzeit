@@ -317,7 +317,7 @@
       // (Teil 114) the review: what was measured, and the rating once more
       rl = sfRevLine({ r0: f.r0, r1: f.r1, met: sfMetric(st.k, f.start, iso(addDays(parse(f.start), SF_DAYS - 1))) }),
       rate = f.r1 ? "" : sfRateHtml("r1", T.rateEnd);
-    return `<div class="blks sfdone" style="--bc:#7fb7f2"><div class="bsrow"><span class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><b>${esc(T.doneT(n))}</b>${rl ? `<span class="sub">${esc(T.rev)}: ${esc(rl)}</span>` : ""}<span class="sub">${esc(T.doneS)}</span></div></div>${rate}<div class="acts2"><button type="button" class="btn" data-sf="keep">${esc(T.keep)}</button><button type="button" class="btn sec" data-sf="auto">${esc(T.back)}</button></div></div>`;
+    return `<div class="blks sfdone" style="--bc:#7fb7f2"><div class="bsrow"><span class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><b>${esc(T.doneT(n))}</b>${rl ? `<span class="sub">${esc(T.rev)}: ${esc(rl)}</span>` : ""}<span class="sub">${esc(T.doneS)}</span></div></div>${rate}${fdApNextHtml()}<div class="acts2"><button type="button" class="btn" data-sf="keep">${esc(T.keep)}</button><button type="button" class="btn sec" data-sf="auto">${esc(T.back)}</button></div></div>`;
   }
   function sfAction(a, fighter) {
     const [cmd, arg] = a.split(":"),

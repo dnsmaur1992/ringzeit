@@ -11681,3 +11681,68 @@ test("Teil 140 (22.12.2026): the questionnaire – a trait nobody documented cou
   a.run("ui.sheet={kind:'guide',id:'styles',sty:{d:'l',r:'c',a:'f'}};");
   assert.match(a.run("guideSheetHtml(ui.sheet)"), /<small>\d+ % · passt in \d von 3 Merkmalen<\/small>/);
 });
+
+test("Teil 141 (22.12.2026): the athletic profile of the fighter – strength & core, footwork & endurance or high kicks & flexibility; up to two exercises in the unit of its kind, nothing when calm, the 6-week block that fits afterwards", () => {
+  const a = app();
+  // the profile follows his traits in the finder
+  const ap = (n) => a.run(`fdAp(${JSON.stringify(n)})`);
+  for (const n of ["Mike Tyson", "Joe Frazier", "Gennady Golovkin", "Ramon Dekkers"]) assert.equal(ap(n), "kr", n);
+  for (const n of ["Muhammad Ali", "Vasyl Lomachenko"]) assert.equal(ap(n), "fw", n);
+  for (const n of ["Bill Wallace", "Mirko Cro Cop", "Jade Jones"]) assert.equal(ap(n), "mo", n);
+  assert.equal(ap("Niemand"), "fw");
+  const eq = "['bag','weights','kb','bands','rope','chair']";
+  const unit = (sp, f, ds, ty) => {
+    a.run(`S.profile.lang='de';S.profile.sport='${sp}';S.profile.disc='k1';S.profile.limits=[];S.profile.birthYear=1992;S.profile.level=2;S.sessions={};S.weights=[];` + `S.profile.sfoc={k:'far',start:'2026-11-02'};` + (f ? `S.profile.sfF=${JSON.stringify(f)};` : "delete S.profile.sfF;"));
+    return JSON.parse(a.run(`JSON.stringify(buildSession('${ds}','${ty}','gym',${eq},{sport:'${sp}',min:60}))`));
+  };
+  const tilted = (s, l) => s.blocks.flatMap((b) => b.items || []).filter((it) => it && it.fx && l.includes(it.id)).map((it) => it.id);
+  const L = JSON.parse(a.run("JSON.stringify(Object.fromEntries(Object.entries(FD_AP).map(([k,v])=>[k,v.l])))"));
+  const days = ["2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10"];
+  // strength units of an infighter: up to two strength & core exercises, never in the warm-up, never twice
+  let hit = 0;
+  for (const ds of days) {
+    const s = unit("boxing", "Mike Tyson", ds, "S"),
+      t = tilted(s, L.kr);
+    assert.ok(t.length <= 2 && new Set(t).size === t.length, JSON.stringify(t));
+    const warm = s.blocks.filter((b) => b.key === "warm").flatMap((b) => b.items);
+    assert.ok(!warm.some((it) => it.fx && L.kr.includes(it.id)));
+    hit += t.length;
+  }
+  assert.ok(hit >= days.length, `${hit}`);
+  // conditioning units of a footworker, flexibility units of a kicker
+  hit = 0;
+  for (const ds of days) hit += tilted(unit("boxing", "Muhammad Ali", ds, "C"), L.fw).length;
+  assert.ok(hit >= days.length / 2, `${hit}`);
+  hit = 0;
+  for (const ds of days) hit += tilted(unit("kickboxing", "Bill Wallace", ds, "M"), L.mo).length;
+  assert.ok(hit >= 1, `${hit}`);
+  // the other units stay: an infighter's conditioning unit, the technique unit (the same blocks as the same focus without a fighter)
+  for (const ds of days) assert.equal(tilted(unit("boxing", "Mike Tyson", ds, "C"), L.kr).length, 0);
+  for (const ds of days) {
+    const s = unit("boxing", "Mike Tyson", ds, "T"),
+      o = unit("boxing", null, ds, "T");
+    const cnt = (x) => x.blocks.filter((b) => ["str", "cond", "mob"].includes(b.key)).map((b) => b.key + b.items.length).join();
+    assert.equal(cnt(s), cnt(o), ds);
+  }
+  // calm weeks: nothing
+  a.run("S.profile.sport='boxing';S.profile.sfoc={k:'far',start:'2026-11-02'};S.profile.sfF='Mike Tyson';");
+  const calm = a.run("(()=>{for(let i=0;i<120;i++){const d=iso(addDays(parse('2026-11-02'),i));if(fdCalm(d))return d;}return ''})()");
+  if (calm) assert.equal(tilted(unit("boxing", "Mike Tyson", calm, "S"), L.kr).length, 0);
+  // no fighter: nothing
+  for (const ds of days) assert.equal(tilted(unit("boxing", null, ds, "S"), L.kr).length, 0);
+  // his profile names it, with the block that fits
+  a.run("S.profile.lang='de';");
+  assert.match(a.run("fdExHtml('Mike Tyson')"), /^<p><b>Athletik: Kraft &amp; Rumpf<\/b>[\s\S]*6-Wochen-Block „Explosiver Antritt“/);
+  assert.match(a.run("fdExHtml('Muhammad Ali')"), /Athletik: Beinarbeit &amp; Ausdauer[\s\S]*„Kondition für die letzten Runden“/);
+  assert.match(a.run("fdExHtml('Bill Wallace')"), /Athletik: Hohe Kicks &amp; Beweglichkeit[\s\S]*„Beweglichkeit“/);
+  // the focus is over: the block that fits comes next, one button; not while a 6-week block runs
+  a.run("S.profile.sport='boxing';S.profile.sfoc={k:'far',start:'2026-10-01'};S.profile.sfF='Mike Tyson';delete S.profile.block;");
+  assert.equal(a.run("sfState().s"), "done");
+  let h = a.run("sfHtml()");
+  assert.match(h, /Passend zum Stil geht es weiter mit dem 6-Wochen-Block „Explosiver Antritt“[\s\S]*data-sf="blk:pow">Block ansehen/);
+  a.run("S.profile.block={k:'end',start:'2026-12-01',paused:null};");
+  assert.doesNotMatch(a.run("sfHtml()"), /data-sf="blk:pow"/);
+  a.run("delete S.profile.block;S.profile.lang='en';");
+  assert.match(a.run("sfHtml()"), /To fit the style, the 6-week block “[^”]+” comes next[\s\S]*See the block/);
+  assert.match(a.run("fdExHtml('Mike Tyson')"), /Athletics: Strength &amp; core/);
+});
