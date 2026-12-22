@@ -36,11 +36,12 @@
         desc: it.fight > 1 && it.r === 1 ? t("simD2") : t("simD1"),
       };
     if (it.k === "task") {
-      const q = TASKS.find((q) => q.id === it.id) || TASKS[0],
-        x = q[S.profile.lang];
+      // (Teil 136) a fighter drill: its name and text on the screen, the call says the task („Fighter-Drill“)
+      const tv = taskView(it);
       return {
-        title: x[0],
-        desc: taskDesc(q, it.m),
+        title: tv.name,
+        say: tv.say,
+        desc: tv.desc,
         label: sparModeLbl(it),
       };
     }
@@ -48,10 +49,10 @@
     return {
       title: r[lg],
       // partner rounds: no long text, only the short rule (the A/B frames show the rest)
-      desc: (PARTNER_K.has(it.k) ? (it.dist ? distTxt(it, lg) + " " : "") + pNote(it) : roundDesc(it, lg)) + (toneTxt(it) ? " " + toneTxt(it) : "") + (guardCue(it) ? " " + guardCue(it) : "") + (paceTxt(it) ? " " + paceTxt(it) : ""),
+      desc: (PARTNER_K.has(it.k) ? (it.dist ? distTxt(it, lg) + " " : "") + pNote(it) : roundDesc(it, lg)) + (toneTxt(it) ? " " + toneTxt(it) : "") + (guardCue(it) ? " " + guardCue(it) : "") + (paceTxt(it) ? " " + paceTxt(it) : "") + (it.fc && fdRoundTip(it) ? " " + fdT().tip + ": " + fdRoundTip(it) : ""),
       combo: it.combo,
       item: it,
-      label: it.mine ? "★ " + t("myc").lbl : undefined,
+      label: it.mine ? "★ " + t("myc").lbl : it.fc ? fdT().styleOf(styShort(fdNm(it.fc))) : undefined,
     };
   }
   const ICO = {

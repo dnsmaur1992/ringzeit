@@ -69,6 +69,13 @@ export const TECH = {
   angle: ["Schräg raus (V-Schritt)", "Angle off (V-step)"],
   pivot: ["Drehschritt", "Pivot"],
   swst: ["Auslage wechseln", "Switch stance"],
+  /* Teil 136 (Betreiber 22.12.2026, Fighter-Erweiterung): the defensive side kick (stop kick: lean back, knee up, the
+     opponent runs into it – Wallace), the leg that stays up between two kicks of the same leg (no setting down), and the
+     spinning backfist (K1 only – WAKO: Light Contact, Kick Light, Full Contact forbid every backfist). Only for own combos
+     and fighter combos: the generated combos never pick them (no movement rule, 08g-flow.js) */
+  sided: ["Sidekick defensiv Körper", "Defensive side kick body"],
+  legup: ["Bein bleibt oben", "Leg stays up"],
+  sbf: ["Backfist gedreht Kopf", "Spinning backfist head"],
 };
 export const KICKS = new Set([
   "front",
@@ -100,12 +107,13 @@ export const KICKS = new Set([
   "incr",
   "outcr",
   "swround",
+  "sided",
 ]);
-export const STRIKE = new Set(["jab", "cross", "jabb", "crossb", "hook", "hookb", "upper", ...KICKS]);
+export const STRIKE = new Set(["jab", "cross", "jabb", "crossb", "hook", "hookb", "upper", "sbf", ...KICKS]);
 /* (Teil 99: the skip step is a small hop on the standing leg – not with a knee or ankle limit) */
-export const RISKY = new Set(["back", "hookk", "brazil", "shook", "tornado", "dblk", "jback", "jshook", "sweep", "lowk", "knee", "jknee", "skside", "skround", "skroundh", "jround", "jfront", "lowki", "calf", "incr", "outcr"]);
+export const RISKY = new Set(["back", "hookk", "brazil", "shook", "tornado", "dblk", "jback", "jshook", "sweep", "lowk", "knee", "jknee", "skside", "skround", "skroundh", "jround", "jfront", "lowki", "calf", "incr", "outcr", "legup", "sbf"]);
 /* demanding spinning and jumping techniques – not in kids mode (Teil 114: + the crescent kicks to the head) */
-export const ADV = new Set(["brazil", "shook", "tornado", "jknee", "dblk", "jback", "jshook", "jround", "jfront", "incr", "outcr"]);
+export const ADV = new Set(["brazil", "shook", "tornado", "jknee", "dblk", "jback", "jshook", "jround", "jfront", "incr", "outcr", "sbf"]);
 /* the disciplines with leg kicks (low kick; K1 also knees) – the combos themselves come from the movement builder
    (src/app/08g-flow.js, Teil 43) */
 export const EXTRA = { kl: true, k1: true };

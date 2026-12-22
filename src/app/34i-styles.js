@@ -51,7 +51,7 @@
       {"n": "Yodsanklai Fairtex", "d": "m", "r": "p", "w": "k", "s": "s", "z": "m", "t": "s", "a": "d", "x": "midk", "b": "k", "o": "s", "y": "n", "kg": "m", "watch": ["Der harte Mittelkick aus der Rechtsauslage, der die Arme des Gegners zermürbt.", "The hard body kick from southpaw that wears the opponent's arms down."], "disc": ["k1", "kl"]},
       {"n": "Sitthichai Sitsongpeenong", "d": "m", "r": "c", "w": "k", "s": "s", "z": "m", "t": "s", "a": "f", "x": "midk", "b": "k", "o": "o", "y": "n", "kg": "m", "watch": ["Mittelkick und Konter aus der Rechtsauslage, sehr ruhig in der Distanz.", "Body kick and counters from southpaw, very calm at range."], "disc": ["k1", "kl"]},
       {"n": "Superbon", "d": "m", "r": "c", "w": "k", "s": "o", "z": "m", "t": "s", "a": "f", "x": "midk", "b": null, "o": "o", "y": "n", "kg": "m", "watch": ["Saubere Kicks mit Timing, Geduld, dann ein Treffer im richtigen Moment.", "Clean kicks with timing, patience, then a shot at the right moment."], "disc": ["k1", "kl"]},
-      {"n": "Andy Souwer", "d": "m", "r": "p", "w": "m", "s": "o", "z": "m", "t": "v", "a": "d", "x": "knee", "b": "k", "o": "s", "y": "n", "kg": "m", "watch": ["Hohes Volumen über alle Runden, Knie und Körpertreffer.", "High volume over all rounds, knees and body shots."], "disc": ["k1", "kl"]},
+      {"n": "Andy Souwer", "d": "m", "r": "p", "w": "m", "s": "o", "z": "m", "t": "v", "a": "d", "x": "punch", "b": "k", "o": "s", "y": "n", "kg": "m", "watch": ["Schnelle Hände, Low Kicks, hohes Volumen über alle Runden.", "Fast hands, low kicks, high volume over all rounds."], "disc": ["k1", "kl"]},
       {"n": "Masato", "d": "m", "r": "b", "w": "m", "s": "o", "z": "m", "t": "v", "a": "k", "x": "lowk", "b": null, "o": null, "y": "n", "kg": "m", "watch": ["Boxerische Hände mit Kopfbewegung, dazu harte Low Kicks.", "Boxing hands with head movement, plus hard low kicks."], "disc": ["k1", "kl"]},
       {"n": "Nieky Holzken", "d": "m", "r": "c", "w": "h", "s": "o", "z": "m", "t": "s", "a": "d", "x": "punch", "b": null, "o": null, "y": "n", "kg": "m", "watch": ["Boxen im Kickboxen: Hände, Timing und Konter, Kicks nur gezielt.", "Boxing inside kickboxing: hands, timing and counters, kicks only when it pays."], "disc": ["k1", "kl"]},
       {"n": "Marat Grigorian", "d": "n", "r": "p", "w": "m", "s": "o", "z": "m", "t": "v", "a": "d", "x": null, "b": "k", "o": "s", "y": "n", "kg": "m", "watch": ["Ständiger Druck nach vorn, Hände und Kicks zum Körper.", "Constant forward pressure, hands and kicks to the body."], "disc": ["k1", "kl"]},
@@ -65,11 +65,8 @@
       {"n": "Zhao Shuai", "d": "l", "r": "b", "w": "k", "s": null, "z": "g", "t": "v", "a": "f", "x": "cut", "b": null, "o": "o", "y": null, "kg": "l", "watch": ["Lange Beine nutzen: Cut-Kick mit dem vorderen Bein, Distanz halten.", "Using long legs: cut kick with the lead leg, keeping distance."]},
       {"n": "Kim Tae-hun", "d": "m", "r": "b", "w": "k", "s": null, "z": "g", "t": "v", "a": "f", "x": "cut", "b": null, "o": null, "y": null, "kg": "l", "watch": ["Schnelles vorderes Bein, viele Punkte aus kleinen Aktionen.", "A fast lead leg, many points from small actions."]},
       {"n": "Lee Dae-hoon", "d": "m", "r": "c", "w": "k", "s": null, "z": "g", "t": "v", "a": "f", "x": "head", "b": "h", "o": "o", "y": null, "kg": "m", "watch": ["Technisch sauber, Konter und Kopftritte aus der Bewegung.", "Technically clean, counters and head kicks on the move."]},
-      {"n": "Ulugbek Rashitov", "d": "m", "r": "b", "w": "k", "s": null, "z": "g", "t": "v", "a": "f", "x": "head", "b": "h", "o": null, "y": null, "kg": "m", "watch": ["Schnelle Kopftritte, ruhig und mit Timing.", "Fast head kicks, calm and with timing."]},
       {"n": "Jaouad Achab", "d": "m", "r": "b", "w": "k", "s": null, "z": "g", "t": "v", "a": "f", "x": null, "b": null, "o": "o", "y": null, "kg": "l", "watch": ["Technisch saubere Distanzarbeit, Tritte aus der Bewegung.", "Technically clean distance work, kicks on the move."]},
       {"n": "Servet Tazegül", "d": "m", "r": "c", "w": "k", "s": null, "z": "m", "t": "s", "a": "f", "x": "back", "b": null, "o": null, "y": null, "kg": "m", "watch": ["Warten, dann kontern – oft mit dem Rückwärts- oder Drehtritt.", "Waiting, then countering – often with the back or spinning kick."]},
-      {"n": "Cheick Sallah Cissé", "d": "m", "r": "c", "w": "k", "s": null, "z": "g", "t": "s", "a": "f", "x": "back", "b": null, "o": null, "y": null, "kg": "m", "watch": ["Geduldig bleiben und im richtigen Moment mit dem Drehtritt kontern – auch in der letzten Sekunde.", "Staying patient and countering with the spinning kick at the right moment – even in the last second."]},
-      {"n": "Hadi Saei", "d": "m", "r": "p", "w": "k", "s": null, "z": "m", "t": "s", "a": "f", "x": null, "b": null, "o": "s", "y": null, "kg": "m", "watch": ["Angriffslustig, schnelle Tritte zum Körper und zum Kopf.", "Attacking, fast kicks to the body and the head."]},
       {"n": "Jade Jones", "d": "n", "r": "p", "w": "k", "s": null, "z": "k", "t": "v", "a": "f", "x": "head", "b": "h", "o": "s", "y": null, "kg": "l", "watch": ["Ständiger Druck, viele Aktionen, Tritte zum Kopf.", "Constant pressure, lots of actions, kicks to the head."]},
       {"n": "Bianca Walkden", "d": "n", "r": "p", "w": "k", "s": null, "z": "g", "t": "v", "a": "f", "x": null, "b": null, "o": "s", "y": null, "kg": "h", "watch": ["Druck nach vorn, viele Aktionen, körperlich dominant in der schwersten Klasse.", "Forward pressure, lots of actions, physically dominant in the heaviest class."]},
     ],
@@ -117,7 +114,7 @@
       sfHow: "„Training danach ausrichten“ setzt den passenden Schwerpunkt für 4 Wochen: Etwa zwei von drei Technik-Einheiten tragen ihn, Umfang, Belastung und Schutzregeln bleiben gleich. Ein laufender Schwerpunkt oder Athletik-Block endet, offene Einheiten werden neu geplant. Ändern oder beenden jederzeit im Profil.",
       how: "So schaust du richtig",
       howT: "Eine Runde dreimal ansehen: 1. nur auf die Füße achten, 2. was passiert vor seinem Angriff, 3. was macht er, wenn der Gegner angreift. Danach genau eine Sache in die nächste Schattenrunde mitnehmen.",
-      itf: "Für Taekwondo ITF gibt es hier keine eigene Liste: Die WT-Namen helfen bei Distanz und Tritten; für alles andere Videos von ITF-Weltmeisterschaften in deiner Gewichtsklasse ansehen.",
+      itf: "Für Taekwondo ITF gibt es keinen Kämpfer, dessen Stil öffentlich belastbar beschrieben ist – darum hier ein ITF-Wettkampfprofil als Grundmuster (ohne Namen), dazu helfen die WT-Namen bei Distanz und Tritten.",
       intro: [
         ["Warum das hilft", "Wer sich einen Kämpfer mit ähnlicher Größe, Distanz und Art sucht, findet Lösungen, die zum eigenen Körper passen – statt etwas nachzumachen, das nur bei einem ganz anderen Typ funktioniert."],
         ["Frag deinen Trainer", "Nach dem Training kurz fragen, worauf es bei der Übung ankam – und einen Satz dazu aufschreiben. So bleibt mehr hängen als vom Zuschauen allein."],
@@ -158,7 +155,7 @@
       sfHow: "“Train like this” sets the matching focus for 4 weeks: about two of three technique sessions carry it, volume, load and protective rules stay the same. A running focus or athletic block ends, open sessions are planned again. Change or end it any time in the profile.",
       how: "How to watch",
       howT: "Watch one round three times: 1. only the feet, 2. what happens before his attack, 3. what he does when the opponent attacks. Then take exactly one thing into your next shadow round.",
-      itf: "There is no list of its own for Taekwondo ITF: the WT names help with distance and kicks; for everything else watch videos of ITF world championships in your weight class.",
+      itf: "For Taekwondo ITF there is no fighter whose style is described reliably in public – so here is an ITF competition profile as a basic pattern (no name); the WT names help with distance and kicks.",
       intro: [
         ["Why it helps", "A fighter of similar size, distance and way of fighting shows solutions that fit your own body – instead of copying something that only works for a completely different type."],
         ["Ask your coach", "After training, briefly ask what mattered in the drill – and write one sentence about it. More sticks than from watching alone."],
@@ -268,14 +265,16 @@
           fk = styFocus(f, sp),
           fn = fk ? SF_BY[fk].nm[lg === "de" ? 0 : 1] : "",
           // (Teil 128, Betreiber 19.12.2026: „anhand der Fighter-Auswahl auch sein Training umstellen“) the focus in one tap
-          run = fk && sfOn(iso(today())) === fk,
-          btn = fk ? (run ? `<p class="sub">${esc(T.sfRun)}</p>` : `<button type="button" class="btn sec" data-sty="sf:${fk}" style="align-self:flex-start">${esc(T.sfSet)}</button>`) : "";
-        h += `<div class="gsec"><b>${esc(f.n)}</b> <small>${m.pct} %</small>${same.length ? `<p><i>${esc(T.same)}:</i> ${esc(same.join(", "))}</p>` : ""}<p><i>${esc(T.watch)}:</i> ${esc(f.watch[lg === "de" ? 0 : 1])}</p><p class="sub">${esc(T.search(f.n))}${fn ? ` · ${esc(T.focus)}: ${esc(fn)}` : ""}</p>${btn}${styCbBtn(f, sp)}</div>`;
+          // (Teil 136) running: the focus, and – when it was set from a fighter – this fighter
+          run = fk && sfOn(iso(today())) === fk && (!fdKnown(S.profile.sfF) || S.profile.sfF === f.n),
+          btn = fk ? (run ? `<p class="sub">${esc(T.sfRun)}</p>` : `<button type="button" class="btn sec" data-sty="sf:${fk}" data-styf="${esc(f.n)}" style="align-self:flex-start">${esc(T.sfSet)}</button>`) : "";
+        // (Teil 136) the four folded sections: style, focus points, typical combos (with „übernehmen“), tactical drills
+        h += `<div class="gsec"><b>${esc(f.n)}</b> <small>${m.pct} %</small>${same.length ? `<p><i>${esc(T.same)}:</i> ${esc(same.join(", "))}</p>` : ""}<p><i>${esc(T.watch)}:</i> ${esc(f.watch[lg === "de" ? 0 : 1])}</p><p class="sub">${esc(T.search(f.n))}${fn ? ` · ${esc(T.focus)}: ${esc(fn)}` : ""}</p>${btn}${FD[f.n] ? fdSecs(f.n, sp, o) : styCbBtn(f, sp)}</div>`;
       }
       h += `<p class="sub">${esc(T.sfHow)}</p>`;
       // (Teil 133) the combos in the style of the fighters
       if (sp !== "taekwondo") h += `<p class="sub">${esc(stycT().how)}</p>`;
-      if (sp === "taekwondo" && tkdStyle() === "itf") h += `<div class="note">${esc(T.itf)}</div>`;
+      if (sp === "taekwondo" && tkdStyle() === "itf") h += `<div class="note">${esc(T.itf)}</div>` + fdItfHtml(o);
       h += `<div class="gsec"><b>${esc(T.how)}</b><p>${esc(T.howT)}</p></div>`;
     }
     return h + `<p class="sub gsrc">${t("src")}: ${esc(T.src)}</p><div class="acts2"><button type="button" class="btn sec" data-sx="close">${t("close")}</button><button type="button" class="btn" data-guide="${nx.k}">${G.nextRead}</button></div>`;
@@ -286,7 +285,8 @@
     if (!o || o.kind !== "guide" || o.id !== "styles") return;
     const [k, val] = String(ds.sty).split(":");
     // (Teil 128) train like him: the matching focus for 4 weeks – the usual way of setting a focus (with its rating question)
-    if (k === "sf") return sfAvail().some((x) => x.k === val) ? sfAction("pick:" + val) : undefined;
+    // (Teil 136) the fighter goes with it (data-styf): his combos and drills come into the training while the focus runs
+    if (k === "sf") return sfAvail().some((x) => x.k === val) ? sfAction("pick:" + val, ds.styf) : undefined;
     // (Teil 133) his combos into „Meine Kombis“ (the name may hold a colon? – no: everything after the first colon)
     if (k === "cb") return styCbAdd(String(ds.sty).slice(3));
     if (!STY_KEYS.includes(k) && k !== "g") return;

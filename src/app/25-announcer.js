@@ -421,7 +421,7 @@
       d = !it.pb && it.dist && distOf(it.dist.i),
       o = !it.pb && it.dist && it.dist.o && distOf(it.dist.o),
       // range & exit round: entry (or exit first), combo, exit – said in that order
-      text = pbText || `${de ? "Runde" : "Round"} ${round}. ${info.title}.${d ? ` ${d[de ? "de" : "en"]}.` : ""}${it.combo ? " " + comboWords(it.combo) + "." : ""}${it.ang ? " " + angName(it.ang) + "." : ""}${o ? ` ${o[de ? "de" : "en"]}.` : ""}`; // counter actions are shown, not spoken
+      text = pbText || `${de ? "Runde" : "Round"} ${round}. ${info.say || info.title}.${d ? ` ${d[de ? "de" : "en"]}.` : ""}${it.combo ? " " + comboWords(it.combo) + "." : ""}${it.ang ? " " + angName(it.ang) + "." : ""}${o ? ` ${o[de ? "de" : "en"]}.` : ""}`; // counter actions are shown, not spoken
     queueTimerSpeech(
       text,
       300,

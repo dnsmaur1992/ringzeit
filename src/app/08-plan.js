@@ -1481,6 +1481,15 @@
       ["Seine Lieblingsaktion", "B sucht sich vor der Runde heimlich einen Lieblingstritt oder eine Lieblingsfolge aus und bringt sie öfter. A findet in der ersten Hälfte heraus, welche es ist, und kontert sie in der zweiten. Nächste Runde tauschen.", null],
       ["His favourite move", "Before the round B secretly picks a favourite kick or sequence and uses it often. A finds out in the first half which one it is and counters it in the second. Swap next round.", null]),
   );
+  /* (Teil 136) a drill in the style of the fighter whose focus runs – never drawn by sparRounds: fighterDrill() puts it in
+     place of one task round and the round carries the fighter and the drill (fd, di); this entry is its spoken name and
+     the text of a drill whose fighter this version no longer knows */
+  TASKS.push({
+    id: "fdrill",
+    fd: 1,
+    de: ["Fighter-Drill", "Eine typische Situation aus dem Stil deines Fighters: A stellt sie, B löst sie – kontrolliert, nach der Hälfte tauschen.", "Eine typische Situation aus dem Stil deines Fighters im Schatten: Situation vorstellen, Lösung zeigen, neu ansetzen."],
+    en: ["Fighter drill", "A typical situation from your fighter's style: A sets it up, B solves it – controlled, swap halfway.", "A typical situation from your fighter's style as shadow work: picture the situation, show the answer, reset."],
+  });
   const LIGHT_TASKS = ["hands", "kicks", "lead", "counter", "bodyhead", "control", "attdef"];
   function sparRounds(n, loc, eq, light, prefer = []) {
     const p = S.profile,
@@ -1495,6 +1504,7 @@
       (x) =>
         (box ? x.sport === "boxing" : tkd ? x.sport === "taekwondo" && (!x.style || x.style === tkdUnitStyle()) : x.sport !== "boxing" && x.sport !== "taekwondo") &&
         !x.tul &&
+        !x.fd &&
         !(x.minAge && age != null && age < x.minAge) &&
         !(x.maxAge && age != null && age > x.maxAge) &&
         // (Teil 93: the partner forms of a coming exam are practised before the grade is reached)
@@ -3408,6 +3418,8 @@
           // (Teil 113) the chosen goal brings its sparring tasks (not before a taekwondo exam – its forms come first)
           exT = examTasks(ex);
         items = sparRounds(nR, loc, eq, soft || ph.phase === "grade", exT.length ? exT : sfTasks(nR));
+        // (Teil 136) one task round as a drill in the style of the fighter whose focus runs
+        fighterDrill(items, dateStr, soft || ph.phase === "grade");
         notes.push(...examNotes(ex));
       }
       else if (pbL) {
@@ -3419,6 +3431,8 @@
       } else {
         // short sessions have a short warm-up: two easy opening rounds instead of one
         items = fightRounds(type, nR, loc, eq, theme, D <= 45 ? 2 : 1);
+        // (Teil 136) at most one combo round in the style of the fighter whose focus runs
+        fighterPlace(items, dateStr);
         // Federn & Antritt: the bounce rounds count against the cap, the closing block takes what is left
         if (theme && theme.id === "bounce") {
           // the preparation on the focus bounces too: its share is reserved before the rounds (18.11.2026)

@@ -6463,6 +6463,38 @@
   "schräg raus (v-schritt)": [
    "Schräg raus (V-Schritt)",
    ""
+  ],
+  "sidekick defensiv körper": [
+   "Sidekick defensiv Körper",
+   ""
+  ],
+  "sidekick defensiv körper vorne": [
+   "Sidekick defensiv Körper vorne",
+   ""
+  ],
+  "sidekick defensiv körper hinten": [
+   "Sidekick defensiv Körper hinten",
+   ""
+  ],
+  "bein bleibt oben": [
+   "Bein bleibt oben",
+   ""
+  ],
+  "backfist gedreht kopf": [
+   "Backfist gedreht Kopf",
+   ""
+  ],
+  "backfist gedreht kopf vorne": [
+   "Backfist gedreht Kopf vorne",
+   ""
+  ],
+  "backfist gedreht kopf hinten": [
+   "Backfist gedreht Kopf hinten",
+   ""
+  ],
+  "fighter-drill": [
+   "Fighter-Drill",
+   ""
   ]
  },
  "en": {
@@ -12844,6 +12876,38 @@
   ],
   "switch stance": [
    "Switch stance",
+   ""
+  ],
+  "defensive side kick body": [
+   "Defensive side kick body",
+   ""
+  ],
+  "defensive side kick body lead": [
+   "Defensive side kick body lead",
+   ""
+  ],
+  "defensive side kick body rear": [
+   "Defensive side kick body rear",
+   ""
+  ],
+  "leg stays up": [
+   "Leg stays up",
+   ""
+  ],
+  "spinning backfist head": [
+   "Spinning backfist head",
+   ""
+  ],
+  "spinning backfist head lead": [
+   "Spinning backfist head lead",
+   ""
+  ],
+  "spinning backfist head rear": [
+   "Spinning backfist head rear",
+   ""
+  ],
+  "fighter drill": [
+   "Fighter drill",
    ""
   ]
  }

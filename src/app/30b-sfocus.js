@@ -243,6 +243,9 @@
     if (draft) {
       draft.sfoc = S.profile.sfoc;
       draft.sfocHist = S.profile.sfocHist;
+      // (Teil 136) the fighter the focus was set from
+      if (S.profile.sfF) draft.sfF = S.profile.sfF;
+      else delete draft.sfF;
     }
     dropOpenSessions(iso(today()));
     ui.setup = null;
@@ -316,7 +319,7 @@
       rate = f.r1 ? "" : sfRateHtml("r1", T.rateEnd);
     return `<div class="blks sfdone" style="--bc:#7fb7f2"><div class="bsrow"><span class="bico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><div><b>${esc(T.doneT(n))}</b>${rl ? `<span class="sub">${esc(T.rev)}: ${esc(rl)}</span>` : ""}<span class="sub">${esc(T.doneS)}</span></div></div>${rate}<div class="acts2"><button type="button" class="btn" data-sf="keep">${esc(T.keep)}</button><button type="button" class="btn sec" data-sf="auto">${esc(T.back)}</button></div></div>`;
   }
-  function sfAction(a) {
+  function sfAction(a, fighter) {
     const [cmd, arg] = a.split(":"),
       T = sfT();
     if (cmd === "open") return openSheet({ kind: "show", title: T.title, html: sfSheetHtml() });
@@ -325,6 +328,9 @@
       return openBlockSheet(arg);
     }
     if (cmd === "pick" && sfKnown(arg)) {
+      // (Teil 136) set from a fighter of the finder: his combos and drills come with it; any other way: none
+      if (fdKnown(fighter)) S.profile.sfF = fighter;
+      else delete S.profile.sfF;
       sfSet(arg);
       render();
       toast(T.set(SF_BY[arg].nm[sfL()]));

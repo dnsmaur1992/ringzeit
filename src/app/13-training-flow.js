@@ -338,6 +338,9 @@
     sideh: "L",
     outcr: "L",
     swround: "L",
+    // Teil 136: the defensive side kick with the lead leg, the spinning backfist with the rear hand (turning away over the lead side)
+    sided: "L",
+    sbf: "R",
   };
   const DEF = {
     calf: "R",
@@ -389,6 +392,8 @@
     "incr",
     "outcr",
     "swround",
+    "sided",
+    "sbf",
   ]);
   /* the side of every strike (straight punches too) – the movement rules of the combo builder use it (08g-flow.js) */
   // (Teil 132) ov: the sides set by hand in an own combo (null = automatic) – the next strike alternates from them
@@ -398,7 +403,8 @@
     return c.map((x, i) => {
       if (!STRIKE.has(x) && !tkm().SIDED.has(x)) return null;
       // a real double stays on its side: jab–jab, jab–lead hook, body hook–head hook (Teil 43)
-      const s = (ov && SIDED.has(x) && !SIDE_LOCK.has(x) && (ov[i] === "L" || ov[i] === "R") && ov[i]) || FIXED[x] || tkm().FIXED[x] || (last ? (FLOW_DBL.has(prev + ">" + x) ? last : last === "L" ? "R" : "L") : DEF[x] || tkm().SIDE_DEF[x]);
+      // (Teil 136) taekwondo: the sides of a fighter combo too – never against a fixed side
+      const s = (ov && (SIDED.has(x) ? !SIDE_LOCK.has(x) : tkm().SIDED.has(x) && !tkm().FIXED[x]) && (ov[i] === "L" || ov[i] === "R") && ov[i]) || FIXED[x] || tkm().FIXED[x] || (last ? (FLOW_DBL.has(prev + ">" + x) ? last : last === "L" ? "R" : "L") : DEF[x] || tkm().SIDE_DEF[x]);
       last = s;
       prev = x;
       return s;
@@ -765,17 +771,16 @@ ${setupFields(setup, ty)}
       } else if (it.k === "sim") {
         h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><b>${t("simT")(it.fight, it.r)}</b><div>${it.fight > 1 && it.r === 1 ? t("simD2") : t("simD1")}${it.beg ? t("simBeg") : ""}</div></div></div>`;
       } else if (it.k === "task") {
-        const x = TASKS.find((q) => q.id === it.id) || TASKS[0],
-          tx = x[S.profile.lang],
-          d = taskDesc(x, it.m);
-        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><span class="last">${sparModeLbl(it)}</span><br><b>${esc(tx[0])}</b><div>${esc(d)}</div></div></div>`;
+        // (Teil 136) a fighter drill shows the fighter and the drill
+        const tv = taskView(it);
+        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><span class="last">${sparModeLbl(it)}</span><br><b>${esc(tv.name)}</b><div>${esc(tv.desc)}</div></div></div>`;
       } else if (it.kind === "exam") {
         const x = examItem(it.id);
         if (x)
           h += `<div class="ex${checked ? " past" : ""}" ${itemAttr}>${checkButton(sess, bi, n, pad(n + 1), preview)}<div class="tx">${preview ? `<b>${esc(x[S.profile.lang])}</b>` : examRow(x, n, sess.eq)}</div></div>`;
       } else if (it.kind === "round") {
         const r = rtOf(it);
-        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx">${it.mine ? `<span class="last mine">★ ${t("myc").lbl}</span><br>` : ""}<b>${esc(it.pb ? pbHead(it) : r[lg])}</b>${it.pb ? `<ol class="pbplan">${pbPlan(it, lg).map((l) => `<li>${esc(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>` : PARTNER_K.has(it.k) ? (it.dist ? `<div class="last pstage">${esc(distTxt(it, lg))}</div>` : "") : `<div>${esc(roundDesc(it, lg))}</div>`}${it.six ? `<div class="last">${esc(it.pb ? t("pBlk").six : t("sixPartner"))}</div>` : ""}${paceTxt(it) ? `<div class="last">${paceTxt(it)}</div>` : ""}${it.pb && it.react ? `<div class="last pstage">${esc(t("pBlk").reactFrom)}</div>` : ""}${it.combo || it.ang ? reactHtml(it) : ""}</div></div>`;
+        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx">${it.mine ? `<span class="last mine">★ ${t("myc").lbl}</span><br>` : it.fc ? `<span class="last mine">${esc(fdT().styleOf(styShort(fdNm(it.fc))))}</span><br>` : ""}<b>${esc(it.pb ? pbHead(it) : r[lg])}</b>${it.pb ? `<ol class="pbplan">${pbPlan(it, lg).map((l) => `<li>${esc(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>` : PARTNER_K.has(it.k) ? (it.dist ? `<div class="last pstage">${esc(distTxt(it, lg))}</div>` : "") : `<div>${esc(roundDesc(it, lg))}</div>`}${it.six ? `<div class="last">${esc(it.pb ? t("pBlk").six : t("sixPartner"))}</div>` : ""}${paceTxt(it) ? `<div class="last">${paceTxt(it)}</div>` : ""}${it.fc && fdRoundTip(it) ? `<div class="last">${esc(fdT().tip)}: ${esc(fdRoundTip(it))}</div>` : ""}${it.pb && it.react ? `<div class="last pstage">${esc(t("pBlk").reactFrom)}</div>` : ""}${it.combo || it.ang ? reactHtml(it) : ""}</div></div>`;
       } else {
         const x = exText(it.id),
           tr = tracksSets(it.id) && b.key !== "warm" && b.key !== "cool";

@@ -2558,3 +2558,47 @@ kannst du alles nochmal diesbezüglich prüfen“.
   Entsperren keinen Gong. Ringzeit hält den Bildschirm während des Timers wach; nicht von Hand sperren.
 - Neuer Test „Teil 134“ (verspäteter Takt bei allen drei Uhren, lange Verspätung bleibt still). Tests 434. Baseline
   unverändert.
+
+## Teil 135: Vier Kombis je Kämpfer (22.12.2026)
+
+Betreiber 22.12.2026: „kannst du bitte die Kombinationen, die man über eine Fighter-Auswahl bekommt, auf 4 Stück
+aufstocken? 2 kurze (wie bisher) und die neuen 2 etwas länger, 4–5 Aktionen“.
+
+- Jeder der 45 Boxer und Kickboxer hat jetzt vier Kombis: die zwei kurzen aus Teil 133 und zwei längere mit 4–5
+  Aktionen in seinem Stil (z. B. Frazier: Pendeln, dreifacher Haken vorne; Wallace: Finte, drei Kicks mit dem vorderen
+  Bein; Cro Cop: Hände, Low Kick, High Kick hinten). Weiter typische Muster in eigenen Worten, Namen höchstens 40 Zeichen.
+- Wer schon die zwei aus Teil 133 übernommen hat, sieht „Seine Kombis übernehmen (2)“ und bekommt nur die neuen.
+- **Test geändert (mit Begründung):** Test „Teil 133“ erwartet 4 statt 2 Kombis je Kämpfer (Betreiber-Wunsch), prüft die
+  Länge der neuen (4–5) und dass sich keine doppelt; dazu das Nachholen der zwei neuen. Tests 434. Baseline unverändert.
+
+## Teil 136: Fighter-Erweiterung – Stil, Grundsätze, Kombis, Drills und Tipps je Kämpfer (22.12.2026)
+
+Betreiber 22.12.2026, Auftrag „Erweiterung der Fighter-Empfehlungen“; Recherche und Konzept im Dokument
+„Ringzeit – Fighter-Erweiterung: Recherche und Umsetzungskonzept“ (Quellen nur dort, nicht in der App). Freigabe:
+„1, raus mit denen […] 3. habe keinen Verein, mach es halt mit rein / den Rest reinmachen und Feuer frei. auch prod“,
+dazu „ok hug tornado ist nicht erlaubt“. Enthält das nicht hochgeladene Teil 135.
+
+- **Fighter-Bereich (Ratgeber → Fighter):** unter jedem Vorschlag vier zugeklappte Abschnitte – Kampfstil, Worauf achten,
+  Typische Kombinationen, Taktische Drills (DE/EN). Kein neuer Menüpunkt. Kombis, die die eigene Disziplin, eine
+  Einschränkung, das Alter oder das Technikniveau nicht erlauben, stehen ausgegraut mit Grund da („nur in K1 Style“ …).
+  Jede Kombi trägt ihre Herkunft: belegt / Bausteine belegt, Reihenfolge abgeleitet / abgeleitet – im Stil von.
+- **Daten:** 54 Kämpfer und ein ITF-Wettkampfprofil (`src/app/34k-fighter-detail.js` Logik, `34l`/`34m`/`34n` Daten):
+  Stil, 3–5 Grundsätze, mindestens 2 Drills (Solo, Sandsack, Partner), 3 Tipps, 4 recherchierte Kombis
+  (`STY_CB` ersetzt die abgeleiteten aus Teil 133/135, neu `STY_TK` für Taekwondo).
+- **Raus:** Ulugbek Rashitov, Hadi Saei, Cheick Sallah Cissé (keine belastbare Stilanalyse). Ein gespeicherter
+  Fighter-Name, den die App nicht mehr kennt, wird beim Laden verworfen, der Schwerpunkt bleibt.
+- **Nicht übernommen (Regeln):** Hug Tornado, gerader Backfist (außer ITF), Clinch, Bein fangen, Halten, Handfallen,
+  Ellbogen, Schrägtritt aufs Knie; Souwer-Texte korrigiert (schnelle Hände, Low Kicks statt Knie).
+- **Neue Techniken (Katalog angehängt):** `sided` Sidekick defensiv, `legup` Bein bleibt oben (Animation ohne Absetzen),
+  `sbf` Backfist gedreht (nur K1). Mit Erklärung, Animation, Sprachclips; nie in generierten Kombis.
+- **Training:** „Training danach ausrichten“ merkt sich den Kämpfer (`S.profile.sfF`). Solange sein Schwerpunkt läuft:
+  höchstens eine seiner Kombis pro Einheit in einer Schatten-, Sandsack- oder Pratzenrunde (ab 4 Kombirunden immer, bei
+  2–3 nur mit Wahrscheinlichkeit n/4 – im Mittel höchstens 1 von 4), Rundenzeile „Im Stil von …“ mit einem seiner Tipps;
+  in Sparring-Einheiten eine Aufgabe als Fighter-Drill (Aufgabe `fdrill`, angehängt) – nicht leicht, nicht in der
+  Entlastungswoche, nicht vor dem Turnier/in der Erholung, nicht bei „Form halten“. Ladebildschirm: jeder zweite Tipp
+  von ihm. Ohne gewählten Kämpfer bleibt alles wie bisher (Baseline unverändert).
+- **Tests geändert (mit Begründung):** „Teil 128 Stilfinder“: Taekwondo mindestens 9 statt 10 Kämpfer und Drehtritt-Konter
+  → Tazegül (drei Kämpfer auf Betreiber-Wunsch entfernt). „Teil 133“: die recherchierten Kombis (2–6 Aktionen statt
+  „2 kurze + 2 mit 4–5“, Herkunftsmarke), neue Frazier-/Cro-Cop-Erwartungen, Hoost in Light Contact 1 statt 0 Kombis;
+  der Hinweis „passen nicht zu deiner Disziplin“ wird mit einem Testkämpfer weiter geprüft. Neu: 5 Tests „Teil 136“
+  (Daten, Regeln & Schutz, Oberfläche, Training, neue Techniken). Tests 439.

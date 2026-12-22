@@ -293,6 +293,15 @@
         return cbFrames("shook", side);
       case "ttdol":
         return cbFrames("round", side).map((f) => ({ ...f, hop: 12 }));
+      /* (Teil 136) the defensive side kick: lean back first (weight on the rear leg), then the side kick into his move;
+         the leg that stays up: the knee stays chambered between two kicks; the spinning backfist: turn over the lead
+         side, the rear hand swings round with the back of the fist */
+      case "sided":
+        return [{ q: { h: [111, 46], s: [109, 68], p: [112, 101] }, d: 0.18 }, ...cbFrames("side", side)];
+      case "legup":
+        return [{ q: { [Ft]: [132, 104], [K]: [1, -0.7], s: [106, 70], h: [97, 56] }, d: 0.16, hold: 0.14 }];
+      case "sbf":
+        return [{ q: { h: [108, 60], s: [111, 72], p: [116, 101], w: [118, 58], W: [123, 62] }, d: 0.24 }, ...cbFrames("dung", "R")];
       case "ttyeop":
         return cbFrames("side", side).map((f) => ({ ...f, hop: 14 }));
       case "jir":
@@ -336,7 +345,8 @@
     let t = 0.6;
     keys.push({ q: CB_G, t, i: -1 });
     c.forEach((x, i) => {
-      const side = sd[i] || (FIXED[x] || DEF[x] || "L"),
+      // (Teil 136) „Bein bleibt oben“ keeps the side of the kick before it
+      const side = x === "legup" && i > 0 ? sd[i - 1] || FIXED[c[i - 1]] || DEF[c[i - 1]] || "L" : sd[i] || (FIXED[x] || DEF[x] || "L"),
         fr = cbFrames(x, side);
       if (!fr.length) return;
       for (const f of fr) {
@@ -351,6 +361,8 @@
       }
       /* (Teil 125, Betreiber 18.12.2026: the orange frame – kicks in a row) the kick sets down forward and the next kick
          follows at once: the weight goes over the landing foot, no return into the stance and no pause in between */
+      // (Teil 136) the leg stays up: no setting down before and after it – the next kick comes out of the chamber
+      if (c[i + 1] === "legup" || x === "legup") return;
       if (cbChain(x, c[i + 1])) {
         const Ft = side === "L" ? "F" : "f";
         t += 0.22 * CB_SLOW;

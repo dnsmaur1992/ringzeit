@@ -12,7 +12,14 @@
         isTkdMain ? (x.tk ? tkOk(x) : !x.k && !x.b && !x.d && !x.nt) : isBoxMain ? !x.k && !x.d && !x.tk : !x.b && !x.tk && (!x.d || x.d.includes(S.profile.disc)),
       ),
       facts = FACTS.filter((x) => (isTkdMain ? x.tk && tkOk(x) : isBoxMain ? x.b : !x.b && !x.tk));
-    if (loadIdx % 2 || !facts.length) {
+    // (Teil 136) while the focus of a fighter runs, every second tip is one of his
+    const ft = fdTips();
+    if (ft.length && loadIdx % 4 === 1) {
+      box.className = "fact tip";
+      document.getElementById("factK").textContent = `${t("tipK")} · ${fdT().styleOf(styShort(fdNm(S.profile.sfF)))}`;
+      document.getElementById("factT").textContent = ft[Math.floor(loadIdx / 4) % ft.length];
+      document.getElementById("factS").textContent = "";
+    } else if (loadIdx % 2 || !facts.length) {
       const x = tips[Math.floor(loadIdx / 2) % tips.length];
       box.className = "fact tip";
       document.getElementById("factK").textContent = t("tipK");
