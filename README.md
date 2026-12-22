@@ -247,7 +247,7 @@ Die ausführliche Anleitung mit QR-Code (auch zum Ausdrucken für die Halle): **
 
 ## Entwicklung und Prüfungen
 
-Stand Teil 137 (22.12.2026): **440 automatisierte Tests**, **179 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
+Stand Teil 138 (22.12.2026): **441 automatisierte Tests**, **179 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
 
 ```bash
 npm ci                           # esbuild (Build-Werkzeug, keine Laufzeitabhängigkeit der App)

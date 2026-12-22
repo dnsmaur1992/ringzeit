@@ -10858,7 +10858,8 @@ test("Teil 131 (21.12.2026): the profile one level deeper – every area a list 
   assert.deepEqual((a.run("renderProfile()").match(/data-psec="(\w+)"/g) || []).map((x) => x.slice(11, -1)), ["me", "train", "goals", "life", "guide", "app"]);
   await a.click({ dataset: { psec: "me" } });
   let h = a.run("renderProfile()");
-  assert.deepEqual((h.match(/data-psub="(\w+)"/g) || []).map((x) => x.slice(11, -1)), ["sport", "tech", "person", "limits"]);
+  // (Teil 138, Betreiber 22.12.2026: „Meine Kombinationen von App & Daten in Über mich umziehen“) + combos last
+  assert.deepEqual((h.match(/data-psub="(\w+)"/g) || []).map((x) => x.slice(11, -1)), ["sport", "tech", "person", "limits", "combos"]);
   assert.doesNotMatch(h, /id="pBirth"|data-psport=/, "the list only");
   assert.match(h, /data-psec=""[^>]*>‹ Profil/);
   await a.click({ dataset: { psub: "person" } });
@@ -10881,7 +10882,9 @@ test("Teil 131 (21.12.2026): the profile one level deeper – every area a list 
   assert.deepEqual(keys("train"), ["club", "days", "loc", "load", "focus", "deload"]);
   assert.ok(["comps"].every((k) => keys("goals").includes(k)));
   assert.ok(["relax", "week", "keep", "pause"].every((k) => keys("life").includes(k)));
-  assert.ok(["view", "voice", "combos", "update", "data", "hints", "about"].every((k) => keys("app").includes(k)));
+  // (Teil 138: „Meine Kombis“ moved to „Über mich“)
+  assert.ok(["view", "voice", "update", "data", "hints", "about"].every((k) => keys("app").includes(k)));
+  assert.ok(!keys("app").includes("combos"));
   // every control of an area is on exactly one of its pages – nothing got lost
   for (const sec of ["me", "train", "life", "app"]) {
     a.run(`ui.profSec='${sec}';ui.profSub='*';draft=null;`);
@@ -11418,4 +11421,33 @@ test("Teil 137 (22.12.2026): the foot sweep in every WAKO discipline (K1 too), n
   }
   assert.equal(a.run("itemBad({kind:'hard',id:'bodybag'})"), false);
   assert.equal(a.run("HARD.find(x=>x.id==='bodybag').de[0]"), "Rumpf an den Sack");
+});
+
+test("Teil 138 (22.12.2026): „Meine Kombis“ moved from „App & Daten“ to „Über mich“", () => {
+  const a = app();
+  // (Betreiber 22.12.2026: „ich würde Meine Kombinationen von App und Daten in Über mich umziehen wollen“)
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.myc=[{id:'m1',c:['jab','cross'],on:true,name:'Eins-Zwei'}];");
+  const page = (sec, sub) => a.run(`draft=null;ui.tab='profile';ui.profSec='${sec}';ui.profSub='${sub}';renderProfile()`);
+  // „Über mich“: a point of its own, after the limits; the list with the combo, new / edit / on-off
+  const me = page("me", "");
+  assert.match(me, /data-psub="limits"[\s\S]*data-psub="combos"/);
+  assert.match(me, /Meine Kombis/);
+  const c = page("me", "combos");
+  assert.match(c, /data-cact="new"/);
+  assert.match(c, /data-cedit="m1"/);
+  assert.match(c, /data-con="m1"/);
+  // „App & Daten“: no longer there
+  const ap = page("app", "*");
+  assert.doesNotMatch(ap, /data-cact="new"|data-cedit=|data-con=/);
+  assert.doesNotMatch(page("app", ""), /data-psub="combos"/);
+  // the overview lines and the help point to the new place
+  a.run("ui.profSec=null;");
+  assert.match(a.run("JSON.stringify(t('psec').me)"), /Meine Kombis/);
+  assert.doesNotMatch(a.run("JSON.stringify(t('psec').app)"), /Kombis/);
+  assert.match(a.run("JSON.stringify(helpT().q.combos)"), /Profil → Über mich → Meine Kombis/);
+  assert.equal(a.run("HELP_GO.combos.sec"), "me");
+  // English
+  a.run("S.profile.lang='en';");
+  assert.match(a.run("JSON.stringify(t('psec').me)"), /my combos/);
+  assert.match(a.run("JSON.stringify(helpT().q.combos)"), /About me → My combos/);
 });

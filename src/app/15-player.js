@@ -1500,6 +1500,8 @@
       app = "";
     // 7i: about me = sport & belt (by choice of sport) + person; training week = club, own days, focus block; dates & goals
     me += profMeParts(p); // (Teil 131) sport, technique level, person, limits – each a point of its own
+    // (Teil 138, Betreiber 22.12.2026: „Meine Kombinationen von App & Daten in Über mich umziehen“) my combos belong to me
+    me += psm("combos") + mycHtml();
     const cl = p.club || { days: [], minutes: 90 },
       overlap = cl.days.some((d) => p.days.includes(d));
     train += psm("club") + `<div class="panel"><div class="field"><span class="lab">${t("clubDays")}</span><div class="chips">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<button type="button" class="chip cday" data-cday="${i}" aria-pressed="${cl.days.includes(i)}">${t("dayNames")[i]}</button>`).join("")}</div><span class="sub">${t("clubDaysHint")}</span></div>${cl.days.length ? `<div class="field"><span class="lab">${t("clubMin")}</span><div class="seg">${[60, 75, 90, 120].map((m) => `<button type="button" data-cmin="${m}" aria-pressed="${cl.minutes === m}">${m} ${t("min")}</button>`).join("")}</div>${overlap ? `<span class="sub">${t("clubOverlap")}</span>` : ""}</div>` : ""}</div>`;
@@ -1584,7 +1586,6 @@
             `<button type="button" data-mix="${i}" aria-pressed="${!!S.profile.mixMusic === !!i}">${x}</button>`,
         )
         .join("")}</div><span class="sub">${t("music").hint}</span></div></div>`;
-    app = psm("combos") + mycHtml() + app;
     app += psm("update") + updPanelHtml(); // update on request (21.11.2026)
     app += psm("data") + undoPanelHtml(); // back to the data before the last loaded backup (25.11.2026)
     app += psm("rw") + rwPanelHtml(); // Abgleich mit Ringwaage (01.12.2026)

@@ -2624,3 +2624,15 @@ Betreiber 22.12.2026: „Fußfeger ist bei WAKO überall erlaubt. Sonst nirgends
 - **Baseline neu aufgenommen (mit Begründung):** In 16 Profil-Läufen steht in der Einheit „T-home“ (mit Sandsack) im
   Abhärtungsblock „Spannung & Ausatmen“ statt „Rumpf an den Sack“; deren Satz-Timer entfällt (die neue Übung hat keinen).
   Sonst ist alles identisch, auch die Kombis (die Fußfeger-Regel für K1 ändert in den Profilen nichts).
+
+## Teil 138: „Meine Kombis“ unter „Über mich“ (22.12.2026)
+
+Betreiber 22.12.2026: „ich würde ‚Meine Kombinationen‘ von App und Daten in ‚Über mich‘ umziehen wollen“.
+
+- „Meine Kombis“ ist jetzt ein Punkt in Profil → Über mich (nach den Einschränkungen) und nicht mehr in „App & Daten“.
+  Inhalt und Bedienung bleiben gleich (anlegen, ändern, ein/aus).
+- Mitgezogen: die Zeilen der Profil-Übersicht (Über mich: „…, Meine Kombis“; App & Daten ohne), die Hilfe-Antwort
+  „Kann ich eigene Kombinationen anlegen?“ und ihr Sprung („Zeig mir wo“) zu „Über mich“.
+- **Test geändert (mit Begründung):** „Teil 131 Profil eine Ebene tiefer“ erwartet „Meine Kombis“ jetzt als fünften Punkt
+  unter „Über mich“ und nicht mehr unter „App & Daten“ (Umzug auf Betreiber-Wunsch). Neuer Test „Teil 138“. Tests 441.
+  Baseline unverändert.
