@@ -2541,3 +2541,20 @@ bekannt sind, in seinen eigenen Kombinationen-Speicher reinpacken?“
   verbotenen Techniken (Low Kick, Knie) fallen weg – passt keine, steht das da. Taekwondo: kein Knopf (kein eigener
   Kombi-Baukasten).
 - Neuer Test „Teil 133“. Tests 433. Baseline unverändert.
+
+## Teil 134: Gong auch bei kurz verspätetem Takt (21.12.2026)
+
+Betreiber 21.12.2026: „In manchen Momenten beim Grundlagenausdauer-Training gab es zu und nach Pausen-Timern keinen Gong,
+kannst du alles nochmal diesbezüglich prüfen“.
+
+- Ursache: Alle drei Uhren (Rundentimer, Übungstimer, freier Rundentimer) holen verpasste Sekunden nach, wenn das Handy
+  die Seite kurz bremst (Bildschirm-Drosselung, Sprachausgabe, viel Arbeit beim Zeichnen). Beim Nachholen blieben sie
+  bewusst still, damit nach einem gesperrten Bildschirm keine Gong-Salve kommt – aber schon ab etwa 1 Sekunde
+  Verspätung. Ein Pausenbeginn oder Rundenstart, der nur 2–3 Sekunden zu spät bemerkt wurde, blieb so ohne Gong
+  (bei langen Ausdauer-Teilen mit Pausen besonders oft).
+- Jetzt: Ein Phasenwechsel, der höchstens 5 Sekunden alt ist (`LATE_GONG`), bekommt seinen Gong noch – einmal, nach dem
+  Nachholen; beim Rundenstart auch die Ansage der Runde. Ältere Wechsel (gesperrter Bildschirm) bleiben still wie bisher.
+- Grenze, die keine App im Browser umgehen kann: Bei gesperrtem iPhone hält iOS die Web-App an – dann gibt es bis zum
+  Entsperren keinen Gong. Ringzeit hält den Bildschirm während des Timers wach; nicht von Hand sperren.
+- Neuer Test „Teil 134“ (verspäteter Takt bei allen drei Uhren, lange Verspätung bleibt still). Tests 434. Baseline
+  unverändert.

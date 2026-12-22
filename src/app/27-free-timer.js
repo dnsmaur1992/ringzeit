@@ -170,7 +170,8 @@
     let changed = false;
     for (let n = 0; n < f.cfg.r * 2 + 2 && freeRunning() && f.endAt <= now; n++) {
       const boundary = f.endAt;
-      ftEnd(now - boundary > 1100, boundary);
+      // (Teil 134) a change up to LATE_GONG s late still rings – before, 1.1 s
+      ftEnd(now - boundary > LATE_GONG * 1000, boundary);
       changed = true;
     }
     if (f.phase === "done") return;

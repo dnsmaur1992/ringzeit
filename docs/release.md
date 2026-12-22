@@ -306,3 +306,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 21.12. | Teil 131 – Symbole in der Wochenübersicht als Standard (Kürzel wählbar); Profil: alle Bereiche sichtbar, darunter eine Ebene tiefer mit Punkten | 430 |
 | 21.12. | Teil 132 – Eigene Kombis: vorne/hinten bei jeder Technik per Tipp, alle Abwehr- und Fußarbeitselemente | 432 |
 | 21.12. | Teil 133 – Kombis im Stil eines Kämpfers mit einem Tipp in „Meine Kombis“ | 433 |
+| 21.12. | Teil 134 – Gong auch bei kurz verspätetem Takt (bis 5 s) in Rundentimer, Übungstimer und freiem Rundentimer | 434 |

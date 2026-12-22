@@ -11042,3 +11042,32 @@ test("Teil 133 (21.12.2026): combos in the style of a fighter – one tap puts t
   a.run("S.profile.lang='en';S.profile.sport='boxing';S.profile.myc=[];");
   assert.match(a.run("styCbBtn(STY_F.boxing[0],'boxing')"), /Take his combos \(2\)/);
 });
+
+test("Teil 134 (21.12.2026): a change of phase noticed a few seconds late still gets its gong – round timer, exercise timer, free timer", () => {
+  const a = app();
+  const bells = () => a.calls.filter((c) => c[0] === "bell").map((c) => c[1]);
+  // round timer: the work ends 2 s before the (late) tick – before, that gong was swallowed
+  a.run(`S.sessions.x={blocks:[{rounds:true,w:600,b:60,items:[{},{},{}]}]}; ui.sel='x'; ui.timer=newTimer('x'); ui.timer.phase='work'; ui.timer.running=true; ui.timer.left=1; lastTick=Date.now()-3000; tick();`);
+  assert.equal(a.run("ui.timer.phase"), "rest");
+  assert.deepEqual(bells(), [3]);
+  // … and the end of the rest, 3 s late: one gong for the start of the round
+  a.run(`ui.timer.left=1; lastTick=Date.now()-4000; tick();`);
+  assert.equal(a.run("ui.timer.phase"), "work");
+  assert.deepEqual(bells(), [3, 1]);
+  // in time (the tick on the second): one gong, not two
+  a.run(`ui.timer.phase='work'; ui.timer.left=1; lastTick=Date.now()-1000; tick();`);
+  assert.deepEqual(bells(), [3, 1, 3]);
+  // a change long ago (locked screen): silent, as before
+  a.run(`ui.timer.phase='rest'; ui.timer.left=1; lastTick=Date.now()-30000; tick();`);
+  assert.deepEqual(bells(), [3, 1, 3]);
+  // exercise timer (rests between the parts of a run): the rest began 3 s before the tick
+  a.run(`ui.timer=null; ui.exerciseTimer={ds:'x',key:'k',running:true,index:0,phases:[{seconds:60,label:'Lauf'},{seconds:90,label:'Pause'},{seconds:60,label:'Lauf'}],endAt:Date.now()-3000}; exerciseTick();`);
+  assert.equal(a.run("ui.exerciseTimer.index"), 1);
+  assert.deepEqual(bells(), [3, 1, 3, 1]);
+  a.run(`ui.exerciseTimer.endAt=Date.now()-20000; exerciseTick();`);
+  assert.deepEqual(bells(), [3, 1, 3, 1], "20 s late: silent");
+  // free round timer: the rest starts 3 s late – the gong comes
+  a.run(`ui.exerciseTimer=null; ui.ft={cfg:{r:3,w:120,b:60,prep:false,warn:false,coach:false},round:1,phase:'work',paused:false,left:0,endAt:Date.now()-3000}; ftTick();`);
+  assert.equal(a.run("ui.ft.phase"), "rest");
+  assert.deepEqual(bells(), [3, 1, 3, 1, 3]);
+});

@@ -223,8 +223,20 @@
     sess.rdone = Math.max(sess.rdone || 0, tm.round);
     store.save();
   }
-  /* One timer second. quiet = catching up after the phone paused the page: no sounds, no splashes */
-  function timerStep(tm, quiet) {
+  /* One timer second. quiet = catching up after the phone paused the page: no sounds, no splashes.
+     (Teil 134, Betreiber 21.12.2026: „In manchen Momenten beim Grundlagenausdauer-Training gab es zu und nach Pausen-
+     Timern keinen Gong“) ago = how many seconds before now this second ended: a change of phase in the catch-up that is
+     at most LATE_GONG s old still rings (once, after the catch-up) – before, a tick only 2 s late swallowed the gong. */
+  function timerStep(tm, quiet, ago = 0) {
+    if (quiet) {
+      const ph0 = tm.phase,
+        r = timerStepCore(tm, true);
+      if (tm.phase !== ph0 && ago <= LATE_GONG) tm.lateBell = tm.phase === "work" ? 1 : 3;
+      return r;
+    }
+    return timerStepCore(tm, false);
+  }
+  function timerStepCore(tm, quiet) {
     tm.left--;
     if (!quiet && tm.phase === "work" && tm.left > 0) cmdTickRound(tm); // Federn & Antritt: commands in the round
     // partner theme block: the next stage starts – signal, voice and the card (Teil 43)
@@ -291,7 +303,20 @@
     if (!tm || !tm.running) return;
     let changed = false;
     const max = Math.min(gap, tm.total * (tm.work + tm.rest) + 10);
-    for (let i = 0; i < max && tm.running; i++) changed = timerStep(tm, i < gap - 1) || changed;
+    tm.lateBell = 0;
+    const ph0 = tm.phase;
+    for (let i = 0; i < max && tm.running; i++) {
+      const ph1 = tm.phase;
+      changed = timerStep(tm, i < gap - 1, gap - 1 - i) || changed;
+      // the last second rang itself: no late gong on top
+      if (i === gap - 1 && tm.phase !== ph1) tm.lateBell = 0;
+    }
+    // (Teil 134) a change of phase a few seconds ago: the gong now (and the call of the round)
+    if (tm.lateBell && tm.phase !== ph0) {
+      bell(tm.lateBell);
+      if (tm.phase === "work") callTick(tm);
+    }
+    tm.lateBell = 0;
     if (!timerVisible() || ui.tab !== "session" || ui.sel !== tm.ds) return;
     if (changed) {
       markRounds(false);

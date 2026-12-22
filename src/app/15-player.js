@@ -1029,7 +1029,7 @@
       }
       if (tm.index >= tm.phases.length) {
         // the end signal while the timer still counts as running („Musik hat Vorrang“ stays silent here too)
-        if (now - tm.endAt < 1000) {
+        if (now - tm.endAt < LATE_GONG * 1000) {
           bell(3);
           musicFx("end", t("win").over);
         }
@@ -1040,7 +1040,8 @@
         releaseWake();
       } else {
         tm.endAt += phMs(tm.phases[tm.index]);
-        if (now < tm.endAt && now - (tm.endAt - phMs(tm.phases[tm.index])) < 1000) {
+        // (Teil 134) up to LATE_GONG s late still rings – before, 1 s
+        if (now < tm.endAt && now - (tm.endAt - phMs(tm.phases[tm.index])) < LATE_GONG * 1000) {
           bell(1);
           musicFx("go", tm.phases[tm.index].label || t("win").go);
           // (Teil 107) the change at half time of a per-side mobility exercise is said

@@ -288,6 +288,9 @@
   /* Screen stays on while any round timer runs (session timer, full screen, free round timer).
        The system drops the lock when the app is hidden or the screen locks – it is requested again on return. */
 
+  /* (Teil 134) a change of phase noticed late (the phone slowed the page down for a moment) still gets its gong when it
+     is at most this many seconds old; older ones stay silent (after a locked screen nothing rings in a row) */
+  const LATE_GONG = 5;
   /* A single deadline-aligned clock owns both timer types. No idle polling. */
   let timerClock = null,
     timerSpeechEpoch = 0,
