@@ -390,9 +390,11 @@
       kid = ageGroup() === "kids";
     let s = KB_LVL.slice(0, lvl + 1).flat();
     if (isBox()) s = BOX_SET.filter((x) => x !== "upper" || lvl >= 1 || o.must === "upper");
-    // the discipline: low kicks in Kick Light and K1, knees only in K1 (WAKO), no sweeps in K1
+    // the discipline: low kicks in Kick Light and K1, knees only in K1 (WAKO); (Teil 137, Betreiber 22.12.2026: „Fußfeger
+    // ist bei WAKO überall erlaubt, sonst nirgends“) the foot sweep in every kickboxing discipline, K1 too – boxing and
+    // taekwondo have none
     // (Teil 114: the inside low kick like the low kick; the calf kick only in K1 – Kick Light forbids kicks below the knee)
-    s = s.filter((x) => (x !== "calf" || d === "k1") && (x !== "lowki" || d === "kl" || d === "k1") && (x !== "lowk" || d === "kl" || d === "k1") && (!["knee", "jknee"].includes(x) || d === "k1") && (x !== "sweep" || d !== "k1") && (x !== "dblk" || d === "lc" || d === "fc") && (!SKIP_K.has(x) || d === "lc" || d === "fc") && (!SWITCH_J.has(x) || d === "lc" || d === "fc"));
+    s = s.filter((x) => (x !== "calf" || d === "k1") && (x !== "lowki" || d === "kl" || d === "k1") && (x !== "lowk" || d === "kl" || d === "k1") && (!["knee", "jknee"].includes(x) || d === "k1") && (x !== "dblk" || d === "lc" || d === "fc") && (!SKIP_K.has(x) || d === "lc" || d === "fc") && (!SWITCH_J.has(x) || d === "lc" || d === "fc"));
     if (ka) s = s.filter((x) => !RISKY.has(x));
     // (Teil 108) hip: no head kicks, no spinning or jumping kicks
     if (hipLim()) s = s.filter((x) => !HIGHK.has(x) && !HIP_OUT.has(x));

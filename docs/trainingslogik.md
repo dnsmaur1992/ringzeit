@@ -509,7 +509,7 @@ Grundübungen der Krafteinheit, die Schwerpunkt-Kraftlisten und die Kicker-Beweg
 
 - **Knie/Sprunggelenk und Abhärtung** (Teil 95): Übungen mit Aufprall am Sack (Schienbein am Sandsack, Fußballen am
   Sack) sind als `risky` markiert und entfallen bei Knie-/Sprunggelenkbeschwerden – in allen Sportarten. Stattdessen
-  kommt eine ruhigere Abhärtung (z. B. Rumpf an den Sack). Formenrunden (Tul/Poomsae) bekommen bei diesen Beschwerden den
+  kommt eine ruhigere Abhärtung (z. B. Schienbeine abklopfen; „Rumpf an den Sack“ seit Teil 137 entfernt). Formenrunden (Tul/Poomsae) bekommen bei diesen Beschwerden den
   Zusatz „Sprünge nur andeuten, Stellungen etwas höher“ – die Prüfungsform selbst bleibt.
 - **Vorbereitung auf den Schwerpunkt** (Teil 95): Im Schritt „Die Techniken einzeln“ wird jede Technik nur einmal
   genannt (aus Jab, Jab, Cross wird „Jab, Cross“); der zweite Schritt übt die ganze Kombination wie bisher.

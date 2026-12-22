@@ -309,3 +309,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 21.12. | Teil 134 – Gong auch bei kurz verspätetem Takt (bis 5 s) in Rundentimer, Übungstimer und freiem Rundentimer | 434 |
 | 22.12. | Teil 135 – vier Kombis je Kämpfer (2 kurze, 2 mit 4–5 Aktionen) | 434 |
 | 22.12. | Teil 136 – Fighter-Erweiterung: vier Abschnitte je Kämpfer (Stil, Worauf achten, Kombis, Drills), recherchierte Kombis, ITF-Profil, neue Techniken, Kombis/Drills im Training | 439 |
+| 22.12. | Teil 137 – Fußfeger in allen WAKO-Disziplinen (auch K1), Superbons Konter-Fußfeger als Drill; Box-Baukasten nur mit Schlägen, Abwehr und Fußarbeit; Abhärtung „Rumpf an den Sack“ entfernt | 440 |

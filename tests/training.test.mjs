@@ -5721,7 +5721,9 @@ test("7b B7: boxing toughness – wrist 3 + body 3 from level 1, 16 years, no li
     return [w.lbl || "", w.items.map((it) => it.id).join(",")];
   };
   assert.deepEqual(body({ eq: ["partner", "bag"] }), ["tough", "fWring,fFinger,abs"]);
-  assert.deepEqual(body({ eq: ["bag"] }), ["tough", "fWring,fFinger,bodybag"]);
+  // (Teil 137, Betreiber 22.12.2026: „Die Abhärtung Rumpf an den Sack und anspannen kannst du rausnehmen“) at the bag
+  // brace & exhale too – before: the core against the bag
+  assert.deepEqual(body({ eq: ["bag"] }), ["tough", "fWring,fFinger,brace"]);
   assert.deepEqual(body({ eq: [], loc: "home" }), ["tough", "fWring,fFinger,brace"]);
   assert.equal(body({ lvl: 0 })[0], "");
   assert.equal(body({ by: 2012 })[0], "", "under 16");
@@ -11360,4 +11362,60 @@ test("Teil 136 (22.12.2026): new techniques – defensive side kick, the leg sta
     for (const x of NEW) assert.ok(cl[a.run(`TECH['${x}'][${lg}]`).toLowerCase()], `${f}: ${x}`);
     assert.ok(cl[lg ? "fighter drill" : "fighter-drill"], `${f}: fighter drill`);
   }
+});
+
+test("Teil 137 (22.12.2026): the foot sweep in every WAKO discipline (K1 too), none in boxing and taekwondo; the boxing builder only has punches, defences and footwork", () => {
+  const a = app();
+  // (Betreiber 22.12.2026: „Fußfeger ist bei WAKO überall erlaubt, sonst nirgends“) – before: no sweeps in K1
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.limits=[];S.profile.birthYear=1992;S.profile.level=2;S.profile.myc=[];");
+  for (const d of ["lc", "kl", "fc", "k1"]) {
+    a.run(`S.profile.disc='${d}';`);
+    assert.ok(a.run("kbAllowed().has('sweep')"), d);
+    assert.ok(a.run("discOk('sweep')"), d);
+  }
+  assert.match(a.run("JSON.stringify(t('rules').k1)"), /Fußfeger erlaubt/);
+  // still not with a knee or ankle limit, not below „Kurze Kombinationen sicher“
+  a.run("S.profile.limits=['ankle'];");
+  assert.ok(!a.run("kbAllowed().has('sweep')"));
+  a.run("S.profile.limits=[];");
+  // Superbon's counter sweep (shown in his material, left out until the rule was clear): a drill now, with its protection
+  assert.equal(a.run("FD.Superbon.dr[2].n[0]"), "Konter-Fußfeger");
+  assert.equal(a.run("fdDrillWhy(FD.Superbon.dr[2],'kickboxing')"), "");
+  a.run("S.profile.limits=['ankle'];");
+  assert.notEqual(a.run("fdDrillWhy(FD.Superbon.dr[2],'kickboxing')"), "");
+  a.run("S.profile.limits=[];");
+  // boxing and taekwondo: no sweep anywhere
+  a.run("S.profile.sport='boxing';");
+  assert.ok(!a.run("kbAllowed().has('sweep')"));
+  assert.equal(a.run("discOk('sweep')"), false);
+  assert.equal(a.run("Object.keys(tkm().TECH).includes('sweep')"), false);
+  // (Betreiber 22.12.2026: „räume den Boxbaukasten auf“) the boxing builder: punches, defences and footwork – no kicks,
+  // nothing against kicks, no kick fake, no leg up, no spinning backfist; the empty kick group with its heading is gone
+  a.run("ui.cb={id:null,c:[],s:[],name:''};mycSheet();");
+  const h = a.run("ui.sheet.html");
+  for (const x of JSON.parse(a.run("JSON.stringify([...KICKS])"))) assert.doesNotMatch(h, new RegExp(`data-ctech="${x}"`), x);
+  for (const x of ["check", "jam", "deflect", "fakek", "legup", "sbf"]) assert.doesNotMatch(h, new RegExp(`data-ctech="${x}"`), x);
+  for (const x of ["jab", "cross", "hookb", "upper", "slip", "weave", "roll", "parry", "pivot", "stepbk"]) assert.match(h, new RegExp(`data-ctech="${x}"`), x);
+  assert.equal((h.match(/<div class="lab">/g) || []).length, 3, "hands, defences, footwork");
+  assert.doesNotMatch(h, /<div class="lab">Beine/);
+  // a kick combo saved before (or in kickboxing) never comes into a boxing round – the list says so
+  a.run("S.profile.myc=[{id:'m1',c:['jab','round'],on:true,name:'Alt'},{id:'m2',c:['jab','cross'],on:true,name:'Gut'}];");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(myCombos('bag'))")), [["jab", "cross"]]);
+  const l = a.run("mycHtml()");
+  assert.equal((l.match(/Passt nicht zu deiner Sportart oder Disziplin/g) || []).length, 1);
+  // in kickboxing the same combo fits again
+  a.run("S.profile.sport='kickboxing';S.profile.disc='kl';");
+  assert.equal(a.run("myCombos('bag').length"), 2);
+  assert.doesNotMatch(a.run("mycHtml()"), /Passt nicht/);
+  // (Betreiber 22.12.2026: „Die Abhärtung Rumpf an den Sack und anspannen kannst du rausnehmen“) never planned again in any
+  // sport or discipline; an older session that has it still shows it (and a backup keeps it)
+  for (const [sp, d] of [["kickboxing", "fc"], ["kickboxing", "k1"], ["kickboxing", "lc"], ["boxing", "lc"], ["taekwondo", "lc"]]) {
+    a.run(`S.profile.sport='${sp}';S.profile.disc='${d}';S.profile.level=2;S.profile.birthYear=1992;S.profile.limits=[];`);
+    for (let i = 0; i < 25; i++) {
+      const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-${String(3 + (i % 20)).padStart(2, "0")}','${["S", "T", "P"][i % 3]}','gym',['bag'],{sport:'${sp}',min:60}))`));
+      assert.ok(s.blocks.every((b) => b.items.every((it) => it.id !== "bodybag")), sp + " " + d);
+    }
+  }
+  assert.equal(a.run("itemBad({kind:'hard',id:'bodybag'})"), false);
+  assert.equal(a.run("HARD.find(x=>x.id==='bodybag').de[0]"), "Rumpf an den Sack");
 });

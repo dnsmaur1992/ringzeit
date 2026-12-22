@@ -711,6 +711,7 @@
         edit: "Kombi bearbeiten",
         tap: "Tippe die Techniken in der richtigen Reihenfolge an.",
         sideTap: "Tipp oben auf eine Technik mit V/H wechselt die Seite: V vorne, H hinten.",
+        nofit: "Passt nicht zu deiner Sportart oder Disziplin – kommt so nicht ins Training.",
         undo: "Zurück",
         clear: "Leeren",
         groups: { hand: "Hände", kick: "Beine", def: "Abwehr", move: "Fußarbeit & Finten" },
@@ -1152,7 +1153,8 @@
           ["Keine Knie/Ellbogen", "Kein Clinch"],
           ["Low Kicks zum Oberschenkel", "Kontrollierte Treffer", "Fußfeger erlaubt"],
         ],
-        k1: ["K1 Style · Ring", ["Keine Ellbogen", "Kein Halten/Clinchen"], ["Low Kicks", "Knie erlaubt", "3 × 2 min"]],
+        // (Teil 137, Betreiber 22.12.2026: „Fußfeger ist bei WAKO überall erlaubt“)
+        k1: ["K1 Style · Ring", ["Keine Ellbogen", "Kein Halten/Clinchen"], ["Low Kicks", "Knie erlaubt", "Fußfeger erlaubt", "3 × 2 min"]],
       },
       example:
         "Beispielprofil. Unter <b>Profil</b> legst du Disziplin, Level, deine Vereinstage und deine Ringzeit-Tage fest. Was du trainierst, wählst du in jeder Einheit selbst.",
@@ -2442,6 +2444,7 @@
         edit: "Edit combo",
         tap: "Tap the techniques in order.",
         sideTap: "Tap a technique with L/R above to switch its side: L lead, R rear.",
+        nofit: "Doesn't fit your sport or discipline – won't come up in training like this.",
         undo: "Back",
         clear: "Clear",
         groups: { hand: "Hands", kick: "Legs", def: "Defence", move: "Footwork & feints" },
@@ -2867,7 +2870,7 @@
           ["No knees/elbows", "No clinch"],
           ["Low kicks to the thigh", "Controlled contact", "Foot sweeps allowed"],
         ],
-        k1: ["K1 Style · Ring", ["No elbows", "No holding/clinching"], ["Low kicks", "Knees allowed", "3 × 2 min"]],
+        k1: ["K1 Style · Ring", ["No elbows", "No holding/clinching"], ["Low kicks", "Knees allowed", "Foot sweeps allowed", "3 × 2 min"]],
       },
       example:
         "Example profile. Set your discipline, level, club days and Ringzeit days under <b>Profile</b>. You choose what to train in each session.",

@@ -2558,6 +2558,10 @@
     },
     {
       id: "bodybag",
+      /* (Teil 137, Betreiber 22.12.2026: „Die Abhärtung Rumpf an den Sack und anspannen kannst du rausnehmen“) never
+         planned any more – the trunk is trained with „Spannung & Ausatmen“ (or the partner ab drill); the entry stays so
+         that older sessions and backups still show it */
+      off: true,
       h: { de: "Den Sandsack kräftig anschwingen und den angespannten Rumpf dagegen nehmen, vorne und seitlich. {rx}.", en: "Swing the bag hard and take it on your braced core, front and sides. {rx}." },
       m: "b",
       de: [
@@ -2685,9 +2689,9 @@
     let a = pick(hand);
     const b = pick(leg),
       full = wtFull(soft);
-    // WT full contact: every second session the trunk instead of the hand area – at the bag the core against the bag,
-    // otherwise brace & exhale (the partner ab drill speaks of gloves and body hooks, which WT does not have)
-    if (full && !p.limits.length && Math.random() < 0.5) a = HARD.find((x) => x.id === (eq.includes("bag") && loc !== "out" ? "bodybag" : "brace"));
+    // WT full contact: every second session the trunk instead of the hand area – brace & exhale (the partner ab drill
+    // speaks of gloves and body hooks, which WT does not have; Teil 137: no core against the bag any more)
+    if (full && !p.limits.length && Math.random() < 0.5) a = HARD.find((x) => x.id === "brace");
     return { key: "hard", min: 6, items: [a, b].filter(Boolean).map((x) => (full && x.h ? { kind: "hard", id: x.id, h: 1 } : { kind: "hard", id: x.id })) };
   }
   /* Boxing: no hardening with hits, a fixed 6-minute block for wrists and grip instead (docs/boxing-concept.md §3.4).
@@ -2709,10 +2713,10 @@
     // the neck hold is dropped when the session already has it (strength block)
     if (!kid && !blocks.some((b) => b.items.some((it) => it.id === "str.neck_iso_hold"))) more.push("neck");
     // toughness (7b B7): from level 1, from 16 years, without limits and not in taper/recovery weeks the second half is body
-    // conditioning – with a partner the ab conditioning, at the bag the core against the bag, otherwise brace & exhale
+    // conditioning – with a partner the ab conditioning, otherwise brace & exhale (Teil 137: no core against the bag)
     const age = ageAt(today());
     if (!soft && !kid && techniqueLevel() >= 1 && age != null && age >= 16 && !p.limits.length) {
-      const body = eq.includes("partner") ? "abs" : eq.includes("bag") && loc !== "out" ? "bodybag" : "brace";
+      const body = eq.includes("partner") ? "abs" : "brace";
       return { key: "wrist", lbl: "tough", min: 6, items: [...base, body].map((id) => ({ kind: "hard", id })) };
     }
     const pick = shuffle(more).slice(0, kid ? 0 : 1);
@@ -2745,13 +2749,16 @@
       fistPick = shuffle(fists.filter((x) => x.m !== "s"))[0] || shuffle(fists)[0];
     const others = ok.filter((x) => !x.fist),
       // full contact (FC, K1): the area the discipline takes the hits on comes first – body in FC, shins in K1
-      focusArea = full ? (discOf() === "k1" ? ["checks", "shinbag", "shintap"] : ["abs", "bodybag", "brace"]) : [],
+      focusArea = full ? (discOf() === "k1" ? ["checks", "shinbag", "shintap"] : ["abs", "bodybag", "brace"]) : [], // (bodybag stays here for the draw – replaced below)
       pref = others.filter((x) => focusArea.includes(x.id)),
-      other =
+      other0 =
         shuffle(pref.filter((x) => x.m !== "s"))[0] ||
         shuffle(others.filter((x) => x.m !== "s"))[0] ||
         shuffle(pref)[0] ||
-        shuffle(others)[0];
+        shuffle(others)[0],
+      // (Teil 137) a retired exercise (the core against the bag) is replaced by brace & exhale – after the draw, so the
+      // rest of the unit stays exactly as it was
+      other = other0 && other0.off ? HARD.find((x) => x.id === "brace") : other0;
     // same length, harder: full-contact adults get the harder dose (h) where an exercise has one
     return {
       key: "hard",

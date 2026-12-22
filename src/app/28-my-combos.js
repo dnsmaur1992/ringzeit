@@ -60,8 +60,11 @@
   }
   /* techniques the discipline allows: low kicks only in kick light and K1, knees only in K1 */
   // (Teil 132) defences against kicks not in boxing
+  // (Teil 137, Betreiber 22.12.2026: „räume den Boxbaukasten auf“) boxing: no kick at all, nothing against kicks
+  // (check, jam, deflect), no kick fake, no leg that stays up, no spinning backfist – only punches, defences, footwork
+  const BOX_NO = new Set(["check", "jam", "deflect", "fakek", "legup", "sbf"]);
   const discOk = (x, disc = S.profile.disc) =>
-    (x === "check" || x === "jam" || x === "fakek" || x === "legup") && mainSport() === "boxing"
+    mainSport() === "boxing" && (KICKS.has(x) || BOX_NO.has(x))
       ? false
       : // (Teil 136) the spinning backfist: K1 only (WAKO forbids every backfist in the other disciplines)
         x === "sbf"
@@ -98,13 +101,10 @@
       html: `<div class="cprev">${cb.c.length ? mycPrevHtml(cb) : `<span class="sub">${L.tap}</span>`}</div>${cb.c.some(sideFree) ? `<span class="sub">${esc(L.sideTap)}</span>` : ""}
           <div class="acts2"><button type="button" class="btn sec" data-cact="undo" ${cb.c.length ? "" : "disabled"}>⌫ ${L.undo}</button><button type="button" class="btn sec" data-cact="clear" ${cb.c.length ? "" : "disabled"}>${L.clear}</button></div>
           ${Object.entries(MYC_GROUPS)
-            .map(
-              ([g, xs]) =>
-                `<div class="lab">${L.groups[g]}</div><div class="ctiles">${xs
-                  .filter((x) => discOk(x))
-                  .map(tile)
-                  .join("")}</div>`,
-            )
+            .map(([g, xs]) => [g, xs.filter((x) => discOk(x))])
+            // (Teil 137) a group with nothing in it (boxing: the kicks) is left out, heading included
+            .filter(([, xs]) => xs.length)
+            .map(([g, xs]) => `<div class="lab">${L.groups[g]}</div><div class="ctiles">${xs.map(tile).join("")}</div>`)
             .join("")}
           <label class="lab" for="cName">${L.name}</label><input id="cName" type="text" maxlength="40" value="${esc(cb.name || "")}" placeholder="${L.namePh}">
           <div class="acts2">${cb.id ? `<button type="button" class="btn sec" data-cact="del">${t("del")}</button>` : ""}<button type="button" class="btn" data-cact="save" ${cb.c.length >= 2 ? "" : "disabled"}>${t("save")}</button></div>`,
@@ -132,7 +132,7 @@
         ${list
           .map(
             (m) =>
-              `<div class="mycrow"><button type="button" class="mycbody" data-cedit="${m.id}">${m.name ? `<b>${esc(m.name)}</b>` : ""}${comboHtml(m.c)}</button><button type="button" class="tog ${m.on ? "on" : ""}" data-con="${m.id}" aria-label="${L.active}" aria-pressed="${!!m.on}"></button></div>`,
+              `<div class="mycrow"><button type="button" class="mycbody" data-cedit="${m.id}">${m.name ? `<b>${esc(m.name)}</b>` : ""}${comboHtml(m.c)}${Array.isArray(m.c) && m.c.every((x) => TECH[x] && discOk(x)) ? "" : `<span class="sub">${esc(L.nofit)}</span>`}</button><button type="button" class="tog ${m.on ? "on" : ""}" data-con="${m.id}" aria-label="${L.active}" aria-pressed="${!!m.on}"></button></div>`,
           )
           .join("")}
         <button type="button" class="btn sec" data-cact="new">＋ ${L.new}</button></div></div>`;

@@ -842,7 +842,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 0
@@ -1049,12 +1049,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -4596,7 +4591,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 0
@@ -4785,12 +4780,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -15474,7 +15464,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 1
@@ -15657,12 +15647,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -18730,7 +18715,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 1
@@ -18903,12 +18888,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -22070,7 +22050,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag",
+          "id": "brace",
           "h": 1
          }
         ],
@@ -22285,12 +22265,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -25830,7 +25805,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag",
+          "id": "brace",
           "h": 1
          }
         ],
@@ -26030,12 +26005,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -29451,7 +29421,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag",
+          "id": "brace",
           "h": 1
          }
         ],
@@ -29665,12 +29635,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -33207,7 +33172,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag",
+          "id": "brace",
           "h": 1
          }
         ],
@@ -33404,12 +33369,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -42683,7 +42643,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 1
@@ -42882,12 +42842,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -46339,7 +46294,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 1
@@ -46521,12 +46476,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -53580,7 +53530,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 1
@@ -53780,12 +53730,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -57154,7 +57099,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 1
@@ -57357,12 +57302,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -60828,7 +60768,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 1
@@ -61014,12 +60954,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -69291,7 +69226,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 2
@@ -69494,12 +69429,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -72948,7 +72878,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 2
@@ -73134,12 +73064,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [
@@ -76457,7 +76382,7 @@
          },
          {
           "kind": "hard",
-          "id": "bodybag"
+          "id": "brace"
          }
         ],
         "fitnessLevel": 1
@@ -76656,12 +76581,7 @@
        },
        {
         "dose": null,
-        "timer": {
-         "phases": 11,
-         "seconds": 145,
-         "choices": [],
-         "perSet": 0
-        }
+        "timer": null
        }
       ],
       [

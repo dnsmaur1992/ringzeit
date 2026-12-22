@@ -153,6 +153,8 @@
       dr: [
         { n: ["Warte auf die Hände", "Wait for the hands"], s: ["Auf „Eins-Zwei kommt“ blocken und sofort High Kick.", "On “one-two coming” block and high kick at once."], p: ["B schlägt Eins-Zwei auf A's Deckung, A blockt und kickt sofort aufs Kopfpolster, das B hochhält.", "B throws a one-two at A's guard, A blocks and kicks the head pad B holds up at once."], pc: 1 },
         { n: ["Rhythmus brechen", "Break the rhythm"], s: ["Jeder Ansatz nach vorn wird mit Teep oder Jab gestoppt.", "Every move forward is stopped with a teep or jab."], p: ["B geht Schritt für Schritt vor, A stoppt jeden Ansatz mit Teep aufs Bauchpolster oder Jab.", "B comes forward step by step, A stops every attempt with a teep on the belly pad or a jab."], pc: 1 },
+        // (Teil 137, Betreiber 22.12.2026: „Fußfeger ist bei WAKO überall erlaubt“) his counter sweep, as shown – foot against foot
+        { n: ["Konter-Fußfeger", "Counter foot sweep"], s: ["Auf „Gewicht vorn“ mit der Sohle Fuß an Fuß fegen, Hände oben, sofort zurück in die Auslage.", "On “weight forward” sweep foot against foot with the sole, hands up, straight back into your stance."], p: ["B verlagert langsam das Gewicht aufs Vorderbein, A fegt den vorderen Fuß kontrolliert Fuß an Fuß weg und bleibt gedeckt – auf Matte, mit Trainer.", "B slowly shifts his weight onto the lead leg, A sweeps the lead foot away with control, foot against foot, and stays covered – on a mat, with a coach."], pc: 1, adv: 1, r: 1 },
       ],
       tp: [["Warte auf seine Hände.", "Wait for his hands."], ["Erst Körper, dann Kopf.", "Body first, then head."], ["Aufrecht bleiben im Kick.", "Stay upright in the kick."]],
     },

@@ -2602,3 +2602,25 @@ dazu „ok hug tornado ist nicht erlaubt“. Enthält das nicht hochgeladene Tei
   „2 kurze + 2 mit 4–5“, Herkunftsmarke), neue Frazier-/Cro-Cop-Erwartungen, Hoost in Light Contact 1 statt 0 Kombis;
   der Hinweis „passen nicht zu deiner Disziplin“ wird mit einem Testkämpfer weiter geprüft. Neu: 5 Tests „Teil 136“
   (Daten, Regeln & Schutz, Oberfläche, Training, neue Techniken). Tests 439.
+
+## Teil 137: Fußfeger in allen WAKO-Disziplinen, Box-Baukasten aufgeräumt (22.12.2026)
+
+Betreiber 22.12.2026: „Fußfeger ist bei WAKO überall erlaubt. Sonst nirgends. Ja, räume den Boxbaukasten auf“.
+
+- **Fußfeger:** Die generierten Kombis nehmen den Feger jetzt auch in K1 (vorher „keine Feger in K1“); Boxen und
+  Taekwondo kennen keinen. Schutz wie bisher: nicht bei Knie- oder Sprunggelenk-Einschränkung, ab „Kurze Kombinationen
+  sicher“. Die K1-Regelkarte nennt „Fußfeger erlaubt“. Superbon bekommt seinen Konter-Fußfeger als dritten Drill
+  (Fuß an Fuß, kontrolliert, nicht für Kinder, nicht mit Einschränkung). Im Konzept ist der offene Punkt geschlossen.
+- **Box-Baukasten:** nur Schläge, Abwehr und Fußarbeit – keine Kicks, nichts gegen Kicks (Checken, Knie-Stopp,
+  Ableiten), kein Kick antäuschen, kein „Bein bleibt oben“, kein gedrehter Backfist; die leere Gruppe „Beine“ samt
+  Überschrift entfällt. Eine gespeicherte Kombi mit Kick kommt im Boxen nicht mehr ins Training (vorher rutschte sie
+  durch) und trägt in der Liste den Hinweis „Passt nicht zu deiner Sportart oder Disziplin“; im Kickboxen gilt sie weiter.
+- **Abhärtung „Rumpf an den Sack“ raus** (Betreiber 22.12.2026: „Die Abhärtung Rumpf an den Sack und anspannen kannst du
+  rausnehmen“): wird nirgends mehr geplant. An ihre Stelle tritt „Spannung & Ausatmen“ (Boxen mit Partner weiter die
+  Bauchmuskel-Abhärtung) – ausgetauscht erst nach der Auswahl, damit der Rest jeder Einheit genau gleich bleibt. Der
+  Katalogeintrag bleibt (`off`), damit ältere Einheiten und Sicherungen sie weiter zeigen.
+- **Test geändert (mit Begründung):** „7b B7 Boxen“ erwartet am Sack jetzt „Spannung & Ausatmen“ statt „Rumpf an den Sack“.
+  Neuer Test „Teil 137“. Tests 440.
+- **Baseline neu aufgenommen (mit Begründung):** In 16 Profil-Läufen steht in der Einheit „T-home“ (mit Sandsack) im
+  Abhärtungsblock „Spannung & Ausatmen“ statt „Rumpf an den Sack“; deren Satz-Timer entfällt (die neue Übung hat keinen).
+  Sonst ist alles identisch, auch die Kombis (die Fußfeger-Regel für K1 ändert in den Profilen nichts).

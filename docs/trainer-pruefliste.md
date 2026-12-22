@@ -22,11 +22,11 @@ Antwort bitte je Punkt: **passt** / **ändern: …** / **unklar**.
 | B2 | **F3**: ITF-Technikrunde Hand/Fuß ≈ 40/60 | Hand etwa 20–50 % der Elemente | |
 | B3 | **ITF-Spektakel**: ab Level 1 etwa jede zweite Kombination mit Sprung- oder Drehtritt (soweit Grad, Alter, Einschränkungen erlauben) | seit 7b | |
 | B4 | **WT-Beweglichkeit**: ~~Technik = Kraft 8 + aktive Beweglichkeit 6 Min.~~ (seit 14.11.2026: Technik endet mit bis zu 10 Min. Kraft für den Schwerpunkt-Tritt); Mobility = 34 Min. aktive Beweglichkeit; ab 4 Tagen Mobility statt Kondition | seit 7b (F1 = ja) | |
-| B5 | **Boxen, Ausdauer und Zähigkeit**: Kondition ≈ 33 Min. in 3-Min.-Runden; Kraft 24 + Kraftausdauer 15; Körperabhärtung (Bauch mit Partner, Rumpf an den Sack, Spannung & Ausatmen) ab Level 1 und 16 Jahren | seit 7b | |
+| B5 | **Boxen, Ausdauer und Zähigkeit**: Kondition ≈ 33 Min. in 3-Min.-Runden; Kraft 24 + Kraftausdauer 15; Körperabhärtung (Bauch mit Partner, Spannung & Ausatmen; „Rumpf an den Sack“ seit Teil 137 entfernt) ab Level 1 und 16 Jahren | seit 7b | |
 | B6 | **Boxen, Touch-Sparring**: höchstens eine Runde, 30–40 % Schlaghärte, nach Absprache mit dem Trainer | seit 4a-U | |
 | B7 | **Abhärtung Taekwondo** (Faust, Handkante, Finger, Schienbein, Fuß), Kinder nur sanft | seit 6b | |
 | B9 | **Kraft/Kondition/Mobility je Sportart** (7b-2): Boxen Rumpfrotation, Schulter, Griff, Nacken, Schattensprints, Band-Punches, Mobility Schultern/BWS/Nacken; WT Einbein, Sprungkraft dosiert, Hüfte/Adduktoren, Kick-Intervalle; ITF Einbein, Sprung, Schlag-Explosivität, Mobility Hüfte + Schultern | seit 7b-2 | |
-| B10 | **WT-Vollkontakt (7e)**: Wirkungsrunden am Sack/Pratze, Rumpf-Abhärtung (Rumpf an den Sack, Spannung & Ausatmen) und härtere Abhärtungsdosis ab 16 Jahren und Fortgeschritten; freies Sparring bleibt 50 % | seit 7e | |
+| B10 | **WT-Vollkontakt (7e)**: Wirkungsrunden am Sack/Pratze, Rumpf-Abhärtung (Spannung & Ausatmen; „Rumpf an den Sack“ seit Teil 137 entfernt) und härtere Abhärtungsdosis ab 16 Jahren und Fortgeschritten; freies Sparring bleibt 50 % | seit 7e | |
 | B11 | **Schutzausrüstungs-Hinweise** je Sportart in Sparring- und Partnereinheiten | seit 7e | |
 | B12 | **Kickketten (7f)**: WT ab Level 1 mehr Kettenrunden und längere Ketten; ITF etwas längere Hand-Fuß-Ketten; Kickboxen ab Level 1 etwa jede fünfte Kombination eine Kickkette (2–3 Kicks; seit 7g bei „mehr Boxen“ seltener, bei „mehr Kicks“ häufiger) | seit 7f | |
 | B14 | **WT-Dreh- und Sprungtritte (7h)**: ab Fortgeschritten etwa jede fünfte Kombination mit Drehhaken- oder Sprungtritt (nicht unter 19, nicht bei Knie/Sprunggelenk) | seit 7h | |
