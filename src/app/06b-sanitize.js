@@ -130,6 +130,7 @@
     // (Teil 136) the fighter the focus was set from – a name this version does not know (e.g. a fighter taken out of the
     // finder) is dropped, the focus itself stays
     if (p.sfF != null && !fdKnown(p.sfF)) delete p.sfF;
+    if (p.fdHint !== undefined && p.fdHint !== 1) delete p.fdHint;
     if (p.sfocHist != null)
       p.sfocHist = sanArr(p.sfocHist)
         .filter((x) => sanObj(x) && sfKnown(x.k) && sanDate(x.start) && sanDate(x.end))

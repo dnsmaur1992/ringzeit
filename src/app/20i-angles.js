@@ -336,18 +336,22 @@
       id: "sideround",
       sp: "k",
       lvl: 1,
+      // (Teil 139, Betreiber 22.12.2026 mit Bildschirmfoto: „Kommt der Kick nicht mit der falschen Seite?“) after the step to
+      // his lead side the rear leg would land on his covered lead flank, towards his back – the switch kick brings the
+      // other leg round into his open front; the switch hop: not with an ankle limit (as „Shift in den Kick“)
+      lim: ["ankle"],
       nm: ["Seitschritt, Kick in den Winkel", "Side step, kick into the angle"],
-      parts: ["jab", "@side", "round:R"],
+      parts: ["jab", "@side", "swround"],
       how: [
         [
           "Jab, um ihn zu beschäftigen.",
           "Seitschritt nach außen, zur Seite seiner Führhand – du stehst neben seiner Linie.",
-          "Roundhouse mit dem hinteren Bein in die offene Seite, danach zurück in die Kampfstellung.",
+          "Switch Kick: kurz die Auslage wechseln und mit dem jetzt hinteren Bein Roundhouse in seine offene Vorderseite, danach zurück in deine Kampfstellung.",
         ],
         [
           "Jab to keep him busy.",
           "Side step to the outside, towards his lead hand – you stand beside his line.",
-          "Roundhouse with the rear leg into the open side, then back into your fighting stance.",
+          "Switch kick: switch stance for a moment and throw the roundhouse with the leg that is now behind into his open front, then back into your fighting stance.",
         ],
       ],
       err: ["Aus der geraden Linie kicken – dann blockt er den Kick bequem mit dem Arm.", "Kicking from the straight line – then he blocks the kick easily with his arm."],
@@ -356,7 +360,8 @@
         [0, 0.6, AA(92, 84), AB()],
         [0, 0.3, AA(92, 84, 0, { lh: 1 }), AB()],
         [1, 0.5, AA(94, 104, -20), AB()],
-        [2, 0.5, AA(94, 104, -20, { kk: { l: "r", e: 1 } }), AB(150, 84, 175)],
+        [2, 0.25, AA(94, 104, -20, { st: "s" }), AB()],
+        [2, 0.5, AA(94, 104, -20, { st: "s", kk: { l: "r", e: 1 } }), AB(150, 84, 175)],
         [2, 0.45, AA(94, 104, -20), AB(150, 84, 170)],
       ],
     },
@@ -624,17 +629,20 @@
       sp: "t",
       lvl: 1,
       nm: ["Seitschritt, Tritt in den Winkel", "Side step, kick into the angle"],
-      parts: ["steps", "dol"],
+      // (Teil 139, Betreiber 22.12.2026: like the kickboxing pattern) after the side step a stance switch, then the kick
+      // with the leg that is now behind into his open front; not with an ankle limit
+      lim: ["ankle"],
+      parts: ["steps", "swch", "dol"],
       how: [
         [
           "Kampfstellung auf Distanz.",
           "Seitschritt nach außen – du stehst neben seiner Linie, er muss sich drehen.",
-          "Bevor er sich gedreht hat: Halbkreistritt mit dem hinteren Bein in den Winkel.",
+          "Bevor er sich gedreht hat: kurz die Auslage wechseln und Halbkreistritt mit dem jetzt hinteren Bein in seine offene Vorderseite.",
         ],
         [
           "Fighting stance at range.",
           "Side step to the outside – you stand beside his line, he has to turn.",
-          "Before he has turned: turning kick with the rear leg into the angle.",
+          "Before he has turned: switch stance for a moment and throw the turning kick with the leg that is now behind into his open front.",
         ],
       ],
       err: ["Den Seitschritt zu groß machen – dann ist die Distanz für den Tritt weg.", "Making the side step too big – then the range for the kick is gone."],
@@ -642,7 +650,8 @@
       fr: [
         [0, 0.6, AA(92, 84), AB()],
         [1, 0.5, AA(94, 104, -20), AB()],
-        [2, 0.5, AA(94, 104, -20, { kk: { l: "r", e: 1 } }), AB(150, 84, 176)],
+        [2, 0.25, AA(94, 104, -20, { st: "s" }), AB()],
+        [2, 0.5, AA(94, 104, -20, { st: "s", kk: { l: "r", e: 1 } }), AB(150, 84, 176)],
         [2, 0.45, AA(94, 104, -20), AB(150, 84, 168)],
       ],
     },

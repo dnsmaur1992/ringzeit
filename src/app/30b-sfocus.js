@@ -331,11 +331,14 @@
       // (Teil 136) set from a fighter of the finder: his combos and drills come with it; any other way: none
       if (fdKnown(fighter)) S.profile.sfF = fighter;
       else delete S.profile.sfF;
+      // (Teil 140) the first time a fighter is chosen: one sentence where he shows up and where his profile is
+      const hint = fdKnown(fighter) && !S.profile.fdHint ? `<p class="sub">${esc(fdT().first)}</p>` : "";
+      if (hint) S.profile.fdHint = 1;
       sfSet(arg);
       render();
       toast(T.set(SF_BY[arg].nm[sfL()]));
       // (Teil 114) how confident it feels now – asked once, can be skipped
-      return openSheet({ kind: "show", title: T.rev, html: sfRateHtml("r0", T.rateQ(SF_BY[arg].nm[sfL()])) });
+      return openSheet({ kind: "show", title: T.rev, html: hint + sfRateHtml("r0", T.rateQ(SF_BY[arg].nm[sfL()])) });
     }
     if ((cmd === "r0" || cmd === "r1") && S.profile.sfoc && sfRate(arg)) {
       S.profile.sfoc[cmd] = sfRate(arg);

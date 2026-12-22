@@ -163,7 +163,10 @@
   function prepLines(sess, it) {
     const lg = S.profile.lang === "de" ? "de" : "en",
       T = PREP_TEMPO[lg];
-    return it.steps.map((st, i) => `${i + 1}. ${T[st.t]}: ${st[lg]}`);
+    const ls = it.steps.map((st, i) => `${i + 1}. ${T[st.t]}: ${st[lg]}`);
+    // (Teil 140) the fighter focus: one of his focus points
+    if (it.fw && fdKnown(it.fwf)) ls.push(`${fdT().styleOf(fdNm(it.fwf))}: ${it.fw[lg === "de" ? 0 : 1]}`);
+    return ls;
   }
   /* calls: at the start the guiding sentence, at each part its tempo and content (shared speech path) */
   function prepTick(tm) {

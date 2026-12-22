@@ -8,6 +8,7 @@
       dr: [
         { n: ["Köder-Distanz", "Bait distance"], s: ["Auf „Jab kommt“ zurücklehnen, Gerade.", "On “jab coming” lean back, straight."], p: ["A steht knapp in B's Jab-Reichweite; jabbt B, lehnt A zurück und kontert mit der Geraden auf die Pratze – langsam.", "A stands just within B's jab range; when B jabs, A leans back and counters with the straight on the mitt – slowly."], pc: 1 },
         { n: ["Takt-Spiel", "Rhythm game"], s: ["Jab – Jab – Gerade mit immer anderen Pausen; der Rhythmus ist nie gleich.", "Jab – jab – straight with ever different pauses; the rhythm is never the same."], b: ["Jab – Jab – Gerade am Sack, jedes Mal ein anderer Takt.", "Jab – jab – straight on the bag, a different rhythm each time."] },
+        { n: ["Sparring ohne Sieger", "Sparring without a winner"], s: ["Nach jedem gedachten Angriff ausweichen, dann genau ein Konter.", "After every imagined attack evade, then exactly one counter."], p: ["B greift locker an, A weicht nur aus und setzt danach einen einzigen Konter aufs Polster – niemand gewinnt die Runde.", "B attacks lightly, A only evades and then puts a single counter on the pad – nobody wins the round."], pc: 1 },
       ],
       tp: [["Gleiche Schläge, anderer Takt.", "Same punches, different rhythm."], ["Lock ihn – dann kontern.", "Draw him – then counter."], ["Füße immer in Bewegung.", "Feet always moving."]],
     },
@@ -24,7 +25,7 @@
       st: ["Ein sehr jablastiger Stil: Der harte Jab hält die Distanz und bereitet Haken oder Gerade vor, die Gerade kommt mal direkt, mal aus dem Rhythmus. Fußarbeit: rein, explodieren, raus – immer in Balance, mit Seitschritten.", "A very jab-heavy style: the hard jab keeps the distance and sets up hook or straight, the straight comes now direct, now off the rhythm. Footwork: in, explode, out – always balanced, with side steps."],
       w: [["Jab, Jab, Jab – er muss nicht treffen, um zu wirken.", "Jab, jab, jab – it doesn't have to land to work."], ["Rein, explodieren, raus – in Balance.", "In, explode, out – in balance."], ["Die Gerade erst, wenn der Jab die Kontrolle hat.", "The straight only once the jab is in control."]],
       dr: [
-        { n: ["Jab-Wand", "Jab wall"], s: ["Jabs im Vorwärts- und Rückwärtsgehen.", "Jabs going forward and backward."], p: ["B geht vorwärts, A hält ihn nur mit dem Jab auf Distanz; bleibt B nach drei Jabs stehen, kommt die Gerade.", "B walks forward, A keeps him at range with the jab only; when B stops after three jabs, the straight comes."], pc: 1 },
+        { n: ["Jab-Wand", "Jab wall"], s: ["Jabs im Vorwärts- und Rückwärtsgehen, nach dem Jab ein halber Schritt zurück.", "Jabs going forward and backward, half a step back after the jab."], p: ["B geht vorwärts, A hält ihn nur mit dem Jab auf Distanz; bleibt B nach drei Jabs stehen, kommt die Gerade.", "B walks forward, A keeps him at range with the jab only; when B stops after three jabs, the straight comes."], pc: 1 },
         { n: ["Rein – explodieren – raus", "In – explode – out"], s: ["Schritt rein, Eins-Zwei, sofort Schritt raus.", "Step in, one-two, step out at once."], b: ["Schritt rein, Eins-Zwei, sofort raus – Wiederholungen zählen.", "Step in, one-two, out at once – count the reps."] },
       ],
       tp: [["Jab, Jab, Jab.", "Jab, jab, jab."], ["Rein, explodieren, raus.", "In, explode, out."], ["Bleib auf den Zehen.", "Stay on your toes."]],
@@ -44,6 +45,7 @@
       dr: [
         { n: ["Zucken", "Twitch"], s: ["Auf „Finte“ zucken, auf „echt“ treffen.", "On “feint” twitch, on “real” hit."], p: ["A macht kleine Finten mit Kopf, Schulter, Hand oder Fuß; A trifft die Pratze erst, wenn B zu früh reagiert hat.", "A makes small feints with head, shoulder, hand or foot; A hits the mitt only after B has reacted too early."] },
         { n: ["L-Schritt raus", "L-step out"], s: ["Schritt zurück, Schritt zur Seite, Gerade.", "Step back, step to the side, straight."], p: ["B drängt geradeaus, A geht einen Schritt zurück und einen zur Seite und kontert mit der Geraden aufs Polster.", "B presses straight ahead, A steps back and to the side and counters with the straight on the pad."], pc: 1 },
+        { n: ["In der anderen Auslage", "In the other stance"], s: ["Eine Runde in der anderen Auslage: nur Jab, Gerade und Haken, langsam und sauber.", "One round in the other stance: only jab, straight and hook, slow and clean."], p: ["Pratzenrunde in der anderen Auslage, nur einfache Schläge – B hält ruhig.", "A mitt round in the other stance, simple punches only – B holds steady."] },
       ],
       tp: [["Lass ihn zögern.", "Make him hesitate."], ["Der Jab hat viele Gesichter.", "The jab has many faces."], ["Nie geradeaus zurück.", "Never straight back."]],
     },
@@ -53,6 +55,7 @@
       dr: [
         { n: ["Pendelschritt", "Pendulum step"], s: ["Pendelschritt vor und zurück, auf Ansage Jab im Hineingehen; Arme locker.", "Pendulum step in and out, on the call a jab going in; arms loose."], p: ["B kommt nach vorn, A pendelt raus und mit dem Jab wieder rein.", "B comes forward, A pendulums out and back in with the jab."] },
         { n: ["Der Gegner streckt sich", "He overreaches"], s: ["Schritt zurück, sofort Jab-Gerade.", "Step back, at once jab-straight."], p: ["B schlägt eine weite Gerade, A weicht mit einem Schritt zurück aus und kontert sofort mit Jab-Gerade aufs Polster.", "B throws a long straight, A steps back out of it and counters at once with jab-straight on the pad."], pc: 1 },
+        { n: ["Zurücktreten – Eins-Zwei", "Step back – one-two"], s: ["Kleiner Schritt zurück, sofort Jab-Gerade – auch beim Rausgehen treffen.", "A small step back, straight away jab-straight – land on the way out too."], b: ["Am Sack: Schritt zurück, Jab-Gerade, wieder rein.", "On the bag: step back, jab-straight, back in."] },
       ],
       tp: [["Erst der Jab.", "The jab first."], ["Schultern locker.", "Loose shoulders."], ["Lass ihn sich strecken.", "Let him overreach."]],
     },
@@ -80,6 +83,7 @@
       dr: [
         { n: ["Zwei Auslagen, ein Ziel", "Two stances, one goal"], s: ["Auf „Wechsel“ die Auslage tauschen, dann Konter-Haken.", "On “switch” change stance, then counter hook."], p: ["B schlägt Geraden; A kontert eine Runde in Normalauslage, eine in Rechtsauslage und wählt danach selbst.", "B throws straights; A counters one round orthodox, one southpaw, then chooses himself."], pc: 1 },
         { n: ["Abrollen und Uppercut", "Roll and uppercut"], s: ["Unter einem Haken abrollen, Uppercut.", "Roll under a hook, uppercut."], p: ["B schlägt langsam einen Haken, A rollt darunter durch und setzt den Uppercut auf die Pratze.", "B throws a slow hook, A rolls under it and lands the uppercut on the mitt."], pc: 1 },
+        { n: ["Fangen und antworten", "Catch and answer"], s: ["Auf „Jab“ mit der hinteren Hand fangen, sofort den eigenen Jab zurück.", "On “jab” catch with the rear hand, your own jab straight back."], p: ["B schlägt einen leichten Jab, A fängt ihn mit der hinteren Hand und antwortet sofort mit dem Jab auf B's Pratze.", "B throws a light jab, A catches it with the rear hand and answers at once with the jab on B's mitt."], pc: 1 },
       ],
       tp: [["Wechsle mit Plan.", "Switch with a plan."], ["Erst Kopf, dann Körper.", "Head first, then body."], ["Halber Schritt zurück – Haken.", "Half a step back – hook."]],
     },
@@ -188,6 +192,7 @@
       dr: [
         { n: ["Jab öffnet, Körper trifft", "Jab opens, body hits"], s: ["Jab hoch, Haken tief.", "Jab high, hook low."], b: ["Jab hoch, Haken tief – 3 × 1 min.", "Jab high, hook low – 3 × 1 min."], p: ["A jabbt auf die obere Pratze, B hebt die Deckung; sofort Haken aufs Bauchpolster.", "A jabs the high mitt, B raises his guard; at once a hook on the belly pad."] },
         { n: ["Zermürben", "Grind"], s: ["Jede Runde mindestens 20 Körpertreffer (angedeutet) zählen.", "Count at least 20 body shots (shadowed) every round."], b: ["Jede Runde mindestens 20 Körpertreffer, mitzählen.", "At least 20 body shots every round, count them."] },
+        { n: ["Jab anpassen", "Adjust the jab"], s: ["Jab lang, Schritt rein, Jab kurz – die Länge passt zur Distanz.", "Long jab, step in, short jab – the length fits the distance."], p: ["B hält die Pratze weit weg, A jabbt; dann tritt B näher, A jabbt kürzer – nie mit gestrecktem Arm drücken.", "B holds the mitt far away, A jabs; then B steps closer and A jabs shorter – never pushing with a locked arm."] },
       ],
       tp: [["Der Jab öffnet den Körper.", "The jab opens the body."], ["Körper ist eine Investition.", "The body is an investment."], ["Gewicht bleibt hinten.", "Weight stays back."]],
     },
@@ -206,6 +211,7 @@
       dr: [
         { n: ["Fuß außen", "Foot outside"], s: ["Auf „außen – jetzt“ kleiner Schritt, sofort Gerade.", "On “outside – now” a small step, straight at once."], p: ["B in Normalauslage, A arbeitet den Vorderfuß mit kleinen Schritten außen vorbei und schlägt sofort die Gerade auf die Pratze.", "B orthodox, A works his lead foot outside with small steps and throws the straight on the mitt at once."] },
         { n: ["Blitz", "Blitz"], s: ["Aus der Distanz hinein, Doppel-Jab, Gerade, seitlich raus.", "In from range, double jab, straight, out to the side."], b: ["Mit einem Schritt hinein, Doppel-Jab, Gerade, sofort seitlich raus.", "One step in, double jab, straight, out to the side at once."] },
+        { n: ["Weiche Schnellserie", "Soft speed flurry"], s: ["10 s kurze, lockere Serien in hohem Tempo, 10 s Fußarbeit – im Wechsel.", "10 s of short, loose flurries at high pace, 10 s of footwork – in turn."], b: ["Am Sack kurze, lockere Serien in hohem Tempo – schnell, nicht hart.", "Short, loose flurries at high pace on the bag – fast, not hard."], p: ["B hält die Pratzen nah, A schlägt kurze, lockere Serien in hohem Tempo – nicht hart.", "B holds the mitts close, A throws short, loose flurries at high pace – not hard."] },
       ],
       tp: [["Fuß außen, dann die Gerade.", "Foot outside, then the straight."], ["Nie geradeaus hinterher.", "Never follow straight on."], ["Sein Jab ist deine Chance.", "His jab is your chance."]],
     },

@@ -158,6 +158,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
   - **Gewichtsklasse:** In den 8 Wochen vor dem Turnier erinnert „Heute“ einmal pro Woche ans Wiegen, mit Eingabefeld direkt im Hinweis. Verglichen wird der Schnitt der letzten zwei Wochen. Es gibt nur sachliche Hinweise, keine Tipps zum Gewichtmachen; unter 15 Jahren keine Erinnerungen
 - **Gürtelprüfung:** Kickboxen nach dem BFVKB-Programm mit Theorie-Quiz und Selbstverteidigung; Taekwondo mit Grad je Stil, Prüfungsteilen, Formnamen und Mindestwartezeiten (DTU- bzw. ITF-D-Prüfungsordnung); kein automatischer Gürtel
 - **Schwerpunkt-Blöcke** über 6 Wochen: Kampfausdauer, Schnellkraft oder Beweglichkeit
+- **Fighter-Schwerpunkt:** Im Ratgeber einen Kämpfer mit ähnlichem Stil wählen (Kickboxen, Boxen, Taekwondo WT; für ITF ein Wettkampfprofil) und „Training danach ausrichten“. 4 Wochen lang kommen seine Kombinationen in etwa zwei von drei Technik-Einheiten, seine Drills ins Aufgabensparring (Woche 1 solo, Woche 2 am Sandsack, danach mit Partner) und ab und zu eine seiner Übungen, wenn sie zum Ziel der Einheit passt – sonst eine Ausweichübung; nie in der Entlastungswoche. Sein Profil zeigt Kampfstil, Worauf achten, Kombis, Drills, Übungen und die Quellen (belegt oder zu prüfen), alles in eigenen Worten
 - **Fitnesstest** mit Netzdiagramm und Vorher-nachher-Vergleich
 - **Abzeichen, Wochenserie und Trainingskalender**
 - **Turnier-Packliste** zum Abhaken, eine Woche vor dem Wettkampf – je Sportart bzw. Stil aus den Wettkampfregeln abgeleitet
@@ -247,7 +248,7 @@ Die ausführliche Anleitung mit QR-Code (auch zum Ausdrucken für die Halle): **
 
 ## Entwicklung und Prüfungen
 
-Stand Teil 138 (22.12.2026): **441 automatisierte Tests**, **179 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
+Stand Teil 139 (22.12.2026): **442 automatisierte Tests**, **179 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
 
 ```bash
 npm ci                           # esbuild (Build-Werkzeug, keine Laufzeitabhängigkeit der App)

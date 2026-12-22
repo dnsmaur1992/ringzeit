@@ -566,7 +566,8 @@
   const KICK_COOL = ["cool.adductors_and_splits", "cool.hamstrings", "cool.hip_flexor_stretch"];
   const kickMobOn = () => !isBox() && !isTkd() && ["lc", "fc"].includes(discOf());
   // (Teil 120) the new forms of the bodyweight ladders come only through their ladder (12b-ladders.js)
-  const IV_ONLY = (e) => e.key.startsWith("cond.iv_") || KICK_MOB_ONLY.has(e.key) || LADDER_ONLY.has(e.key);
+  // (Teil 140) the side kick over a chair only comes through the fighter focus (fdSwapEx), never in the random picks
+  const IV_ONLY = (e) => e.key.startsWith("cond.iv_") || KICK_MOB_ONLY.has(e.key) || LADDER_ONLY.has(e.key) || e.key === "mob.chair_side_kick";
   const NO_STUDIO = new Set(["cond.bear_crawl", "cond.sprints", "pow.broad_jumps", "cond.shuttle_runs"]);
   // Teil 91: the ITF fundamental exercises and the stance drill only in ITF units
   const ITF_ONLY_EX = new Set(["warm.saju_jirugi", "warm.saju_makgi", "warm.itf_stances"]);
@@ -2787,9 +2788,13 @@
     unitStyle = buildSport === "taekwondo" ? opts.tstyle || null : null;
     buildGrp = (eqIn || []).includes("group") && (eqIn || []).includes("partner") && !lowTime() && !koLock(dateStr);
     sfBuild = null;
+    fdBuild = null;
     let s;
     try {
       s = buildSessionCore(dateStr, type, loc, eqIn, opts);
+      // (Teil 140) the fighter focus: the marks of the turn, one exercise of his, a focus point in the preparation
+      if (fdBuild) Object.assign(s, fdBuild);
+      fdSwapEx(s, loc, s.eq || eqIn || [], dateStr);
       // (Teil 120) at home or in the garage the floor is often hard – with jumps in the unit, a mat goes underneath
       if (loc === "home" && s.blocks.some((b) => b.items.some((it) => it.id && EX[it.id] && HOME_JUMP.test(EX[it.id].key)))) (s.notes = s.notes || []).push(t("matNote"));
       // (Teil 105) the unit carries the chosen goal: marked (for the two-of-three turn), its touches on the rounds
@@ -2828,6 +2833,7 @@
         s.blocks.forEach((b) => b.items.forEach((it) => Array.isArray(it.combo) && (it.combo.includes("lowk") || (it.react && it.react.post && it.react.post.c === "lowk")) && (it.lk = 1)));
       } else if (buildGrp) s.grp = 1;
       addPrep(s); // preparation for the focus at the end of the warm-up (17.11.2026)
+      fdPrep(s, dateStr);
       // short on time: no head kick anywhere – a safety net behind the round builders (also own combos, preparation)
       if (lowTime()) {
         const TKD_LOW = { dolh: "dol", nae: "ap", dhu: "dwi" };
@@ -2849,6 +2855,7 @@
     } finally {
       repPool = null;
       sfBuild = null;
+      fdBuild = null;
       buildSport = null;
       buildDisc = null;
       unitStyle = null;

@@ -156,6 +156,8 @@
     if (ds.undo) return undoAction(ds.undo);
     if (ds.en) return energyAction(ds);
     if (ds.sty) return styleAction(ds);
+    // (Teil 140) the fighter of the focus: his profile from „Heute“, ending the focus
+    if (ds.fdp) return fdAction(ds.fdp);
     if (ds.alt) return altAction(ds.alt);
     if (ds.ladder) return ladderAction(ds.ladder);
     if (ds.ld || ds.ldon != null || ds.hday != null) return loadAction(ds);

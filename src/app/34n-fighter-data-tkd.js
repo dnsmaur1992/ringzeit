@@ -1,17 +1,10 @@
   /* ============ Teil 136: fighter details – taekwondo WT and the ITF competition profile ============ */
   /* in our own words after the concept document „Fighter-Erweiterung“ (22.12.2026; sources there). WT: fist only to the
      trunk, head only with the foot, no holding; clinch scoring and grabbing are left out. Ulugbek Rashitov, Hadi Saei and
-     Cheick Sallah Cissé left the finder (Betreiber 22.12.2026: „raus mit denen“ – no reliable analysis of their style). */
+     Cheick Sallah Cissé left the finder (Betreiber 22.12.2026: „raus mit denen“ – no reliable analysis of their style);
+     Teil 140 (Betreiber 22.12.2026, 12:53): Steven López left it too („kann raus“) – his cut kick and the counter from
+     range stay in the finder through Zhao Shuai and Jaouad Achab. */
   Object.assign(FD, {
-    "Steven López": {
-      st: ["Kontrollierter Taktiker, der auf die Gelegenheit wartet. Meister des Cut-Kicks, mit dem er Angriffe schon mit dem Vorderbein stoppt; sein Rückwärtstritt kam selten, aber vorbereitet und im richtigen Moment.", "A controlled tactician who waits for his chance. A master of the cut kick that stops attacks with the lead leg; his back kick came rarely, but set up and at the right moment."],
-      w: [["Den Angriff schon im Ansatz mit dem Vorderbein stoppen.", "Stop the attack as it starts with the lead leg."], ["Die große Technik vorbereiten, nicht erzwingen.", "Set up the big technique, don't force it."], ["Distanz beherrschen – schnelle Tritte aus dem Vorderbein.", "Own the distance – fast kicks off the lead leg."]],
-      dr: [
-        { n: ["Cut-Kick-Stopp", "Cut kick stop"], s: ["Auf „kommt“ Cut-Kick, dann eigener Tritt.", "On “coming” a cut kick, then your own kick."], p: ["B setzt zum Halbkreistritt an, A hebt das Vorderbein und stoppt mit der Sohle am Bauchpolster, dann eigener Tritt.", "B starts a roundhouse kick, A lifts the lead leg and stops him with the sole on the belly pad, then his own kick."], pc: 1 },
-        { n: ["Der richtige Moment", "The right moment"], s: ["Dreimal gleich angreifen (gedacht), beim dritten Mal Rückwärtstritt als Konter.", "Picture the same attack three times, on the third the back kick as a counter."], p: ["B greift dreimal gleich an, beim dritten Mal kontert A mit dem Rückwärtstritt auf die Klatsche – kontrolliert.", "B attacks the same way three times, on the third A counters with the back kick on the paddle – controlled."], pc: 1, adv: 1, r: 1 },
-      ],
-      tp: [["Stopp ihn im Ansatz.", "Stop him as he starts."], ["Bereite die große Technik vor.", "Set up the big technique."], ["Distanz ist alles.", "Distance is everything."]],
-    },
     "Aaron Cook": {
       st: ["Bekannt für Drehtechniken und Siege damit. Er lockte aggressive Gegner, indem er zurückging, brachte die Füße in Position und drehte dann; beide Beine und beide Seiten übte er unzählige Male.", "Known for spinning techniques and wins with them. He drew aggressive opponents by backing off, set his feet and then spun; he drilled both legs and both sides countless times."],
       w: [["Fußstellung, Distanz, Bein, Körperwinkel, Balance – in dieser Reihenfolge.", "Foot position, distance, leg, body angle, balance – in that order."], ["Den Gegner kommen lassen – er läuft in den Drehtritt.", "Let him come – he runs into the spinning kick."], ["Erst gehen, dann laufen: in Stufen lernen.", "Walk before you run: learn in stages."]],
@@ -26,7 +19,7 @@
       w: [["Das Vorderbein hält die Distanz.", "The lead leg keeps the distance."], ["Das Hinterbein überrascht – wenn der Gegner nachlässt.", "The rear leg surprises – when he lets up."], ["Auch kontern üben, nicht nur angreifen.", "Train counters too, not only attacks."]],
       dr: [
         { n: ["Distanz mit dem Vorderbein", "Distance with the lead leg"], s: ["Auf „kommt“ Push-Kick oder Vorderbein-Tritt.", "On “coming” a push kick or lead-leg kick."], p: ["B versucht hereinzukommen, A stoppt mit Push-Kick oder Vorderbein-Tritt aufs Bauchpolster.", "B tries to come in, A stops him with a push kick or lead-leg kick on the belly pad."], pc: 1 },
-        { n: ["Plötzlich hinten", "Suddenly rear"], s: ["Vorn, vorn, vorn – dann unangekündigt das Hinterbein.", "Lead, lead, lead – then the rear leg unannounced."], p: ["Nach drei Vorderbein-Aktionen kommt unangekündigt das Hinterbein auf die Klatsche.", "After three lead-leg actions the rear leg hits the paddle unannounced."] },
+        { n: ["Plötzlich hinten", "Suddenly rear"], s: ["Zwei- oder dreimal vorn – dann unangekündigt das Hinterbein.", "Lead two or three times – then the rear leg unannounced."], p: ["Nach zwei oder drei Vorderbein-Aktionen kommt unangekündigt das Hinterbein auf die Klatsche.", "After two or three lead-leg actions the rear leg hits the paddle unannounced."] },
       ],
       tp: [["Vorne die Distanz, hinten die Überraschung.", "Lead for distance, rear for surprise."], ["Nicht nur angreifen – auch kontern.", "Don't just attack – counter too."], ["Groß sein heißt: die Distanz gehört dir.", "Being tall means: the distance is yours."]],
     },

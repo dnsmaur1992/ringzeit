@@ -1934,6 +1934,20 @@ const X = [
     "kah",
     0,
   ],
+  /* Teil 140 (Betreiber 22.12.2026: „sidekick nah über einen stuhl, damit man lernt das bein anzuheben … aus einer neutralen
+     position“): a dry drill for the side kick in the style of Bill Wallace – at home with the chair; it only comes through
+     the fighter focus (fdSwapEx), its fallback is the chamber hold. */
+  [
+    "mob",
+    "Sidekick über den Stuhl",
+    "Side kick over a chair",
+    "Ein stabiler Stuhl ohne Rollen steht seitlich vor dir, die Sitzfläche zeigt zu dir. Aus der neutralen Kampfstellung – ohne vorher das Gewicht zu verlagern – das Knie hoch über die Sitzfläche in die Ausholposition ziehen, den Sidekick knapp über den Stuhl strecken, ohne ihn zu berühren, auf demselben Weg zurück und absetzen. Langsam, Deckung oben. Wer sicher ist, nimmt die Lehne als Höhe.",
+    "A stable chair without wheels stands side-on in front of you, the seat facing you. From a neutral stance – without shifting your weight first – pull the knee up over the seat into the chamber, extend the side kick just over the chair without touching it, come back the same way and set the foot down. Slowly, guard up. Once it is safe, use the backrest as the height.",
+    "chair",
+    "h",
+    "kh",
+    0,
+  ],
 ];
 export const EX = X.map((r, i) => ({
   id: EX_KEYS[i],

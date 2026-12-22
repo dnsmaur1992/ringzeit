@@ -21,7 +21,7 @@
   const FD_ITF_F = { n: FD_ITF, d: "m", r: "b", w: "k", s: null, z: "m", t: "v", a: "f", x: "cut", b: "k", o: "o", y: null, kg: null, watch: ["", ""] };
   const FD_TXT = {
     de: {
-      secs: ["Kampfstil", "Worauf achten", "Typische Kombinationen", "Taktische Drills"],
+      secs: ["Kampfstil", "Worauf achten", "Typische Kombinationen", "Taktische Drills", "Fighterspezifische Trainingsübungen", "Quellen"],
       src: { b: "belegt", t: "Bausteine belegt, Reihenfolge abgeleitet", a: "abgeleitet – im Stil von" },
       why: {
         disc: (l) => `nur in ${l}`,
@@ -34,8 +34,28 @@
       },
       modes: { s: "Solo", b: "Sandsack", p: "Partner" },
       coach: "Nur kontrolliert, mit Polster und mit Trainer.",
-      drillHow: "Läuft sein Schwerpunkt, kommt in Sparring-Einheiten höchstens einer dieser Drills als Aufgabe – nicht in der Entlastungswoche, vor dem Turnier und beim „Form halten“.",
-      cbHow: "Läuft sein Schwerpunkt, kommt höchstens eine dieser Kombis pro Einheit in eine Schatten-, Sandsack- oder Pratzenrunde.",
+      drillHow: "Läuft sein Schwerpunkt, kommt in Sparring-Einheiten höchstens einer dieser Drills als Aufgabe, reihum – Woche 1 solo, Woche 2 am Sandsack, ab Woche 3 mit Partner, wenn einer da ist. Nicht in der Entlastungswoche, vor dem Turnier und beim „Form halten“.",
+      cbHow: "Läuft sein Schwerpunkt, kommt in etwa zwei von drei Technik-Einheiten eine dieser Kombis in eine Schatten-, Sandsack- oder Pratzenrunde – reihum, damit jede wiederkommt, aber nicht zu oft. Nicht in der Entlastungswoche.",
+      exHow: "Läuft sein Schwerpunkt, kann eine davon pro Einheit eine Übung derselben Art ersetzen – nur, wenn sie zum Ziel der Einheit passt und Ort, Ausrüstung und Einschränkungen stimmen; sonst kommt die Ausweichübung oder gar kein Tausch.",
+      exNone: "Für ihn ist keine eigene Übung belegt – sein Training läuft über die Kombis und Drills.",
+      alt: "Ausweichübung",
+      opt: "Möglichkeit",
+      optHow: "Möglichkeiten setzt die App nicht selbst ein – du kannst sie in dein eigenes Training nehmen.",
+      qMark: { b: "belegt", p: "prüfen" },
+      qNone: "Keine belastbare öffentliche Quelle zu seinem Training gefunden – die Drills sind abgeleitet.",
+      qHow: "Links öffnen sich erst auf Tippen im Browser. Die Beschreibungen in Ringzeit sind in eigenen Worten.",
+      chip: (f, w, d) => `Im Stil von ${f} · Woche ${w} von 4 · noch ${d} ${d === 1 ? "Tag" : "Tage"}`,
+      change: "Schwerpunkt ändern",
+      end: "Schwerpunkt beenden",
+      endQ: (f) => `Den Schwerpunkt im Stil von ${f} beenden? Die offenen Einheiten werden neu geplant.`,
+      endYes: "Ja, beenden",
+      back: "Zurück",
+      today: "Fighter heute",
+      rdCb: (n) => `Runde ${n} (Kombi)`,
+      rdDr: (n) => `Runde ${n} (Drill)`,
+      exIn: (x) => `Übung: ${x}`,
+      first: "Dein Fighter erscheint ab jetzt in einzelnen Runden – tippe auf „Heute“ auf den Hinweis „Im Stil von …“ für sein Profil.",
+      match: (a, b) => `passt in ${a} von ${b} Merkmalen`,
       tkCb: "Taekwondo hat keinen Baukasten für eigene Kombis – die Kombis kommen über den Schwerpunkt ins Training.",
       itfName: "ITF-Wettkampfprofil",
       itfSub: "Grundmuster ohne Namen – abgeleitet aus Sparring-Lehrmaterial der ITF und den ITF-Wertungen.",
@@ -44,7 +64,7 @@
       gen: "Fighter-Drill",
     },
     en: {
-      secs: ["Fighting style", "What to focus on", "Typical combinations", "Tactical drills"],
+      secs: ["Fighting style", "What to focus on", "Typical combinations", "Tactical drills", "Fighter-specific exercises", "Sources"],
       src: { b: "documented", t: "parts documented, order derived", a: "derived – in the style of" },
       why: {
         disc: (l) => `only in ${l}`,
@@ -57,8 +77,28 @@
       },
       modes: { s: "Solo", b: "Bag", p: "Partner" },
       coach: "Controlled only, with pads and with a coach.",
-      drillHow: "While his focus runs, sparring sessions take at most one of these drills as a task – not in a deload week, before a tournament or during “Keep in shape”.",
-      cbHow: "While his focus runs, at most one of these combos per session goes into a shadow, bag or pad round.",
+      drillHow: "While his focus runs, sparring sessions take at most one of these drills as a task, in turn – week 1 solo, week 2 on the bag, from week 3 with a partner when there is one. Not in a deload week, before a tournament or during “Keep in shape”.",
+      cbHow: "While his focus runs, about two of three technique sessions put one of these combos into a shadow, bag or pad round – in turn, so each comes back, but not too often. Not in a deload week.",
+      exHow: "While his focus runs, one of them may take the place of an exercise of the same kind per session – only when it fits the aim of the session and the place, equipment and limitations allow it; otherwise the fallback comes, or no swap at all.",
+      exNone: "No exercise of his own is documented – his training runs through the combos and drills.",
+      alt: "Fallback",
+      opt: "Possibility",
+      optHow: "The app does not put possibilities in by itself – you can take them into your own training.",
+      qMark: { b: "documented", p: "to check" },
+      qNone: "No reliable public source on his training found – the drills are derived.",
+      qHow: "Links open in the browser only when tapped. The descriptions in Ringzeit are in our own words.",
+      chip: (f, w, d) => `In the style of ${f} · week ${w} of 4 · ${d} ${d === 1 ? "day" : "days"} left`,
+      change: "Change focus",
+      end: "End focus",
+      endQ: (f) => `End the focus in the style of ${f}? The open sessions are planned again.`,
+      endYes: "Yes, end it",
+      back: "Back",
+      today: "Fighter today",
+      rdCb: (n) => `round ${n} (combo)`,
+      rdDr: (n) => `round ${n} (drill)`,
+      exIn: (x) => `exercise: ${x}`,
+      first: "Your fighter now appears in single rounds – on “Today” tap the note “In the style of …” for his profile.",
+      match: (a, b) => `matches ${a} of ${b} traits`,
       tkCb: "Taekwondo has no builder for own combos – the combos come into training through the focus.",
       itfName: "ITF competition profile",
       itfSub: "Basic pattern without a name – derived from ITF sparring teaching material and the ITF scoring.",
@@ -129,27 +169,36 @@
   }
   // (Teil 132 sides) the sides of a combo of the running fighter with exactly this sequence – after „Meine Kombis“
   function fdSides(c) {
-    const n = S.profile.sfF;
-    if (!fdKnown(n) || !c) return null;
+    // (Teil 140) only while his focus runs – after it ended or was changed, combos keep their own sides
+    const n = fighterNow(buildDate || iso(today()));
+    if (!n || !c) return null;
     const k = c.join(","),
       hit = fdCombos(n).find(([x, s]) => s && x.join(",") === k);
     return hit ? hit[1] : null;
   }
   /* one combo round of the unit takes one of his combos: shadow, bag or pad rounds with a combo of their own (not the
-     easy opening, not my combos, not range & exit or partner blocks); with four combo rounds or more always one, with two
-     or three only now and then (on average one of four combo rounds) – never more than one per unit */
+     easy opening, not my combos, not range & exit or partner blocks), never more than one per unit. (Teil 140, Betreiber
+     22.12.2026: „Die Kombis sollen zwar wiederholt werden, aber nicht allzu intensiv“) In turn instead of by chance: of
+     the units that could carry him since the focus started, two of three do, the third stays free; his combos come one
+     after the other, so each comes back. Week 1 prefers a shadow round, week 2 the bag, from week 3 the pads. Never in a
+     deload week, before a tournament, in recovery or while Form halten runs (fdCalm). */
   function fighterPlace(items, ds) {
     const f = fighterNow(ds);
-    if (!f || !Array.isArray(items)) return;
+    if (!f || !Array.isArray(items) || fdCalm(ds)) return;
     const rs = items.filter((it) => it && it.kind === "round" && ["shadow", "bag", "pads"].includes(it.k) && Array.isArray(it.combo) && !it.dist && !it.pb && !it.six && !it.evade && !it.ang),
-      n = rs.length;
-    if (n < 2 || (n < 4 && Math.random() >= n / 4)) return;
-    const free = rs.filter((it) => !it.mine && !it.ease && !it.fc);
-    if (!free.length) return;
-    const it = free[Math.floor(Math.random() * free.length)],
+      free = rs.filter((it) => !it.mine && !it.ease && !it.fc);
+    if (rs.length < 2 || !free.length) return;
+    const k = fdSeq(ds, "fdq");
+    fdBuild = { ...(fdBuild || {}), fdq: 1 };
+    if (k % 3 === 2) return;
+    const wk = (sfState(ds) || {}).wk || 1,
+      want = wk === 1 ? "shadow" : wk === 2 ? "bag" : "pads",
+      it = free.find((x) => x.k === want) || free.find((x) => x.k === "shadow") || free[0],
       pool = fdPool(f, it.k);
     if (!pool.length) return;
-    it.combo = pool[Math.floor(Math.random() * pool.length)][0].slice();
+    // the units before this one that carried him (two of every three)
+    const n = k - Math.floor((k + 1) / 3);
+    it.combo = pool[n % pool.length][0].slice();
     it.fc = f;
   }
   /* the drills of a fighter that fit you: knee/ankle limit, children, level, K1 knees, the discipline */
@@ -171,25 +220,32 @@
     if (m === "b" && d.b) return { m: "b", tx: d.b[lg] };
     return { m: "s", tx: (d.s || d.b || d.p)[lg] };
   }
-  /* a sparring unit: one task round becomes one of his drills (by turns from day to day, no random) – not when the unit
-     is light, in a deload week, before a tournament, in recovery or while Form halten runs */
+  /* a sparring unit: one task round becomes one of his drills – not when the unit is light, in a deload week, before a
+     tournament, in recovery or while Form halten runs. (Teil 140) In turn from the start of the focus, at most three of
+     his drills in one 4-week focus (which three moves on with the next focus), and the way follows the week: week 1
+     solo, week 2 on the bag, from week 3 with the partner – never more than the unit has (a solo unit stays solo). */
   function fighterDrill(items, ds, soft) {
     const f = fighterNow(ds);
-    if (!f || soft || !Array.isArray(items)) return;
-    const ph = phaseInfo(ds).phase;
-    if (weekLoad(ds).deload || ["taper", "recover", "grade"].includes(ph) || keepOn(ds)) return;
+    if (!f || soft || !Array.isArray(items) || fdCalm(ds)) return;
     const sp = fdSport(f),
-      dr = ((FD[f] && FD[f].dr) || []).map((d, i) => [d, i]).filter(([d]) => !fdDrillWhy(d, sp));
-    if (!dr.length) return;
+      all = ((FD[f] && FD[f].dr) || []).map((d, i) => [d, i]).filter(([d]) => !fdDrillWhy(d, sp));
+    if (!all.length) return;
     const tasks = items.filter((it) => it && it.kind === "round" && it.k === "task" && it.m !== "t" && it.id !== "fdrill");
     if (!tasks.length) return;
-    const it = tasks[tasks.length - 1],
-      day = Math.round(new Date(ds + "T12:00:00").getTime() / 864e5),
-      [d, i] = dr[day % dr.length];
+    const st = sfState(ds) || { wk: 1 },
+      start = (S.profile.sfoc && S.profile.sfoc.start) || ds,
+      off = Math.floor(new Date(start + "T12:00:00").getTime() / 864e5 / SF_DAYS),
+      dr = all.length > 3 ? [0, 1, 2].map((j) => all[(off + j) % all.length]) : all,
+      it = tasks[tasks.length - 1],
+      [d, i] = dr[fdSeq(ds, "fdp") % dr.length],
+      rank = { s: 0, b: 1, p: 2 },
+      want = st.wk === 1 ? "s" : st.wk === 2 ? "b" : "p",
+      m = rank[it.m] != null && rank[it.m] < rank[want] ? it.m : want;
+    fdBuild = { ...(fdBuild || {}), fdp: 1 };
     it.id = "fdrill";
     it.fd = f;
     it.di = i;
-    it.m = fdDrillText(d, it.m).m;
+    it.m = fdDrillText(d, m).m;
   }
   /* name and text of a task round – a fighter drill by its fighter (an unknown fighter, e.g. from an older backup, keeps
      the general text of the task) */
@@ -210,11 +266,15 @@
   // a tip for a combo round in his style: the same round always the same tip
   function fdRoundTip(it) {
     if (!it || !fdKnown(it.fc) || !FD[it.fc].tp) return "";
+    // (Teil 140) the tip that belongs to exactly this combo, when it has one
+    const ci = fdCombos(it.fc).findIndex(([c]) => c.join(",") === (it.combo || []).join(",")),
+      own = ci >= 0 && FD_CT[it.fc] && FD_CT[it.fc][ci];
+    if (own) return own[fdLi()];
     const tp = FD[it.fc].tp,
       h = (it.combo || []).join("").length;
     return tp[h % tp.length][fdLi()];
   }
-  /* the four folded sections under a proposal (all closed; the combos stay open after a tap on „übernehmen“) */
+  /* the six folded sections under a proposal (Teil 140: four before) (all closed; the combos stay open after a tap on „übernehmen“) */
   function fdSecs(n, sp, o) {
     const x = FD[n];
     if (!x) return "";
@@ -240,6 +300,9 @@
       })
       .join("");
     h += sec(3, `<ul class="fdl">${drs}</ul><p class="sub">${esc(T.drillHow)}</p>`);
+    // (Teil 140) his training exercises, each with its fallback, the possibilities, and the sources
+    h += sec(4, fdExHtml(n));
+    h += sec(5, fdSrcHtml(n));
     return `<div class="fdsecs">${h}</div>`;
   }
   /* the ITF competition profile under the proposals of the finder (taekwondo ITF) */

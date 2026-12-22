@@ -25,6 +25,8 @@
     "mob.chamber_holds": ["je Seite 3 Positionen × 5 s, 2 Durchgänge", "3 positions × 5 s per side, 2 rounds"],
     "mob.wall_side_leg_raise": ["je Seite 8", "8 per side"],
     "mob.one_chamber_kicks": ["je Seite 4 Durchgänge", "4 rounds per side"],
+    // Teil 140: the side kick over a chair (Wallace)
+    "mob.chair_side_kick": ["je Seite 6–8, langsam", "6–8 per side, slowly"],
     // strength specials
     "str.pull_ups": ["so viele saubere wie möglich", "as many clean reps as possible"],
     "str.negative_pull_ups": ["3–5 Wdh.", "3–5 reps"],

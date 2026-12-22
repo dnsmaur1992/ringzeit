@@ -10433,8 +10433,8 @@ test("Teil 128 (19.12.2026): the style finder asks in more detail (favourite tec
   assert.doesNotMatch(h, /Low Kick|Kopftritt/);
   // the lists: at least 20 fighters in boxing and kickboxing and 9 in taekwondo, every entry complete, names unique
   // (Teil 136, Betreiber 22.12.2026: Rashitov, Saei and Cissé left the finder – no reliable analysis of their style –
-  // so taekwondo keeps 9 of its 12; before: at least 10)
-  const n = { boxing: 20, kickboxing: 20, taekwondo: 9 };
+  // so taekwondo keeps 9 of its 12; before: at least 10; Teil 140, Betreiber 22.12.2026 „Steven López kann raus“: 8)
+  const n = { boxing: 20, kickboxing: 20, taekwondo: 8 };
   const keys = ["d", "r", "w", "s", "z", "t", "a", "x", "b", "o", "y"];
   for (const sp of Object.keys(n)) {
     const L = JSON.parse(a.run(`JSON.stringify(STY_F['${sp}'])`));
@@ -11102,11 +11102,13 @@ test("Teil 136 (22.12.2026): the fighter in detail – style, focus points, typi
   a.run("S.profile.lang='de';S.profile.limits=[];S.profile.birthYear=1992;S.weights=[];S.profile.myc=[];S.profile.level=2;");
   // (Betreiber 22.12.2026: „raus mit denen“) Rashitov, Saei and Cissé left the finder
   const tk = JSON.parse(a.run("JSON.stringify(STY_F.taekwondo.map(f=>f.n))"));
-  for (const n of ["Ulugbek Rashitov", "Hadi Saei", "Cheick Sallah Cissé"]) assert.ok(!tk.includes(n), n);
-  assert.equal(tk.length, 9);
+  // (Teil 140, Betreiber 22.12.2026: „Steven López kann raus“) – 8 instead of 9
+  for (const n of ["Ulugbek Rashitov", "Hadi Saei", "Cheick Sallah Cissé", "Steven López"]) assert.ok(!tk.includes(n), n);
+  assert.equal(tk.length, 8);
   const both = (x, what) => assert.ok(Array.isArray(x) && x.length === 2 && x.every((y) => typeof y === "string" && y.trim().length > 2), what);
   const all = JSON.parse(a.run("JSON.stringify(['boxing','kickboxing','taekwondo'].flatMap(sp=>STY_F[sp].map(f=>[f.n,sp])).concat([['ITF','taekwondo']]))"));
-  assert.equal(all.length, 55);
+  // (Teil 140: Steven López left – 54)
+  assert.equal(all.length, 54);
   for (const [n, sp] of all) {
     const d = JSON.parse(a.run(`JSON.stringify(FD[${JSON.stringify(n)}]||null)`));
     assert.ok(d, n);
@@ -11211,7 +11213,8 @@ test("Teil 136 (22.12.2026): four folded sections under every proposal, the ITF 
   const secs = h.match(/<div class="fdsecs">[\s\S]*?<\/details><\/div>/g) || [];
   assert.equal(secs.length, 3);
   for (const x of secs) {
-    assert.deepEqual([...x.matchAll(/<summary>([^<]*)<\/summary>/g)].map((m) => m[1]), ["Kampfstil", "Worauf achten", "Typische Kombinationen", "Taktische Drills"]);
+    // (Teil 140: six – his training exercises and the sources follow)
+    assert.deepEqual([...x.matchAll(/<summary>([^<]*)<\/summary>/g)].map((m) => m[1]), ["Kampfstil", "Worauf achten", "Typische Kombinationen", "Taktische Drills", "Fighterspezifische Trainingsübungen", "Quellen"]);
     assert.doesNotMatch(x, /<details[^>]* open/);
   }
   assert.match(h, /Bein bleibt oben/);
@@ -11450,4 +11453,231 @@ test("Teil 138 (22.12.2026): „Meine Kombis“ moved from „App & Daten“ to 
   a.run("S.profile.lang='en';");
   assert.match(a.run("JSON.stringify(t('psec').me)"), /my combos/);
   assert.match(a.run("JSON.stringify(helpT().q.combos)"), /About me → My combos/);
+});
+
+test("Teil 139 (22.12.2026): „Seitschritt, Kick in den Winkel“ – after the step to his lead side the switch kick (the leg that comes round into his open front), kickboxing and taekwondo", () => {
+  const a = app();
+  // (Betreiber 22.12.2026 mit Bildschirmfoto: „Kommt der Kick nicht mit der falschen Seite? Warum mit dem hinteren Bein?“
+  // – Antwort: Switch Kick, Taekwondo genauso)
+  a.run("S.profile.lang='de';S.profile.limits=[];S.profile.birthYear=1992;");
+  const p = (id) => JSON.parse(a.run(`JSON.stringify(ANG_BY['${id}'])`));
+  const k = p("sideround"),
+    t = p("tside");
+  assert.deepEqual(k.parts, ["jab", "@side", "swround"]);
+  assert.deepEqual(t.parts, ["steps", "swch", "dol"]);
+  for (const x of [k, t]) {
+    assert.match(x.how[0][2], /Auslage wechseln[\s\S]*jetzt hinteren Bein[\s\S]*offene Vorderseite/);
+    assert.match(x.how[1][2], /switch stance[\s\S]*now behind[\s\S]*open front/);
+    // the animation: the step to his lead side, the switch (right foot forward), the kick with the leg now behind
+    const kf = x.fr.find((f) => f[2].kk);
+    assert.equal(kf[2].st, "s");
+    assert.equal(kf[2].kk.l, "r");
+    assert.ok(x.fr.some((f) => f[2].st === "s" && !f[2].kk), "the switch before the kick");
+    assert.ok(kf[2].y > 84, "you stand at his lead side");
+    assert.deepEqual(x.lim, ["ankle"]);
+  }
+  // the pools: from „Kurze Kombinationen sicher“ as before, not with an ankle limit
+  a.run("S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.level=1;");
+  assert.ok(a.run("angPool('k').some(p=>p.id==='sideround')"));
+  a.run("S.profile.limits=['ankle'];");
+  assert.ok(!a.run("angPool('k').some(p=>p.id==='sideround')"));
+  a.run("S.profile.limits=[];S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'wt'});");
+  assert.ok(a.run("angPool('t').some(p=>p.id==='tside')"));
+  // the chips show the switch kick
+  a.run("S.profile.sport='kickboxing';");
+  assert.match(a.run("reactHtml({kind:'round',k:'angle',ang:'sideround'})"), /Switch-Roundhouse/);
+});
+
+test("Teil 140 (22.12.2026): Steven López left the finder; the new drills, the changed Aerts combo, tips that belong to their combo", () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.limits=[];S.profile.birthYear=1992;");
+  // (Betreiber 22.12.2026, 12:53: „Steven López kann raus“) – gone from the finder, the details and the combos; a stored
+  // focus on him is dropped on load like the fighters of Teil 136
+  assert.equal(a.run("STY_F.taekwondo.some(f=>f.n==='Steven López')||fdKnown('Steven López')||!!STY_TK['Steven López']"), false);
+  assert.equal(a.run("JSON.stringify(sanProfile({sfoc:{k:'far',start:'2026-11-02'},sfF:'Steven López'},{n:0}))").includes("sfF"), false);
+  // the drills from the sources (concept „Fighter-Vertiefung“), DE and EN, every one with its solo form
+  const NEW = { "Peter Aerts": "Haken treibt in den Kick", "Mirko Cro Cop": "Kick-Zehner beidseitig", "Rico Verhoeven": "Gegen den Rechtsausleger", "Buakaw Banchamek": "Switch-Kick-Runde", "Yodsanklai Fairtex": "Eine Waffe, viele Wiederholungen", Superbon: "Kick verfehlt – weiter", "Muhammad Ali": "Sparring ohne Sieger", "Tyson Fury": "In der anderen Auslage", "Dmitry Bivol": "Zurücktreten – Eins-Zwei", "Terence Crawford": "Fangen und antworten", "Errol Spence Jr.": "Jab anpassen", "Manny Pacquiao": "Weiche Schnellserie" };
+  for (const [f, n] of Object.entries(NEW)) {
+    const d = JSON.parse(a.run(`JSON.stringify(FD[${JSON.stringify(f)}].dr.find(d=>d.n[0]===${JSON.stringify(n)}))`));
+    assert.ok(d && d.n[1] && d.s && d.s[0] && d.s[1], f);
+  }
+  // the low kick against the southpaw only where low kicks are allowed
+  assert.equal(a.run("FD['Rico Verhoeven'].dr.find(d=>d.n[0]==='Gegen den Rechtsausleger').lk"), 1);
+  // Aerts: the lead hook drives him into the rear high kick (instead of jab, lead high kick)
+  assert.equal(a.run("fdCombos('Peter Aerts')[1][0].join()"), "hook,roundh");
+  // the tip of a combo round: the one of this combo; a combo without its own tip keeps one of his general tips
+  assert.equal(a.run("fdRoundTip({kind:'round',k:'bag',combo:['hook','roundh'],fc:'Peter Aerts'})"), "Der Haken treibt ihn zur Seite – genau dorthin der Kick.");
+  assert.equal(a.run("fdRoundTip({kind:'round',k:'bag',combo:['jab','cross','knee'],fc:'Peter Aerts'})"), a.run("fdRoundTip({kind:'round',k:'bag',combo:['jab','cross','knee'],fc:'Peter Aerts'})"));
+  assert.ok(a.run("FD['Peter Aerts'].tp.some(t=>t[0]===fdRoundTip({kind:'round',k:'bag',combo:['jab','cross','knee'],fc:'Peter Aerts'}))"));
+  a.run("S.profile.lang='en';");
+  assert.equal(a.run("fdRoundTip({kind:'round',k:'bag',combo:['hook','roundh'],fc:'Peter Aerts'})"), "The hook drives him to the side – the kick goes right there.");
+  // every tip points at a combo that exists, every fighter exercise and fallback is in the catalogue
+  assert.equal(a.run("Object.entries(FD_CT).every(([f,m])=>fdKnown(f)&&Object.keys(m).every(i=>fdCombos(f)[+i]&&m[i][0]&&m[i][1]))"), true);
+  assert.equal(a.run("Object.entries(FD_EX).every(([f,l])=>fdKnown(f)&&l.every(p=>p.length===2&&p.every(k=>!!EX[k])))"), true);
+  assert.equal(a.run("Object.entries(FD_OPT).every(([f,l])=>fdKnown(f)&&l.every(o=>o[0]&&o[1]&&(Array.isArray(o[2])?o[2][0]&&o[2][1]:!!EX[o[2]])))"), true);
+  // sources: https only, a mark, every fighter of the finder has an entry (an empty one says so in the profile)
+  assert.equal(a.run("Object.keys(FD).every(f=>Array.isArray(FD_Q[f]))&&Object.values(FD_Q).flat().every(q=>/^https:\\/\\//.test(q[1])&&['b','p'].includes(q[2]))"), true);
+});
+
+test("Teil 140 (22.12.2026): the turn – fighter combos in about two of three units (in turn, every combo comes back), drills by the week, at most three, nothing when it is calm", () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.limits=[];S.profile.birthYear=1992;S.weights=[];S.profile.myc=[];S.profile.level=2;S.sessions={};");
+  a.run("S.profile.sfoc={k:'lowk',start:'2026-11-02'};S.profile.sfF='Ernesto Hoost';");
+  const tys = ["T", "C", "P"];
+  const rows = [];
+  for (let i = 0; i < 27; i++) {
+    const ds = a.run(`iso(addDays(parse('2026-11-02'),${i}))`),
+      ty = tys[i % 3],
+      eq = ty === "P" ? "['partner']" : "['bag']";
+    rows.push(JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','${ty}','gym',${eq},{sport:'kickboxing',min:60});S.sessions['${ds}']=s;return JSON.stringify(s)})()`)));
+  }
+  const items = (s) => s.blocks.flatMap((b) => b.items);
+  // (Betreiber 22.12.2026: „wiederholt, aber nicht allzu intensiv“) of the units that could carry him two of three do
+  const q = rows.filter((s) => s.fdq),
+    car = q.filter((s) => items(s).some((x) => x.fc));
+  assert.ok(q.length >= 9, `${q.length}`);
+  q.forEach((s, i) => assert.equal(items(s).some((x) => x.fc), i % 3 !== 2, `unit ${i}`));
+  assert.ok(car.every((s) => items(s).filter((x) => x.fc).length === 1));
+  // his combos in turn: every one comes back, never the same twice in a row
+  const seq = car.map((s) => items(s).find((x) => x.fc).combo.join());
+  const pool = JSON.parse(a.run("JSON.stringify(fdPool('Ernesto Hoost','bag').map(c=>c[0].join()))"));
+  for (const c of pool) assert.ok(seq.filter((x) => x === c).length >= 1, c);
+  seq.forEach((c, i) => i && assert.notEqual(c, seq[i - 1]));
+  // the drills: in turn, the way follows the week (week 1 solo, week 2 bag or less, from week 3 the partner)
+  const dr = rows.filter((s) => s.type === "P").map((s) => items(s).find((x) => x.id === "fdrill"));
+  assert.ok(dr.every((d) => d), "every sparring unit one drill");
+  const wkOf = (ds) => +a.run(`sfState('${ds}').wk`);
+  const P = rows.map((s, i) => [a.run(`iso(addDays(parse('2026-11-02'),${i}))`), s]).filter(([, s]) => s.type === "P");
+  for (const [ds, s] of P) {
+    const d = items(s).find((x) => x.id === "fdrill");
+    if (wkOf(ds) === 1) assert.equal(d.m, "s", ds);
+    if (wkOf(ds) === 2) assert.ok(["s", "b"].includes(d.m), ds);
+  }
+  assert.ok(P.some(([ds, s]) => wkOf(ds) >= 3 && items(s).find((x) => x.id === "fdrill").m === "p"), "the partner from week 3");
+  // a fighter with more than three drills: at most three in one focus
+  a.run("S.sessions={};S.profile.sfF='Superbon';");
+  const di = new Set();
+  for (let i = 0; i < 24; i++) {
+    const ds = a.run(`iso(addDays(parse('2026-11-02'),${i}))`);
+    const s = JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','P','gym',['partner'],{sport:'kickboxing',min:60});S.sessions['${ds}']=s;return JSON.stringify(s)})()`));
+    const d = items(s).find((x) => x.id === "fdrill");
+    if (d) di.add(d.di);
+  }
+  assert.ok(a.run("FD.Superbon.dr.length") > 3);
+  assert.ok(di.size <= 3 && di.size >= 2, [...di].join());
+  // calm: a deload week takes everything out – combos, drills, exercises, the focus point
+  a.run("S.sessions={};S.profile.sfF='Ernesto Hoost';S.profile.dlOn=['2026-11-02'];loadCache={};");
+  assert.equal(a.run("weekLoad('2026-11-04').deload"), true);
+  for (const [ty, eq] of [["T", "['bag']"], ["P", "['partner']"]]) {
+    const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-04','${ty}','gym',${eq},{sport:'kickboxing',min:60}))`));
+    assert.ok(items(s).every((x) => !x.fc && x.id !== "fdrill" && !x.fx && !x.fw), ty);
+  }
+  a.run("S.profile.dlOn=[];loadCache={};");
+});
+
+test("Teil 140 (22.12.2026): his exercises – only when they serve the aim and fit, every second unit, with the fallback; the side kick over a chair", () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.limits=[];S.profile.birthYear=1992;S.weights=[];S.profile.myc=[];S.profile.level=2;S.sessions={};");
+  a.run("S.profile.sfoc={k:'far',start:'2026-11-02'};S.profile.sfF='Bill Wallace';");
+  const items = (s) => s.blocks.flatMap((b) => b.items);
+  const unit = (ds, ty, eq, loc = "home") => JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','${ty}','${loc}',${eq},{sport:'kickboxing',min:60});S.sessions['${ds}']=s;return JSON.stringify(s)})()`));
+  // the new exercise: catalogue id 179 at the end, chair at home, not with a hip or knee limit, drawn, coached, dosed
+  assert.equal(a.run("EX_KEYS[179]"), "mob.chair_side_kick");
+  assert.equal(a.run("EX['mob.chair_side_kick'].de"), "Sidekick über den Stuhl");
+  assert.equal(a.run("EX['mob.chair_side_kick'].eq"), "chair");
+  assert.ok(a.run("hasSketch('mob.chair_side_kick')&&!!EXTIPS['mob.chair_side_kick']"));
+  assert.match(a.run("doseTxt('mob.chair_side_kick',{key:'mob',min:10,items:[{}]})"), /je Seite 6–8/);
+  // it never comes in the random picks
+  a.run("delete S.profile.sfF;");
+  for (let i = 0; i < 20; i++) assert.ok(items(unit(`2026-11-${String(3 + i).padStart(2, "0")}`, ["T", "M", "C"][i % 3], "['chair','bag']")).every((x) => x.id !== "mob.chair_side_kick"));
+  // with Wallace and a chair at home: his exercise; without the chair: the fallback (chamber holds); every second unit
+  a.run("S.sessions={};S.profile.sfF='Bill Wallace';");
+  const sw = [];
+  for (let i = 0; i < 12; i++) {
+    const s = unit(a.run(`iso(addDays(parse('2026-11-02'),${i}))`), ["T", "C"][i % 2], "['chair','bag']");
+    sw.push([s.fdx || 0, items(s).filter((x) => x.fx).map((x) => x.id)]);
+  }
+  const elig = sw.filter(([q]) => q);
+  assert.ok(elig.length >= 6);
+  elig.forEach(([, x], i) => assert.equal(x.length, i % 2 ? 0 : 1, `unit ${i}`));
+  assert.ok(elig.some(([, x]) => x[0] === "mob.chair_side_kick"));
+  a.run("S.sessions={};");
+  const noChair = [];
+  for (let i = 0; i < 8; i++) noChair.push(...items(unit(a.run(`iso(addDays(parse('2026-11-02'),${i}))`), "T", "['bag']")).filter((x) => x.fx).map((x) => x.id));
+  assert.ok(noChair.length && noChair.every((x) => x !== "mob.chair_side_kick"), noChair.join());
+  // a hip limit: neither the chair kick nor the fallback when they do not fit; never an exercise that does not serve the aim
+  assert.equal(a.run("fdGoal('mob.chair_side_kick')&&fdGoal('mob.chamber_holds')&&!fdGoal('str.romanian_deadlift')"), true);
+  // Schilt: his deadlift does not serve the aim of the plan – only its fallback (glute bridges) may come
+  a.run("S.sessions={};S.profile.disc='k1';S.profile.sfoc={k:'far',start:'2026-11-02'};S.profile.sfF='Semmy Schilt';");
+  for (let i = 0; i < 10; i++) assert.ok(items(unit(a.run(`iso(addDays(parse('2026-11-02'),${i}))`), "S", "['weights','bb','bands']", "gym")).every((x) => x.id !== "str.romanian_deadlift" || !x.fx));
+  // the basic lifts and the strength of the technique focus stay
+  assert.ok(a.run("FD_KEEP.has('str.barbell_back_squat')&&FD_KEEP.has('str.bench_press')"));
+});
+
+test("Teil 140 (22.12.2026): what you see – the note on „Heute“, the line of the unit, the six sections with exercises and sources, ending the focus, the first-time hint, the focus point in the preparation", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.limits=[];S.profile.birthYear=1992;S.weights=[];S.profile.myc=[];S.profile.level=2;S.sessions={};");
+  assert.equal(a.run("fdChipHtml()"), "");
+  a.run("S.profile.sfoc={k:'far',start:'2026-11-02'};S.profile.sfF='Bill Wallace';");
+  assert.match(a.run("fdChipHtml()"), /data-fdp="open">Im Stil von Bill Wallace · Woche 1 von 4 · noch 28 Tage/);
+  // the sheet: six folded sections, his exercise with its fallback, the sources as links that open only on a tap
+  await a.click({ dataset: { fdp: "open" } });
+  let h = a.run("ui.sheet.html");
+  assert.match(h, /<summary>Kampfstil<\/summary>[\s\S]*<summary>Worauf achten<\/summary>[\s\S]*<summary>Typische Kombinationen<\/summary>[\s\S]*<summary>Taktische Drills<\/summary>[\s\S]*<summary>Fighterspezifische Trainingsübungen<\/summary>[\s\S]*<summary>Quellen<\/summary>/);
+  assert.doesNotMatch(h, /<details class="hq fdsec" open/);
+  assert.match(h, /Sidekick über den Stuhl<\/b><small>Ausweichübung: Ausholposition halten/);
+  assert.match(h, /<a href="https:\/\/www\.backkicks\.com\/\?p=1562" target="_blank" rel="noopener noreferrer">/);
+  assert.match(h, /data-sf="open">Schwerpunkt ändern[\s\S]*data-fdp="end">Schwerpunkt beenden/);
+  // the possibilities with their fallback (Dekkers: the round without a fixed bell)
+  assert.match(a.run("fdExHtml('Ramon Dekkers')"), /Möglichkeit:<\/i> Runde ohne festen Gong[\s\S]*Ausweichübung: eine normale Sandsackrunde/);
+  // no source found: it says so
+  assert.match(a.run("fdSrcHtml('Kim Tae-hun')"), /Keine belastbare öffentliche Quelle/);
+  // ending: asked once, then the focus ends
+  await a.click({ dataset: { fdp: "end" } });
+  assert.match(a.run("ui.sheet.html"), /Den Schwerpunkt im Stil von Bill Wallace beenden\?[\s\S]*data-sf="auto"/);
+  a.run("sfAction('auto')");
+  assert.equal(a.run("S.profile.sfoc"), null);
+  assert.equal(a.run("fdChipHtml()"), "");
+  // the first time from the finder: one sentence where he shows up (only once)
+  a.run("S.profile.sport='boxing';delete S.profile.fdHint;");
+  a.run("sfAction('pick:far','Muhammad Ali')");
+  assert.match(a.run("ui.sheet.html"), /Dein Fighter erscheint ab jetzt in einzelnen Runden/);
+  a.run("sfAction('pick:far','Muhammad Ali')");
+  assert.doesNotMatch(a.run("ui.sheet.html"), /Dein Fighter erscheint/);
+  // the line of a unit and the focus point in the preparation
+  a.run("S.profile.sport='kickboxing';S.profile.sfoc={k:'far',start:'2026-11-02'};S.profile.sfF='Bill Wallace';S.sessions={};");
+  a.run("S.sessions['2026-11-02']=buildSession('2026-11-02','T','home',['bag','chair'],{sport:'kickboxing',min:60});");
+  assert.match(a.run("fdTodayHtml(S.sessions['2026-11-02'])"), /Fighter heute \(Bill Wallace\): Runde \d+ \(Kombi\)/);
+  const prep = JSON.parse(a.run("JSON.stringify(S.sessions['2026-11-02'].blocks.flatMap(b=>b.items).find(x=>x.id==='pre.focus_prep'))"));
+  assert.ok(prep.fw && prep.fwf === "Bill Wallace");
+  assert.match(a.run(`prepLines(S.sessions['2026-11-02'],${JSON.stringify(prep)}).join('|')`), /Im Stil von Bill Wallace: /);
+  // English
+  a.run("S.profile.lang='en';");
+  assert.match(a.run("fdChipHtml()"), /In the style of Bill Wallace · week 1 of 4 · 28 days left/);
+  assert.match(a.run("fdTodayHtml(S.sessions['2026-11-02'])"), /Fighter today \(Bill Wallace\): round \d+ \(combo\)/);
+  // help: one question on the fighter focus, DE and EN
+  assert.match(a.run("JSON.stringify(helpT().q.fighter)"), /fighter focus/);
+});
+
+test("Teil 140 (22.12.2026): the questionnaire – a trait nobody documented counts half, „matches x of y traits“, more known traits win a tie", () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'wt'});S.weights=[];");
+  const m = JSON.parse(a.run("JSON.stringify(styleMatch({d:'l',r:'c',a:'f',b:'h'},'taekwondo'))"));
+  for (const x of m) {
+    assert.equal(x.n, 4);
+    assert.ok(x.same.length <= x.n && x.known <= x.n);
+  }
+  // Kim Tae-hun (four empty traits) no longer reaches 100 % with only one known trait answered
+  const k = JSON.parse(a.run("JSON.stringify(STY_F.taekwondo.find(f=>f.n==='Kim Tae-hun'))"));
+  const nul = ["d", "r", "a", "b", "t", "o", "z", "x"].filter((q) => k[q] == null);
+  if (nul.length >= 2) {
+    const ans = { [nul[0]]: "l", [nul[1]]: "c" };
+    const kk = Object.keys(k).find((q) => ["d", "r", "a", "t", "o", "z", "b"].includes(q) && k[q] != null);
+    ans[kk] = k[kk];
+    const r = JSON.parse(a.run(`JSON.stringify(styleMatch(${JSON.stringify(ans)},'taekwondo'))`));
+    for (const x of r) if (x.f.n === "Kim Tae-hun") assert.ok(x.pct < 100, `${x.pct}`);
+  }
+  // the label in the finder
+  a.run("ui.sheet={kind:'guide',id:'styles',sty:{d:'l',r:'c',a:'f'}};");
+  assert.match(a.run("guideSheetHtml(ui.sheet)"), /<small>\d+ % · passt in \d von 3 Merkmalen<\/small>/);
 });

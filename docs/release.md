@@ -311,3 +311,4 @@ Prod-Stand mit der echten Sicherung geprüft. Details in [implementation-status.
 | 22.12. | Teil 136 – Fighter-Erweiterung: vier Abschnitte je Kämpfer (Stil, Worauf achten, Kombis, Drills), recherchierte Kombis, ITF-Profil, neue Techniken, Kombis/Drills im Training | 439 |
 | 22.12. | Teil 137 – Fußfeger in allen WAKO-Disziplinen (auch K1), Superbons Konter-Fußfeger als Drill; Box-Baukasten nur mit Schlägen, Abwehr und Fußarbeit; Abhärtung „Rumpf an den Sack“ entfernt | 440 |
 | 22.12. | Teil 138 – „Meine Kombis“ von „App & Daten“ nach „Über mich“ | 441 |
+| 22.12. | Teil 139 – „Seitschritt, Kick in den Winkel“ (Kickboxen und Taekwondo) mit Switch Kick in die offene Vorderseite | 442 |

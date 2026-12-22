@@ -333,7 +333,7 @@
           ],
           [
             "K1 Style · Ring",
-            "Low Kicks, Knie zu Beinen, Körper und Kopf, ein kurzer Clinch für einen einzelnen Kniestoß, auch der gedrehte Backfist ist erlaubt. Ellbogen sind verboten. Die härteste WAKO-Disziplin.",
+            "Low Kicks, Knie zu Beinen, Körper und Kopf, auch der gedrehte Backfist ist erlaubt; ab 01.01.2027 ohne Clinch und Halten, auch nicht mehr kurz für ein Knie (WAKO-Beschluss vom 20.03.2026) – Ringzeit trainiert das Knie schon jetzt ohne Festhalten. Ellbogen sind verboten. Die härteste WAKO-Disziplin.",
           ],
           [
             "Musical Forms",
@@ -372,7 +372,7 @@
           ],
           [
             "K1 style · ring",
-            "Low kicks, knees to legs, body and head, a short clinch for a single knee, and the spinning backfist is allowed. Elbows are banned. The hardest WAKO discipline.",
+            "Low kicks, knees to legs, body and head, and the spinning backfist is allowed; from 1 Jan 2027 without clinching or holding, not even briefly for a knee (WAKO decision of 20 Mar 2026) – Ringzeit already trains the knee without holding. Elbows are banned. The hardest WAKO discipline.",
           ],
           [
             "Musical forms",

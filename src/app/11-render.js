@@ -342,7 +342,7 @@
       simple = simpleView(),
       pr = promptsList();
     // (Teil 130) „Deine erste Woche“ first while it is open – in the simple view too; then the season cards
-    cards.push(starterHtml(), ...pr.season, blockAsk ? bh : "", sfHtml(), packCardHtml(), hintOn("weekcheck") ? weekCheckHtml() : "", ...pr.list);
+    cards.push(starterHtml(), ...pr.season, blockAsk ? bh : "", sfHtml(), fdChipHtml(), packCardHtml(), hintOn("weekcheck") ? weekCheckHtml() : "", ...pr.list);
     if (ph.phase !== "base") {
       let extra = "";
       if (isPrep(ph)) {

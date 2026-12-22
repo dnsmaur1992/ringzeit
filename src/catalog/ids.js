@@ -193,6 +193,8 @@ export const EX_KEYS = [
   "pow.jump_squat_180", // 177
   // Teil 125 (17.12.2026): skippings with punches – the direction is called every 20–30 s
   "cond.skip_punches", // 178
+  // Teil 140 (22.12.2026): the side kick over a chair – lifting the leg from a neutral stance (Wallace)
+  "mob.chair_side_kick", // 179
 ];
 const LEGACY = new Map(EX_KEYS.map((k, i) => [k, i]));
 /** old numeric id → stable id (anything else is returned unchanged) */

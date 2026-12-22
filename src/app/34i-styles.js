@@ -60,7 +60,6 @@
       {"n": "Raymond Daniels", "d": "l", "r": "b", "w": "k", "s": null, "z": "g", "t": "s", "a": "f", "x": "spin", "b": null, "o": "o", "y": null, "kg": "m", "watch": ["Explosive Ein- und Ausgänge aus großer Distanz, Drehkicks.", "Explosive entries and exits from long range, spinning kicks."], "disc": ["lc"]},
     ],
     taekwondo: [
-      {"n": "Steven López", "d": "l", "r": "c", "w": "k", "s": null, "z": "g", "t": "s", "a": "f", "x": "cut", "b": null, "o": "o", "y": null, "kg": "m", "watch": ["Das vordere Bein als Waffe (Cut-Kick), Distanz halten.", "The lead leg as a weapon (cut kick), keeping distance."]},
       {"n": "Aaron Cook", "d": "l", "r": "b", "w": "k", "s": null, "z": "g", "t": "v", "a": "f", "x": "cut", "b": null, "o": "o", "y": null, "kg": "m", "watch": ["Viel mit dem vorderen Bein, ruhige Distanzarbeit.", "Lots of lead-leg work, calm distance control."]},
       {"n": "Zhao Shuai", "d": "l", "r": "b", "w": "k", "s": null, "z": "g", "t": "v", "a": "f", "x": "cut", "b": null, "o": "o", "y": null, "kg": "l", "watch": ["Lange Beine nutzen: Cut-Kick mit dem vorderen Bein, Distanz halten.", "Using long legs: cut kick with the lead leg, keeping distance."]},
       {"n": "Kim Tae-hun", "d": "m", "r": "b", "w": "k", "s": null, "z": "g", "t": "v", "a": "f", "x": "cut", "b": null, "o": null, "y": null, "kg": "l", "watch": ["Schnelles vorderes Bein, viele Punkte aus kleinen Aktionen.", "A fast lead leg, many points from small actions."]},
@@ -188,8 +187,10 @@
         [...STY_KEYS, "g"].forEach((k) => {
           const v = k === "g" ? ans.g || styOwnKg() : ans[k],
             fv = k === "g" ? f.kg : f[k];
-          if (!v || fv == null) return;
+          if (!v) return;
           max += STY_W[k];
+          // (Teil 140) a trait nobody could document counts half – neutral, instead of falling out of the count
+          if (fv == null) return (pts += STY_W[k] / 2), undefined;
           if (v === fv) {
             pts += STY_W[k];
             same.push(k);
@@ -197,9 +198,12 @@
         });
         const pct = max ? Math.round((100 * pts) / max) : 0;
         // kickboxing: a fighter of your own discipline comes first when it fits about as well
-        return { f, pts, pct, same, rank: pct + (sp === "kickboxing" && f.disc && f.disc.includes(disc) ? 5 : 0) };
+        // (Teil 140) how many of your answers he matches exactly, and how many traits are known of him (the tie-break)
+        const asked = [...STY_KEYS, "g"].filter((k) => (k === "g" ? ans.g || styOwnKg() : ans[k])),
+          known = asked.filter((k) => (k === "g" ? f.kg : f[k]) != null).length;
+        return { f, pts, pct, same, n: asked.length, known, rank: pct + (sp === "kickboxing" && f.disc && f.disc.includes(disc) ? 5 : 0) };
       })
-      .sort((a, b) => b.rank - a.rank || b.pts - a.pts)
+      .sort((a, b) => b.rank - a.rank || b.pts - a.pts || b.known - a.known)
       .slice(0, 3);
   }
   /* the Ringzeit focus that fits what the fighter does best – the first of his traits whose focus is open to you (sport,
@@ -269,7 +273,7 @@
           run = fk && sfOn(iso(today())) === fk && (!fdKnown(S.profile.sfF) || S.profile.sfF === f.n),
           btn = fk ? (run ? `<p class="sub">${esc(T.sfRun)}</p>` : `<button type="button" class="btn sec" data-sty="sf:${fk}" data-styf="${esc(f.n)}" style="align-self:flex-start">${esc(T.sfSet)}</button>`) : "";
         // (Teil 136) the four folded sections: style, focus points, typical combos (with „übernehmen“), tactical drills
-        h += `<div class="gsec"><b>${esc(f.n)}</b> <small>${m.pct} %</small>${same.length ? `<p><i>${esc(T.same)}:</i> ${esc(same.join(", "))}</p>` : ""}<p><i>${esc(T.watch)}:</i> ${esc(f.watch[lg === "de" ? 0 : 1])}</p><p class="sub">${esc(T.search(f.n))}${fn ? ` · ${esc(T.focus)}: ${esc(fn)}` : ""}</p>${btn}${FD[f.n] ? fdSecs(f.n, sp, o) : styCbBtn(f, sp)}</div>`;
+        h += `<div class="gsec"><b>${esc(f.n)}</b> <small>${m.pct} % · ${esc(fdT().match(m.same.length, m.n))}</small>${same.length ? `<p><i>${esc(T.same)}:</i> ${esc(same.join(", "))}</p>` : ""}<p><i>${esc(T.watch)}:</i> ${esc(f.watch[lg === "de" ? 0 : 1])}</p><p class="sub">${esc(T.search(f.n))}${fn ? ` · ${esc(T.focus)}: ${esc(fn)}` : ""}</p>${btn}${FD[f.n] ? fdSecs(f.n, sp, o) : styCbBtn(f, sp)}</div>`;
       }
       h += `<p class="sub">${esc(T.sfHow)}</p>`;
       // (Teil 133) the combos in the style of the fighters

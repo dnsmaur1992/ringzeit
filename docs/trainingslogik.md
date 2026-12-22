@@ -534,3 +534,29 @@ Grundübungen der Krafteinheit, die Schwerpunkt-Kraftlisten und die Kicker-Beweg
   lange Distanz als ein Teil der Grundlagenausdauer. Bevorzugt werden in LC/FC außerdem Standbein- und Sidekick-Kraft
   (Kick-Hold, Wadenheben einbeinig, Copenhagen, Seitstütz), Kick-Intervalle und leichte Beinarbeit, 90/90-Hüftwechsel,
   Kick-Halten und kontrollierte Beinschwünge.
+
+## Teil 140: Fighter-Vertiefung (22.12.2026)
+
+Grundlage ist das Konzeptdokument „Fighter-Vertiefung“. Freigegeben am 22.12.2026 um 12:54. Entscheidungen von 12:53: Steven López kommt raus; Kombis werden wiederholt, aber nicht zu intensiv; Fighter-Übungen kommen nur, wenn sie dem Gesamtziel dienen; Möglichkeiten erscheinen jeweils mit Ausweichübung.
+
+- **Reihum statt Zufall:** Von den Technik-Einheiten, die eine Fighter-Kombi tragen könnten, tragen sie zwei von dreien, die dritte bleibt frei. Die Kombis kommen nacheinander, so kommt jede wieder. Pro Einheit gibt es höchstens eine.
+  - Woche 1 bevorzugt die Schattenrunde, Woche 2 den Sandsack, ab Woche 3 die Pratzen.
+  - Gezählt wird ab dem Start des Schwerpunkts, mit den Markierungen `fdq`/`fdp`/`fdx` an der Einheit.
+- **Drills:** Sie kommen reihum. Pro 4-Wochen-Schwerpunkt sind höchstens 3 Drills eines Fighters in der Rotation. Der Modus folgt der Woche: Woche 1 solo, Woche 2 Sandsack, ab Woche 3 Partner, aber nie mehr, als die Einheit hat.
+- **Ruhe:** In der Entlastungswoche, im Taper, in der Erholung, in der Prüfungsphase und bei „Form halten“ gibt es keine Fighter-Inhalte. Das gilt jetzt auch für die Kombis; vorher galt es nur für die Drills.
+- **Übungen:** Eine Übung pro Einheit kann eine Fighter-Übung werden, und das nur in jeder zweiten Einheit, in der es möglich wäre.
+  - Getauscht wird nur innerhalb derselben Art.
+  - Die Fighter-Übung muss dem Ziel dienen. Das heißt: Sie steht in FOCUS_STR, SPORT_FOCUS oder der Kicker-Beweglichkeit. Außerdem muss sie zu Ort, Ausrüstung, Einschränkungen und Alter passen (`okEx`).
+  - Passt sie nicht, kommt ihre Ausweichübung oder gar nichts.
+  - Unangetastet bleiben die Grundübungen, die Kraft des Technik-Schwerpunkts, die feste Reihenfolge der Kicker-Beweglichkeit, die Vorbereitung und die Intervallformen.
+- **Neue Übung** `mob.chair_side_kick` (Katalog-Id 179): Sidekick über den Stuhl, nach Vorgabe des Betreibers. Sie kommt nur zu Hause, mit Stuhl und nur über den Fighter-Schwerpunkt (Wallace). Nicht mit Hüft- oder Knieeinschränkung, nie im Boxen. Ausweichübung: Ausholposition halten.
+- **Tipps:** Der Tipp einer Fighter-Kombirunde gehört zu genau dieser Kombi (`FD_CT`). Ohne eigenen Tipp bleibt einer seiner allgemeinen Tipps.
+- **Vorbereitung:** Sie nennt einen seiner „Worauf achten“-Punkte, an jedem Tag einen anderen.
+- **Seiten:** Die Seiten einer Fighter-Kombi gelten nur, solange sein Schwerpunkt läuft.
+- **Fragebogen:** Ein Merkmal, das beim Fighter nicht belegt ist, zählt halb statt gar nicht. Angezeigt wird „passt in x von y Merkmalen“. Bei Gleichstand gewinnt der Fighter mit mehr bekannten Merkmalen.
+- **Oberfläche:**
+  - Auf „Heute“ erscheint der Hinweis „Im Stil von … · Woche x von 4 · noch n Tage“. Er öffnet das Profil mit „Schwerpunkt ändern“ und „Schwerpunkt beenden“ (mit Rückfrage).
+  - Die Einheit zeigt die Zeile „Fighter heute“.
+  - Das Profil hat 6 Abschnitte: dazu kommen „Fighterspezifische Trainingsübungen“ (jeweils mit Ausweichübung und den Möglichkeiten) und „Quellen“ (Links mit `rel="noopener noreferrer"`, belegt/prüfen).
+  - Nach der ersten Fighter-Wahl erscheint einmal ein Satz dazu.
+- **Lesetext WAKO-Disziplinen:** K1 Style ab 01.01.2027 ohne Clinch und Halten (Beschluss vom 20.03.2026).

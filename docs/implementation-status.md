@@ -2636,3 +2636,16 @@ Betreiber 22.12.2026: „ich würde ‚Meine Kombinationen‘ von App und Daten 
 - **Test geändert (mit Begründung):** „Teil 131 Profil eine Ebene tiefer“ erwartet „Meine Kombis“ jetzt als fünften Punkt
   unter „Über mich“ und nicht mehr unter „App & Daten“ (Umzug auf Betreiber-Wunsch). Neuer Test „Teil 138“. Tests 441.
   Baseline unverändert.
+
+## Teil 139: „Seitschritt, Kick in den Winkel“ mit Switch Kick (22.12.2026)
+
+Betreiber 22.12.2026 (Bildschirmfoto der Winkelrunde): „Kommt der Kick nicht hier mit der falschen Seite? Warum mit dem
+hinteren Bein und nicht mit dem vorderen?“ – Entscheidung: Switch Kick, Taekwondo genauso.
+
+- Nach dem Seitschritt zur Seite seiner Führhand traf das hintere Bein seine gedeckte Führhand-Seite, eher Richtung Rücken.
+  Jetzt: kurz die Auslage wechseln, dann Roundhouse mit dem jetzt hinteren Bein (dem vorherigen vorderen) in seine
+  offene Vorderseite – Kickboxen „Seitschritt, Kick in den Winkel“ (Chips: Jab › Seitschritt raus › Switch-Roundhouse),
+  Taekwondo „Seitschritt, Tritt in den Winkel“ (Seitschritt › Stellungswechsel › Halbkreistritt). Texte, Chips und
+  Animation (Wechsel, dann Kick) angepasst; wegen des Wechselsprungs nicht bei Sprunggelenk-Einschränkung (wie „Shift in
+  den Kick“). Stufe unverändert ab „Kurze Kombinationen sicher“.
+- Neuer Test „Teil 139“. Tests 442. Baseline unverändert.

@@ -36,6 +36,8 @@ export const BOX_NO_EX = new Set([
   "warm.skip_step_footwork",
   "str.band_side_kick",
   "cond.iv_shadow_range",
+  // Teil 140: the side kick over a chair
+  "mob.chair_side_kick",
   "cond.kick_intervals",
   "str.single_leg_kick_hold",
   "str.cable_woodchop",
