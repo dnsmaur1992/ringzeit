@@ -83,7 +83,8 @@
       show = rest ? items[tm.round] : cur,
       nxt = items[tm.round + (rest ? 1 : 0)],
       info = roundInfo(show, !rest && tm.phase === "work" ? itemWork(tm, tm.round) - tm.left : 0),
-      sk = show && show.k === "ex" && hasSketch(show.id),
+      // (Teil 142) + the rounds without a combination (footwork, rope, bounce)
+      sk = show ? itemSk(show) : null,
       big = tm.phase !== "work";
     // rest is green, the lead-in brass, the round in the session colour
     el.style.setProperty(
@@ -100,7 +101,7 @@
    <div class="mid"><span class="ph" id="fph"></span><span class="clk" id="fclock">${fmt(tm.left)}</span><span class="sub">${(rb.pblk ? t("pBlk").of : t("roundOf"))(Math.min(tm.round, tm.total), tm.total)}</span></div></div>`;
       const lbl = rest ? t("nextLbl") : info.label || t("roundOf")(Math.min(tm.round, tm.total), tm.total);
       // Teil 95: the combination right under the title – the description below it (on a small phone the chips were under the controls)
-      h += `<div class="fcur${sk ? (big ? " skb" : " sks") : ""}">${sk && big ? `<div class="fsk">${sketchSvg(EX[show.id].key, true)}</div>` : ""}<div class="fct"><small>${esc(lbl)}</small><b>${esc(info.title)}</b>${info.combo || (info.item && info.item.ang) ? `<div id="fcall">${info.item ? reactHtml(info.item) : comboHtml(info.combo)}</div>` : ""}<p>${esc(info.desc)}</p>${!rest && cmdOf(show) ? `<div class="ftcall cmdcall" id="cmdcall" aria-live="polite">${tm.phase === "work" && tm.running ? esc(tm.cmdTxt || "") : ""}</div>` : ""}</div>${sk && !big ? `<div class="fsk">${sketchSvg(EX[show.id].key, true)}</div>` : ""}</div>`;
+      h += `<div class="fcur${sk ? (big ? " skb" : " sks") : ""}">${sk && big ? `<div class="fsk">${sketchSvg(sk, true)}</div>` : ""}<div class="fct"><small>${esc(lbl)}</small><b>${esc(info.title)}</b>${info.combo || (info.item && info.item.ang) ? `<div id="fcall">${info.item ? reactHtml(info.item) : comboHtml(info.combo)}</div>` : ""}<p>${esc(info.desc)}</p>${!rest && cmdOf(show) ? `<div class="ftcall cmdcall" id="cmdcall" aria-live="polite">${tm.phase === "work" && tm.running ? esc(tm.cmdTxt || "") : ""}</div>` : ""}</div>${sk && !big ? `<div class="fsk">${sketchSvg(sk, true)}</div>` : ""}</div>`;
       h += `<div class="fnext">${nxt ? `${t(rest ? "afterLbl" : "nextLbl")}: <b>${esc(roundInfo(nxt).title)}</b>` : t("lastRound")}</div>`;
       h += `<div class="fctl"><button type="button" class="s" data-fx="prev" aria-label="${flowText().previous}" ${tm.round <= 1 ? "disabled" : ""}>${ICO.prev}</button><button type="button" class="m" data-fx="go" id="fgo"></button><button type="button" class="s" data-fx="next" aria-label="${flowText().nextRound}" ${tm.round >= tm.total ? "disabled" : ""}>${ICO.next}</button></div>`;
     }

@@ -342,7 +342,7 @@
   function examRow(x, n, eq, lbl = true) {
     const st = gpState(x.id),
       lg = S.profile.lang;
-    return `<div class="ex"><span class="num">${pad(n + 1)}</span><div class="tx">${lbl ? `<span class="last">${t("exBlk")[x.b]}${x.s !== targetStage() ? ` · ${t("exStage")(x.s)}` : ""}</span><br>` : ""}${SDTIPS[x.id] || TH_TOPIC[x.id] ? `<button type="button" class="exn" ${SDTIPS[x.id] ? "data-sdinfo" : "data-th"}="${x.id}"><b>${esc(x[lg])}</b><span class="exi" aria-hidden="true">i</span></button>` : `<b>${esc(x[lg])}</b>`}${eq ? `<div>${esc(examDrill(x, eq))}</div>` : ""}</div><button type="button" class="gpst s${st}" data-gp="${x.id}" aria-label="${t("gpLbl")[st]}">${t("gpLbl")[st]}</button></div>`;
+    return `<div class="ex"><span class="num">${pad(n + 1)}</span><div class="tx">${lbl ? `<span class="last">${t("exBlk")[x.b]}${x.s !== targetStage() ? ` · ${t("exStage")(x.s)}` : ""}</span><br>` : ""}${SDTIPS[x.id] || TH_TOPIC[x.id] ? `<button type="button" class="exn" ${SDTIPS[x.id] ? "data-sdinfo" : "data-th"}="${x.id}"><b>${esc(x[lg])}</b><span class="exi" aria-hidden="true">i</span></button>` : examAnimBtn(x) || `<b>${esc(x[lg])}</b>`}${eq ? `<div>${esc(examDrill(x, eq))}</div>` : ""}</div><button type="button" class="gpst s${st}" data-gp="${x.id}" aria-label="${t("gpLbl")[st]}">${t("gpLbl")[st]}</button></div>`;
   }
   function renderExam() {
     const b = beltIdx(),

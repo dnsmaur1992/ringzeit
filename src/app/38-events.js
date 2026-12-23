@@ -323,6 +323,12 @@
       return openSheet({ kind: "hard", id, h: hh === "h" });
     }
     if (ds.sdinfo) return openSheet({ kind: "sd", id: ds.sdinfo });
+    // (Teil 142) the picture of a hardening-free item (round, run, test, grading part) and the grading animations
+    if (ds.skshow) return openSheet({ kind: "show", title: ds.skt || "", html: skShowHtml(ds.skshow, ds.skd) });
+    if (ds.excb) {
+      const x = examItem(ds.excb);
+      return openSheet({ kind: "show", title: x ? x[S.profile.lang] : "", html: examCbHtml(ds.excb) });
+    }
     if (ds.th) return openSheet({ kind: "th", id: ds.th, mode: "cards" });
     if (ds.thq || ds.tha) {
       const o = ui.sheet;

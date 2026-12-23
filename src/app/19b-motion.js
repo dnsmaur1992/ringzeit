@@ -46,11 +46,11 @@
     if (x < 0.8) return 1;
     return 1 - mvEase((x - 0.8) / 0.2);
   }
-  function mvLayer(q, props) {
+  function mvLayer(q, props, mate = "", gl = false) {
     return `${(props || [])
       .filter((x) => !SK_FRONT.has(x[0]))
       .map(skProp)
-      .join("")}${skFigure(q)}${(props || [])
+      .join("")}${mate}${skFigure(q, null, null, gl)}${(props || [])
       .filter((x) => SK_FRONT.has(x[0]))
       .map(skProp)
       .join("")}`;
@@ -399,11 +399,13 @@
   const cbUnit = (c) => (c.some(tkdKey) ? { sport: "taekwondo", tstyle: tkdUnitStyle() } : { sport: "kickboxing" });
   // (Teil 100: ex = the defences and the partner's attacks of the round – explained under the animation)
   function cbSheetHtml(c, ex = {}) {
-    const sd = sides(c),
+    // (Teil 142) ex.sd: the sides as a grading item names them (vorne/hinten) – only where the technique has a side
+    const sd0 = sides(c),
+      sd = ex.sd ? sd0.map((x, i) => (x && ex.sd[i] ? ex.sd[i] : x)) : sd0,
       L = S.profile.lang === "de",
       tkd = c.some(tkdKey),
       nm = c.map((x, i) => (sd[i] ? techNm(x) + " · " + sideLbl(sd[i]) : techNm(x)));
-    return `<div class="cbanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}" data-nm="${esc(nm.join("|"))}"${tkd ? ' data-gl="0"' : ""} role="img" aria-label="${esc(c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, !tkd)}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c)}<p class="sub">${L ? "Zeitlupe, in Schleife. Seitenansicht, Auslage links vorn: hell = hinten, grau = vorne." : "Slow motion, on a loop. Side view, left foot forward: light = rear, grey = lead."}</p>${tkd ? "" : termsHtml(c, ex)}</div>`;
+    return `<div class="cbanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}" data-nm="${esc(nm.join("|"))}"${tkd ? ' data-gl="0"' : ""} role="img" aria-label="${esc(c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, !tkd)}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c, ex.sd ? sd : undefined)}<p class="sub">${L ? "Zeitlupe, in Schleife. Seitenansicht, Auslage links vorn: hell = hinten, grau = vorne." : "Slow motion, on a loop. Side view, left foot forward: light = rear, grey = lead."}</p>${tkd ? "" : termsHtml(c, ex)}</div>`;
   }
   /* ---- the one loop ---- */
   const MV = { raf: 0, last: 0 };
@@ -445,7 +447,8 @@
         }
         const T = k.slow ? 8000 : 2800,
           u = mvPhase((now % T) / T);
-        g.innerHTML = mvLayer(mvLerp(k.a, k.b, u), mvProps(k.props, k.pb || k.props, u));
+        // (Teil 142) the partner moves along, grey and behind
+        g.innerHTML = mvLayer(mvLerp(k.a, k.b, u), mvProps(k.props, k.pb || k.props, u), k.m ? skFigure(mvLerp(k.m.a, k.m.b || k.m.a, u), SD_PAL, null, !!k.m.gl, true) : "", !!k.gl);
         if (!el.classList.contains("live")) el.classList.add("live");
         return;
       }

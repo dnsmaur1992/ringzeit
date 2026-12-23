@@ -575,7 +575,8 @@
       const it = b.items[st.ni],
         dose = stepDose(sess, st),
         desc = stepDesc(sess, st),
-        sk = it && EX[it.id] && hasSketch(it.id) && st.kind !== "sets";
+        // (Teil 142) hardening, runs and rounds without a combination have their picture too
+        sk = st.kind !== "sets" ? itemSk(it) : null;
       const timerHere = tm && !tm.done && tm.key === `${st.bi}.${st.ni}` && (tm.restOnly || tm.tracked);
       // idle ring shows the time of the first work phase instead of 0:00
       const idlePlan = st.kind === "timed" || timedSets(st, sess) ? exerciseTiming(sess, st.bi, st.ni, undefined, st.lap || 0) : null,
@@ -597,12 +598,12 @@
               x = b.items[ni],
               d2 = stepDose(sess, s2),
               t2 = stepDesc(sess, s2),
-              sk2 = x && EX[x.id] && hasSketch(x.id);
-            return `<div class="pdc ${who}"><span class="pdw">${who.toUpperCase()}</span>${sk2 ? `<div class="fsk">${sketchSvg(EX[x.id].key, true)}</div>` : ""}<b>${esc(itemTitle(sess, st.bi, ni))}${who === "a" && done ? " ✓" : ""}</b>${d2 ? `<span class="dose">${esc(d2)}</span>` : ""}${t2 ? `<p>${esc(t2)}</p>` : ""}</div>`;
+              sk2 = itemSk(x);
+            return `<div class="pdc ${who}"><span class="pdw">${who.toUpperCase()}</span>${sk2 ? `<div class="fsk">${sketchSvg(sk2, true)}</div>` : ""}<b>${esc(itemTitle(sess, st.bi, ni))}${who === "a" && done ? " ✓" : ""}</b>${d2 ? `<span class="dose">${esc(d2)}</span>` : ""}${t2 ? `<p>${esc(t2)}</p>` : ""}</div>`;
           };
         h += `<div class="pcard${done ? " done" : ""}">${small ? `<small>${esc(small)}</small>` : ""}<div class="pduo">${side("a", st.ni)}${side("b", bk)}</div></div>`;
       } else {
-      h += `<div class="pcard${done ? " done" : ""}">${sk ? `<div class="fsk">${sketchSvg(EX[it.id].key, true)}</div>` : ""}${small ? `<small>${esc(small)}</small>` : ""}<b>${esc(stepTitle(sess, st))}${done ? " ✓" : ""}</b>${dose ? `<span class="dose">${esc(dose)}</span>` : ""}${st.bi != null && st.ni != null && !done ? altBtn(sess, st.bi, st.ni) : ""}${desc ? `<p>${esc(desc)}</p>` : ""}`; // fitness gym: "Gerät wechseln" next to exercise and target
+      h += `<div class="pcard${done ? " done" : ""}">${sk ? `<div class="fsk">${sketchSvg(sk, true)}</div>` : ""}${small ? `<small>${esc(small)}</small>` : ""}<b>${esc(stepTitle(sess, st))}${done ? " ✓" : ""}</b>${dose ? `<span class="dose">${esc(dose)}</span>` : ""}${st.bi != null && st.ni != null && !done ? altBtn(sess, st.bi, st.ni) : ""}${desc ? `<p>${esc(desc)}</p>` : ""}`; // fitness gym: "Gerät wechseln" next to exercise and target
       // Federn & Antritt: the command of the moment, big (the same word that is said)
       // preparation for the focus: guiding sentence, the parts, and "Direkt los" (17.11.2026)
       if (isFocusPrep(it)) {
@@ -1178,10 +1179,10 @@
           .map((k) => `<button type="button" data-tsport="${k}" aria-pressed="${tsp === k}">${sportLabel(k)}</button>`)
           .join("")}</div>${techOnly ? `<span class="sub">${t("tecOnlyH")(sportLabel(tsp))}</span>` : ""}</div>`;
       if (!techOnly) {
-      h += `<div class="field"><span class="lab">${t("cats").str}</span><span class="how">${t("tDesc").str}</span><div class="inline"><input id="tStr" type="number" inputmode="numeric" min="0" max="200" value="${d.str ?? ""}"><span class="u">${t("tUnit").str}</span></div></div>`;
-      h += `<div class="field"><span class="lab">${t("cats").spd}</span><span class="how">${t("tDesc").spd}</span><div class="inline"><input id="tSpd" type="number" inputmode="numeric" min="0" max="100" value="${d.spd ?? ""}"><span class="u">${t("tUnit").spd}</span></div></div>`;
-      h += `<div class="field"><span class="lab">${t("cats").end}</span><span class="how">${t("tDesc").end}</span><div class="inline"><input id="tEndM" type="number" inputmode="numeric" min="5" max="40" placeholder="12" value="${d.endM ?? ""}"><span class="u">:</span><input id="tEndS" type="number" inputmode="numeric" min="0" max="59" placeholder="30" value="${d.endS ?? ""}"><span class="u">${t("tUnit").end}</span></div></div>`;
-      h += `<div class="field"><span class="lab">${t("cats").flx}</span><span class="how">${t("tDesc")[mainSport() === "boxing" ? "flxBox" : "flx"]}</span><div class="seg g5">${t(
+      h += `<div class="field"><span class="lab">${skShowBtn(TEST_SK.str, t("cats").str, t("tDesc").str)}</span><span class="how">${t("tDesc").str}</span><div class="inline"><input id="tStr" type="number" inputmode="numeric" min="0" max="200" value="${d.str ?? ""}"><span class="u">${t("tUnit").str}</span></div></div>`;
+      h += `<div class="field"><span class="lab">${skShowBtn(TEST_SK.spd, t("cats").spd, t("tDesc").spd)}</span><span class="how">${t("tDesc").spd}</span><div class="inline"><input id="tSpd" type="number" inputmode="numeric" min="0" max="100" value="${d.spd ?? ""}"><span class="u">${t("tUnit").spd}</span></div></div>`;
+      h += `<div class="field"><span class="lab">${skShowBtn(TEST_SK.end, t("cats").end, t("tDesc").end)}</span><span class="how">${t("tDesc").end}</span><div class="inline"><input id="tEndM" type="number" inputmode="numeric" min="5" max="40" placeholder="12" value="${d.endM ?? ""}"><span class="u">:</span><input id="tEndS" type="number" inputmode="numeric" min="0" max="59" placeholder="30" value="${d.endS ?? ""}"><span class="u">${t("tUnit").end}</span></div></div>`;
+      h += `<div class="field"><span class="lab">${skShowBtn(TEST_SK[mainSport() === "boxing" ? "flxBox" : "flx"], t("cats").flx, t("tDesc")[mainSport() === "boxing" ? "flxBox" : "flx"])}</span><span class="how">${t("tDesc")[mainSport() === "boxing" ? "flxBox" : "flx"]}</span><div class="seg g5">${t(
         "flxOpt",
       )
         .map((x, i) => `<button type="button" data-tf="${i + 1}" aria-pressed="${d.flx === i + 1}">${x}</button>`)

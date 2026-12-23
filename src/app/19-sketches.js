@@ -50,6 +50,20 @@
       return `<circle cx="${a[0]}" cy="${a[1] + 11}" r="10" fill="${SK.BRASS}"/><path d="M${a[0] - 6} ${a[1] + 4} Q${a[0]} ${a[1] - 8} ${a[0] + 6} ${a[1] + 4}" fill="none" stroke="${SK.BRASS}" stroke-width="3"/>`;
     if (k === "pullbar")
       return `<line x1="70" y1="${a}" x2="170" y2="${a}" stroke="${L}" stroke-width="5" stroke-linecap="round"/><line x1="70" y1="${a}" x2="70" y2="2" stroke="${L}" stroke-width="3"/><line x1="170" y1="${a}" x2="170" y2="2" stroke="${L}" stroke-width="3"/>`;
+    // (Teil 142) a hand seen close: closed = fist, open = spread fingers; b.band = rubber band around the fingers
+    if (k === "hand") {
+      const o = b || {},
+        x = a[0],
+        y = a[1];
+      if (!o.open) return `<circle cx="${x}" cy="${y}" r="7" fill="${SK.W}" stroke="${SK.BG}" stroke-width="2"/>`;
+      let h = `<circle cx="${x}" cy="${y}" r="5" fill="${SK.W}" stroke="${SK.BG}" stroke-width="2"/>`;
+      for (const d of [-60, -25, 5, 35, 70]) {
+        const r = (d * Math.PI) / 180;
+        h += `<line x1="${x}" y1="${y}" x2="${(x + 12 * Math.cos(r)).toFixed(1)}" y2="${(y - 12 * Math.sin(r)).toFixed(1)}" stroke="${SK.W}" stroke-width="3" stroke-linecap="round"/>`;
+      }
+      if (o.band) h += `<circle cx="${x + 6}" cy="${y}" r="${o.open ? 11 : 7}" fill="none" stroke="${SK.BAND}" stroke-width="2"/>`;
+      return h;
+    }
     if (k === "rect") return `<rect x="${a[0]}" y="${a[1]}" width="${b[0]}" height="${b[1]}" rx="4" fill="#2a2e35"/>`;
     // (Teil 120) a small water bottle: body and cap
     if (k === "bottle")
@@ -1056,16 +1070,18 @@
     const k = SKETCH[name];
     if (!k) return "";
     const b = k.b || k.a,
-      layer = (q, props, cls) =>
+      // (Teil 142) a partner (grey, behind) where the exercise needs one: k.m = { a, b } like the own poses
+      mate = (q) => (q ? skFigure(q, SD_PAL, null, !!k.m.gl, true) : ""),
+      layer = (q, props, cls, mq) =>
         `<g class="${cls}">${(props || [])
           .filter((x) => !SK_FRONT.has(x[0]))
           .map(skProp)
-          .join("")}${skFigure(q)}${(props || [])
+          .join("")}${k.m ? mate(mq) : ""}${skFigure(q, null, null, !!k.gl)}${(props || [])
           .filter((x) => SK_FRONT.has(x[0]))
           .map(skProp)
           .join("")}</g>`;
     // (Teil 89: data-mv – the motion loop moves the joints from a to b in the .fm layer; .fa/.fb stay as the still picture)
-    return `<svg class="sketch${k.b ? " moving" : ""}${fast ? " fast" : ""}${k.slow ? " slow" : ""}"${k.b ? ` data-mv="${esc(name)}"` : ""} viewBox="0 0 240 156" role="img" aria-label="${esc(EX[name] ? (S.profile.lang === "de" ? EX[name].de : EX[name].en) : name)}"><defs><marker id="skHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${SK.BRASS}"/></marker></defs>${skProp(["floor"])}${layer(k.a, k.props, "fa")}${k.b ? layer(b, k.pb || k.props, "fb") + `<g class="fm"></g>` : ""}${k.arrow ? skArrow(...k.arrow) : ""}${(k.arrows || []).map((x) => skArrow(...x)).join("")}${k.arc ? skArc(...k.arc) : ""}</svg>`;
+    return `<svg class="sketch${k.b ? " moving" : ""}${fast ? " fast" : ""}${k.slow ? " slow" : ""}"${k.b ? ` data-mv="${esc(name)}"` : ""} viewBox="0 0 240 156" role="img" aria-label="${esc(EX[name] ? (S.profile.lang === "de" ? EX[name].de : EX[name].en) : k.lbl ? k.lbl[S.profile.lang === "de" ? 0 : 1] : name)}"><defs><marker id="skHead" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${SK.BRASS}"/></marker></defs>${skProp(["floor"])}${layer(k.a, k.props, "fa", k.m && k.m.a)}${k.b ? layer(b, k.pb || k.props, "fb", k.m && (k.m.b || k.m.a)) + `<g class="fm"></g>` : ""}${k.arrow ? skArrow(...k.arrow) : ""}${(k.arrows || []).map((x) => skArrow(...x)).join("")}${k.arc ? skArc(...k.arc) : ""}</svg>`;
   }
 
   /* ============ Self-defence sketches: you (light) and the attacker (grey), with the key move of the release ============ */
@@ -2092,7 +2108,8 @@
       ],
     },
     /* solo hardening (keyed by the German hardening name) */
-    "Faust-Liegestütze": SKETCH.Liegestütze,
+    // (Teil 142: SKETCH.Liegestütze never existed – the push-up picture)
+    "Faust-Liegestütze": SKETCH["str.push_ups"],
     "Faust-Stütz": { a: { ...pu, w: [119, 147], ea: [-1, 0] }, hold: true },
     "Handtuch auswringen": {
       a: st({ w: [144, 80], W: [140, 76], ea: [0, 1], EA: [0, 1] }),

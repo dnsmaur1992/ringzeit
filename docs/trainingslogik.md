@@ -577,3 +577,26 @@ Auftrag des Betreibers vom 22.12.2026 (20:07/20:09): Je nach Fighter sollen die 
 - **Was unangetastet bleibt:** die Aufwärmung, die Vorbereitung, die Grundübungen, die Kraft des Technik-Schwerpunkts, die Kicker-Beweglichkeit und die Intervallformen. Technik-Einheiten bleiben wie bisher, denn ihr Ende ist die Kraft des eigenen Technik-Schwerpunkts. Anzahl und Arten der Einheiten ändern sich nicht. In ruhigen Wochen (`fdCalm`) gibt es nichts davon. Ohne Fighter-Schwerpunkt plant alles wie bisher (Baseline unverändert).
 - **Der eigentliche Schwerpunkt danach:** Sein Profil nennt den passenden 6-Wochen-Block: kr „Explosiver Antritt“, fw „Kondition für die letzten Runden“, mo „Beweglichkeit“. Nach den 4 Wochen schlägt die Abschlusskarte diesen Block mit einem Knopf vor, aber nicht, wenn schon ein Block läuft.
 
+## Teil 142: Jede Übung mit Bild (22.12.2026)
+
+Auftrag des Betreibers vom 22.12.2026, 23:05: Prüfen, ob jede Übung eine Animation hat, auch die Abhärtungen. Dann alle fehlenden Animationen ergänzen.
+
+- **Befund:**
+  - Im Katalog hatten alle 180 Übungen ein Bild, aber keine der 10 Intervallformen.
+  - Von den 23 Abhärtungen hatte nur der Nacken ein Bild. Die nach dem deutschen Namen benannten Solo-Bilder waren nie verknüpft (`hd.sk`). „Faust-Liegestütze“ zeigte auf ein Bild, das es nicht gab (`SKETCH.Liegestütze`).
+  - Ohne Bild waren außerdem die Runden ohne Kombi (Beinarbeit, Seil, Federn), die Läufe, der Fitnesstest und die meisten Teile der Gürtelprüfung.
+- **Ergänzt** (`20k-anim-gaps.js`):
+  - **Abhärtung:** alle 22 mit Bild.
+    - Neu gezeichnet: Klopfen auf eine gepolsterte Fläche (Knöchel, Handkante), Faustschluss, Fingerstrecken gegen ein Band, Fingerspitzen-Druck, Spannung & Ausatmen, Handgelenk-Curls, Fuß abklopfen, Fußballen gegen den Sack.
+    - Partnerübungen mit dem Partner in Grau (`k.m`): Pratzen, Bauch, Unterarm-Blocks, Schienbein-Checks.
+    - Die übrigen zeigen ihr vorhandenes Bild (Sack-Geraden, Roundhouse am Sack, Faust-Stütz, Handtuch, Schienbeine).
+  - **Intervallformen:** das Bild ihrer Bewegung (Lauf, Sprint, Seil, Schatten, Sack, Rad, Gerät).
+  - **Runden ohne Kombi und Läufe:** Der Name öffnet das Bild (Beinarbeit, Seil, Federn; Z2 locker laufen, Z3 Steigerungsläufe). Das Bild erscheint auch in der geführten Einheit und im Vollbild-Timer.
+  - **Fitnesstest:** Liegestütze, Jab-Cross am Sack, Lauf und Sidekick-Höhe (im Boxen der Beinschwung). Die Technikbewertung macht der Trainer, sie hat kein Bild.
+  - **Gürtelprüfung Kickboxen:**
+    - Techniken, Kombinationen, Fußtechniken, Hand-Fuß-Kombinationen und Doubletten laufen als Kombi-Animation, mit den Seiten aus der Prüfungsordnung („vorne/vorderes Bein“ ist die Auslage, „hinten“ die Schlaghand bzw. das hintere Bein, „gleiches Bein“ das Bein davor).
+    - Beinarbeit und Schattenboxen sowie die Fallschule (seitlich, rückwärts, vorwärts, Rolle, über ein Hindernis) erscheinen als Skizze.
+- **Bewusst ohne Bild:**
+  - Prüfungsteile, für die die Animation keine genaue Technik hat: Backfist ohne Drehung, Außenristtritt aus der Drehung, Seitwärts- und Hakentritt im Sprung. Hier gilt: lieber kein Bild als eine andere Technik.
+  - Abwehr + Konter (der Konter ist frei), Modell- und Freikampf, Theorie, die Aufgaben im Sparring, Poomsae/Tul: Das sind keine einzelnen Bewegungen, die sich zeichnen lassen.
+

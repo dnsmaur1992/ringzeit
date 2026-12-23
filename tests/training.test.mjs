@@ -11746,3 +11746,59 @@ test("Teil 141 (22.12.2026): the athletic profile of the fighter – strength & 
   assert.match(a.run("sfHtml()"), /To fit the style, the 6-week block “[^”]+” comes next[\s\S]*See the block/);
   assert.match(a.run("fdExHtml('Mike Tyson')"), /Athletics: Strength &amp; core/);
 });
+
+test("Teil 142 (22.12.2026): every exercise has its picture – the catalogue, the hardening, the interval forms, rounds without a combination, the runs, the fitness test and the grading", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';");
+  // the catalogue and the interval forms
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(Object.keys(EX).filter(k=>isNaN(+k)&&!hasSketch(k)))")), []);
+  for (const id of ["cond.iv_run", "cond.iv_rope", "cond.iv_shadow", "cond.iv_bag", "cond.iv_machine", "cond.iv_sprint", "cond.iv_bike", "cond.iv_shadow_max", "cond.iv_bag_max", "cond.iv_shadow_range"]) assert.ok(a.run(`hasSketch('${id}')`), id);
+  // the hardening: all of it (before only the neck), the fist push-ups with the push-up picture (SKETCH.Liegestütze never existed)
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(HARD.filter(h=>!SKETCH[h.sk]).map(h=>h.id))")), []);
+  assert.ok(a.run("SKETCH['Faust-Liegestütze']===SKETCH['str.push_ups']"));
+  // partner work shows the partner (grey), the solo work only you
+  for (const id of ["fPads", "abs", "arms", "checks"]) assert.ok(a.run(`!!SKETCH[HARD.find(h=>h.id==='${id}').sk].m`), id);
+  assert.match(a.run("sketchSvg('hard.abs')"), /fill="#8f8a83"/);
+  const hard = a.run("(()=>{const s={sport:'kickboxing',type:'T',blocks:[{key:'tough',items:HARD.map(h=>({kind:'hard',id:h.id}))}]};return sessionBlockHtml(s,0,false)})()");
+  assert.equal((hard.match(/data-hardinfo=/g) || []).length, JSON.parse(a.run("HARD.length")));
+  // rounds without a combination and the runs
+  assert.equal(a.run("itemSk({kind:'round',k:'rope'})"), "cond.rope_intervals");
+  assert.equal(a.run("itemSk({kind:'round',k:'foot'})"), "cond.stepping_and_light_footwork");
+  assert.equal(a.run("itemSk({kind:'round',k:'bounce'})"), "plyo.stance_bounce");
+  assert.equal(a.run("itemSk({kind:'round',k:'shadow',combo:['jab','cross']})"), null);
+  assert.equal(a.run("itemSk({kind:'run',zone:2,min:20})"), "warm.easy_jog");
+  assert.equal(a.run("itemSk({kind:'run',zone:3,reps:4,on:60,off:60})"), "cond.strides");
+  const rd = a.run("(()=>{const s={sport:'kickboxing',type:'C',blocks:[{key:'main',rounds:true,items:[{kind:'round',k:'rope'},{kind:'run',zone:2,min:20}]}]};return sessionBlockHtml(s,0,false)})()");
+  assert.match(rd, /data-skshow="cond\.rope_intervals"[\s\S]*data-skshow="warm\.easy_jog"/);
+  // the preview stays plain
+  assert.doesNotMatch(a.run("(()=>{const s={sport:'kickboxing',type:'C',blocks:[{key:'main',rounds:true,items:[{kind:'round',k:'rope'}]}]};return sessionBlockHtml(s,0,true)})()"), /data-skshow/);
+  await a.click({ dataset: { skshow: "cond.rope_intervals", skt: "Seilspringen" } });
+  assert.equal(a.run("ui.sheet.kind"), "show");
+  assert.match(a.run("ui.sheet.html"), /data-mv="cond\.rope_intervals"/);
+  // the fitness test: push-ups, punches, run, kick height (boxing: the leg swing)
+  a.run("ui.tab='test';ui.testOpen=true;ui.testDraft={};");
+  assert.equal((a.run("renderTest()").match(/data-skshow=/g) || []).length, 4);
+  a.run("S.profile.sport='boxing';");
+  assert.match(a.run("renderTest()"), /data-skshow="mob\.controlled_leg_swings"/);
+  a.run("S.profile.sport='kickboxing';ui.testOpen=false;");
+  // the grading: techniques and combinations with the sides they name, movement and falls as pictures
+  const miss = JSON.parse(a.run("JSON.stringify(EXAM_ITEMS.filter(x=>['hd','hc','ft','hf','db','mv','fa'].includes(x.b)&&!examAnim(x.id)).map(x=>x.de))"));
+  assert.deepEqual(miss.sort(), ["Außenristtritt aus der Drehung", "Backfist – Punch", "Backfist – Seitwärtstritt vorne", "Faustrückenschlag (Backfist)", "Hakentritt im Sprung", "Jab – Punch – Außenristtritt aus der Drehung", "Seitwärtstritt im Sprung"].sort());
+  const ex = (de) => JSON.parse(a.run(`JSON.stringify(examAnim(EXAM_ITEMS.find(x=>x.de===${JSON.stringify(de)}).id))`));
+  assert.deepEqual(ex("Hinterer Haken – vorderer Aufwärtshaken"), { c: ["hook", "upper"], sd: ["R", "L"] });
+  assert.deepEqual(ex("Axttritt hinten – Seitwärtstritt (gleiches Bein)"), { c: ["axe", "side"], sd: ["R", "R"] });
+  assert.deepEqual(ex("Seitwärtstritt aus der Drehung"), { c: ["back"], sd: [null] });
+  assert.deepEqual(ex("Halbkreistritt – Halbkreistritt (gleiches Bein, ohne Absetzen)"), { c: ["dblk"], sd: ["L"] });
+  assert.equal(ex("Rolle vorwärts und rückwärts").sk, "fall.roll");
+  const exam = a.run("renderExam()");
+  assert.match(exam, /data-excb="1\.hd\.0"/);
+  assert.match(exam, /data-skshow="warm\.skip_step_footwork"/);
+  const id = a.run("EXAM_ITEMS.find(x=>x.de==='Axttritt hinten – Seitwärtstritt (gleiches Bein)').id");
+  await a.click({ dataset: { excb: id } });
+  const h = a.run("ui.sheet.html");
+  assert.match(h, /class="cbanim"[\s\S]*data-cmb="axe,side" data-sd="R,R"/);
+  assert.match(h, /Axe-Kick Kopf<i>H<\/i>[\s\S]*Sidekick Körper<i>H<\/i>/);
+  // the guided training shows the hardening picture too
+  assert.equal(a.run("itemSk({kind:'hard',id:'abs'})"), "hard.abs");
+  assert.equal(a.run("itemSk({kind:'ex',id:'str.push_ups'})"), "str.push_ups");
+});

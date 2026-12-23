@@ -454,8 +454,9 @@
     }
     return h;
   }
-  function comboHtml(c) {
-    const sd = sides(c);
+  function comboHtml(c, sdOv) {
+    // (Teil 142) sdOv: the sides a grading part names
+    const sd = sdOv || sides(c);
     // (Teil 89: a tap opens the combination as an animation – kickboxing and boxing)
     return `<div class="combo"${cbAttr(c)}>${chipRun(c, sd)}</div>`;
   }
@@ -765,7 +766,7 @@ ${setupFields(setup, ty)}
         h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx">${exName(it.id, x.name)}<div>${esc(x.desc)}</div>${paceTxt(it) ? `<div class="last">${paceTxt(it)}</div>` : ""}${altBtn(sess, bi, n, preview)}${hasKg(it.id) ? setsHtml(sess, bi, n, b, it.id, true, preview) : ""}</div></div>`;
       } else if (it.kind === "run") {
         const z3 = it.zone === 3;
-        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr}>${checkButton(sess, bi, n, "Z" + it.zone, preview)}<div class="tx"><b>${z3 ? t("z3set")(it.reps, it.on, it.off) : `${it.min} ${t("min")} · ${t("z2")}`}</b><div>${z3 ? t("z3d") : t("z2d")}</div></div></div>`;
+        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr}>${checkButton(sess, bi, n, "Z" + it.zone, preview)}<div class="tx">${preview ? `<b>${z3 ? t("z3set")(it.reps, it.on, it.off) : `${it.min} ${t("min")} · ${t("z2")}`}</b>` : skShowBtn(itemSk(it), z3 ? t("z3set")(it.reps, it.on, it.off) : `${it.min} ${t("min")} · ${t("z2")}`, z3 ? t("z3d") : t("z2d"))}<div>${z3 ? t("z3d") : t("z2d")}</div></div></div>`;
       } else if (it.kind === "hard") {
         const hd = HARD.find((q) => q.id === it.id) || HARD[0],
           x = hardTxt(hd.id, it.h);
@@ -782,7 +783,7 @@ ${setupFields(setup, ty)}
           h += `<div class="ex${checked ? " past" : ""}" ${itemAttr}>${checkButton(sess, bi, n, pad(n + 1), preview)}<div class="tx">${preview ? `<b>${esc(x[S.profile.lang])}</b>` : examRow(x, n, sess.eq)}</div></div>`;
       } else if (it.kind === "round") {
         const r = rtOf(it);
-        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx">${it.mine ? `<span class="last mine">★ ${t("myc").lbl}</span><br>` : it.fc ? `<span class="last mine">${esc(fdT().styleOf(styShort(fdNm(it.fc))))}</span><br>` : ""}<b>${esc(it.pb ? pbHead(it) : r[lg])}</b>${it.pb ? `<ol class="pbplan">${pbPlan(it, lg).map((l) => `<li>${esc(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>` : PARTNER_K.has(it.k) ? (it.dist ? `<div class="last pstage">${esc(distTxt(it, lg))}</div>` : "") : `<div>${esc(roundDesc(it, lg))}</div>`}${it.six ? `<div class="last">${esc(it.pb ? t("pBlk").six : t("sixPartner"))}</div>` : ""}${paceTxt(it) ? `<div class="last">${paceTxt(it)}</div>` : ""}${it.fc && fdRoundTip(it) ? `<div class="last">${esc(fdT().tip)}: ${esc(fdRoundTip(it))}</div>` : ""}${it.pb && it.react ? `<div class="last pstage">${esc(t("pBlk").reactFrom)}</div>` : ""}${it.combo || it.ang ? reactHtml(it) : ""}</div></div>`;
+        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx">${it.mine ? `<span class="last mine">★ ${t("myc").lbl}</span><br>` : it.fc ? `<span class="last mine">${esc(fdT().styleOf(styShort(fdNm(it.fc))))}</span><br>` : ""}${!it.pb && !preview && itemSk(it) ? skShowBtn(itemSk(it), r[lg], roundDesc(it, lg)) : `<b>${esc(it.pb ? pbHead(it) : r[lg])}</b>`}${it.pb ? `<ol class="pbplan">${pbPlan(it, lg).map((l) => `<li>${esc(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>` : PARTNER_K.has(it.k) ? (it.dist ? `<div class="last pstage">${esc(distTxt(it, lg))}</div>` : "") : `<div>${esc(roundDesc(it, lg))}</div>`}${it.six ? `<div class="last">${esc(it.pb ? t("pBlk").six : t("sixPartner"))}</div>` : ""}${paceTxt(it) ? `<div class="last">${paceTxt(it)}</div>` : ""}${it.fc && fdRoundTip(it) ? `<div class="last">${esc(fdT().tip)}: ${esc(fdRoundTip(it))}</div>` : ""}${it.pb && it.react ? `<div class="last pstage">${esc(t("pBlk").reactFrom)}</div>` : ""}${it.combo || it.ang ? reactHtml(it) : ""}</div></div>`;
       } else {
         const x = exText(it.id),
           tr = tracksSets(it.id) && b.key !== "warm" && b.key !== "cool";

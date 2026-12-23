@@ -121,7 +121,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - **Full Contact und K1 Style erst ab 15 Jahren** (Altersgrenze der WAKO)
 - **Klare Dosierung** bei jeder Übung: Wiederholungen, Sekunden, Strecke oder Minuten
 - **Sicherer Einstieg:** Aufwärmen mit kurzem Andehnen, Einstiegsrunden ohne Kopftritte
-- **Skizzen** zu allen Übungen, die nicht selbsterklärend sind – mit flüssiger Bewegung; Dehn- und Halteübungen ohne Bewegung zeigen mit einem Pfeil die Richtung. Kombinationen antippen → Zeitlupe mit Technikname (alle Sportarten)
+- **Skizzen** zu jeder Übung – Katalog, Abhärtung (Partnerübungen mit dem Partner in Grau), Intervallformen, Beinarbeits-, Seil- und Federrunden, Läufe und Fitnesstest – mit flüssiger Bewegung; Dehn- und Halteübungen ohne Bewegung zeigen mit einem Pfeil die Richtung. Kombinationen antippen → Zeitlupe mit Technikname (alle Sportarten). Gürtelprüfung Kickboxen: Techniken und Kombinationen als Animation mit den Seiten der Prüfungsordnung, Beinarbeit und Fallschule als Skizze
 - Rücksicht auf **Einschränkungen** (Knie, Schulter, Handgelenk, Rücken, Sprunggelenk), Alter und Erholungsbedarf
 
 ### ⏱️ Rundentimer
