@@ -430,9 +430,11 @@
       k = tkm().TECH[x];
     if (k && tkm().SERIES[x] && speech) return tkm().SERIES[x].p.map(([y, s]) => techNm(y, true) + (s ? (lg === 0 ? (s === "L" ? " vorne" : " hinten") : s === "L" ? " lead" : " rear") : "")).join(", ");
     if (k) return !speech && tkdNames() === "ko" && k[2] ? k[2] : k[lg];
+    // (Teil 143) the grading techniques the animation shows only there
+    if (!TECH[x] && EXAM_X[x]) return EXAM_X[x].n[lg];
     return TECH[x][lg];
   }
-  const isKickId = (x) => KICKS.has(x) || TKDT.KICKS.has(x);
+  const isKickId = (x) => KICKS.has(x) || TKDT.KICKS.has(x) || !!(EXAM_X[x] && EXAM_X[x].k);
   /* Teil 103 (Betreiber 14.12.2026): kicks in a row (kickboxing) as one framed group – an arrow between them,
      a switch jump marked with its own arrow and colour; taekwondo keeps its series bracket */
   const SWJ_IDS = new Set(["jround", "jfront"]);

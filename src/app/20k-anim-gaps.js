@@ -123,8 +123,9 @@
       lbl: ["Low Kick und Check, Schienbein gegen Schienbein", "Low kick and check, shin against shin"],
       gl: true,
       a: hkG(100),
-      b: hkG(100, { F: [122, 116], KA: [1, -1] }),
-      m: { gl: true, a: hkGL(172), b: hkGL(172, { f: [128, 116], ka: [-1, -0.6], h: [178, 42], s: [174, 64] }) },
+      // (Teil 143) clearer: your lead shin goes up and out, his rear leg kicks low into it
+      b: hkG(100, { f: [122, 114], ka: [1, -1.2], p: [96, 96], s: [96, 62], h: [100, 38] }),
+      m: { gl: true, a: hkGL(172), b: hkGL(172, { F: [130, 118], KA: [-1, -0.5], p: [170, 98], s: [178, 66], h: [184, 46] }) },
     },
   });
   /* the interval forms: the picture of their movement */
@@ -166,50 +167,79 @@
     fingerExt: "hard.fingerband",
   };
   for (const h of HARD) if (!h.sk && HARD_SK[h.id]) h.sk = HARD_SK[h.id];
-  /* the falls of the grading: from the low crouch onto the mat, the arm(s) slapping it */
-  const CROUCH = { ...SQUAT, w: [140, 100], W: [136, 104], ea: [0, 1], EA: [0, 1] };
+  /* the falls of the grading (Teil 143, Betreiber 23.12.2026: „die Animationen für die Rollen sind schlecht“): each a
+     movement in several pictures (seq) instead of two – from the stance down, the arm(s) slapping the mat, back up.
+     The roll forward over the shoulder and back again (backward roll) ends where it began. */
+  const FALL_ST = { p: [110, 98], s: [114, 64], h: [118, 42], f: [126, 148], F: [100, 148], w: [130, 76], W: [132, 72], ka: [1, -0.3], KA: [1, 0], ea: [0, 1], EA: [0, 1] };
+  const fallSk = (lbl, seq, b, props) => ({ lbl, seq, a: seq[0], b: seq[b], ...(props ? { props } : {}) });
   Object.assign(SKETCH, {
-    "fall.side": {
-      lbl: ["Fallen seitlich", "Side breakfall"],
-      a: { ...CROUCH, F: [150, 128], KA: [1, 0] },
-      b: { p: [112, 132], s: [146, 131], h: [168, 124], f: [66, 144], F: [72, 134], ka: [0, -1], KA: [0, -1], w: [182, 146], W: [146, 108], ea: [1, 1], EA: [0, -1] },
-      arrow: [
-        [196, 120],
-        [196, 144],
+    "fall.side": fallSk(
+      ["Fallen seitlich", "Side breakfall"],
+      [
+        FALL_ST,
+        { p: [112, 116], s: [118, 86], h: [126, 66], f: [146, 128], F: [102, 148], w: [104, 78], W: [136, 96], ka: [1, -0.4], KA: [1, -1], ea: [-1, 0], EA: [0, 1] },
+        { p: [104, 138], s: [110, 108], h: [118, 90], f: [146, 130], F: [118, 146], w: [96, 104], W: [132, 110], ka: [1, -1], KA: [1, -1], ea: [-1, -1], EA: [0, 1] },
+        { p: [112, 130], s: [80, 131], h: [64, 122], f: [150, 112], F: [144, 120], w: [88, 147], W: [116, 114], ka: [0, -1], KA: [0, -1], ea: [0, 1], EA: [0, -1] },
+        { p: [104, 138], s: [110, 108], h: [118, 90], f: [146, 130], F: [118, 146], w: [132, 112], W: [130, 116], ka: [1, -1], KA: [1, -1], ea: [0, 1], EA: [0, 1] },
+        { p: [110, 116], s: [116, 86], h: [124, 66], f: [128, 148], F: [100, 148], w: [134, 96], W: [130, 100], ka: [1, -1], KA: [1, -1], ea: [0, 1], EA: [0, 1] },
       ],
-    },
-    "fall.back": {
-      lbl: ["Fallen rückwärts", "Back breakfall"],
-      a: CROUCH,
-      b: { p: [128, 133], s: [96, 134], h: [76, 124], f: [170, 114], F: [164, 108], ka: [0, -1], KA: [0, -1], w: [116, 147], W: [110, 147], ea: [0, -1], EA: [0, -1] },
-      arrow: [
-        [70, 104],
-        [50, 124],
+      3,
+    ),
+    "fall.back": fallSk(
+      ["Fallen rückwärts", "Back breakfall"],
+      [
+        FALL_ST,
+        { p: [112, 118], s: [124, 92], h: [136, 80], f: [130, 148], F: [118, 148], w: [150, 98], W: [146, 102], ka: [1, -1], KA: [1, -1], ea: [0, 1], EA: [0, 1] },
+        { p: [110, 138], s: [118, 110], h: [132, 100], f: [140, 146], F: [132, 146], w: [146, 108], W: [142, 112], ka: [0, -1], KA: [0, -1], ea: [0, 1], EA: [0, 1] },
+        { p: [118, 130], s: [86, 131], h: [70, 120], f: [150, 104], F: [144, 96], w: [100, 147], W: [94, 147], ka: [0, -1], KA: [0, -1], ea: [0, -1], EA: [0, -1] },
+        { p: [110, 138], s: [118, 110], h: [132, 100], f: [140, 146], F: [132, 146], w: [146, 108], W: [142, 112], ka: [0, -1], KA: [0, -1], ea: [0, 1], EA: [0, 1] },
+        { p: [112, 118], s: [124, 92], h: [136, 80], f: [130, 148], F: [118, 148], w: [150, 98], W: [146, 102], ka: [1, -1], KA: [1, -1], ea: [0, 1], EA: [0, 1] },
       ],
-    },
-    "fall.front": {
-      lbl: ["Fallen vorwärts", "Front breakfall"],
-      a: st({ w: [140, 66], W: [136, 70], ea: [0, 1], EA: [0, 1] }),
-      b: { p: [100, 128], s: [142, 126], h: [164, 120], f: [50, 146], F: [56, 146], ka: [0, 1], KA: [0, 1], w: [164, 146], W: [158, 146], ea: [0, 1], EA: [0, 1] },
-      arrow: [
-        [190, 80],
-        [196, 130],
+      3,
+    ),
+    "fall.front": fallSk(
+      ["Fallen vorwärts", "Front breakfall"],
+      [
+        { ...FALL_ST, w: [136, 60], W: [134, 64] },
+        { p: [112, 104], s: [134, 78], h: [152, 66], f: [124, 148], F: [104, 148], w: [160, 84], W: [156, 88], ka: [1, -0.2], KA: [1, 0], ea: [1, -0.5], EA: [1, -0.5] },
+        { p: [110, 126], s: [148, 124], h: [170, 118], f: [62, 144], F: [68, 142], w: [168, 146], W: [162, 146], ka: [0, 1], KA: [0, 1], ea: [0, 1], EA: [0, 1] },
+        { p: [108, 120], s: [140, 112], h: [160, 102], f: [80, 146], F: [86, 146], w: [162, 146], W: [156, 146], ka: [0, 1], KA: [0, 1], ea: [0, 1], EA: [0, 1] },
+        { p: [104, 124], s: [116, 96], h: [126, 76], f: [78, 146], F: [90, 146], w: [132, 140], W: [128, 142], ka: [0, 1], KA: [0, 1], ea: [0, 1], EA: [0, 1] },
+        { p: [108, 116], s: [116, 86], h: [124, 66], f: [126, 148], F: [98, 148], w: [132, 96], W: [128, 100], ka: [1, -1], KA: [1, -1], ea: [0, 1], EA: [0, 1] },
       ],
-    },
-    "fall.roll": {
-      lbl: ["Rolle über die Schulter", "Roll over the shoulder"],
-      a: { ...CROUCH, w: [150, 128], W: [144, 132], ea: [1, 0], EA: [1, 0] },
-      b: { p: [130, 104], s: [140, 136], h: [126, 140], f: [100, 74], F: [108, 70], ka: [1, 0], KA: [1, 0], w: [160, 142], W: [150, 128], ea: [0, 1], EA: [0, 1] },
-      arc: [[130, 108], 34, 200, 340],
-    },
-    "fall.obstacle": {
-      lbl: ["Fallen rückwärts über ein Hindernis", "Back breakfall over an obstacle"],
-      a: { ...CROUCH, p: [118, 116], s: [130, 86], h: [138, 64], f: [146, 148], F: [140, 148] },
-      props: [["rect", [76, 122], [30, 26]]],
-    },
+      2,
+    ),
+    "fall.roll": fallSk(
+      ["Rolle vorwärts über die Schulter und rückwärts zurück", "Forward roll over the shoulder and back"],
+      [
+        { p: [96, 98], s: [100, 64], h: [104, 42], f: [112, 148], F: [82, 148], w: [118, 76], W: [120, 72], ka: [1, -0.3], KA: [1, 0], ea: [0, 1], EA: [0, 1] },
+        { p: [102, 114], s: [128, 108], h: [140, 118], f: [114, 148], F: [96, 148], w: [146, 146], W: [138, 146], ka: [1, -1], KA: [1, -1], ea: [1, 0], EA: [1, 0] },
+        { p: [144, 100], s: [150, 138], h: [134, 136], f: [120, 106], F: [112, 112], w: [166, 146], W: [156, 142], ka: [0, -1], KA: [0, -1], ea: [0, 1], EA: [0, 1] },
+        { p: [184, 130], s: [156, 136], h: [146, 126], f: [206, 108], F: [200, 102], w: [170, 118], W: [166, 122], ka: [0, -1], KA: [0, -1], ea: [0, -1], EA: [0, -1] },
+        { p: [190, 126], s: [204, 102], h: [216, 88], f: [218, 148], F: [206, 146], w: [228, 104], W: [224, 108], ka: [0, -1], KA: [0, -1], ea: [0, 1], EA: [0, 1] },
+        { p: [196, 98], s: [200, 64], h: [204, 42], f: [212, 148], F: [182, 148], w: [216, 74], W: [218, 70], ka: [1, -0.3], KA: [1, 0], ea: [0, 1], EA: [0, 1] },
+        { p: [192, 118], s: [202, 90], h: [212, 74], f: [212, 148], F: [200, 148], w: [222, 98], W: [218, 102], ka: [1, -1], KA: [1, -1], ea: [0, 1], EA: [0, 1] },
+        { p: [180, 134], s: [194, 110], h: [206, 98], f: [208, 146], F: [200, 146], w: [214, 112], W: [210, 116], ka: [0, -1], KA: [0, -1], ea: [0, 1], EA: [0, 1] },
+        { p: [168, 126], s: [146, 136], h: [150, 122], f: [150, 94], F: [144, 90], w: [132, 140], W: [128, 136], ka: [1, -1], KA: [1, -1], ea: [0, -1], EA: [0, -1] },
+        { p: [134, 104], s: [136, 138], h: [152, 134], f: [106, 118], F: [100, 126], w: [122, 146], W: [128, 144], ka: [0, -1], KA: [0, -1], ea: [0, 1], EA: [0, 1] },
+        { p: [100, 118], s: [110, 90], h: [118, 70], f: [116, 148], F: [92, 148], w: [128, 100], W: [124, 104], ka: [1, -1], KA: [1, -0.5], ea: [0, 1], EA: [0, 1] },
+      ],
+      2,
+    ),
+    "fall.obstacle": fallSk(
+      ["Fallen rückwärts über ein Hindernis", "Back breakfall over an obstacle"],
+      [
+        { ...FALL_ST, p: [120, 98], s: [124, 64], h: [128, 42], f: [136, 148], F: [112, 148], w: [140, 76], W: [142, 72] },
+        { p: [118, 116], s: [126, 88], h: [138, 76], f: [138, 148], F: [126, 148], w: [150, 94], W: [146, 98], ka: [1, -1], KA: [1, -1], ea: [0, 1], EA: [0, 1] },
+        { p: [100, 112], s: [78, 100], h: [64, 92], f: [140, 120], F: [132, 112], w: [94, 92], W: [90, 96], ka: [0, -1], KA: [0, -1], ea: [0, -1], EA: [0, -1] },
+        { p: [82, 114], s: [52, 132], h: [36, 124], f: [120, 96], F: [114, 90], w: [64, 147], W: [58, 147], ka: [0, -1], KA: [0, -1], ea: [0, -1], EA: [0, -1] },
+        { p: [100, 112], s: [78, 100], h: [64, 92], f: [140, 120], F: [132, 112], w: [94, 92], W: [90, 96], ka: [0, -1], KA: [0, -1], ea: [0, -1], EA: [0, -1] },
+        { p: [118, 116], s: [126, 88], h: [138, 76], f: [138, 148], F: [126, 148], w: [150, 94], W: [146, 98], ka: [1, -1], KA: [1, -1], ea: [0, 1], EA: [0, 1] },
+      ],
+      3,
+      [["rect", [62, 120], [34, 28]]],
+    ),
   });
-  SKETCH["fall.obstacle"].b = { ...SKETCH["fall.back"].b, p: [110, 118], s: [80, 130], h: [60, 122], f: [152, 102], F: [146, 96] };
-  SKETCH["fall.obstacle"].arrow = SKETCH["fall.back"].arrow;
 
   /* rounds without a combination and the runs: the picture of what is done */
   const ROUND_SK = { foot: "cond.stepping_and_light_footwork", rope: "cond.rope_intervals", bounce: "plyo.stance_bounce" };
@@ -236,13 +266,36 @@
   const TEST_SK = { str: "str.push_ups", spd: "cond.bag_sprints", end: "cond.strides", flx: "mob.kick_holds", flxBox: "mob.controlled_leg_swings" };
 
   /* the grading (kickboxing): techniques and combinations by the names of the grading – the combination animation with the
-     sides it names (vorne/vorderes Bein = lead, hinten/hinteres Bein = rear); movement and falls as pictures. A part
-     without an exact technique of the animation (the backfist without the turn, the outside crescent from the turn, the
-     jumping side and hook kick) stays without rather than showing a different technique. */
+     sides it names (vorne/vorderes Bein = lead, hinten/hinteres Bein = rear); movement and falls as pictures.
+     (Teil 143) The four techniques the combinations do not use (backfist without the turn, outside crescent out of the
+     turn, side and hook kick out of a jump) have frames of their own (EXAM_X, 19b-motion.js). */
+  /* (Teil 143) the four techniques of the grading the combinations do not use – only in this animation, not in the plans
+     and not spoken: n = name, t = how it goes / typical mistake (own words), k = a kick */
+  const EXAM_X = {
+    xbf: {
+      n: ["Backfist Kopf", "Backfist head"],
+      t: ["Backfist: Der vordere Arm schnellt angewinkelt aus der Deckung nach vorn, getroffen wird mit dem Faustrücken an der Kopfseite – locker aus dem Ellbogen, sofort zurück in die Deckung.", "Weit ausholen oder den Arm gestreckt durchschwingen.", "Backfist: the lead arm snaps forward out of the guard, bent, landing with the back of the fist on the side of the head – loose from the elbow, straight back into the guard.", "A big wind-up or swinging the arm through straight."],
+    },
+    xsoutcr: {
+      k: true,
+      n: ["Außen-Sichelkick gedreht Kopf", "Spinning outside crescent kick head"],
+      t: ["Außen-Sichelkick aus der Drehung: über die vordere Seite wegdrehen, Blick zuerst über die Schulter zum Ziel, dann zieht das hintere Bein gestreckt in einem Bogen von innen nach außen über Kopfhöhe – danach kontrolliert absetzen.", "Ohne Blick drehen und das Bein angewinkelt lassen.", "Spinning outside crescent kick: turn away over the lead side, eyes over the shoulder to the target first, then the rear leg sweeps straight in an arc from inside to outside over head height – then set it down under control.", "Spinning without looking and keeping the leg bent."],
+    },
+    xjside: {
+      k: true,
+      n: ["Sidekick gesprungen Körper", "Jumping side kick body"],
+      t: ["Sidekick im Sprung: kurz abspringen, in der Luft das Knie anziehen und mit der Ferse seitlich zum Körper stoßen, die Hüfte dreht dabei ein – sicher auf beiden Füßen landen und die Deckung halten.", "Im Sprung die Hände fallen lassen.", "Jumping side kick: a short take-off, pull the knee up in the air and drive the heel sideways to the body, the hip turning in – land safely on both feet with the guard up.", "Dropping the hands in the jump."],
+    },
+    xjhookk: {
+      k: true,
+      n: ["Hook-Kick gesprungen Kopf", "Jumping hook kick head"],
+      t: ["Hook-Kick im Sprung: kurz abspringen, das Bein seitlich am Kopf vorbeistrecken und mit der Ferse zurückziehen – nur im Leichtkontakt, kontrolliert landen.", "Mit gestrecktem Bein ins Ziel schlagen statt zurückzuziehen.", "Jumping hook kick: a short take-off, stretch the leg past the side of the head and pull back with the heel – light contact only, land under control.", "Hitting with the straight leg instead of pulling back."],
+    },
+  };
   const EXAM_HAND = { jab: ["jab", "L"], punch: ["cross", "R"], "vorderer haken": ["hook", "L"], "hinterer haken": ["hook", "R"], "vorderer aufwärtshaken": ["upper", "L"], "hinterer aufwärtshaken": ["upper", "R"] };
   const EXAM_KICK = { vorwärtstritt: "front", halbkreistritt: "round", seitwärtstritt: "side", hakentritt: "hookk", axttritt: "axe", außenristtritt: "outcr" };
-  const EXAM_TURN = { side: "back", hookk: "shook" },
-    EXAM_JUMP = { front: "jfront", round: "jround" };
+  const EXAM_TURN = { side: "back", hookk: "shook", outcr: "xsoutcr" },
+    EXAM_JUMP = { front: "jfront", round: "jround", side: "xjside", hookk: "xjhookk" };
   function examTech(tok) {
     const s = tok
       .toLowerCase()
@@ -252,13 +305,14 @@
       .replace(/\s*\([^)]*\)/g, "")
       .trim();
     if (EXAM_HAND[s]) return [EXAM_HAND[s]];
+    if (s === "backfist" || s === "faustrückenschlag") return [["xbf", "L"]];
     if (/^fußfeger( innen| außen| innen und außen)?$/.test(s)) return [["sweep", null]];
     const m = s.match(/^(vorwärtstritt|halbkreistritt|seitwärtstritt|hakentritt|axttritt|außenristtritt)(?: (vorne|hinten|vorderes bein|hinteres bein|aus der drehung|im sprung))?$/);
     if (!m) return null;
     const k = EXAM_KICK[m[1]],
       v = m[2] || "vorne";
-    if (v === "aus der drehung") return EXAM_TURN[k] ? [[EXAM_TURN[k], null]] : null;
-    if (v === "im sprung") return EXAM_JUMP[k] ? [[EXAM_JUMP[k], null]] : null;
+    if (v === "aus der drehung") return EXAM_TURN[k] ? [[EXAM_TURN[k], EXAM_X[EXAM_TURN[k]] ? "R" : null]] : null;
+    if (v === "im sprung") return EXAM_JUMP[k] ? [[EXAM_JUMP[k], EXAM_X[EXAM_JUMP[k]] ? "L" : null]] : null;
     return [[k, v === "vorne" || v === "vorderes bein" ? "L" : "R"]];
   }
   const EXAM_SK = [

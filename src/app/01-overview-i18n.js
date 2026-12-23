@@ -415,6 +415,13 @@
         opts: ["Einfach", "Ausführlich"],
         hint: "Einfach: Heute zeigt nur dein Training. Fitnesstest und Verlauf findest du dann im Profil. Ausführlich: mit Statistiken, Tests und allen Hinweisen.",
         onbQ: "Wie viel möchtest du sehen?",
+        // (Teil 143) the page of its own in the setup
+        onb: {
+          s: "Such dir aus, wie viel die App dir zeigt. Am Training selbst ändert das nichts – dein Plan ist in beiden Ansichten derselbe.",
+          simple: ["Einfach", "Nur dein Training – gut für den Anfang.", ["„Heute“ zeigt nur die nächste Einheit, den Start und den Timer", "Vor der Einheit nur die wichtigsten Fragen (Dauer, Ort, Sack, Pratzen oder Partner)", "Fitnesstest und Verlauf findest du im Profil statt unten in der Leiste", "Ohne Anstrengungs-Zahlen (RPE), Statistiken und Zusatz-Hinweise"]],
+          full: ["Ausführlich", "Alles auf einen Blick – für alle, die Zahlen und Hintergründe mögen.", ["Fitnesstest und Verlauf als eigene Reiter unten in der Leiste", "Anstrengung (RPE), Steigerung und warum die Einheit so geplant ist", "Vor der Einheit die ganze Ausrüstung zur Auswahl", "Alle Hinweise und Alltags-Tipps"]],
+          later: "Du kannst die Ansicht jederzeit im Profil unter „App & Daten“ wechseln.",
+        },
         rows: { test: ["Fitnesstest", "Testen, wo du stehst"], log: ["Verlauf", "Einheiten, Gewicht, Bestleistungen"] },
       },
       // (Teil 84) the built-in voice speaks everywhere; the iPhone voice is the reserve
@@ -2158,6 +2165,12 @@
         opts: ["Simple", "Detailed"],
         hint: "Simple: Today shows only your training. The fitness test and history are then in your profile. Detailed: with statistics, tests and all hints.",
         onbQ: "How much do you want to see?",
+        onb: {
+          s: "Choose how much the app shows you. It changes nothing about the training itself – your plan is the same in both views.",
+          simple: ["Simple", "Just your training – good for getting started.", ["“Today” shows only the next session, the start and the timer", "Before a session only the key questions (length, place, bag, pads or partner)", "Fitness test and history are in the profile instead of the bottom bar", "Without effort numbers (RPE), statistics and extra hints"]],
+          full: ["Detailed", "Everything at a glance – for anyone who likes numbers and background.", ["Fitness test and history as tabs of their own in the bottom bar", "Effort (RPE), progression and why the session is planned this way", "All the equipment to choose from before a session", "All hints and everyday tips"]],
+          later: "You can switch the view any time in the profile under “App & data”.",
+        },
         rows: { test: ["Fitness test", "See where you stand"], log: ["History", "Sessions, weight, best results"] },
       },
       cvoice: {

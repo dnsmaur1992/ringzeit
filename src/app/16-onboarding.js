@@ -22,7 +22,7 @@
       step = o.step;
     // no "skip" any more (15.11.2026): the plan would silently run on default values
     const X = t("onbx");
-    let h = `<div class="dots">${[0, 1, 2, 3, 4].map((i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>${step === 0 ? installHtml(true) : ""}`;
+    let h = `<div class="dots">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>${step === 0 ? installHtml(true) : ""}`;
     // (Teil 130) a smaller picture: the questions come up without scrolling
     h += `<svg viewBox="0 0 400 220" style="width:100%;max-width:280px;height:auto;align-self:center;flex-shrink:0" aria-hidden="true"><ellipse cx="200" cy="208" rx="150" ry="10" fill="#C9A86A" opacity=".18"/>${fightPair((o.sport || mainSport()) === "boxing" ? "box" : (o.sport || mainSport()) === "taekwondo" ? "kick" : step === 1 || step === 3 ? "box" : "kick", 14, outfitFor(o.sport || mainSport(), o))}</svg>`;
     if (step === 0) {
@@ -42,22 +42,27 @@
     } else if (step === 2) {
       h += `<h1>${t("onbQ2")}</h1><div class="sub">${t("onbQ2s")}</div><div class="chips">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<button type="button" class="chip${o.clubDays.includes(i) ? " clubday" : ""}" data-oday="${i}" aria-pressed="${o.days.includes(i)}">${t("dayNames")[i]}</button>`).join("")}</div><div class="seg">${[45, 60, 75, 90].map((m) => `<button type="button" data-omin="${m}" aria-pressed="${o.minutes === m}">${m} ${t("min")}</button>`).join("")}</div><span class="lab">${X.locQ}</span><div class="seg g2">${["gym", "studio", "home", "out", ""].map((k) => `<button type="button" data-oloc="${k}" aria-pressed="${(o.loc || "") === k}">${k ? t("locs")[k] : X.locAny}</button>`).join("")}</div><span class="sub">${X.locDesc[o.loc || ""]} ${X.locHint}</span>`;
     } else if (step === 4) {
+      /* (Teil 143, Betreiber 23.12.2026: „die Frage wegen der Ansicht soll nicht optional sein, sondern Pflicht – mit einer
+         Erklärung, was der Unterschied ist“) a page of its own: both views explained, one has to be picked */
+      const V = t("view"),
+        W = V.onb;
+      h += `<h1>${esc(V.onbQ)}</h1><div class="sub">${esc(W.s)}</div><div class="vopts">${[1, 0]
+        .map((v) => {
+          const k = v ? "simple" : "full";
+          return `<button type="button" class="sfopt vopt" data-osimple="${v}" aria-pressed="${o.simple === !!v}"><b>${esc(W[k][0])}</b><span class="sub">${esc(W[k][1])}</span><ul>${W[k][2].map((x) => `<li>${esc(x)}</li>`).join("")}</ul></button>`;
+        })
+        .join("")}</div><div class="sub">${esc(W.later)}</div>`;
+    } else if (step === 5) {
       const B = t("blk");
       h += `<h1>${B.onbT}</h1><div class="sub">${B.onbS}</div><div class="onbpts">${B.onbPts.map((x) => `<span>${x}</span>`).join("")}</div>`;
     } else {
-      h += `<h1>${t("onbQ3")}</h1><div class="sub">${t("onbQ3s")}</div><input id="oBirth" type="date" min="1950-01-01" max="${birthMax()}" required value="${o.birth || ""}"><details class="more onbopt"${o.sex || o.comp ? " open" : ""}><summary>${esc(S.profile.lang === "en" ? "Optional: sex and next tournament" : "Optional: Geschlecht und nächstes Turnier")}</summary><div class="morein"><span class="lab">${t("sex")}</span><div class="seg g3">${["m", "f", "d"].map((k) => `<button type="button" data-osex="${k}" aria-pressed="${o.sex === k}">${t("sexes")[k]}</button>`).join("")}</div><span class="sub">${t("sexHint")}</span><label class="lab" for="oComp">${t("onbComp")}</label><input id="oComp" type="date" min="${iso(today())}" value="${o.comp || ""}"></div></details><span class="lab">${X.limQ}</span><div class="chips">${Object.keys(AV).map((k) => `<button type="button" class="chip" data-olim="${k}" aria-pressed="${(o.limits || []).includes(k)}">${t("lim")[k]}</button>`).join("")}<button type="button" class="chip" data-olim="none" aria-pressed="${!!o.limNone}">${X.limNone}</button></div><span class="sub">${X.limHint}</span>`;
+      h += `<h1>${t("onbQ3")}</h1><div class="sub">${t("onbQ3s")}</div><input id="oBirth" type="date" min="1950-01-01" max="${birthMax()}" required value="${o.birth || ""}"><div style="margin:6px 0 2px"><b>${S.profile.lang === "en" ? "Birthday" : "Geburtstag"}</b></div><details class="more onbopt"${o.sex || o.comp ? " open" : ""}><summary>${esc(S.profile.lang === "en" ? "Optional: sex and next tournament" : "Optional: Geschlecht und nächstes Turnier")}</summary><div class="morein"><span class="lab">${t("sex")}</span><div class="seg g3">${["m", "f", "d"].map((k) => `<button type="button" data-osex="${k}" aria-pressed="${o.sex === k}">${t("sexes")[k]}</button>`).join("")}</div><span class="sub">${t("sexHint")}</span><label class="lab" for="oComp">${t("onbComp")}</label><input id="oComp" type="date" min="${iso(today())}" value="${o.comp || ""}"></div></details><span class="lab">${X.limQ}</span><div class="chips">${Object.keys(AV).map((k) => `<button type="button" class="chip" data-olim="${k}" aria-pressed="${(o.limits || []).includes(k)}">${t("lim")[k]}</button>`).join("")}<button type="button" class="chip" data-olim="none" aria-pressed="${!!o.limNone}">${X.limNone}</button></div><span class="sub">${X.limHint}</span>`;
     }
     if (step === 0) {
       const sp = o.sport || mainSport(), st = sp === "taekwondo" ? o.tstyle || "wt" : undefined;
       h += techniqueChoices(sp, st, { sport: sp, level: o.techLevel || 0, tkd: { style: st }, techLevels: {} }, true);
     }
-    if (step === 4) {
-      const V = t("view");
-      // (Teil 130) one decision less: the simple view is set, the choice folded (changeable in the profile any time);
-      // how a training runs is shown by the tour right after
-      h += `<details class="more onbopt"${o.simple === false ? " open" : ""}><summary>${esc(V.onbQ)} ${esc(V.opts[o.simple === false ? 1 : 0])}</summary><div class="morein"><div class="seg">${V.opts.map((x, i) => `<button type="button" data-osimple="${i ? 0 : 1}" aria-pressed="${(o.simple !== false) === !i}">${x}</button>`).join("")}</div><span class="sub">${V.hint}</span></div></details>`;
-    }
-    if (step === 4)
+    if (step === 5)
       h += `<div class="acts"><button type="button" class="btn sec" data-onb="back">${t("onbBack")}</button><button type="button" class="btn" data-onb="test">${t("blk").onbTest}</button></div><button type="button" class="btn ghost later" data-onb="done">${t("blk").onbLater}</button>`;
     else
       h += `${onbMissing(o) ? `<span class="sub onbneed">${onbMissing(o)}</span>` : ""}<div class="acts">${step ? `<button type="button" class="btn sec" data-onb="back">${t("onbBack")}</button>` : ""}<button type="button" class="btn" data-onb="next" ${onbMissing(o) !== "" ? "disabled" : ""}>${t("onbNext")}</button></div>`;
@@ -76,6 +81,8 @@
     if (o.step === 1 && !o.clubDays.length && !o.clubNone) return X.pick;
     if (o.step === 2 && !o.days.length) return X.pick;
     if (o.step === 3 && (!validBirth(o.birth) || !((o.limits || []).length || o.limNone))) return X.pick;
+    // (Teil 143) the view: a choice, not a default
+    if (o.step === 4 && typeof o.simple !== "boolean") return X.pick;
     return "";
   }
   function readOnb() {

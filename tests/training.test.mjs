@@ -10809,9 +10809,11 @@ test("Teil 130 (21.12.2026): onboarding with fewer decisions – optional answer
   let h = a.node("onb").innerHTML;
   assert.match(h, /<details class="more onbopt"><summary>Optional: Geschlecht und nächstes Turnier<\/summary>[\s\S]*data-osex="m"[\s\S]*id="oComp"/);
   assert.match(h, /id="oBirth"[\s\S]*data-olim="none"/, "required answers stay visible");
-  a.run("ui.onb.step=4;renderOnb();");
+  // (Teil 143, Betreiber 23.12.2026) the view is no longer a folded default on the last page but a page of its own that
+  // has to be answered – the last page (block, test or later) moved to step 5
+  a.run("ui.onb.step=5;renderOnb();");
   h = a.node("onb").innerHTML;
-  assert.match(h, /<details class="more onbopt"><summary>[^<]*Einfach<\/summary>[\s\S]*data-osimple="1" aria-pressed="true"/);
+  assert.doesNotMatch(h, /data-osimple/);
   assert.match(h, /data-onb="test"[\s\S]*data-onb="done"/);
   // the tour: ten steps, every text in both languages
   assert.equal(a.run("TOUR.length"), 10);
@@ -11783,7 +11785,21 @@ test("Teil 142 (22.12.2026): every exercise has its picture – the catalogue, t
   a.run("S.profile.sport='kickboxing';ui.testOpen=false;");
   // the grading: techniques and combinations with the sides they name, movement and falls as pictures
   const miss = JSON.parse(a.run("JSON.stringify(EXAM_ITEMS.filter(x=>['hd','hc','ft','hf','db','mv','fa'].includes(x.b)&&!examAnim(x.id)).map(x=>x.de))"));
-  assert.deepEqual(miss.sort(), ["Außenristtritt aus der Drehung", "Backfist – Punch", "Backfist – Seitwärtstritt vorne", "Faustrückenschlag (Backfist)", "Hakentritt im Sprung", "Jab – Punch – Außenristtritt aus der Drehung", "Seitwärtstritt im Sprung"].sort());
+  // (Teil 143, Betreiber 23.12.2026: „die Animationen bei der Backfist fehlen“) the seven parts without an animation in
+  // Teil 142 (backfist, outside crescent from the turn, side and hook kick from a jump) have frames of their own now
+  assert.deepEqual(miss, []);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(examAnim(EXAM_ITEMS.find(x=>x.de==='Backfist – Punch').id))")), { c: ["xbf", "cross"], sd: ["L", "R"] });
+  for (const [de, k] of [["Faustrückenschlag (Backfist)", "xbf"], ["Außenristtritt aus der Drehung", "xsoutcr"], ["Seitwärtstritt im Sprung", "xjside"], ["Hakentritt im Sprung", "xjhookk"]]) {
+    const x = JSON.parse(a.run(`JSON.stringify(examAnim(EXAM_ITEMS.find(x=>x.de===${JSON.stringify(de)}).id))`));
+    assert.deepEqual(x.c, [k], de);
+    assert.ok(+a.run(`cbFrames('${k}','L').length`) >= 1, k);
+    const hh = a.run(`examCbHtml(EXAM_ITEMS.find(x=>x.de===${JSON.stringify(de)}).id)`);
+    assert.match(hh, /So geht's[\s\S]*Typischer Fehler/, k);
+  }
+  // they stay out of the plans and the speech: not in the technique tables
+  assert.ok(a.run("['xbf','xsoutcr','xjside','xjhookk'].every(k=>!TECH[k]&&!STRIKE.has(k)&&!KICKS.has(k))"));
+  // the falls run in several pictures (Teil 143: „die Animationen für die Rollen sind schlecht“)
+  for (const k of ["fall.side", "fall.back", "fall.front", "fall.roll", "fall.obstacle"]) assert.ok(a.run(`SKETCH['${k}'].seq.length>=6`), k);
   const ex = (de) => JSON.parse(a.run(`JSON.stringify(examAnim(EXAM_ITEMS.find(x=>x.de===${JSON.stringify(de)}).id))`));
   assert.deepEqual(ex("Hinterer Haken – vorderer Aufwärtshaken"), { c: ["hook", "upper"], sd: ["R", "L"] });
   assert.deepEqual(ex("Axttritt hinten – Seitwärtstritt (gleiches Bein)"), { c: ["axe", "side"], sd: ["R", "R"] });
@@ -11801,4 +11817,29 @@ test("Teil 142 (22.12.2026): every exercise has its picture – the catalogue, t
   // the guided training shows the hardening picture too
   assert.equal(a.run("itemSk({kind:'hard',id:'abs'})"), "hard.abs");
   assert.equal(a.run("itemSk({kind:'ex',id:'str.push_ups'})"), "str.push_ups");
+});
+
+test("Teil 143 (23.12.2026): the view in the setup – a page of its own, both views explained, an answer required", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';ui.onb={step:4,disc:'lc',days:[0,2],minutes:60,clubDays:[1],clubMin:90,sport:'kickboxing',birth:'1995-03-14',limNone:true};renderOnb();");
+  let h = a.node("onb").innerHTML;
+  assert.equal((h.match(/<i class="(on)?"><\/i>/g) || []).length, 6, "six steps");
+  assert.match(h, /<h1>Wie viel möchtest du sehen\?<\/h1>[\s\S]*data-osimple="1" aria-pressed="false"><b>Einfach<\/b>[\s\S]*<li>[\s\S]*data-osimple="0" aria-pressed="false"><b>Ausführlich<\/b>/);
+  assert.match(h, /im Profil unter „App &amp; Daten“/);
+  assert.match(h, /data-onb="next" disabled/, "no default – it has to be picked");
+  await a.click({ dataset: { osimple: "0" } });
+  h = a.node("onb").innerHTML;
+  assert.match(h, /data-osimple="0" aria-pressed="true"/);
+  assert.doesNotMatch(h, /data-onb="next" disabled/);
+  await a.click({ dataset: { onb: "next" } });
+  assert.equal(a.run("ui.onb.step"), 5);
+  assert.match(a.node("onb").innerHTML, /data-onb="test"/);
+  a.run("S.profile.ackSafe='2026-11-02';S.profile.toured=true;loading=async()=>{};");
+  await a.click({ dataset: { onb: "done" } });
+  assert.equal(a.run("S.profile.simple"), false);
+  // the date of birth: „Geburtstag“ in bold under the field (Betreiber 23.12.2026)
+  a.run("ui.onb={step:3,disc:'lc',days:[0],minutes:60,clubDays:[],clubMin:90};renderOnb();");
+  assert.match(a.node("onb").innerHTML, /id="oBirth"[^>]*><div[^>]*><b>Geburtstag<\/b><\/div>/);
+  a.run("S.profile.lang='en';ui.onb={step:4,disc:'lc',days:[0],minutes:60,clubDays:[],clubMin:90};renderOnb();");
+  assert.match(a.node("onb").innerHTML, /<b>Simple<\/b>[\s\S]*<b>Detailed<\/b>[\s\S]*under “App &amp; data”/);
 });

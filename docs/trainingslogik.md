@@ -600,3 +600,22 @@ Auftrag des Betreibers vom 22.12.2026, 23:05: Prüfen, ob jede Übung eine Anima
   - Prüfungsteile, für die die Animation keine genaue Technik hat: Backfist ohne Drehung, Außenristtritt aus der Drehung, Seitwärts- und Hakentritt im Sprung. Hier gilt: lieber kein Bild als eine andere Technik.
   - Abwehr + Konter (der Konter ist frei), Modell- und Freikampf, Theorie, die Aufgaben im Sparring, Poomsae/Tul: Das sind keine einzelnen Bewegungen, die sich zeichnen lassen.
 
+## Teil 143: Backfist, Rollen, Ansicht in der Einrichtung (23.12.2026)
+
+Aufträge des Betreibers vom 23.12.2026:
+- 07:17: „Die Animationen bei der Backfist fehlen in der Gürtelprüfung, die Animationen für die Rollen sind schlecht“.
+- 07:21: „Geburtstag“ fett unter dem Geburtsdatum.
+- 07:23: Die Ansichtsfrage soll Pflicht sein, mit einer Erklärung.
+
+- **Prüfungstechniken mit eigener Animation (`EXAM_X`):** Backfist ohne Drehung (Faustrücken der Führhand), Außen-Sichelkick aus der Drehung, Sidekick und Hook-Kick im Sprung.
+  - Sie haben eigene Bewegungsbilder (`19b-motion.js`) und eigene „So geht's“-Texte.
+  - Sie stehen nicht in den Techniktabellen, kommen also in keinem Plan und keiner Ansage vor.
+  - Damit haben alle Techniken, Kombinationen, Fußtechniken, Hand-Fuß-Kombinationen und Doubletten der Kickbox-Prüfung eine Animation.
+- **Fallschule als Bewegungsfolge (`seq`)** statt zweier Bilder: Aus der Kampfstellung geht es hinunter, die Arme schlagen ab, dann wieder hoch.
+  - Die Rolle geht vorwärts über die Schulter und rückwärts zurück zum Ausgangspunkt.
+- **Schienbein-Checks** deutlicher: Das eigene vordere Schienbein geht hoch, der Partner tritt mit dem hinteren Bein tief dagegen.
+- **Einrichtung:**
+  - Die Ansicht (Einfach/Ausführlich) hat eine eigene Seite (Schritt 5 von 6).
+  - Beide Ansichten werden mit ihren Unterschieden erklärt. Es gibt keine Vorauswahl, „Weiter“ bleibt gesperrt, bis eine gewählt ist.
+  - Unter dem Datumsfeld steht fett „Geburtstag“.
+

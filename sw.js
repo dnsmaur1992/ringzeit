@@ -1,7 +1,7 @@
 /* Ringzeit service worker: the app works offline; updates are fetched in the background and used on the next start.
    Only caches with this app's own prefix are touched: the stable Ringzeit app shares the origin and keeps its own caches. */
 const PREFIX = "ringzeit-";
-const CACHE = PREFIX + "202612230002";
+const CACHE = PREFIX + "202612230737";
 // the voice packs: their own cache, named by their content – kept across app updates, replaced only when they change
 const VCACHE = PREFIX + "voice-b99bf07832";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];

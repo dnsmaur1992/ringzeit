@@ -304,6 +304,17 @@
         return [{ q: { h: [108, 60], s: [111, 72], p: [116, 101], w: [118, 58], W: [123, 62] }, d: 0.24 }, ...cbFrames("dung", "R")];
       case "ttyeop":
         return cbFrames("side", side).map((f) => ({ ...f, hop: 14 }));
+      /* (Teil 143, Betreiber 23.12.2026) the techniques of the kickboxing grading the combinations do not use: the
+         backfist without the turn (the back of the lead fist), the outside crescent kick out of the turn, the side kick
+         and the hook kick out of a jump */
+      case "xbf":
+        return cbFrames("dung", side);
+      case "xsoutcr":
+        return [{ q: { h: [108, 60], s: [111, 72], p: [116, 101], w: [118, 58], W: [123, 62] }, d: 0.24 }, ...cbFrames("outcr", "R")];
+      case "xjside":
+        return [{ q: { F: [128, 138], KA: [1, -0.6], f: [112, 136] }, d: 0.18, hop: 8 }, ...cbFrames("side", side).map((f) => ({ ...f, hop: 14 }))];
+      case "xjhookk":
+        return [{ q: { F: [128, 138], KA: [1, -0.6], f: [112, 136] }, d: 0.18, hop: 8 }, ...cbFrames("hookk", side).map((f) => ({ ...f, hop: 12 }))];
       case "jir":
         return cbFrames(L ? "jab" : "cross", side);
       case "ban":
@@ -401,7 +412,7 @@
   function cbSheetHtml(c, ex = {}) {
     // (Teil 142) ex.sd: the sides as a grading item names them (vorne/hinten) – only where the technique has a side
     const sd0 = sides(c),
-      sd = ex.sd ? sd0.map((x, i) => (x && ex.sd[i] ? ex.sd[i] : x)) : sd0,
+      sd = ex.sd ? sd0.map((x, i) => ((x || EXAM_X[c[i]]) && ex.sd[i] ? ex.sd[i] : x)) : sd0,
       L = S.profile.lang === "de",
       tkd = c.some(tkdKey),
       nm = c.map((x, i) => (sd[i] ? techNm(x) + " · " + sideLbl(sd[i]) : techNm(x)));

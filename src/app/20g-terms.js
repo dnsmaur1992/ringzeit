@@ -120,7 +120,7 @@
     };
     for (const a of ex.a || []) if (!seen.has("a" + a) && TECH[a]) seen.add("a" + a), add(techNm(a), TERM_TECH[a], de ? "Angriff des Partners" : "partner's attack");
     for (const d of ex.d || []) if (!seen.has("d" + d) && DEFS[d]) seen.add("d" + d), add(DEFS[d][de ? 0 : 1], TERM_DEF[d], de ? "Abwehr" : "defence");
-    for (const x of [...c, ...(ex.t || [])]) if (!seen.has(x) && TECH[x]) seen.add(x), add(techNm(x), TERM_TECH[x]);
+    for (const x of [...c, ...(ex.t || [])]) if (!seen.has(x) && (TECH[x] || EXAM_X[x])) seen.add(x), add(techNm(x), TERM_TECH[x] || EXAM_X[x].t);
     return rows.length ? `<div class="cbterms"><h4>${de ? "So geht's" : "How it goes"}</h4><dl>${rows.join("")}</dl></div>` : "";
   }
   /* the page „Begriffe“ in the knowledge section – kickboxing, or boxing with its hand techniques and defences */

@@ -99,7 +99,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - **Koreanische Technikbegriffe** (WT: Kukkiwon-Umschrift, ITF: Schreibweise der ITF-D-Prüfungsordnung) oder App-Namen; Ansagen immer in der App-Sprache
 
 ### 🥊 Training, das zu dir passt
-- **Einfach oder ausführlich:** In der Einrichtung wählbar (für neue Nutzer ist „Einfach“ vorausgewählt), später unter Profil → App & Daten. Einfach zeigt auf Heute nur das Training; Fitnesstest und Verlauf liegen dann im Profil statt in der Leiste. Auch „Einheit anpassen“ fragt dann nur Trainingsart, Dauer, Ort und Partner/Sandsack – ohne Tagesform, Zusatz-Geräte und Fachbegriffe
+- **Einfach oder ausführlich:** In der Einrichtung eine eigene Seite, die beantwortet werden muss – beide Ansichten mit ihren Unterschieden erklärt –, später unter Profil → App & Daten. Einfach zeigt auf Heute nur das Training; Fitnesstest und Verlauf liegen dann im Profil statt in der Leiste. Auch „Einheit anpassen“ fragt dann nur Trainingsart, Dauer, Ort und Partner/Sandsack – ohne Tagesform, Zusatz-Geräte und Fachbegriffe
 - **Anstrengung mit Gesichtern:** fünf Stufen von 😌 „Sehr locker“ bis 🥵 „Am Limit“; in der ausführlichen Ansicht zusätzlich die genaue Skala 1–10
 - **Wochenplan je Sportart** (Kickboxen nach Disziplin, Boxen, Taekwondo WT oder ITF) – abgestimmt auf Trainingstage, Dauer, Level und Vereinstraining
 - **Winter Arc:** persönliche Wochenziele und Gewohnheiten; geführte Mobility mit passenden Übungsskizzen, Zeitlupen-Kicks und korrekter Restzeitanzeige beim Pausieren.
@@ -121,7 +121,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - **Full Contact und K1 Style erst ab 15 Jahren** (Altersgrenze der WAKO)
 - **Klare Dosierung** bei jeder Übung: Wiederholungen, Sekunden, Strecke oder Minuten
 - **Sicherer Einstieg:** Aufwärmen mit kurzem Andehnen, Einstiegsrunden ohne Kopftritte
-- **Skizzen** zu jeder Übung – Katalog, Abhärtung (Partnerübungen mit dem Partner in Grau), Intervallformen, Beinarbeits-, Seil- und Federrunden, Läufe und Fitnesstest – mit flüssiger Bewegung; Dehn- und Halteübungen ohne Bewegung zeigen mit einem Pfeil die Richtung. Kombinationen antippen → Zeitlupe mit Technikname (alle Sportarten). Gürtelprüfung Kickboxen: Techniken und Kombinationen als Animation mit den Seiten der Prüfungsordnung, Beinarbeit und Fallschule als Skizze
+- **Skizzen** zu jeder Übung – Katalog, Abhärtung (Partnerübungen mit dem Partner in Grau), Intervallformen, Beinarbeits-, Seil- und Federrunden, Läufe und Fitnesstest – mit flüssiger Bewegung; Dehn- und Halteübungen ohne Bewegung zeigen mit einem Pfeil die Richtung. Kombinationen antippen → Zeitlupe mit Technikname (alle Sportarten). Gürtelprüfung Kickboxen: alle Techniken und Kombinationen als Animation mit den Seiten der Prüfungsordnung (auch Backfist, gedrehter Außen-Sichelkick, Sidekick und Hook-Kick im Sprung), Beinarbeit als Skizze, Fallschule und Rolle als Bewegungsfolge
 - Rücksicht auf **Einschränkungen** (Knie, Schulter, Handgelenk, Rücken, Sprunggelenk), Alter und Erholungsbedarf
 
 ### ⏱️ Rundentimer
