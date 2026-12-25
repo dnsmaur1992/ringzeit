@@ -138,7 +138,7 @@
     return `${t("main")} ${ni + 1}`;
   }
   function relevantEquipment(id, eq) {
-    const alternatives = (EX[id]?.eq || "").split("|").filter(Boolean);
+    const alternatives = (EX[id]?.eq || "").split(/[|+]/).filter(Boolean);
     return eq
       .filter((x) => alternatives.includes(x))
       .sort()
@@ -539,7 +539,7 @@
     const chips =
       ty === "P" || runOnly || studio || simpleView()
         ? []
-        : EQ_FOR[ty].filter((k) => t("equip")[k] && (k !== "pads" || has("partner")) && (!low || k === "bar") && (!["chair", "light"].includes(k) || setup.loc === "home"));
+        : EQ_FOR[ty].filter((k) => t("equip")[k] && (k !== "pads" || has("partner")) && (!low || k === "bar") && (!["chair", "light", "table"].includes(k) || setup.loc === "home"));
     if (chips.length)
       h += `<div class="field"><span class="lab">${ty === "T" || ty === "C" ? t("suppEq") : t("equipQ")}</span><div class="chips">${chips.map((k) => `<button type="button" class="chip" data-eq="${k}" aria-pressed="${has(k)}">${t("equip")[k]}</button>`).join("")}</div></div>`;
     return h;

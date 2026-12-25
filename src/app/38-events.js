@@ -127,6 +127,19 @@
     if (ds.exinfo) return openSheet({ kind: "ex", id: ds.exinfo });
     // ----- focus blocks
     if (ds.blk) return blockAction(ds.blk);
+    // (Teil 145) the motivation in the profile
+    if (ds.motive) {
+      motiveSet(ds.motive);
+      render();
+      return;
+    }
+    // (Teil 147) the card on Heute
+    if (ds.motiveask) {
+      motiveAsk(ds.motiveask);
+      store.save();
+      render();
+      return;
+    }
     if (ds.inst) return installAction(ds.inst);
     if (ds.newsOk) {
       S.profile.newsSeen = NEWS_V;
@@ -984,6 +997,10 @@
       ui.onb.sex = ui.onb.sex === ds.osex ? "" : ds.osex;
       renderOnb();
       return;
+    }
+    if (ds.omotive && ui.onb) {
+      ui.onb.motive = ds.omotive;
+      return renderOnb();
     }
     if (ds.osimple != null && ui.onb) {
       ui.onb.simple = ds.osimple === "1";

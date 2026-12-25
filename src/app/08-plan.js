@@ -574,17 +574,27 @@
   // Teil 99 (Betreiber 14.12.2026): the exercises for the long range and the lead leg (skip step) only in Light and Full
   // Contact – the other sports and disciplines keep their picks exactly
   const LCFC_ONLY_EX = new Set(["warm.skip_step_footwork", "str.band_side_kick", "cond.iv_shadow_range"]);
+  // (Teil 144) the equipment of an exercise: "a|b" = one of them, "a+b" = all of them (a resistance band and a chair)
+  // (Teil 145) the focus block of the unit being built (buildSession) – for the exercises only one block brings
+  let blkBuild = null;
+  const eqFits = (need, eq) => need.split("|").some((q) => q.split("+").every((r) => eq.includes(r)));
+  const DROPPED_EX = new Set(["str.nordic_curls"]);
   function okEx(e, loc, eq) {
     if (ITF_ONLY_EX.has(e.key) && !(isTkd() && tkdUnitStyle() === "itf")) return false;
     if (LCFC_ONLY_EX.has(e.key) && !kickMobOn()) return false;
+    // (Teil 145) the physique exercises (curls, lateral raises …) only in the block Fitness & Figur
+    if (FIT_ONLY.has(e.key) && blkBuild !== "fit") return false;
+    // (Teil 147, Betreiber 25.12.2026: „bis auf Nordic Curls – die Übung ist nicht gut“) out of every plan; the entry stays
+    // so that older units and backups still show it
+    if (DROPPED_EX.has(e.key)) return false;
     if (isBox() && BOXT.BOX_NO_EX.has(e.key)) return false; // no kick exercises in boxing
     if (isTkd() && TKDT.NO_EX.has(e.key)) return false; // no kickboxing technique exercises in taekwondo (own plans: 6b/6c)
     if (e.cat === "plyo" && !plyoFits(e.key)) return false; // Federn & Antritt: only the drills of the sport and discipline
     const av = S.profile.limits.map((l) => AV[l]).join("");
     // the fitness gym ("studio") also allows every indoor hall exercise – except those that need a long free run
     if (loc === "studio" ? !/[gf]/.test(e.locs) || NO_STUDIO.has(e.key) : !e.locs.includes(loc[0])) return false;
-    // e.eq may list alternatives, e.g. "weights|kb" = dumbbells or a kettlebell
-    if (e.eq && !e.eq.split("|").some((q) => eq.includes(q))) return false;
+    // e.eq may list alternatives, e.g. "weights|kb" = dumbbells or a kettlebell; (Teil 144) "bands+chair" = both needed
+    if (e.eq && !eqFits(e.eq, eq)) return false;
     for (const c of av) if (e.avoid.includes(c)) return false;
     if (e.lvl > techniqueLevel()) return false;
     if (young() && /weights|kb|bb/.test(e.eq) && (e.lvl > 0 || ageGroup() === "kids")) return false;
@@ -607,19 +617,19 @@
      equipment at hand keep priority; limits, age and equipment still filter (okEx). Kickboxing has no list (unchanged). */
   const SPORT_FOCUS = {
     boxing: {
-      str: ["str.cable_woodchop", "str.pallof_press", "str.russian_twists", "str.plank_shoulder_taps", "str.band_face_pulls", "str.cable_face_pulls", "str.dead_hang", "str.neck_iso_hold", "str.hollow_hold", "str.band_external_rotation", "str.farmers_carry"],
+      str: ["str.cable_woodchop", "str.pallof_press", "str.russian_twists", "str.plank_shoulder_taps", "str.band_face_pulls", "str.cable_face_pulls", "str.dead_hang", "str.neck_iso_hold", "str.hollow_hold", "str.band_external_rotation", "str.farmers_carry", "str.band_pull_aparts"],
       pow: ["pow.explosive_push_ups", "pow.clap_push_ups"],
       cond: ["cond.shadow_sprints", "cond.bag_sprints", "cond.band_punches", "cond.speed_rounds", "cond.rope_intervals", "cond.bear_crawl"],
       mob: ["mob.band_dislocates", "mob.open_book_rotation", "mob.worlds_greatest_stretch", "mob.neck_mobility", "mob.cat_cow", "mob.wrist_mobility"],
     },
     wt: {
-      str: ["str.bulgarian_split_squats", "str.single_leg_kick_hold", "str.step_ups", "str.single_leg_calf_raises", "str.copenhagen_plank", "str.hanging_knee_raises", "str.nordic_curls", "str.single_leg_rdl", "str.tibialis_raises"],
+      str: ["str.bulgarian_split_squats", "str.single_leg_kick_hold", "str.step_ups", "str.single_leg_calf_raises", "str.copenhagen_plank", "str.hanging_knee_raises", "str.hamstring_walkouts", "str.single_leg_rdl", "str.tibialis_raises", "str.band_chair_knee_drive", "str.band_chair_hamstring_curl"],
       pow: ["pow.jump_squats", "pow.lateral_bounds", "pow.broad_jumps"],
       cond: ["cond.kick_intervals", "cond.skater_jumps", "cond.sprints", "cond.stair_or_bench_runs", "cond.rope_intervals", "cond.shuttle_runs"],
       mob: ["mob.kick_holds", "mob.slow_motion_kicks", "mob.controlled_leg_swings", "mob.active_leg_raises", "mob.adductor_rockbacks"],
     },
     itf: {
-      str: ["str.bulgarian_split_squats", "str.single_leg_kick_hold", "str.step_ups", "str.pallof_press", "str.plank_shoulder_taps", "str.hanging_knee_raises", "str.single_leg_rdl", "str.side_plank"],
+      str: ["str.bulgarian_split_squats", "str.single_leg_kick_hold", "str.step_ups", "str.pallof_press", "str.plank_shoulder_taps", "str.hanging_knee_raises", "str.single_leg_rdl", "str.side_plank", "str.band_chair_knee_drive"],
       pow: ["pow.jump_squats", "pow.lateral_bounds", "pow.explosive_push_ups"],
       cond: ["cond.kick_intervals", "cond.band_punches", "cond.speed_rounds", "cond.skater_jumps", "cond.sprints"],
       mob: ["mob.frog_stretch", "mob.pigeon_stretch", "mob.90_90_hip_switches", "mob.open_book_rotation", "mob.band_dislocates", "mob.adductor_rockbacks"],
@@ -629,7 +639,7 @@
     /* Teil 99 (Betreiber 14.12.2026, Einflüsse aus dem Savate): Light and Full Contact fight at long range with the lead
        leg – a steady standing leg, the side kick strength of the hip, light feet and a free hip for the turn */
     lcfc: {
-      str: ["str.band_side_kick", "str.single_leg_kick_hold", "str.single_leg_calf_raises", "str.copenhagen_plank", "str.side_plank", "str.bulgarian_split_squats"],
+      str: ["str.band_side_kick", "str.single_leg_kick_hold", "str.single_leg_calf_raises", "str.copenhagen_plank", "str.side_plank", "str.bulgarian_split_squats", "str.band_chair_knee_drive", "str.band_lateral_walk"],
       cond: ["cond.kick_intervals", "cond.rope_intervals", "cond.stepping_and_light_footwork", "cond.shadow_sprints"],
       mob: ["mob.90_90_hip_switches", "mob.kick_holds", "mob.controlled_leg_swings", "mob.adductor_rockbacks", "mob.active_leg_raises"],
       warm: ["warm.skip_step_footwork", "warm.footwork_drill"],
@@ -692,8 +702,9 @@
      and in taekwondo one kick per unit. The closing block holds only strength work for the technique of the focus
      (FOCUS_STR); when nothing fits the place, equipment or limits, its minutes go to more technique rounds. */
   // the two kick holds are side-kick positions: only with side and back kicks
-  const KF_STR = ["str.copenhagen_plank", "mob.active_leg_raises", "str.single_leg_calf_raises", "str.hanging_knee_raises"],
-    KF_FRONT = ["str.hanging_knee_raises", "mob.active_leg_raises", "str.dead_bugs", "str.hollow_hold"],
+  // (Teil 144) + the band-and-chair exercises: they only fit with both marked, at home – otherwise nothing changes
+  const KF_STR = ["str.copenhagen_plank", "mob.active_leg_raises", "str.single_leg_calf_raises", "str.hanging_knee_raises", "str.band_chair_knee_drive", "str.band_chair_hamstring_curl"],
+    KF_FRONT = ["str.hanging_knee_raises", "mob.active_leg_raises", "str.dead_bugs", "str.hollow_hold", "str.band_chair_knee_drive", "str.band_chair_leg_extension"],
     KF_SIDE = ["str.single_leg_kick_hold", "str.glute_bridges", "str.copenhagen_plank", "mob.kick_holds", "str.band_side_kick"],
     ROT_STR = ["str.russian_twists", "str.pallof_press", "str.cable_woodchop", "str.plank_shoulder_taps"],
     HAND_STR = ["str.push_ups", "str.plank_shoulder_taps", "str.band_face_pulls", "str.cable_face_pulls", "pow.explosive_push_ups"];
@@ -709,10 +720,10 @@
     sweepFinish: ["str.copenhagen_plank", "str.single_leg_calf_raises", "str.bulgarian_split_squats"],
     lowFinish: ["str.single_leg_calf_raises", "str.russian_twists", "str.bulgarian_split_squats", "str.pallof_press"],
     // Teil 113: checking – a steady standing leg, the knee up fast; setting it up – the hip turns over
-    lowDef: ["str.single_leg_calf_raises", "str.hanging_knee_raises", "mob.active_leg_raises", "str.bulgarian_split_squats"],
+    lowDef: ["str.single_leg_calf_raises", "str.hanging_knee_raises", "mob.active_leg_raises", "str.bulgarian_split_squats", "str.band_chair_knee_drive"],
     lowSet: ["str.russian_twists", "str.pallof_press", "str.single_leg_calf_raises", "str.cable_woodchop"],
-    kneeFinish: ["str.hanging_knee_raises", "str.dead_bugs", "str.hollow_hold", "str.bulgarian_split_squats"],
-    foot: ["str.single_leg_calf_raises", "pow.lateral_bounds", "str.bulgarian_split_squats", "str.lunges"],
+    kneeFinish: ["str.hanging_knee_raises", "str.dead_bugs", "str.hollow_hold", "str.bulgarian_split_squats", "str.band_chair_knee_drive"],
+    foot: ["str.single_leg_calf_raises", "pow.lateral_bounds", "str.bulgarian_split_squats", "str.lunges", "str.band_lateral_walk"],
     // Federn & Antritt when the bounce rounds used the whole cap: no further jumps
     bounceStr: ["str.single_leg_calf_raises", "str.bulgarian_split_squats", "str.lunges", "str.step_ups"],
     tallOpp: ["str.hollow_hold", "str.dead_bugs", "str.neck_iso_hold", "str.bulgarian_split_squats"],
@@ -2315,10 +2326,12 @@
   /* Equipment that is relevant per session type – everything else the user selected is ignored */
   const EQ_FOR = {
     // (Teil 120: + a stable chair / the couch and small weights – only at home, see setupFields)
-    T: ["partner", "group", "bag", "pads", "rope", "weights", "kb", "bb", "bands", "bar", "chair", "light"],
-    C: ["partner", "group", "bag", "pads", "rope", "weights", "kb", "bb", "bands", "bar", "chair", "light"],
+    T: ["partner", "group", "bag", "pads", "rope", "weights", "kb", "bb", "bands", "bar", "rings", "dips", "abwheel", "chair", "light", "table"],
+    C: ["partner", "group", "bag", "pads", "rope", "weights", "kb", "bb", "bands", "bar", "rings", "dips", "abwheel", "chair", "light", "table"],
     P: ["partner", "group", "bag"],
-    S: ["rope", "weights", "kb", "bb", "bands", "bar", "chair", "light"],
+    // (Teil 146: + a stable table for rows – at home only)
+    // (Teil 146: + rings or a suspension trainer, dip bars or parallettes – anywhere; Teil 147: + the ab wheel)
+    S: ["rope", "weights", "kb", "bb", "bands", "bar", "rings", "dips", "abwheel", "chair", "light", "table"],
     K: ["rope", "weights", "kb", "bands", "bar"],
     M: ["bands"],
   };
@@ -2347,6 +2360,8 @@
       pick = m === "iv" && (IVK.includes(opts.ivk) || opts.ivk === "auto") ? opts.ivk : "auto";
     if (m === "base") return { m, k: "base", pick: "base", why: null };
     let k = pick;
+    // (Teil 145) Fitness & Figur: easy endurance first, then threshold, then 4×4 – the safety rules below still apply
+    if (k === "auto" && bb && bb.k === "fit") k = ["base", "thr", "x4"][bb.st];
     if (k === "auto") {
       const odd = Math.floor((monday(parse(dateStr)) - new Date(2026, 0, 5)) / (7 * 864e5)) % 2 !== 0;
       k = ph.phase === "recover" ? "base" : ph.phase === "taper" ? "alac" : odd ? "fight" : ph.phase === "peak" ? "lac" : ph.phase === "base" ? "thr" : "x4";
@@ -2894,7 +2909,8 @@
     // in the fitness gym a machine (only "studio") comes before the barbell ("studio|bb") and the rest (E62)
     const machines = studio
       ? (e) => (e.eq === "studio" ? 3 : e.eq.includes("studio") ? 2 : e.eq ? 1 : 0)
-      : (e) => (e.eq && e.eq.split("|").some((q) => eq.includes(q)) ? 1 : 0);
+      : // (Teil 144) an exercise that needs two of the things brought along (band and chair) comes before one that needs one
+        (e) => (e.eq && eqFits(e.eq, eq) ? (e.eq.includes("+") ? 2 : 1) : 0);
     // after a KO: no sparring and no partner contact – solo work only
     const ko = koLock(dateStr),
       ramp = rampOn(dateStr);
@@ -2964,6 +2980,7 @@
       bk = bi && bi.k,
       blk = bi ? { k: bi.k, wk: bi.wk } : null,
       byName = (list, base) => (e) => (list.includes(e.key) ? 3 : 0) + (base ? base(e) : 0);
+    blkBuild = bk || null;
     if (bi) notes.push(t("blk").note[bi.k][bi.st]);
     const lrole = type !== "M" ? loadRole(dateStr) : null;
     if (lrole) notes.push(t("loadDist").note[lrole.role]);
@@ -3225,7 +3242,8 @@
           sets: light ? "3× 8–10" : "3× 4–6 · " + B.heavy,
         });
       } else {
-        const nStr0 = (taper ? 3 : fitnessLevel() === 0 ? 4 : 5) - (work === "phys" ? 1 : 0),
+        const fitS = bk === "fit" && !taper && !prep,
+          nStr0 = (taper ? 3 : fitnessLevel() === 0 ? 4 : 5) + (fitS ? 1 : 0) - (work === "phys" ? 1 : 0),
           // (Teil 121) the strength part of the new order: about 5 min per exercise
           nStr = adultS ? Math.max(2, Math.min(nStr0, Math.floor(main / 5))) : nStr0,
           // explosive sets (taper / tournament preparation) without weights: only exercises that are explosive by nature,
@@ -3234,12 +3252,13 @@
         blocks.push({
           key: "str",
           min: main,
-          items: explNoWeights ? powPick(Math.min(nStr, 4)) : strengthBasics(nStr, loc, eq, used, machines),
-          sets: bk === "pow" && !load.deload ? (light ? "3× 8–10 · " + B.clean : "4× 4–6 · " + B.heavy) : sets,
+          items: explNoWeights ? powPick(Math.min(nStr, 4)) : strengthBasics(nStr, loc, eq, used, fitS ? byName(BLK_FIT_STR, machines) : machines),
+          // (Teil 145) Fitness & Figur: the sets of its stage (beginners and a deload week stay with the light form)
+          sets: bk === "pow" && !load.deload ? (light ? "3× 8–10 · " + B.clean : "4× 4–6 · " + B.heavy) : fitS ? (load.deload ? "2× 12–15" : light ? t("blk").fitSets[0] : t("blk").fitSets[bi.st]) : sets,
         });
       }
       const n = Math.max(2, Math.floor(fin / 3)),
-        cpref = bk === "pow" && bi.st === 2 ? byName(["cond.speed_rounds"]) : bk === "end" ? byName(BLK_END) : null;
+        cpref = bk === "pow" && bi.st === 2 ? byName(["cond.speed_rounds"]) : bk === "end" ? byName(BLK_END) : bk === "fit" ? byName(BLK_FIT_COND) : null;
       blocks.push({
         key: "cond",
         min: fin,
@@ -3522,7 +3541,7 @@
       } else {
       const supItems =
         type === "C"
-          ? pickEx("cond", 4, loc, eq, used, bk === "end" ? byName(BLK_END) : null)
+          ? pickEx("cond", 4, loc, eq, used, bk === "end" ? byName(BLK_END) : bk === "fit" ? byName(BLK_FIT_COND) : null)
           : bk === "pow" && bi.st > 0
             ? [...powPick(1), ...pickEx("cond", 1, loc, eq, used), ...pickEx("str", 2, loc, eq, used)]
             : [...pickEx("cond", 2, loc, eq, used), ...pickEx("str", 2, loc, eq, used)];

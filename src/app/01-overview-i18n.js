@@ -510,18 +510,21 @@
           pow: "Schnellkraft",
           mob: "Beweglichkeit",
           base: "Grundlagenausdauer",
+          fit: "Fitness & Figur",
         },
         subs: {
           end: "Länger hohes Tempo halten, schneller erholen",
           pow: "Härter und schneller treffen, explosiver starten",
           mob: "Höhere Kicks, freiere Hüfte, weniger Zerrungen",
           base: "Länger durchhalten, zwischen den Runden schneller erholen, leichter Gewicht halten",
+          fit: "Muskeln aufbauen, straffer werden, fitter im Alltag",
         },
         stages: {
           end: ["Motor aufbauen", "Rundentempo", "Explosionen"],
           pow: ["Kraftbasis", "Explosiv", "Speed & Kontrast"],
           mob: ["Hüfte & Adduktoren", "Kick-Mobilität", "Aktiv beweglich"],
           base: ["Locker starten", "Länger am Stück", "Lange Teile"],
+          fit: ["Grundlage", "Muskelaufbau", "Definition"],
         },
         wk: (a, b) => `Wo. ${a}–${b}`,
         wkN: (n) => `Wo. ${n}`,
@@ -536,7 +539,8 @@
           end: "Eine Technik-Einheit pro Woche wird zu Technik & Kondition. Höchstens 3 harte Einheiten pro Woche inkl. Vereinstraining. Am Ende: Fitnesstest zum Vergleich.",
           pow: "Ab 4 Trainingstagen gibt es 2 Kraft-Einheiten pro Woche. Sprünge immer ausgeruht und mit voller Pause – Qualität vor Menge. Am Ende: Fitnesstest zum Vergleich.",
           mob: "Jede Einheit endet mit längerem Dehnen; ab 4 Trainingstagen wird eine Kondi-Einheit zum Mobility-Flow. Am Ende: Fitnesstest zum Vergleich.",
-          base: "Pro Woche mindestens eine ruhige Ausdauer-Einheit (bei vielen Trainingstagen zwei) – Teile im Gesprächstempo, die mit jeder Stufe länger werden. Technik und Kraft bleiben. Am Ende: Fitnesstest zum Vergleich."
+          base: "Pro Woche mindestens eine ruhige Ausdauer-Einheit (bei vielen Trainingstagen zwei) – Teile im Gesprächstempo, die mit jeder Stufe länger werden. Technik und Kraft bleiben. Am Ende: Fitnesstest zum Vergleich.",
+          fit: "Zwei Kraft-Einheiten pro Woche für den ganzen Körper – Beine, Po, Rücken, Brust, Schultern und Arme –, ab 4 Trainingstagen dazu eine Ausdauer-Einheit. Die Kraft-Einheiten enden mit einem Ausdauer-Finisher. Technik bleibt. Am Ende: Fitnesstest zum Vergleich.",
         },
         compWarn: (d) =>
           `Dein Turnier am ${d} fällt in den Block. Die Turniervorbereitung hat dann Vorrang, der Block ruht so lange.`,
@@ -600,12 +604,18 @@
             "Diese Woche: Teile von etwa 12 Minuten im gleichen ruhigen Tempo – nicht schneller werden.",
             "Diese Woche: lange Teile von etwa 18 Minuten am Stück. Ruhig bleiben – genau das baut die Grundlage.",
           ],
+          fit: [
+            "Diese Woche: Grundlage – Ganzkörper-Kraft mit 12–15 sauberen Wiederholungen, 60 s Pause. Bewegung vor Gewicht.",
+            "Diese Woche: Muskelaufbau – 8–12 Wiederholungen, die letzten zwei sind richtig schwer, 90 s Pause.",
+            "Diese Woche: Definition – 10–12 Wiederholungen mit nur 45 s Pause, danach ein knackiger Ausdauer-Finisher.",
+          ],
         },
         where: {
           end: "in Technik & Kondition und Kondition",
           pow: "in den Kraft-Einheiten",
           mob: "im Mobility-Flow und Cool-down",
           base: "in den Ausdauer-Einheiten",
+          fit: "in den Kraft- und Ausdauer-Einheiten",
         },
         note: {
           end: [
@@ -628,7 +638,13 @@
             "Schwerpunkt Grundlagenausdauer · länger am Stück: dasselbe ruhige Tempo über längere Teile.",
             "Schwerpunkt Grundlagenausdauer · lange Teile: gleichmäßig und ruhig bis zum Ende.",
           ],
+          fit: [
+            "Schwerpunkt Fitness & Figur · Grundlage: saubere Technik, voller Bewegungsweg, 60 s Pause.",
+            "Schwerpunkt Fitness & Figur · Muskelaufbau: die letzten zwei Wiederholungen sind schwer – Gewicht steigern, wenn alle Sätze leicht gehen.",
+            "Schwerpunkt Fitness & Figur · Definition: kurze Pausen, Tempo halten, der Finisher zählt.",
+          ],
         },
+        fitSets: ["3× 12–15 · 60 s Pause", "4× 8–12 · 90 s Pause", "3× 10–12 · 45 s Pause"],
         cue: {
           end0: "Gleichmäßiges Tempo (≈ 70 %) – du kannst noch kurze Sätze sprechen.",
           end1: "Kampftempo: so hart wie Runde 1 im Turnier.",
@@ -1257,9 +1273,15 @@
         bb: "Langhantel",
         bands: "Widerstandsbänder",
         bar: "Klimmzugstange",
+        // Teil 146
+        rings: "Turnringe / Schlingentrainer",
+        dips: "Dipbarren / Parallettes",
+        abwheel: "Bauchroller",
         // Teil 120: at home only
         chair: "Stabiler Stuhl / Couch",
         light: "Kleine Gewichte (z. B. Wasserflaschen)",
+        // Teil 146: at home only – rows under it
+        table: "Stabiler Tisch",
       },
       suppEq: "Equipment für den Zusatzteil",
       enduQ: "Art der Ausdauer",
@@ -1493,6 +1515,26 @@
       sportL: "Sportart",
       unitStyleL: "Verband (nur diese Einheit)",
       unitDiscL: "Disziplin (nur diese Einheit)",
+      // (Teil 145, Betreiber 25.12.2026) why the app is used – it decides what the plan builds
+      motive: {
+        q: "Was ist deine Motivation?",
+        s: "Danach richtet Ringzeit deinen Plan aus: welche Einheiten in deiner Woche stehen und welche Übungen drin sind. Du kannst das jederzeit im Profil ändern.",
+        opts: {
+          sport: [(sp) => `Besser im ${sp} werden`, "Technik, Kombinationen und die Fitness, die dein Sport braucht – wie bisher."],
+          fit: ["Fitter werden", "Mehr Ausdauer und Kraft für den Alltag: im Wechsel 6 Wochen Grundlagenausdauer und 6 Wochen Fitness & Figur."],
+          look: ["Besser aussehen", "Muskeln aufbauen und straffer werden: Kraft für den ganzen Körper mit Ausdauer-Finisher – dauerhaft Fitness & Figur."],
+          mob: ["Beweglicher werden", "Freiere Hüfte, höhere Kicks, weniger Verspannungen: dauerhaft der Schwerpunkt Beweglichkeit."],
+          health: ["Gesund & schmerzfrei bleiben", "Rücken, Gelenke und Haltung stärken: im Wechsel Beweglichkeit und schonende Ganzkörper-Kraft."],
+          balance: ["Ausgleich & Kopf frei", "Stress abbauen und abschalten: ruhige Ausdauer im Gesprächstempo im Wechsel mit Beweglichkeit."],
+        },
+        prof: "Motivation",
+        hint: "Bestimmt, welcher 6-Wochen-Schwerpunkt automatisch läuft – nach sechs Wochen geht es mit dem nächsten passenden weiter.",
+        auto: "läuft passend zu deiner Motivation",
+        // (Teil 147) the card on Heute every three months
+        askT: "Passt deine Motivation noch?",
+        askS: "Danach richtet Ringzeit deine Woche aus. Tippe an, was gerade passt – in drei Monaten fragt Ringzeit wieder.",
+        keep: "Passt so",
+      },
       sportNames: { kickboxing: "Kickboxen", boxing: "Boxen", taekwondo: "Taekwondo" },
       tkd: {
         title: "Taekwondo-Grad",
@@ -2250,18 +2292,20 @@
       },
       pow: "Power",
       blk: {
-        names: { end: "Fight endurance", pow: "Power", mob: "Mobility", base: "Aerobic base" },
+        names: { end: "Fight endurance", pow: "Power", mob: "Mobility", base: "Aerobic base", fit: "Fitness & physique" },
         subs: {
           end: "Hold a high pace longer, recover faster",
           pow: "Hit harder and faster, start more explosively",
           mob: "Higher kicks, freer hips, fewer strains",
           base: "Last longer, recover faster between rounds, easier to hold your weight",
+          fit: "Build muscle, tone up, fitter in everyday life",
         },
         stages: {
           end: ["Build the engine", "Round pace", "Bursts"],
           pow: ["Strength base", "Explosive", "Speed & contrast"],
           mob: ["Hips & adductors", "Kick mobility", "Active range"],
           base: ["Easy start", "Longer at a time", "Long parts"],
+          fit: ["Foundation", "Muscle building", "Definition"],
         },
         wk: (a, b) => `Wk ${a}–${b}`,
         wkN: (n) => `Wk ${n}`,
@@ -2276,7 +2320,8 @@
           end: "One technique session per week becomes technique & conditioning. At most 3 hard sessions per week, club training included. At the end: fitness test to compare.",
           pow: "With 4+ training days you get 2 strength sessions per week. Jumps always fresh and with full rest – quality over volume. At the end: fitness test to compare.",
           mob: "Every session ends with longer stretching; with 4+ training days one conditioning session becomes a mobility flow. At the end: fitness test to compare.",
-          base: "At least one easy endurance session a week (two with many training days) – parts at conversation pace that get longer every stage. Technique and strength stay. At the end: fitness test to compare."
+          base: "At least one easy endurance session a week (two with many training days) – parts at conversation pace that get longer every stage. Technique and strength stay. At the end: fitness test to compare.",
+          fit: "Two strength sessions a week for the whole body – legs, glutes, back, chest, shoulders and arms –, with 4+ training days one endurance session as well. The strength sessions end with a conditioning finisher. Technique stays. At the end: fitness test to compare.",
         },
         compWarn: (d) =>
           `Your tournament on ${d} falls into the block. Tournament prep takes priority then and the block rests meanwhile.`,
@@ -2339,12 +2384,18 @@
             "This week: parts of about 12 minutes, the same calm pace – don't speed up.",
             "This week: long parts of about 18 minutes at a time. Stay calm – exactly this builds the base.",
           ],
+          fit: [
+            "This week: foundation – full-body strength with 12–15 clean reps, 60 s rest. Movement before weight.",
+            "This week: muscle building – 8–12 reps, the last two really hard, 90 s rest.",
+            "This week: definition – 10–12 reps with only 45 s rest, then a punchy conditioning finisher.",
+          ],
         },
         where: {
           end: "in technique & conditioning and conditioning",
           pow: "in the strength sessions",
           mob: "in the mobility flow and cool-down",
           base: "in the endurance sessions",
+          fit: "in the strength and endurance sessions",
         },
         note: {
           end: [
@@ -2367,7 +2418,13 @@
             "Focus aerobic base · longer at a time: the same calm pace over longer parts.",
             "Focus aerobic base · long parts: steady and calm right to the end.",
           ],
+          fit: [
+            "Focus fitness & physique · foundation: clean technique, full range of motion, 60 s rest.",
+            "Focus fitness & physique · muscle building: the last two reps are hard – add weight once every set feels easy.",
+            "Focus fitness & physique · definition: short rests, keep the pace, the finisher counts.",
+          ],
         },
+        fitSets: ["3× 12–15 · 60 s rest", "4× 8–12 · 90 s rest", "3× 10–12 · 45 s rest"],
         cue: {
           end0: "Even pace (≈ 70 %) – you can still speak short sentences.",
           end1: "Fight pace: as hard as round 1 of a tournament bout.",
@@ -2978,8 +3035,13 @@
         bb: "Barbell",
         bands: "Resistance bands",
         bar: "Pull-up bar",
+        // Teil 146
+        rings: "Rings / suspension trainer",
+        dips: "Dip bars / parallettes",
+        abwheel: "Ab wheel",
         chair: "Stable chair / couch",
         light: "Small weights (e.g. water bottles)",
+        table: "Stable table",
       },
       suppEq: "Equipment for the extra block",
       enduQ: "Kind of endurance",
@@ -3212,6 +3274,25 @@
       sportL: "Sport",
       unitStyleL: "Federation (this unit only)",
       unitDiscL: "Discipline (this unit only)",
+      motive: {
+        q: "What's your motivation?",
+        s: "Ringzeit shapes your plan around it: which sessions are in your week and which exercises are in them. You can change it any time in the profile.",
+        opts: {
+          sport: [(sp) => `Get better at ${sp}`, "Technique, combinations and the fitness your sport needs – as before."],
+          fit: ["Get fitter", "More endurance and strength for everyday life: 6 weeks of aerobic base and 6 weeks of fitness & physique in turn."],
+          look: ["Look better", "Build muscle and tone up: full-body strength with a conditioning finisher – fitness & physique all along."],
+          mob: ["Become more flexible", "Freer hips, higher kicks, less tension: the mobility focus all along."],
+          health: ["Stay healthy & pain-free", "Strengthen back, joints and posture: mobility and gentle full-body strength in turn."],
+          balance: ["Balance & clear head", "Relieve stress and switch off: easy endurance at conversation pace in turn with mobility."],
+        },
+        prof: "Motivation",
+        hint: "Decides which 6-week focus runs by itself – after six weeks the next fitting one follows.",
+        auto: "runs to match your motivation",
+        // (Teil 147) the card on Today every three months
+        askT: "Is your motivation still the same?",
+        askS: "Ringzeit shapes your week around it. Tap what fits right now – Ringzeit asks again in three months.",
+        keep: "Keep it",
+      },
       sportNames: { kickboxing: "Kickboxing", boxing: "Boxing", taekwondo: "Taekwondo" },
       tkd: {
         title: "Taekwondo grade",

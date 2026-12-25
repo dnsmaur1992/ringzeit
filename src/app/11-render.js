@@ -342,7 +342,8 @@
       simple = simpleView(),
       pr = promptsList();
     // (Teil 130) „Deine erste Woche“ first while it is open – in the simple view too; then the season cards
-    cards.push(starterHtml(), ...pr.season, blockAsk ? bh : "", sfHtml(), fdChipHtml(), packCardHtml(), hintOn("weekcheck") ? weekCheckHtml() : "", ...pr.list);
+    // (Teil 147) the motivation every three months, right after „Deine erste Woche“
+    cards.push(starterHtml(), motiveAskHtml(), ...pr.season, blockAsk ? bh : "", sfHtml(), fdChipHtml(), packCardHtml(), hintOn("weekcheck") ? weekCheckHtml() : "", ...pr.list);
     if (ph.phase !== "base") {
       let extra = "";
       if (isPrep(ph)) {
@@ -469,6 +470,10 @@
     "str.dead_hang",
     "str.side_plank",
     "str.farmers_carry",
+    // Teil 146
+    "str.wall_handstand_hold",
+    "str.tuck_l_sit",
+    "str.long_lever_plank",
   ]);
   const tracksSets = (id) => EX[id].cat === "str";
   const hasKg = (id) => /weights|kb|bb/.test(EX[id].eq) || (EX[id].eq.includes("studio") && EX[id].cat === "str");

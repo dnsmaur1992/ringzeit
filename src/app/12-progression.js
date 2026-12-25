@@ -184,7 +184,8 @@
   function progressionCycle(ds) {
     const bi = blockInfo(ds);
     if (bi) {
-      const start = S.profile.block.start;
+      // (Teil 145) in a motivation cycle: the start of this six-week round
+      const start = bi.cs || S.profile.block.start;
       return {
         id: `block:${bi.k}:${start}`,
         start,

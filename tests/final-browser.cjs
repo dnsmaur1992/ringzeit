@@ -70,6 +70,8 @@ const seed = (sport, style, lang) => ({ v: 2, profile: { lang, sport, disc: "lc"
         const need = [
           ['[data-oclubnone]', '[data-ocday][aria-pressed="true"], [data-oclubnone][aria-pressed="true"]'],
           ['[data-olim="none"]', '[data-olim][aria-pressed="true"]'],
+          // (Teil 145) the motivation: a required answer – the sport keeps the plan as before
+          ['[data-omotive="sport"]', '[data-omotive][aria-pressed="true"]'],
           // (Teil 143) the view is a required answer on a page of its own
           ['[data-osimple="1"]', '[data-osimple][aria-pressed="true"]'],
         ];

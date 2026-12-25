@@ -38,6 +38,10 @@ export const BOX_NO_EX = new Set([
   "cond.iv_shadow_range",
   // Teil 140: the side kick over a chair
   "mob.chair_side_kick",
+  // Teil 144: the knee drive against the band trains the kick chamber
+  "str.band_chair_knee_drive",
+  // Teil 145: its name says kick (a glute exercise on all fours) – the rule of this list goes by the text
+  "str.donkey_kicks",
   "cond.kick_intervals",
   "str.single_leg_kick_hold",
   "str.cable_woodchop",

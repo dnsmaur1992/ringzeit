@@ -10108,19 +10108,21 @@ test("Teil 120 (16.12.2026): at home with chair and small weights, the place nam
   }
   // the step: without a test or a choice the pick stays; a test leads; a later own choice leads
   assert.equal(a.run("ladderWant('push')"), null);
+  // (Teil 146: the in-between steps shift the indices – the same exercises: test score 1 = knee push-ups, a stored step
+  // from before (no v) keeps pointing at its exercise)
   a.run("S.tests=[{date:'2026-10-01',scores:{str:1,spd:3,end:3,flx:3,tec:3}}];");
-  assert.equal(a.run("ladderWant('push')"), 1);
-  assert.equal(a.run("ladderPick('push',1,'home',[],'2026-11-02',new Set())"), "str.knee_push_ups");
+  assert.equal(a.run("ladderWant('push')"), 2);
+  assert.equal(a.run("ladderPick('push',2,'home',[],'2026-11-02',new Set())"), "str.knee_push_ups");
   a.run("S.profile.ladders={push:{i:4,d:'2026-10-20'}};");
-  assert.equal(a.run("ladderWant('push')"), 4);
+  assert.equal(a.run("LADDERS.push.steps[ladderWant('push')]"), "str.feet_elevated_push_ups");
   // the step that does not fit (feet on the chair without a chair) goes down to the next one that does
-  assert.equal(a.run("ladderPick('push',4,'home',[],'2026-11-02',new Set())"), "str.close_push_ups");
-  assert.equal(a.run("ladderPick('push',4,'home',['chair'],'2026-11-02',new Set())"), "str.feet_elevated_push_ups");
+  assert.equal(a.run("ladderPick('push',5,'home',[],'2026-11-02',new Set())"), "str.close_push_ups");
+  assert.equal(a.run("ladderPick('push',5,'home',['chair'],'2026-11-02',new Set())"), "str.feet_elevated_push_ups");
   // a newer test leads again
   a.run("S.tests.push({date:'2026-10-25',scores:{str:5,spd:3,end:3,flx:3,tec:3}});");
-  assert.equal(a.run("ladderWant('push')"), 4);
+  assert.equal(a.run("LADDERS.push.steps[ladderWant('push')]"), "str.feet_elevated_push_ups");
   // pull-ups: at the top the grip changes from week to week
-  const grips = new Set([0, 7, 14, 21].map((d) => a.run(`ladderPick('pull',2,'gym',['bar'],iso(addDays(parse('2026-11-02'),${d})),new Set())`)));
+  const grips = new Set([0, 7, 14, 21].map((d) => a.run(`ladderPick('pull',3,'gym',['bar'],iso(addDays(parse('2026-11-02'),${d})),new Set())`)));
   assert.equal(grips.size, 4);
   // up: the target of the step twice, effort not too high → the next step is suggested
   a.run(`S.log=S.log||[];[['2026-10-26'],['2026-10-29']].forEach(([d])=>S.log.push({date:d,type:'S',completed:true,inputConfirmed:true,rpe:6,tLo:5,tHi:7,perf:[{id:'str.knee_push_ups',sets:[{r:16},{r:15},{r:17}]}]}));`);
@@ -10159,7 +10161,9 @@ test("Teil 120 (16.12.2026): at home with chair and small weights, the place nam
   a.run(`(()=>{const s={date:'2026-11-03',type:'S',loc:'gym',eq:[],blocks:[{key:'str',sets:'3× 8–10',items:[{kind:'ex',id:'str.push_ups'}]}]};S.sessions['2026-11-03']=s;ui.sel='2026-11-03';})()`);
   a.run("ladderAction('0.0.1')");
   assert.equal(a.run("S.sessions['2026-11-03'].blocks[0].items[0].id"), "str.close_push_ups");
-  assert.equal(a.run("S.profile.ladders.push.i"), 3);
+  // (Teil 146: close push-ups are step 5 of 7 now, index 4; stored with v: 2)
+  assert.equal(a.run("S.profile.ladders.push.i"), 4);
+  assert.equal(a.run("S.profile.ladders.push.v"), 2);
   // a broken ladder state is dropped on load, a good one kept
   a.run("S.profile.ladders={push:{i:99,d:'2026-11-01'},nope:{i:1,d:'2026-11-01'},squat:{i:1,d:'2026-11-01'}};");
   const san = a.run("(()=>{const d=JSON.parse(JSON.stringify({profile:S.profile,sessions:{},log:[],tests:[]}));return JSON.stringify(sanitizeData(d).data.profile.ladders)})()");
@@ -10810,8 +10814,8 @@ test("Teil 130 (21.12.2026): onboarding with fewer decisions – optional answer
   assert.match(h, /<details class="more onbopt"><summary>Optional: Geschlecht und nächstes Turnier<\/summary>[\s\S]*data-osex="m"[\s\S]*id="oComp"/);
   assert.match(h, /id="oBirth"[\s\S]*data-olim="none"/, "required answers stay visible");
   // (Teil 143, Betreiber 23.12.2026) the view is no longer a folded default on the last page but a page of its own that
-  // has to be answered – the last page (block, test or later) moved to step 5
-  a.run("ui.onb.step=5;renderOnb();");
+  // has to be answered – the last page (block, test or later) moved to step 5; (Teil 145) the motivation before it: step 6
+  a.run("ui.onb.step=6;renderOnb();");
   h = a.node("onb").innerHTML;
   assert.doesNotMatch(h, /data-osimple/);
   assert.match(h, /data-onb="test"[\s\S]*data-onb="done"/);
@@ -10881,7 +10885,8 @@ test("Teil 131 (21.12.2026): the profile one level deeper – every area a list 
     a.run(`ui.profSec='${sec}';ui.profSub=null;draft=null;`);
     return (a.run("renderProfile()").match(/data-psub="(\w+)"/g) || []).map((x) => x.slice(11, -1));
   };
-  assert.deepEqual(keys("train"), ["club", "days", "loc", "load", "focus", "deload"]);
+  // (Teil 145: + the motivation before the focus)
+  assert.deepEqual(keys("train"), ["club", "days", "loc", "load", "motive", "focus", "deload"]);
   assert.ok(["comps"].every((k) => keys("goals").includes(k)));
   assert.ok(["relax", "week", "keep", "pause"].every((k) => keys("life").includes(k)));
   // (Teil 138: „Meine Kombis“ moved to „Über mich“)
@@ -11821,9 +11826,10 @@ test("Teil 142 (22.12.2026): every exercise has its picture – the catalogue, t
 
 test("Teil 143 (23.12.2026): the view in the setup – a page of its own, both views explained, an answer required", async () => {
   const a = app();
-  a.run("S.profile.lang='de';ui.onb={step:4,disc:'lc',days:[0,2],minutes:60,clubDays:[1],clubMin:90,sport:'kickboxing',birth:'1995-03-14',limNone:true};renderOnb();");
+  a.run("S.profile.lang='de';ui.onb={step:5,disc:'lc',days:[0,2],minutes:60,clubDays:[1],clubMin:90,sport:'kickboxing',birth:'1995-03-14',limNone:true,motive:'sport'};renderOnb();");
   let h = a.node("onb").innerHTML;
-  assert.equal((h.match(/<i class="(on)?"><\/i>/g) || []).length, 6, "six steps");
+  // (Teil 145: the motivation page before it – seven steps, the view is step 6 of 7)
+  assert.equal((h.match(/<i class="(on)?"><\/i>/g) || []).length, 7, "seven steps");
   assert.match(h, /<h1>Wie viel möchtest du sehen\?<\/h1>[\s\S]*data-osimple="1" aria-pressed="false"><b>Einfach<\/b>[\s\S]*<li>[\s\S]*data-osimple="0" aria-pressed="false"><b>Ausführlich<\/b>/);
   assert.match(h, /im Profil unter „App &amp; Daten“/);
   assert.match(h, /data-onb="next" disabled/, "no default – it has to be picked");
@@ -11832,7 +11838,7 @@ test("Teil 143 (23.12.2026): the view in the setup – a page of its own, both v
   assert.match(h, /data-osimple="0" aria-pressed="true"/);
   assert.doesNotMatch(h, /data-onb="next" disabled/);
   await a.click({ dataset: { onb: "next" } });
-  assert.equal(a.run("ui.onb.step"), 5);
+  assert.equal(a.run("ui.onb.step"), 6);
   assert.match(a.node("onb").innerHTML, /data-onb="test"/);
   a.run("S.profile.ackSafe='2026-11-02';S.profile.toured=true;loading=async()=>{};");
   await a.click({ dataset: { onb: "done" } });
@@ -11840,6 +11846,276 @@ test("Teil 143 (23.12.2026): the view in the setup – a page of its own, both v
   // the date of birth: „Geburtstag“ in bold under the field (Betreiber 23.12.2026)
   a.run("ui.onb={step:3,disc:'lc',days:[0],minutes:60,clubDays:[],clubMin:90};renderOnb();");
   assert.match(a.node("onb").innerHTML, /id="oBirth"[^>]*><div[^>]*><b>Geburtstag<\/b><\/div>/);
-  a.run("S.profile.lang='en';ui.onb={step:4,disc:'lc',days:[0],minutes:60,clubDays:[],clubMin:90};renderOnb();");
+  a.run("S.profile.lang='en';ui.onb={step:5,disc:'lc',days:[0],minutes:60,clubDays:[],clubMin:90};renderOnb();");
   assert.match(a.node("onb").innerHTML, /<b>Simple<\/b>[\s\S]*<b>Detailed<\/b>[\s\S]*under “App &amp; data”/);
+});
+
+test("Teil 144 (25.12.2026): three leg exercises with a resistance band and a chair – only when both are marked, at home", () => {
+  const a = app();
+  const ids = ["str.band_chair_leg_extension", "str.band_chair_hamstring_curl", "str.band_chair_knee_drive"];
+  // appended to the catalogue, with picture, tips and the per-leg logging
+  assert.deepEqual(JSON.parse(a.run(`JSON.stringify(${JSON.stringify(ids)}.map(k=>[EX[k].cat,EX[k].eq,EX[k].locs,!!SKETCH[k]&&!!SKETCH[k].b,!!EXTIPS[k]]))`)), ids.map(() => ["str", "bands+chair", "h", true, true]));
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(EX_KEYS.slice(180,183))")), ids);
+  // (Betreiber 10:38: „mehr sinnvolle Bandübungen … Feuer frei“) six more with the band alone
+  const band = ["str.band_squats", "str.band_lateral_walk", "str.band_pull_aparts", "str.band_hip_hinge", "str.band_push_ups", "str.band_glute_bridge"];
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(EX_KEYS.slice(183,189))")), band);
+  assert.deepEqual(JSON.parse(a.run(`JSON.stringify(${JSON.stringify(band)}.map(k=>[EX[k].cat,EX[k].eq,EX[k].locs,!!SKETCH[k]&&!!SKETCH[k].b,!!EXTIPS[k]]))`)), band.map(() => ["str", "bands", "gho", true, true]));
+  // K1 (no lead-leg list of its own): all six come into the free strength places with a band
+  a.run("S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.limits=[];S.profile.level=2;S.profile.birthYear=1992;");
+  for (const k of band) assert.equal(a.run(`okEx(EX['${k}'],'gym',['bands'])`), true, k);
+  for (const k of band) assert.equal(a.run(`okEx(EX['${k}'],'gym',[])`), false, k + " without band");
+  const got = new Set();
+  for (let i = 0; i < 30; i++)
+    for (const ty of ["S", "T"])
+      for (const it of JSON.parse(a.run(`JSON.stringify(buildSession(iso(addDays(parse('2026-11-02'),${i})),'${ty}','gym',['bands'],{sport:'kickboxing',min:90}).blocks.flatMap(b=>b.items||[]))`))) if (band.includes(it.id)) got.add(it.id);
+  assert.equal(got.size, 6, [...got].join());
+  // both needed: band alone or chair alone is not enough (K1: Light and Full Contact put their lead-leg list first)
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.limits=[];S.profile.level=2;S.profile.birthYear=1992;");
+  const ok = (k, eq, loc = "home") => a.run(`okEx(EX['${k}'],'${loc}',${JSON.stringify(eq)})`);
+  for (const k of ids) {
+    assert.equal(ok(k, ["bands", "chair"]), true, k);
+    assert.equal(ok(k, ["bands"]), false, k + " without chair");
+    assert.equal(ok(k, ["chair"]), false, k + " without band");
+    assert.equal(ok(k, ["bands", "chair"], "gym"), false, k + " only at home");
+  }
+  // the alternatives still work as before: "weights|kb"
+  assert.equal(a.run("eqFits('weights|kb',['kb'])"), true);
+  assert.equal(a.run("eqFits('weights|kb',['bands'])"), false);
+  // knee limit: no extension and no curl; hip limit: no knee drive
+  a.run("S.profile.limits=['knee'];");
+  assert.equal(ok(ids[0], ["bands", "chair"]), false);
+  assert.equal(ok(ids[1], ["bands", "chair"]), false);
+  assert.equal(ok(ids[2], ["bands", "chair"]), true);
+  a.run("S.profile.limits=['hip'];");
+  assert.equal(ok(ids[2], ["bands", "chair"]), false);
+  a.run("S.profile.limits=[];");
+  // boxing: no knee drive (kick chamber), the other two yes
+  a.run("S.profile.sport='boxing';");
+  assert.equal(ok(ids[2], ["bands", "chair"]), false);
+  assert.equal(ok(ids[0], ["bands", "chair"]), true);
+  a.run("S.profile.sport='kickboxing';");
+  // they come into longer strength units (the free places after the three basic exercises) and the kick strength of
+  // technique units at home with band and chair – and never without both
+  const seen = new Set(),
+    none = new Set();
+  for (let i = 0; i < 40; i++) {
+    const ds = a.run(`iso(addDays(parse('2026-11-02'),${i}))`);
+    for (const ty of ["S", "T"]) {
+      for (const it of JSON.parse(a.run(`JSON.stringify(buildSession('${ds}','${ty}','home',['bands','chair'],{sport:'kickboxing',min:90}).blocks.flatMap(b=>b.items||[]))`))) if (ids.includes(it.id)) seen.add(it.id);
+      for (const eq of [["bands"], ["chair"], []]) for (const it of JSON.parse(a.run(`JSON.stringify(buildSession('${ds}','${ty}','home',${JSON.stringify(eq)},{sport:'kickboxing',min:90}).blocks.flatMap(b=>b.items||[]))`))) if (ids.includes(it.id)) none.add(it.id);
+    }
+  }
+  assert.equal(seen.size, 3, [...seen].join());
+  assert.equal(none.size, 0, [...none].join());
+  // the info sheet: the picture moves, the cues name band and chair
+  assert.match(a.run("exInfoHtml('str.band_chair_knee_drive')"), /data-mv="str\.band_chair_knee_drive"[\s\S]*Band unten ums vordere Stuhlbein[\s\S]*zurücklehnen/);
+  // per leg (logged left and right)
+  for (const k of ids) assert.ok(a.run(`DOSE_LEG.has('${k}')`), k);
+});
+
+test("Teil 145 (25.12.2026): the motivation in the setup decides the plan – and the 6-week block Fitness & Figur with its own exercises", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.limits=[];S.profile.level=2;S.profile.birthYear=1992;S.profile.days=[0,1,2,3,4];S.profile.club={days:[],minutes:90};S.profile.comps=[];S.sessions={};delete S.profile.block;delete S.profile.motive;");
+  // the setup: a page of its own, the sport one named after the main sport, an answer required
+  a.run("ui.onb={step:4,disc:'k1',days:[0,2],minutes:60,clubDays:[1],clubMin:90,sport:'kickboxing',birth:'1995-03-14',limNone:true};renderOnb();");
+  let h = a.node("onb").innerHTML;
+  assert.match(h, /<h1>Was ist deine Motivation\?<\/h1>/);
+  for (const t of ["Besser im Kickboxen werden", "Fitter werden", "Besser aussehen", "Beweglicher werden", "Gesund &amp; schmerzfrei bleiben", "Ausgleich &amp; Kopf frei"]) assert.match(h, new RegExp(`<b>${t}</b>`), t);
+  assert.match(h, /data-onb="next" disabled/);
+  await a.click({ dataset: { omotive: "look" } });
+  h = a.node("onb").innerHTML;
+  assert.match(h, /data-omotive="look" aria-pressed="true"/);
+  assert.doesNotMatch(h, /data-onb="next" disabled/);
+  a.run("ui.onb.sport='boxing';renderOnb();");
+  assert.match(a.node("onb").innerHTML, /<b>Besser im Boxen werden<\/b>/);
+  a.run("ui.onb.sport='kickboxing';");
+  // the cycles: look = Fitness & Figur all along, fit = aerobic base and Fitness & Figur in turn
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(MOTIVE_CYCLE)")), { fit: ["base", "fit"], look: ["fit"], mob: ["mob"], health: ["mob", "fit"], balance: ["base", "mob"] });
+  a.run("motiveSet('fit');");
+  assert.equal(a.run("S.profile.motive"), "fit");
+  assert.equal(a.run("S.profile.block.auto"), "fit");
+  const st = a.run("S.profile.block.start");
+  const raw = (d) => JSON.parse(a.run(`JSON.stringify(blockRaw(iso(addDays(parse('${st}'),${d}))))`));
+  assert.equal(raw(0).k, "base");
+  assert.deepEqual([raw(42).k, raw(42).wk], ["fit", 1]);
+  assert.deepEqual([raw(84).k, raw(90).wk], ["base", 1]);
+  assert.equal(raw(42).cs, a.run(`iso(addDays(parse('${st}'),42))`));
+  // a block chosen by hand ends after six weeks; the motivation's never
+  a.run("S.profile.block={k:'pow',start:'2026-01-05',paused:null};");
+  assert.equal(a.run("blockRaw(iso(addDays(parse('2026-01-05'),50)))"), null);
+  // the motivation in the profile – and „sport“ ends its block
+  a.run("ui.tab='me';ui.profSec='train';ui.profSub='*';draft=null;");
+  assert.match(a.run("renderProfile()"), /data-motive="sport"[\s\S]*data-motive="balance"/);
+  a.run("motiveSet('look');");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify([S.profile.block.k,S.profile.block.auto])")), ["fit", "look"]);
+  a.run("motiveSet('sport');");
+  assert.equal(a.run("S.profile.block"), null);
+  // a stored motivation and its block survive the check of a backup; nonsense goes
+  const san = JSON.parse(a.run("JSON.stringify((()=>{const d={profile:{...S.profile,motive:'look',block:{k:'fit',start:'2026-12-01',paused:null,auto:'look'}},sessions:{},log:[],tests:[]};const r=sanitizeData(d).data;return [r.profile.motive,r.profile.block];})())"));
+  assert.deepEqual(san, ["look", { k: "fit", start: "2026-12-01", paused: null, auto: "look" }]);
+  // Fitness & Figur: two strength units a week (five training days: one endurance unit too)
+  a.run("motiveSet('look');");
+  const ds = a.run("S.profile.block.start");
+  const wk = JSON.parse(a.run(`JSON.stringify(Array.from({length:7},(_,i)=>suggestOn(iso(addDays(monday(parse('${ds}')),7+i)))))`));
+  assert.ok(wk.filter((x) => x === "S").length >= 2, wk.join());
+  assert.ok(wk.includes("K"), wk.join());
+  // the strength unit: one exercise more, the sets of the stage, the physique exercises only here
+  const sess = (d, eq = ["weights", "bands"]) => JSON.parse(a.run(`JSON.stringify(buildSession(iso(addDays(parse('${ds}'),${d})),'S','home',${JSON.stringify(eq)},{sport:'kickboxing',min:90}))`));
+  const fitIds = ["str.dumbbell_curls", "str.band_curls", "str.lateral_raises", "str.overhead_triceps", "str.dumbbell_rows", "str.donkey_kicks", "cond.jumping_jacks"];
+  let seen = new Set();
+  for (const [d, sets] of [[1, "3× 12–15 · 60 s Pause"], [15, "4× 8–12 · 90 s Pause"], [29, "3× 10–12 · 45 s Pause"]]) {
+    const s = sess(d),
+      str = s.blocks.find((b) => b.key === "str");
+    assert.equal(str.sets, sets, d);
+    s.blocks.flatMap((b) => b.items || []).forEach((it) => fitIds.includes(it.id) && seen.add(it.id));
+  }
+  for (let d = 2; d < 40; d += 3) sess(d).blocks.flatMap((b) => b.items || []).forEach((it) => fitIds.includes(it.id) && seen.add(it.id));
+  assert.ok(seen.size >= 3, [...seen].join());
+  // the endurance units: easy, then threshold, then 4×4
+  const ivk = (d) => a.run(`enduPlan('K',{},iso(addDays(parse('${ds}'),${d})),phaseInfo(iso(addDays(parse('${ds}'),${d}))),{deload:false},false).k`);
+  assert.deepEqual([ivk(1), ivk(15), ivk(29)], ["base", "thr", "x4"]);
+  // without the block: none of its own exercises, ever
+  a.run("motiveSet('sport');S.sessions={};");
+  seen = new Set();
+  for (let d = 1; d < 40; d += 2) sess(d).blocks.flatMap((b) => b.items || []).forEach((it) => fitIds.includes(it.id) && seen.add(it.id));
+  assert.equal(seen.size, 0, [...seen].join());
+  // the block in the chooser with its stages
+  assert.match(a.run("(openBlockSheet('fit'),ui.sheet.html||document.getElementById('sheet')?.innerHTML||'')") + a.run("blockStages('fit',0)"), /Grundlage[\s\S]*Muskelaufbau[\s\S]*Definition/);
+});
+
+
+test("Teil 146 (25.12.2026): progressive bodyweight training – in-between steps, rows, overhead pressing, dips and the equipment they need", () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.limits=[];S.profile.level=2;S.profile.birthYear=1992;S.profile.days=[0,2,4];S.sessions={};S.log=[];S.tests=[];S.profile.ladders={};S.profile.block=null;");
+  // every new step has its picture, a direction, its tips and its name in both languages
+  const ids = ["str.incline_push_ups", "str.tempo_squats", "str.chair_pistol", "str.scap_pulls", "str.lying_knee_tucks", "str.table_rows_bent", "str.table_rows", "str.table_rows_feet_up", "str.feet_elevated_pike", "str.wall_handstand_hold", "str.wall_handstand_negatives", "str.ring_rows", "str.ring_rows_feet_up", "str.dip_negatives", "str.bar_dips", "str.tuck_l_sit"];
+  for (const id of ids) {
+    assert.ok(a.run(`!!EX[${JSON.stringify(id)}]&&hasSketch(${JSON.stringify(id)})`), id);
+    assert.ok(a.run(`!!(SKETCH[${JSON.stringify(id)}].arrow||SKETCH[${JSON.stringify(id)}].arrows||SKETCH[${JSON.stringify(id)}].arc)`), id);
+    assert.equal(a.run(`EXTIPS[${JSON.stringify(id)}][0].length`), 3, id);
+    assert.ok(a.run(`EX[${JSON.stringify(id)}].de.length>3&&EX[${JSON.stringify(id)}].en.length>3`), id);
+  }
+  // the ladders: the old ones with their in-between steps, new ones for rows, overhead pressing and dips
+  const L = JSON.parse(a.run("JSON.stringify(LADDERS)"));
+  assert.deepEqual(L.push.steps, ["str.wall_push_ups", "str.incline_push_ups", "str.knee_push_ups", "str.push_ups", "str.close_push_ups", "str.feet_elevated_push_ups", "str.archer_push_ups"]);
+  assert.deepEqual(L.squat.steps, ["str.bw_squats", "str.tempo_squats", "str.split_squats", "str.bulgarian_split_squats", "str.chair_pistol", "str.half_pistol_squats"]);
+  assert.deepEqual(L.pull.steps, ["str.dead_hang", "str.scap_pulls", "str.negative_pull_ups", "str.pull_ups"]);
+  assert.deepEqual(L.legRaise.steps, ["str.lying_knee_tucks", "str.lying_leg_raises", "str.hanging_knee_raises", "str.hanging_leg_raises"]);
+  assert.deepEqual(L.row.steps, ["str.table_rows_bent", "str.table_rows", "str.table_rows_feet_up"]);
+  assert.deepEqual(L.press.steps, ["str.pike_push_ups", "str.feet_elevated_pike", "str.wall_handstand_hold", "str.wall_handstand_negatives"]);
+  assert.deepEqual(L.dip.steps, ["str.chair_dips", "str.dip_negatives", "str.bar_dips"]);
+  for (const l of Object.values(L)) assert.equal(l.up.length, l.steps.length);
+  // the harder forms only come through their ladder
+  for (const id of ["str.table_rows_feet_up", "str.wall_handstand_negatives", "str.bar_dips", "str.tuck_l_sit", "str.ring_rows_feet_up", "str.chair_pistol"]) assert.ok(a.run(`LADDER_ONLY.has(${JSON.stringify(id)})`), id);
+  // a step stored before Teil 146 keeps its exercise; a new one is stored with v: 2
+  a.run("S.profile.ladders={push:{i:1,d:'2026-10-20'},squat:{i:2,d:'2026-10-20'},legRaise:{i:1,d:'2026-10-20'}};");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(['push','squat','legRaise'].map(k=>LADDERS[k].steps[ladderWant(k)]))")), ["str.knee_push_ups", "str.bulgarian_split_squats", "str.hanging_knee_raises"]);
+  a.run("S.profile.ladders={push:{i:1,d:'2026-10-20',v:2}};");
+  assert.equal(a.run("LADDERS.push.steps[ladderWant('push')]"), "str.incline_push_ups");
+  const san = a.run("JSON.stringify(sanitizeData({profile:S.profile,sessions:{},log:[],tests:[]}).data.profile.ladders)");
+  assert.deepEqual(JSON.parse(san), { push: { i: 1, d: "2026-10-20", v: 2 } });
+  // the equipment: a table only at home, rings / suspension trainer and dip bars / parallettes anywhere
+  assert.equal(a.run("okEx(EX['str.table_rows'],'home',['table'])"), true);
+  assert.equal(a.run("okEx(EX['str.table_rows'],'gym',['table'])"), false);
+  assert.equal(a.run("okEx(EX['str.table_rows'],'home',[])"), false);
+  assert.equal(a.run("okEx(EX['str.ring_rows'],'gym',['rings'])"), true);
+  assert.equal(a.run("okEx(EX['str.ring_rows'],'out',['rings'])"), true);
+  assert.equal(a.run("okEx(EX['str.bar_dips'],'gym',[])"), false);
+  for (const k of ["table", "rings", "dips"]) {
+    assert.ok(a.run(`EQ_FOR.S.includes('${k}')&&EQ_FOR.T.includes('${k}')`), k);
+    assert.ok(a.run(`!!t('equip').${k}`), k);
+  }
+  assert.equal(a.run("t('equip').rings"), "Turnringe / Schlingentrainer");
+  // the step of the ladder with the equipment there is: down when it does not fit, the same step with other equipment
+  const pick = (k, i, loc, eq) => a.run(`ladderPick('${k}',${i},'${loc}',${JSON.stringify(eq)},'2026-11-02',new Set())`);
+  assert.equal(pick("row", 2, "home", ["table"]), "str.table_rows");
+  assert.equal(pick("row", 2, "home", ["table", "chair"]), "str.table_rows_feet_up");
+  assert.equal(pick("row", 2, "gym", ["rings"]), "str.ring_rows_feet_up");
+  assert.equal(pick("row", 1, "out", ["rings"]), "str.ring_rows");
+  assert.equal(pick("row", 2, "gym", []), null);
+  assert.equal(pick("dip", 2, "gym", ["dips"]), "str.bar_dips");
+  assert.equal(pick("dip", 2, "home", ["chair"]), "str.chair_dips");
+  assert.equal(pick("legRaise", 2, "home", ["dips"]), "str.tuck_l_sit");
+  assert.equal(pick("legRaise", 2, "gym", ["bar"]), "str.hanging_knee_raises");
+  assert.equal(pick("press", 3, "home", []), "str.wall_handstand_negatives");
+  assert.equal(pick("press", 1, "gym", []), "str.pike_push_ups");
+  assert.equal(a.run("ladderStepOf('row','str.ring_rows_feet_up')"), 2);
+  assert.equal(a.run("ladderStepOf('legRaise','str.tuck_l_sit')"), 2);
+  assert.equal(a.run("ladderStepOf('dip','str.bar_dips')"), 2);
+  // Fitness & Figur: the next step once every set reaches the top of the stage's range (12 from week 3), tempo first
+  a.run("S.profile.ladders={};S.profile.block={k:'fit',start:'2026-10-05',paused:null};");
+  a.run(`[['2026-10-26'],['2026-10-29']].forEach(([d])=>S.log.push({date:d,type:'S',completed:true,inputConfirmed:true,rpe:6,tLo:5,tHi:7,perf:[{id:'str.knee_push_ups',sets:[{r:12},{r:13},{r:12}]}]}));`);
+  assert.equal(a.run("blockInfo('2026-11-02').k"), "fit");
+  assert.equal(a.run("ladderReady('str.knee_push_ups','2026-11-02')"), true);
+  const sess = "{date:'2026-11-02',type:'S',loc:'home',eq:[],blocks:[{key:'str',sets:'4× 8–12',items:[{kind:'ex',id:'str.knee_push_ups'}]}]}";
+  assert.match(a.run(`ladderHtml(${sess},0,0,false)`), /Muskelaufbau: 3 s ablassen[\s\S]*Stufe 3 von 7/);
+  // outside the block the plain target (15) counts and the line is not there
+  a.run("S.profile.block=null;");
+  assert.equal(a.run("ladderReady('str.knee_push_ups','2026-11-02')"), false);
+  assert.doesNotMatch(a.run(`ladderHtml(${sess},0,0,false)`), /Muskelaufbau/);
+  // holds keep their seconds in the block too
+  assert.ok(a.run("TIMED.has('str.wall_handstand_hold')&&TIMED.has('str.tuck_l_sit')"));
+});
+
+test("Teil 147 (25.12.2026): the motivation asked on Heute every three months; ladders for the back of the thighs, the calves and the trunk; no more Nordic curls", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.limits=[];S.profile.level=2;S.profile.birthYear=1992;S.profile.days=[0,2,4];S.profile.example=false;S.sessions={};S.log=[];S.tests=[];S.profile.ladders={};S.profile.block=null;delete S.profile.motive;delete S.profile.motiveAsked;");
+  // never asked (also everyone from before Teil 145): the card is there, the main sport pressed
+  a.run("ui.tab='today';");
+  let h = a.run("motiveAskHtml()");
+  assert.match(h, /Was ist deine Motivation\?/);
+  assert.match(h, /data-motiveask="sport" aria-pressed="true">Besser im Kickboxen werden/);
+  assert.match(h, /data-motiveask="keep">Passt so/);
+  assert.ok(a.run("renderWeek()").includes("data-motiveask"));
+  // „Passt so“: the sport, asked today – gone for three months
+  await a.click({ dataset: { motiveask: "keep" } });
+  assert.equal(a.run("S.profile.motive"), "sport");
+  assert.equal(a.run("S.profile.motiveAsked"), a.run("iso(today())"));
+  assert.equal(a.run("motiveAskHtml()"), "");
+  assert.equal(a.run("motiveAskDue(iso(addDays(today(),90)))"), false);
+  assert.equal(a.run("motiveAskDue(iso(addDays(today(),91)))"), true);
+  // three months later: the other question, a tap sets the motivation and starts its cycle
+  a.run("S.profile.motiveAsked=iso(addDays(today(),-100));");
+  assert.match(a.run("motiveAskHtml()"), /Passt deine Motivation noch\?[\s\S]*in drei Monaten fragt Ringzeit wieder/);
+  await a.click({ dataset: { motiveask: "look" } });
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify([S.profile.motive,S.profile.block&&S.profile.block.k,S.profile.block&&S.profile.block.auto,S.profile.motiveAsked===iso(today())])")), ["look", "fit", "look", true]);
+  // not for the example plan; a wrong date from a backup goes
+  a.run("S.profile.example=true;S.profile.motiveAsked=null;");
+  assert.equal(a.run("motiveAskHtml()"), "");
+  a.run("S.profile.example=false;");
+  const san = JSON.parse(a.run("JSON.stringify([sanitizeData({profile:{...S.profile,motiveAsked:'gestern'},sessions:{},log:[],tests:[]}).data.profile.motiveAsked,sanitizeData({profile:{...S.profile,motiveAsked:'2026-12-25'},sessions:{},log:[],tests:[]}).data.profile.motiveAsked])"));
+  assert.deepEqual(san, [null, "2026-12-25"]);
+  a.run("motiveSet('sport');");
+  // the new steps: picture, direction, tips
+  const ids = ["str.hamstring_walkouts", "str.towel_leg_curls", "str.elevated_single_leg_bridge", "str.calf_raises", "str.deficit_calf_raises", "str.long_lever_plank", "str.towel_rollouts", "str.ab_wheel_rollouts"];
+  for (const id of ids) {
+    assert.ok(a.run(`!!EX[${JSON.stringify(id)}]&&hasSketch(${JSON.stringify(id)})`), id);
+    assert.ok(a.run(`!!(SKETCH[${JSON.stringify(id)}].arrow||SKETCH[${JSON.stringify(id)}].arrows||SKETCH[${JSON.stringify(id)}].arc)`), id);
+    assert.equal(a.run(`EXTIPS[${JSON.stringify(id)}][0].length`), 3, id);
+  }
+  const L = JSON.parse(a.run("JSON.stringify(LADDERS)"));
+  assert.deepEqual(L.ham.steps, ["str.hamstring_walkouts", "str.towel_leg_curls", "str.elevated_single_leg_bridge"]);
+  assert.deepEqual(L.calf.steps, ["str.calf_raises", "str.single_leg_calf_raises", "str.deficit_calf_raises"]);
+  assert.deepEqual(L.core.steps, ["str.plank", "str.long_lever_plank", "str.towel_rollouts"]);
+  // a test keeps the planner's calf and plank picks as before
+  a.run("S.tests=[{date:'2026-10-01',scores:{str:5,spd:3,end:3,flx:3,tec:3}}];");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(['calf','core','ham'].map(k=>LADDERS[k].steps[ladderWant(k)]))")), ["str.single_leg_calf_raises", "str.plank", "str.hamstring_walkouts"]);
+  // the equipment: the towel needs a smooth floor at home, the ab wheel goes anywhere
+  const pick = (k, i, loc, eq) => a.run(`ladderPick('${k}',${i},'${loc}',${JSON.stringify(eq)},'2026-11-02',new Set())`);
+  assert.equal(pick("core", 2, "home", []), "str.towel_rollouts");
+  assert.equal(pick("core", 2, "gym", ["abwheel"]), "str.ab_wheel_rollouts");
+  assert.equal(pick("core", 2, "gym", []), "str.long_lever_plank");
+  assert.equal(pick("ham", 2, "home", ["chair"]), "str.elevated_single_leg_bridge");
+  assert.equal(pick("ham", 2, "home", []), "str.towel_leg_curls");
+  assert.equal(pick("ham", 2, "gym", []), "str.hamstring_walkouts");
+  assert.ok(a.run("EQ_FOR.S.includes('abwheel')&&t('equip').abwheel==='Bauchroller'"));
+  assert.ok(a.run("TIMED.has('str.long_lever_plank')"));
+  // Nordic curls: in no plan any more – the entry stays for older units and backups
+  assert.ok(a.run("!!EX['str.nordic_curls']&&hasSketch('str.nordic_curls')"));
+  assert.equal(a.run("okEx(EX['str.nordic_curls'],'gym',[])"), false);
+  assert.ok(a.run("SPORT_FOCUS.wt.str.includes('str.hamstring_walkouts')&&!SPORT_FOCUS.wt.str.includes('str.nordic_curls')"));
+  a.run("S.profile.sport='taekwondo';S.profile.sports=['taekwondo'];S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'wt'});S.tests=[];");
+  const seen = new Set();
+  for (let d = 0; d < 28; d++) for (const ty of ["S", "C"]) for (const loc of ["gym", "home"]) JSON.parse(a.run(`JSON.stringify(buildSession(iso(addDays(parse('2026-11-02'),${d})),'${ty}','${loc}',[],{sport:'taekwondo',min:60}))`)).blocks.forEach((b) => (b.items || []).forEach((it) => it.id && seen.add(it.id)));
+  assert.ok(!seen.has("str.nordic_curls"));
 });

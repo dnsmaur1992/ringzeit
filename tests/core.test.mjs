@@ -261,9 +261,12 @@ import { RX, RX_HARD, rxOf, rxText, rxPlan, rxSeconds, rxMinutes } from "../src/
 // Teil 120: 26 new exercises (chair and small weights at home, chair dips, the bodyweight step ladders) – appended at the end
 // Teil 125: skippings with punches appended (179)
 // Teil 140: the side kick over a chair appended (180) – the catalogue only grows
-test("ids: 180 unique text ids, row order = legacy index, EX reachable by id and by old number", () => {
-  assert.equal(EX_KEYS.length, 180);
-  assert.equal(new Set(EX_KEYS).size, 180);
+// (Teil 144: +3 exercises with band and chair and +6 with the band, appended as 180–188; Teil 145: +7 for Fitness &
+// Figur, 189–195; Teil 146: +16 bodyweight steps with table, rings and dip bars, 196–211; Teil 147: +8 for the back of
+// the thighs, the calves and the trunk, 212–219 – 180 → 220)
+test("ids: 220 unique text ids, row order = legacy index, EX reachable by id and by old number", () => {
+  assert.equal(EX_KEYS.length, 220);
+  assert.equal(new Set(EX_KEYS).size, 220);
   EX_KEYS.forEach((k, i) => {
     assert.match(k, /^(warm|cond|str|mob|cool|pow|pre|plyo)\.[a-z0-9_]+$/);
     assert.equal(keyOfLegacy(i), k);

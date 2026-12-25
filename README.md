@@ -99,6 +99,16 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - **Koreanische Technikbegriffe** (WT: Kukkiwon-Umschrift, ITF: Schreibweise der ITF-D-Prüfungsordnung) oder App-Namen; Ansagen immer in der App-Sprache
 
 ### 🥊 Training, das zu dir passt
+- **Motivation:** Die Einrichtung fragt, warum man trainiert. „Besser im <Hauptsport> werden“ plant wie bisher. Die übrigen Antworten lassen ihren 6-Wochen-Schwerpunkt dauerhaft laufen, nach sechs Wochen folgt der nächste passende:
+  - „Fitter werden“: Grundlagenausdauer und Fitness & Figur im Wechsel.
+  - „Besser aussehen“: Fitness & Figur.
+  - „Beweglicher werden“: Beweglichkeit.
+  - „Gesund & schmerzfrei bleiben“: Beweglichkeit und Fitness & Figur.
+  - „Ausgleich & Kopf frei“: Grundlagenausdauer und Beweglichkeit.
+  - Ändern lässt sich das unter Profil → Trainingswoche → Motivation.
+- **6-Wochen-Block „Fitness & Figur“:** zwei Ganzkörper-Krafteinheiten pro Woche (Grundlage 12–15, Muskelaufbau 8–12, Definition 10–12 mit kurzen Pausen), dazu Ausdauer-Finisher und eine Ausdauer-Einheit (locker → Schwelle → 4×4). Eigene Übungen kommen nur hier vor: Bizeps-Curls, Seitheben, Trizepsstrecken, einarmiges Rudern, Donkey Kicks, Hampelmann.
+- **Progressives Eigengewichtstraining:** Stufenleitern für Liegestütze, Kniebeuge, Klimmzug, Beinheben, Rudern (Tisch oder Ringe/Schlingentrainer), Drücken über Kopf (Pike bis Handstand an der Wand), Dips (Stuhl bis Barren), Beinrückseite (Walkouts bis einbeinige Brücke), Waden und Rumpf (Unterarmstütz bis Rollout). Jede Übung zeigt ihre Stufe mit „Leichter“/„Schwerer“; die nächste Stufe wird vorgeschlagen, wenn alle Sätze zweimal oben im Wiederholungsbereich liegen – im Block Fitness & Figur mit 3 s Ablassen zuerst. Neue Geräte: stabiler Tisch (zu Hause), Turnringe/Schlingentrainer, Dipbarren/Parallettes, Bauchroller. Nordic Curls sind seit Teil 147 aus allen Plänen genommen.
+- **Motivation auf „Heute“:** Alle 3 Monate fragt eine Karte, ob die Motivation noch passt – ein Tipp ändert sie, „Passt so“ behält sie.
 - **Einfach oder ausführlich:** In der Einrichtung eine eigene Seite, die beantwortet werden muss – beide Ansichten mit ihren Unterschieden erklärt –, später unter Profil → App & Daten. Einfach zeigt auf Heute nur das Training; Fitnesstest und Verlauf liegen dann im Profil statt in der Leiste. Auch „Einheit anpassen“ fragt dann nur Trainingsart, Dauer, Ort und Partner/Sandsack – ohne Tagesform, Zusatz-Geräte und Fachbegriffe
 - **Anstrengung mit Gesichtern:** fünf Stufen von 😌 „Sehr locker“ bis 🥵 „Am Limit“; in der ausführlichen Ansicht zusätzlich die genaue Skala 1–10
 - **Wochenplan je Sportart** (Kickboxen nach Disziplin, Boxen, Taekwondo WT oder ITF) – abgestimmt auf Trainingstage, Dauer, Level und Vereinstraining
@@ -248,7 +258,7 @@ Die ausführliche Anleitung mit QR-Code (auch zum Ausdrucken für die Halle): **
 
 ## Entwicklung und Prüfungen
 
-Stand Teil 139 (22.12.2026): **442 automatisierte Tests**, **179 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
+Stand Teil 147 (25.12.2026): **454 automatisierte Tests**, **220 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
 
 ```bash
 npm ci                           # esbuild (Build-Werkzeug, keine Laufzeitabhängigkeit der App)

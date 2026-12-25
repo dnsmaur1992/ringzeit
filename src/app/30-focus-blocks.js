@@ -6,16 +6,30 @@
    * Tournament phases win: during build, peak, taper and recovery the block content rests.
    */
   // (Teil 105: + "base" Grundlagenausdauer – easy endurance in parts that get longer stage by stage)
-  const BLK = ["end", "pow", "mob", "base"];
-  const BLK_COL = { end: "#5fb3a6", pow: "#c9a86a", mob: "#8ec9a4", base: "#7fb7f2" };
+  // (Teil 145: + "fit" Fitness & Figur – muscle building in three stages and endurance, for a body you like to look at)
+  const BLK = ["end", "pow", "mob", "base", "fit"];
+  const BLK_COL = { end: "#5fb3a6", pow: "#c9a86a", mob: "#8ec9a4", base: "#7fb7f2", fit: "#e0937a" };
   const BLK_ICO = {
     end: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.5-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.5 12 20 12 20z"/></svg>',
     pow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5L5 13.5h6l-1 8 8.5-11h-6z"/></svg>',
     mob: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 3.5V8h-4.5"/></svg>',
     base: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/></svg>',
+    fit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>',
   };
   /* test areas per block (for the suggestion and the before/after comparison) */
-  const BLK_CATS = { end: ["end"], pow: ["str", "spd"], mob: ["flx"], base: ["end"] };
+  const BLK_CATS = { end: ["end"], pow: ["str", "spd"], mob: ["flx"], base: ["end"], fit: ["str", "end"] };
+  /* (Teil 145) Fitness & Figur: the whole body with the big movements first, then shoulders, arms and glutes; the
+     conditioning that burns – and the physique exercises that only this block brings (FIT_ONLY, 08-plan.js) */
+  const BLK_FIT_STR = [
+    "str.goblet_squats", "str.bw_squats", "str.band_squats", "str.lunges", "str.split_squats", "str.bulgarian_split_squats", "str.leg_press",
+    "str.romanian_deadlift", "str.band_hip_hinge", "str.barbell_hip_thrust", "str.couch_hip_thrust", "str.glute_bridges", "str.band_glute_bridge", "str.donkey_kicks",
+    "str.push_ups", "str.band_push_ups", "str.dumbbell_press", "str.bench_press", "str.chest_press_machine",
+    "str.dumbbell_rows", "str.band_rows", "str.table_rows_bent", "str.ring_rows", "str.dip_negatives", "str.pull_ups", "str.dead_hang", "str.lat_pulldown", "str.seated_cable_row",
+    "str.seated_dumbbell_shoulder_press", "str.machine_shoulder_press", "str.pike_push_ups", "str.lateral_raises",
+    "str.dumbbell_curls", "str.band_curls", "str.overhead_triceps", "str.chair_dips",
+  ];
+  const BLK_FIT_COND = ["cond.jumping_jacks", "cond.burpees", "cond.mountain_climbers", "cond.kettlebell_swings", "cond.rope_intervals", "cond.high_knees", "cond.skater_jumps", "cond.bike_sprints", "cond.rowing_machine_intervals", "cond.cross_trainer_intervals"];
+  const FIT_ONLY = new Set(["str.dumbbell_curls", "str.band_curls", "str.lateral_raises", "str.overhead_triceps", "str.dumbbell_rows", "str.donkey_kicks", "cond.jumping_jacks"]);
   /* basic endurance: the length of one easy part per stage (minutes) */
   const BLK_BASE_MIN = [8, 12, 18];
   /* fight-specific conditioning first in the endurance block */
@@ -26,15 +40,30 @@
     ["mob.controlled_leg_swings", "mob.slow_motion_kicks", "mob.worlds_greatest_stretch", "mob.cossack_squats", "mob.90_90_hip_switches"],
     ["mob.kick_holds", "mob.active_leg_raises", "mob.slow_motion_kicks", "mob.cossack_squats", "mob.controlled_leg_swings"],
   ];
+  /* (Teil 145, Betreiber 25.12.2026: „bei der Inbetriebnahme die Frage, was die Motivation ist … anhand dessen werden die
+     Übungen generiert“) the motivation runs its 6-week blocks one after the other, without an end: S.profile.block
+     carries auto = the motivation, its k is the first block of the cycle, and every further six weeks are the next block
+     of the cycle (worked out, nothing is stored). "sport" runs no block – the plan as before. */
+  const MOTIVES = ["sport", "fit", "look", "mob", "health", "balance"];
+  const MOTIVE_CYCLE = { fit: ["base", "fit"], look: ["fit"], mob: ["mob"], health: ["mob", "fit"], balance: ["base", "mob"] };
+  // the block of a motivation cycle n six-week rounds after its start
+  function blockCyc(b, n) {
+    const cyc = MOTIVE_CYCLE[b.auto] || [b.k],
+      i0 = Math.max(0, cyc.indexOf(b.k));
+    return cyc[(i0 + n) % cyc.length];
+  }
   /* block week on a date (1–6) regardless of tournaments; null outside the block or while paused */
   function blockRaw(ds) {
     const b = S.profile.block;
     if (!b || !b.k) return null;
     const d = ds || iso(today());
     if (d < b.start || (b.paused && d >= b.paused)) return null;
-    const wk = Math.floor(daysBetween(parse(b.start), parse(d)) / 7) + 1;
-    if (wk > 6) return null;
-    return { k: b.k, wk, st: Math.floor((wk - 1) / 2) };
+    let wk = Math.floor(daysBetween(parse(b.start), parse(d)) / 7) + 1;
+    if (wk > 6 && !b.auto) return null;
+    // (Teil 145) a motivation cycle goes on: the round, its block and its week; cs = the start of this round
+    const n = Math.floor((wk - 1) / 6);
+    wk -= n * 6;
+    return { k: n ? blockCyc(b, n) : b.k, wk, st: Math.floor((wk - 1) / 2), cs: iso(addDays(parse(b.start), n * 42)) };
   }
   /* the block as it shapes the plan: off during tournament phases */
   function blockInfo(ds) {
@@ -49,19 +78,28 @@
     if (!b || !b.k) return null;
     const td = iso(today());
     if (td < b.start) return { s: "soon", k: b.k, wk: 0, st: 0, days: 0 };
-    const ref = b.paused || td,
-      days = daysBetween(parse(b.start), parse(ref)),
-      wk = Math.floor(days / 7) + 1;
-    if (wk > 6) return { s: "done", k: b.k, wk: 6, st: 2, days: 42 };
+    const ref = b.paused || td;
+    let days = daysBetween(parse(b.start), parse(ref)),
+      wk = Math.floor(days / 7) + 1,
+      k = b.k;
+    if (wk > 6 && !b.auto) return { s: "done", k: b.k, wk: 6, st: 2, days: 42 };
+    // (Teil 145) a motivation cycle never ends: the block of this round
+    if (b.auto && wk > 6) {
+      const n = Math.floor((wk - 1) / 6);
+      k = blockCyc(b, n);
+      days -= n * 42;
+      wk -= n * 6;
+    }
     const st = Math.floor((wk - 1) / 2);
-    if (b.paused) return { s: "paused", k: b.k, wk, st, days };
+    if (b.paused) return { s: "paused", k, wk, st, days, auto: b.auto || null };
     const ph = phaseInfo(td).phase;
     return {
       s: ph === "base" || ph === "grade" ? "run" : "comp",
-      k: b.k,
+      k,
       wk,
       st,
       days,
+      auto: b.auto || null,
     };
   }
   /* fight endurance: round length, rest and (fixed) number of rounds per week */
@@ -102,6 +140,11 @@
       // one easy endurance unit per week, from 4 training days two (technique and conditioning give way first)
       const want = days.length >= 4 ? 2 : 1;
       while (cnt("K") < want && (swap("C", "K") || (cnt("T") > 1 && swap("T", "K", 1))));
+    } else if (k === "fit") {
+      // (Teil 145) two strength units (one with up to 2 training days), from 4 days one endurance unit; technique stays
+      const want = days.length >= 3 ? 2 : 1;
+      while (cnt("S") < want && (swap("C", "S") || swap("K", "S") || (cnt("T") > 1 && swap("T", "S", 1))));
+      if (days.length >= 4 && !cnt("K")) swap("C", "K") || (cnt("T") > 1 && swap("T", "K", 1)) || swap("P", "K");
     } else if (k === "mob") {
       const want = days.length >= 5 ? 2 : days.length >= 4 ? 1 : 0;
       while (cnt("M") < want && (swap("K", "M") || swap("C", "M") || (cnt("T") > 1 && swap("T", "M", 1))));
@@ -155,14 +198,28 @@
     ui.setup = null;
     store.save();
   }
-  function blockStart(k, when) {
+  function blockStart(k, when, auto) {
     const start = when === "mon" ? iso(addDays(monday(today()), 7)) : iso(today()),
       sg = blockSuggest();
     // (Teil 105) one focus at a time: a chosen technique goal ends
     if (S.profile.sfoc) sfEnd();
-    S.profile.block = { k, start, paused: null };
+    // (Teil 145) auto: started by the motivation – it goes on block after block
+    S.profile.block = auto && MOTIVE_CYCLE[auto] ? { k, start, paused: null, auto } : { k, start, paused: null };
     if (sg) S.profile.blkSeen = sg.test.id;
     blockSync();
+  }
+  /* (Teil 145) set the motivation: its cycle starts today (a running block gives way); "sport" ends a motivation cycle */
+  function motiveSet(m) {
+    if (!MOTIVES.includes(m)) return;
+    S.profile.motive = m;
+    const b = S.profile.block;
+    if (m === "sport") {
+      if (b && b.auto) blockFinish();
+      else blockSync();
+      return;
+    }
+    if (b && b.auto === m) return blockSync();
+    blockStart(MOTIVE_CYCLE[m][0], "today", m);
   }
   function blockFinish() {
     const b = S.profile.block,
@@ -229,12 +286,38 @@
             : bs.s === "paused"
               ? B.pausedSince(fmtDate(b.paused))
               : blockWeekTxt(soon ? { k: bs.k, wk: 1, st: 0 } : bs);
-      return `<div class="blkc" style="--bc:${BLK_COL[bs.k]}">${head(title)}<div class="pbar"><span style="width:${Math.round((100 * bs.days) / 42)}%"></span></div>${blockStages(bs.k, bs.st, soon)}<p class="sub">${esc(txt)}</p></div>`;
+      return `<div class="blkc" style="--bc:${BLK_COL[bs.k]}">${head(title)}<div class="pbar"><span style="width:${Math.round((100 * bs.days) / 42)}%"></span></div>${blockStages(bs.k, bs.st, soon)}<p class="sub">${esc(txt)}</p>${bs.auto ? `<p class="sub">${esc(motiveLbl(bs.auto))} · ${esc(t("motive").auto)}</p>` : ""}</div>`;
     }
     const sg = blockSuggest(),
       ph = phaseInfo().phase;
     if (!sg || S.profile.blkSeen === sg.test.id || !(ph === "base" || ph === "grade")) return "";
     return `<div class="blks" style="--bc:${BLK_COL[sg.k]}"><div class="bsrow"><span class="bico">${BLK_ICO[sg.k]}</span><div><b>${esc(B.sugT(t("cats")[sg.cat]))}</b><span class="sub">${esc(B.sugS(fmtDate(sg.test.date)))}</span></div></div><div class="acts2"><button type="button" class="btn" data-blk="view:${sg.k}">${B.view}</button><button type="button" class="btn sec" data-blk="later:${sg.test.id}">${B.later}</button></div></div>`;
+  }
+  /* (Teil 145) Profile: the motivation – the six as buttons, the sport one with the main sport's name */
+  const motiveLbl = (m) => {
+    const o = t("motive").opts[m];
+    return typeof o[0] === "function" ? o[0](sportLabel(mainSport())) : o[0];
+  };
+  function motiveProfHtml() {
+    const M = t("motive"),
+      cur = S.profile.motive || "sport";
+    return `<div class="panel"><div class="field"><span class="lab">${M.prof}</span><div class="vopts">${MOTIVES.map((m) => `<button type="button" class="sfopt vopt" data-motive="${m}" aria-pressed="${cur === m}"><b>${esc(motiveLbl(m))}</b><span class="sub">${esc(M.opts[m][1])}</span></button>`).join("")}</div><span class="sub">${M.hint}</span></div></div>`;
+  }
+  /* (Teil 147, Betreiber 25.12.2026: „die Idee die Motivation bei Heute zu fragen finde ich gut, dann aber nur alle 3
+     Monate“) a card on Heute: once right away for everyone who has not been asked (users from before Teil 145 too),
+     then every three months. A tap on a motivation sets it (motiveSet), „Passt so“ keeps it – both count as asked. */
+  const MOTIVE_EVERY = 91;
+  const motiveAskDue = (ds) => !S.profile.example && (!S.profile.motiveAsked || daysBetween(parse(S.profile.motiveAsked), parse(ds)) >= MOTIVE_EVERY);
+  function motiveAskHtml() {
+    if (!motiveAskDue(iso(today()))) return "";
+    const M = t("motive"),
+      cur = S.profile.motive || "sport";
+    return `<div class="blks motask" style="--bc:#E0A63A"><div class="bsrow"><span class="bico" aria-hidden="true">🎯</span><div><b>${esc(S.profile.motive ? M.askT : M.q)}</b><span class="sub">${esc(M.askS)}</span></div></div><div class="chips">${MOTIVES.map((m) => `<button type="button" class="chip" data-motiveask="${m}" aria-pressed="${cur === m}">${esc(motiveLbl(m))}</button>`).join("")}</div><div class="acts2"><button type="button" class="btn sec" data-motiveask="keep">${esc(M.keep)}</button></div></div>`;
+  }
+  function motiveAsk(v) {
+    S.profile.motiveAsked = iso(today());
+    if (v !== "keep") motiveSet(v);
+    else if (!S.profile.motive) S.profile.motive = "sport";
   }
   /* Profile: start, pause or end a block */
   function blockProfHtml() {
@@ -254,7 +337,7 @@
             ? B.doneT
             : bs.s === "paused"
               ? B.pausedSince(fmtDate(b.paused))
-              : `${B.week(bs.wk)} · ${B.stages[bs.k][bs.st]}`;
+              : `${B.week(bs.wk)} · ${B.stages[bs.k][bs.st]}${bs.auto ? ` · ${t("motive").auto}` : ""}`;
       h += `<div class="bsrow" style="--bc:${BLK_COL[bs.k]}"><span class="bico">${BLK_ICO[bs.k]}</span><div><b>${B.names[bs.k]}</b><span class="sub">${esc(info)}</span></div></div><div class="acts2">${
         bs.s === "done"
           ? `<button type="button" class="btn" data-blk="finish">${B.finish}</button>`
@@ -330,7 +413,11 @@
       return;
     }
     if (cmd === "finish") {
+      const wasAuto = !!(S.profile.block && S.profile.block.auto);
+      if (wasAuto) S.profile.motive = "sport";
       blockFinish();
+      // (Teil 145) a block chosen by hand is over: the motivation's cycle goes on
+      if (!wasAuto && S.profile.motive && S.profile.motive !== "sport") motiveSet(S.profile.motive);
       render();
       return toast(B.ended);
     }
@@ -345,7 +432,11 @@
         title: B.stop,
         lines: [B.stopAsk],
         run: () => {
+          // (Teil 145) ending a motivation block: the motivation goes back to the sport (the plan as before)
+          const wasAuto = !!(S.profile.block && S.profile.block.auto);
+          if (wasAuto) S.profile.motive = "sport";
           blockFinish();
+          if (!wasAuto && S.profile.motive && S.profile.motive !== "sport") motiveSet(S.profile.motive);
           render();
           toast(B.ended);
         },

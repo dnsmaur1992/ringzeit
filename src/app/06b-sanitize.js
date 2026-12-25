@@ -131,6 +131,10 @@
     // finder) is dropped, the focus itself stays
     if (p.sfF != null && !fdKnown(p.sfF)) delete p.sfF;
     if (p.fdHint !== undefined && p.fdHint !== 1) delete p.fdHint;
+    // (Teil 145) the motivation: one of the six, else none (= the plan as before)
+    if (p.motive !== undefined && !["sport", "fit", "look", "mob", "health", "balance"].includes(p.motive)) delete p.motive;
+    // (Teil 147) when the motivation was last asked on Heute
+    if (p.motiveAsked !== undefined && !(typeof p.motiveAsked === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.motiveAsked))) delete p.motiveAsked;
     if (p.sfocHist != null)
       p.sfocHist = sanArr(p.sfocHist)
         .filter((x) => sanObj(x) && sfKnown(x.k) && sanDate(x.start) && sanDate(x.end))
@@ -142,19 +146,19 @@
       const o = {};
       if (sanObj(p.ladders))
         for (const [k, v] of Object.entries(p.ladders))
-          if (LADDERS[k] && sanObj(v) && Number.isInteger(v.i) && v.i >= 0 && v.i < LADDERS[k].steps.length && sanDate(v.d)) o[k] = { i: v.i, d: v.d };
+          if (LADDERS[k] && sanObj(v) && Number.isInteger(v.i) && v.i >= 0 && v.i < LADDERS[k].steps.length && sanDate(v.d)) o[k] = { i: v.i, d: v.d, ...(v.v === 2 ? { v: 2 } : {}) };
       p.ladders = o;
     }
     // 6-week focus block (Prüfung 03.12.2026: was not checked – a wrong kind or date crashed the today page)
     if (p.block != null) {
       const b = p.block;
-      if (sanObj(b) && ["end", "pow", "mob", "base"].includes(b.k) && sanDate(b.start) && (b.paused == null || sanDate(b.paused)))
-        p.block = { k: b.k, start: b.start, paused: b.paused || null };
+      if (sanObj(b) && ["end", "pow", "mob", "base", "fit"].includes(b.k) && sanDate(b.start) && (b.paused == null || sanDate(b.paused)))
+        p.block = { k: b.k, start: b.start, paused: b.paused || null, ...(["fit", "look", "mob", "health", "balance"].includes(b.auto) ? { auto: b.auto } : {}) };
       else p.block = null;
     }
     if (p.blockHist != null)
       p.blockHist = sanArr(p.blockHist)
-        .filter((x) => sanObj(x) && ["end", "pow", "mob", "base"].includes(x.k) && sanDate(x.start) && sanDate(x.end))
+        .filter((x) => sanObj(x) && ["end", "pow", "mob", "base", "fit"].includes(x.k) && sanDate(x.start) && sanDate(x.end))
         .map((x) => ({ k: x.k, start: x.start, end: x.end, full: x.full === true }))
         .slice(-20);
     // music during round timers: false = interrupt, true = „Musik hat Vorrang“ (silent training, Teil 73)

@@ -14,6 +14,10 @@
     mat: [2, "Trainingsmatte", "Für Rumpfkraft, Dehnen und Liegestütz auf hartem Boden – schont Knie, Ellbogen und Rücken.", "Exercise mat", "For core work, stretching and push-ups on a hard floor – easier on knees, elbows and back."],
     dumbbells: [3, "Kurzhanteln oder Kettlebell", "Wenn die Kraft-Einheiten mit dem eigenen Körpergewicht zu leicht werden. Verstellbare Kurzhanteln sparen Platz; eine mittelschwere Kettlebell reicht für Schwünge und Kniebeugen. Gebraucht kaufen ist hier völlig in Ordnung.", "Dumbbells or kettlebell", "When the strength units with body weight get too easy. Adjustable dumbbells save space; one medium kettlebell is enough for swings and squats. Buying used is perfectly fine here."],
     bar: [3, "Klimmzugstange", "Der Zug zum Rücken fehlt im Kampfsport oft – Klimmzüge und Hängen gleichen das aus und stärken den Griff. Für den Türrahmen gibt es Modelle ohne Bohren.", "Pull-up bar", "Pulling for the back is often missing in combat sports – pull-ups and hangs balance that and strengthen the grip. There are door-frame models without drilling."],
+    // (Teil 146, Betreiber: „das nötige Equipment dazunehmen“) for the bodyweight ladders
+    rings: [3, "Turnringe oder Schlingentrainer", "An Türrahmen, Balken oder Ast befestigt: Rudern und Rumpfkraft mit dem eigenen Körpergewicht, die Schwierigkeit stellst du über den Winkel ein. Ringzeit plant damit die Ruder-Stufen, wenn du „Turnringe / Schlingentrainer“ auswählst.", "Rings or suspension trainer", "Fixed to a door frame, beam or branch: rows and core strength with your own body weight, the angle sets the difficulty. Ringzeit plans the row steps with it when you choose “Rings / suspension trainer”."],
+    abwheel: [3, "Bauchroller", "Klein und günstig: der Rollout ist eine der stärksten Übungen für einen Rumpf, der beim Schlagen und Treten nicht nachgibt. Ringzeit plant ihn als letzte Rumpf-Stufe, wenn du „Bauchroller“ auswählst – sonst mit einem Handtuch auf glattem Boden.", "Ab wheel", "Small and cheap: the rollout is one of the strongest exercises for a trunk that holds firm when you punch and kick. Ringzeit plans it as the last trunk step when you choose “Ab wheel” – otherwise with a towel on a smooth floor."],
+    dips: [3, "Dipbarren oder Parallettes", "Für Dips, den Knie-L-Sitz und Liegestütze mit geradem Handgelenk. Parallettes sind klein und günstig, ein Dipbarren steht fest. Ringzeit plant damit die Dip-Stufen, wenn du „Dipbarren / Parallettes“ auswählst.", "Dip bars or parallettes", "For dips, the tuck L-sit and push-ups with straight wrists. Parallettes are small and cheap, dip bars stand firm. Ringzeit plans the dip steps with them when you choose “Dip bars / parallettes”."],
   };
   const gearItem = (k, lg) => {
     const x = GEAR_ITEMS[k];
@@ -36,8 +40,8 @@
         end = [
           de ? "In Ringzeit nutzen" : "Using it in Ringzeit",
           de
-            ? "Was du hast, wählst du bei der Einheit unter „Einheit anpassen“ aus (Sandsack, Pratzen, Springseil, Hanteln, Bänder, Klimmzugstange …). Ringzeit plant dann Runden und Übungen damit – und ohne das Gerät eine Alternative."
-            : "Choose what you have for the unit under “Adjust unit” (bag, pads, jump rope, weights, bands, pull-up bar …). Ringzeit then plans rounds and exercises with it – and an alternative without it.",
+            ? "Was du hast, wählst du bei der Einheit unter „Einheit anpassen“ aus (Sandsack, Pratzen, Springseil, Hanteln, Bänder, Klimmzugstange, Ringe, Dipbarren …). Ringzeit plant dann Runden und Übungen damit – und ohne das Gerät eine Alternative."
+            : "Choose what you have for the unit under “Adjust unit” (bag, pads, jump rope, weights, bands, pull-up bar, rings, dip bars …). Ringzeit then plans rounds and exercises with it – and an alternative without it.",
         ],
         rules = de
           ? `Was im Wettkampf Pflicht ist (Zulassung, ${sp === "taekwondo" ? "Schützer" : "Handschuhgewicht"}, Kopfschutz je Altersklasse), steht im Regelwerk deines Verbands und in der Ausschreibung.`
@@ -56,6 +60,9 @@
           gearOwn(3, lg, ["Boxschuhe", "Leicht, mit Knöchelhalt und gutem Grip – angenehm für die Fußarbeit, im Wettkampf üblich. Am Anfang reichen flache Hallenschuhe."], ["Boxing shoes", "Light, with ankle support and good grip – nice for footwork and usual in competition. Flat indoor shoes are enough at the start."]),
           gearItem("dumbbells", lg),
           gearItem("bar", lg),
+          gearItem("rings", lg),
+          gearItem("dips", lg),
+          gearItem("abwheel", lg),
         ];
       else if (sp === "taekwondo")
         secs = [
@@ -74,6 +81,9 @@
             ? gearOwn(3, lg, ["Bruchtest-Übungsbretter", "Wiederverwendbare Kunststoffbretter für das Üben von Wirkung und Treffpunkt. Bruchtests nur nach Absprache mit dem Trainer und mit sauberer Technik."], ["Practice breaking boards", "Reusable plastic boards to practise power and point of impact. Breaking only after agreeing it with your coach and with clean technique."])
             : gearOwn(3, lg, ["Kopfschutz und Rumpfschutz", "Eigene sind hygienischer und passen besser, sobald du regelmäßig Sparring machst. Im Wettkampf stellt der Veranstalter oft den elektronischen Rumpfschutz – Ausschreibung lesen."], ["Headguard and body protector", "Your own are more hygienic and fit better once you spar regularly. In competition the organiser often provides the electronic body protector – read the invitation."]),
           gearItem("dumbbells", lg),
+          gearItem("rings", lg),
+          gearItem("dips", lg),
+          gearItem("abwheel", lg),
         ];
       else
         secs = [
@@ -89,6 +99,9 @@
           gearItem("mat", lg),
           gearItem("dumbbells", lg),
           gearItem("bar", lg),
+          gearItem("rings", lg),
+          gearItem("dips", lg),
+          gearItem("abwheel", lg),
         ];
       // priority order (stable within a level)
       const pr = (x) => +x[0].match(/\d/)[0];

@@ -42,11 +42,21 @@
     "mob.wrist_mobility": ["je Bewegung 10 Wdh., Dehnhaltungen 20 s", "10 reps per movement, stretches 20 s"],
     "mob.adductor_rockbacks": ["je Seite 8, hinten 2 s halten", "8 per side, hold 2 s at the back"],
     "str.nordic_curls": ["3–6 Wdh., 3–5 s langsam absenken", "3–6 reps, lower over 3–5 s"],
+    // (Teil 147)
+    "str.hamstring_walkouts": ["8–10 Wdh. hin und zurück, Hüfte oben", "8–10 reps out and back, hips up"],
+    "str.towel_leg_curls": ["8–12 Wdh., langsam hinaus, kräftig heran", "8–12 reps, slowly out, pull in firmly"],
+    "str.elevated_single_leg_bridge": ["8–12 Wdh. je Seite, oben 1 s halten", "8–12 reps per side, hold 1 s at the top"],
     "str.band_external_rotation": ["12–15 Wdh., langsam", "12–15 reps, slowly"],
     // Teil 120: at home with chair, couch and small weights
     "str.chair_step_ups": ["8–12 pro Bein, langsam herunter", "8–12 per leg, step down slowly"],
     "str.feet_elevated_push_ups": ["6–12 Wdh.", "6–12 reps"],
     "str.couch_hip_thrust": ["12–15 Wdh., oben 2 s halten", "12–15 reps, hold 2 s at the top"],
+    // Teil 144: band exercises
+    "str.band_lateral_walk": ["je Richtung 10–12 Schritte", "10–12 steps each way"],
+    "str.band_pull_aparts": ["15–20 Wdh.", "15–20 reps"],
+    "str.band_glute_bridge": ["12–15 Wdh., oben 2 s halten", "12–15 reps, hold 2 s at the top"],
+    // Teil 145: Fitness & Figur
+    "str.lateral_raises": ["12–15 Wdh., langsam", "12–15 reps, slowly"],
     "str.light_external_rotation": ["12–15 Wdh. je Arm, langsam", "12–15 reps per arm, slowly"],
     "str.light_ytw_raises": ["je Buchstabe 8 Wdh., langsam", "8 reps per letter, slowly"],
     "str.light_wrist_curls": ["15–20 Wdh. je Richtung", "15–20 reps each way"],
@@ -109,6 +119,13 @@
     "str.split_squats",
     "str.half_pistol_squats",
     "str.single_leg_glute_bridge",
+    // Teil 144: with band and chair
+    "str.band_chair_leg_extension",
+    "str.band_chair_hamstring_curl",
+    "str.band_chair_knee_drive",
+    // Teil 145
+    "str.donkey_kicks",
+    "str.dumbbell_rows",
   ]);
   /* Teil 96 (Betreiber 09.12.2026): holds done once per side (side plank, Copenhagen plank) run like the one-leg exercises:
      side 1 → change → side 2, both entered (left/right), the weaker side counts. The change gets 10 s – you have to lie
@@ -221,7 +238,7 @@
      Circuit: both work at the same time, B starts further down the list so nobody needs the same device at once
      (duoOff); the plan shows the two orders side by side, A left and B right.
      Sets with set rest: you take turns – the set rest is the partner's set. Other device work: take turns. */
-  const exEqOf = (sess, id) => (EX[id] && EX[id].eq ? EX[id].eq.split("|").filter((q) => (sess.eq || []).includes(q)) : []);
+  const exEqOf = (sess, id) => (EX[id] && EX[id].eq ? EX[id].eq.split(/[|+]/).filter((q) => (sess.eq || []).includes(q)) : []);
   const isDuo = (sess, b) =>
     !!sess && (sess.eq || []).includes("partner") && isCirc(b) && !b.rounds && !["warm", "cool"].includes(b.key) && b.items.length > 1 && b.items.every((it) => EX[it.id]);
   function duoOff(sess, b) {

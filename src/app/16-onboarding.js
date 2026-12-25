@@ -22,7 +22,7 @@
       step = o.step;
     // no "skip" any more (15.11.2026): the plan would silently run on default values
     const X = t("onbx");
-    let h = `<div class="dots">${[0, 1, 2, 3, 4, 5].map((i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>${step === 0 ? installHtml(true) : ""}`;
+    let h = `<div class="dots">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>${step === 0 ? installHtml(true) : ""}`;
     // (Teil 130) a smaller picture: the questions come up without scrolling
     h += `<svg viewBox="0 0 400 220" style="width:100%;max-width:280px;height:auto;align-self:center;flex-shrink:0" aria-hidden="true"><ellipse cx="200" cy="208" rx="150" ry="10" fill="#C9A86A" opacity=".18"/>${fightPair((o.sport || mainSport()) === "boxing" ? "box" : (o.sport || mainSport()) === "taekwondo" ? "kick" : step === 1 || step === 3 ? "box" : "kick", 14, outfitFor(o.sport || mainSport(), o))}</svg>`;
     if (step === 0) {
@@ -42,6 +42,17 @@
     } else if (step === 2) {
       h += `<h1>${t("onbQ2")}</h1><div class="sub">${t("onbQ2s")}</div><div class="chips">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<button type="button" class="chip${o.clubDays.includes(i) ? " clubday" : ""}" data-oday="${i}" aria-pressed="${o.days.includes(i)}">${t("dayNames")[i]}</button>`).join("")}</div><div class="seg">${[45, 60, 75, 90].map((m) => `<button type="button" data-omin="${m}" aria-pressed="${o.minutes === m}">${m} ${t("min")}</button>`).join("")}</div><span class="lab">${X.locQ}</span><div class="seg g2">${["gym", "studio", "home", "out", ""].map((k) => `<button type="button" data-oloc="${k}" aria-pressed="${(o.loc || "") === k}">${k ? t("locs")[k] : X.locAny}</button>`).join("")}</div><span class="sub">${X.locDesc[o.loc || ""]} ${X.locHint}</span>`;
     } else if (step === 4) {
+      /* (Teil 145, Betreiber 25.12.2026: „bei der Inbetriebnahme die Frage, was die Motivation ist … Besser im Hauptsport
+         werden (befüllt durch die zuvor gewählte Hauptsportart), Fitter werden, besser aussehen, Beweglicher werden,
+         weitere sinnvolle Motivationen“) one has to be picked; it decides the plan (MOTIVE_CYCLE, 30-focus-blocks.js) */
+      const M = t("motive"),
+        sp = sportLabel(o.sport || mainSport());
+      h += `<h1>${esc(M.q)}</h1><div class="sub">${esc(M.s)}</div><div class="vopts">${MOTIVES.map((m) => {
+        const L = M.opts[m],
+          nm = typeof L[0] === "function" ? L[0](sp) : L[0];
+        return `<button type="button" class="sfopt vopt" data-omotive="${m}" aria-pressed="${o.motive === m}"><b>${esc(nm)}</b><span class="sub">${esc(L[1])}</span></button>`;
+      }).join("")}</div>`;
+    } else if (step === 5) {
       /* (Teil 143, Betreiber 23.12.2026: „die Frage wegen der Ansicht soll nicht optional sein, sondern Pflicht – mit einer
          Erklärung, was der Unterschied ist“) a page of its own: both views explained, one has to be picked */
       const V = t("view"),
@@ -52,7 +63,7 @@
           return `<button type="button" class="sfopt vopt" data-osimple="${v}" aria-pressed="${o.simple === !!v}"><b>${esc(W[k][0])}</b><span class="sub">${esc(W[k][1])}</span><ul>${W[k][2].map((x) => `<li>${esc(x)}</li>`).join("")}</ul></button>`;
         })
         .join("")}</div><div class="sub">${esc(W.later)}</div>`;
-    } else if (step === 5) {
+    } else if (step === 6) {
       const B = t("blk");
       h += `<h1>${B.onbT}</h1><div class="sub">${B.onbS}</div><div class="onbpts">${B.onbPts.map((x) => `<span>${x}</span>`).join("")}</div>`;
     } else {
@@ -62,7 +73,7 @@
       const sp = o.sport || mainSport(), st = sp === "taekwondo" ? o.tstyle || "wt" : undefined;
       h += techniqueChoices(sp, st, { sport: sp, level: o.techLevel || 0, tkd: { style: st }, techLevels: {} }, true);
     }
-    if (step === 5)
+    if (step === 6)
       h += `<div class="acts"><button type="button" class="btn sec" data-onb="back">${t("onbBack")}</button><button type="button" class="btn" data-onb="test">${t("blk").onbTest}</button></div><button type="button" class="btn ghost later" data-onb="done">${t("blk").onbLater}</button>`;
     else
       h += `${onbMissing(o) ? `<span class="sub onbneed">${onbMissing(o)}</span>` : ""}<div class="acts">${step ? `<button type="button" class="btn sec" data-onb="back">${t("onbBack")}</button>` : ""}<button type="button" class="btn" data-onb="next" ${onbMissing(o) !== "" ? "disabled" : ""}>${t("onbNext")}</button></div>`;
@@ -82,7 +93,9 @@
     if (o.step === 2 && !o.days.length) return X.pick;
     if (o.step === 3 && (!validBirth(o.birth) || !((o.limits || []).length || o.limNone))) return X.pick;
     // (Teil 143) the view: a choice, not a default
-    if (o.step === 4 && typeof o.simple !== "boolean") return X.pick;
+    // (Teil 145) the motivation: a choice, not a default
+    if (o.step === 4 && !MOTIVES.includes(o.motive)) return X.pick;
+    if (o.step === 5 && typeof o.simple !== "boolean") return X.pick;
     return "";
   }
   function readOnb() {
@@ -151,6 +164,12 @@
       };
       S.sessions = {};
       ensureExample();
+      // (Teil 145) the motivation: "sport" = the plan as before, any other starts its cycle of 6-week blocks today
+      if (MOTIVES.includes(o.motive)) {
+        S.profile.motive = o.motive;
+        S.profile.motiveAsked = iso(today()); // (Teil 147) the card on Heute comes again in three months
+        if (o.motive !== "sport") blockStart(MOTIVE_CYCLE[o.motive][0], "today", o.motive);
+      }
       store.save();
       await loading("loadingPlan");
     } else {

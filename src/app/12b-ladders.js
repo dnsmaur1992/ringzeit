@@ -10,23 +10,27 @@
        squats in a strength block a few explosive reps of the matching jump or clap form, straight into the strength sets –
        not for children and teens, not in deload, taper or recovery days, and not when the limits rule the jump out
      - the new forms come only through their ladder, never as a random extra pick, so the other picks stay as they were */
+  /* (Teil 146, Betreiber 25.12.2026: „für Muskelaufbau noch progressives Eigengewichtstraining“) in-between steps where
+     the jumps were big – hands on a chair, the slow squat, sitting down on one leg, the scapular pull-up, the knee tuck –
+     and two ladders more: rows under a stable table and pressing overhead with the body. The steps of a test score stay
+     the ones they were (test points at the same exercises), so nothing changes for a plan without a choice of its own. */
   const LADDERS = {
     push: {
-      steps: ["str.wall_push_ups", "str.knee_push_ups", "str.push_ups", "str.close_push_ups", "str.feet_elevated_push_ups", "str.archer_push_ups"],
-      up: [25, 15, 20, 15, 15, 0],
-      test: [0, 1, 2, 2, 3, 4],
+      steps: ["str.wall_push_ups", "str.incline_push_ups", "str.knee_push_ups", "str.push_ups", "str.close_push_ups", "str.feet_elevated_push_ups", "str.archer_push_ups"],
+      up: [25, 20, 15, 20, 15, 15, 0],
+      test: [0, 2, 3, 3, 4, 5],
       plyo: "plyoPush",
     },
     squat: {
-      steps: ["str.bw_squats", "str.split_squats", "str.bulgarian_split_squats", "str.half_pistol_squats"],
-      up: [25, 12, 12, 0],
-      test: [0, 0, 1, 1, 2, 3],
+      steps: ["str.bw_squats", "str.tempo_squats", "str.split_squats", "str.bulgarian_split_squats", "str.chair_pistol", "str.half_pistol_squats"],
+      up: [25, 15, 12, 12, 8, 0],
+      test: [0, 0, 2, 2, 3, 5],
       plyo: "plyoLeg",
     },
     pull: {
-      steps: ["str.dead_hang", "str.negative_pull_ups", "str.pull_ups"],
-      up: [45, 6, 0],
-      test: [0, 0, 1, 2, 2, 2],
+      steps: ["str.dead_hang", "str.scap_pulls", "str.negative_pull_ups", "str.pull_ups"],
+      up: [45, 10, 6, 0],
+      test: [0, 0, 2, 3, 3, 3],
       // at the top step the grip changes from week to week: overhand, underhand, close overhand, close underhand
       top: ["str.pull_ups", "str.chin_ups", "str.close_pull_ups", "str.close_chin_ups"],
     },
@@ -36,9 +40,46 @@
       test: [0, 0, 1, 1, 2, 3],
     },
     legRaise: {
-      steps: ["str.lying_leg_raises", "str.hanging_knee_raises", "str.hanging_leg_raises"],
+      steps: ["str.lying_knee_tucks", "str.lying_leg_raises", "str.hanging_knee_raises", "str.hanging_leg_raises"],
+      up: [20, 15, 12, 0],
+      test: [1, 1, 2, 2, 3, 3],
+    },
+    // (Teil 146) rows without a bar: under a stable table, knees bent → legs straight → feet on a chair
+    row: {
+      steps: ["str.table_rows_bent", "str.table_rows", "str.table_rows_feet_up"],
       up: [15, 12, 0],
-      test: [0, 0, 1, 1, 2, 2],
+      test: [0, 0, 0, 0, 0, 0],
+    },
+    // (Teil 146) dips: on the chair → lowering at the bars → dips at the bars
+    dip: {
+      steps: ["str.chair_dips", "str.dip_negatives", "str.bar_dips"],
+      up: [15, 6, 0],
+      test: [0, 0, 0, 0, 0, 0],
+    },
+    // (Teil 146) pressing overhead with the body: pike push-up → feet on a chair → handstand at the wall → lowering from it
+    press: {
+      steps: ["str.pike_push_ups", "str.feet_elevated_pike", "str.wall_handstand_hold", "str.wall_handstand_negatives"],
+      up: [12, 10, 30, 0],
+      test: [0, 0, 0, 0, 0, 0],
+    },
+    /* (Teil 147, Betreiber: „alles bis auf Nordic Curls – die Übung ist nicht gut“) the back of the thighs without them:
+       walkouts in the bridge → leg curls with the heels on a towel → one leg with the heel on a chair */
+    ham: {
+      steps: ["str.hamstring_walkouts", "str.towel_leg_curls", "str.elevated_single_leg_bridge"],
+      up: [10, 10, 0],
+      test: [0, 0, 0, 0, 0, 0],
+    },
+    // (Teil 147) calves: both legs → one leg on the step → one leg deep and slow off the step
+    calf: {
+      steps: ["str.calf_raises", "str.single_leg_calf_raises", "str.deficit_calf_raises"],
+      up: [25, 20, 0],
+      test: [1, 1, 1, 1, 1, 1],
+    },
+    // (Teil 147) the trunk against the arched back: plank → long lever → rollout (towel at home, ab wheel anywhere)
+    core: {
+      steps: ["str.plank", "str.long_lever_plank", "str.towel_rollouts"],
+      up: [60, 40, 0],
+      test: [0, 0, 0, 0, 0, 0],
     },
     plyoPush: {
       steps: ["pow.explosive_push_ups", "pow.clap_push_ups", "pow.chest_clap_push_ups", "pow.back_clap_push_ups"],
@@ -51,8 +92,19 @@
       test: [0, 0, 0, 1, 1, 2],
     },
   };
+  /* (Teil 146, Betreiber: „das nötige Equipment dazunehmen“) the same step with other equipment: rings or a suspension
+     trainer for the table rows, the L-sit on dip bars for the hanging knee raise */
+  const LADDER_ALT = {
+    "str.table_rows_bent": ["str.ring_rows"],
+    "str.table_rows": ["str.ring_rows"],
+    "str.table_rows_feet_up": ["str.ring_rows_feet_up"],
+    "str.hanging_knee_raises": ["str.tuck_l_sit"],
+    // (Teil 147)
+    "str.towel_rollouts": ["str.ab_wheel_rollouts"],
+  };
   const LADDER_OF = new Map();
   for (const [k, l] of Object.entries(LADDERS)) [...l.steps, ...(l.top || [])].forEach((x) => LADDER_OF.set(x, k));
+  for (const [x, alts] of Object.entries(LADDER_ALT)) alts.forEach((y) => LADDER_OF.has(y) || LADDER_OF.set(y, LADDER_OF.get(x)));
   // forms that come only through their ladder (Teil 120) – the older exercises stay in the free picks as before
   const LADDER_ONLY = new Set([
     "str.wall_push_ups", "str.knee_push_ups", "str.close_push_ups", "str.feet_elevated_push_ups", "str.archer_push_ups",
@@ -60,27 +112,44 @@
     "str.chin_ups", "str.close_pull_ups", "str.close_chin_ups",
     "str.single_leg_glute_bridge", "str.tabletop_bridge", "str.full_bridge",
     "str.lying_leg_raises", "str.hanging_leg_raises",
+    // Teil 146
+    "str.incline_push_ups", "str.tempo_squats", "str.chair_pistol", "str.scap_pulls", "str.lying_knee_tucks",
+    "str.table_rows", "str.table_rows_feet_up", "str.feet_elevated_pike", "str.wall_handstand_hold", "str.wall_handstand_negatives",
+    "str.ring_rows_feet_up", "str.bar_dips", "str.tuck_l_sit",
+    // Teil 147
+    "str.towel_leg_curls", "str.elevated_single_leg_bridge", "str.calf_raises", "str.deficit_calf_raises",
+    "str.long_lever_plank", "str.towel_rollouts", "str.ab_wheel_rollouts",
     "pow.chest_clap_push_ups", "pow.back_clap_push_ups", "pow.split_jumps", "pow.jump_squat_180",
   ]);
   const ladderStepOf = (k, key) => {
     const l = LADDERS[k];
-    const i = l.steps.indexOf(key);
+    let i = l.steps.indexOf(key);
+    // (Teil 146) an alternative with other equipment stands on the highest step it belongs to
+    if (i < 0) l.steps.forEach((x, j) => (LADDER_ALT[x] || []).includes(key) && (i = j));
     return i >= 0 ? i : l.top && l.top.includes(key) ? l.steps.length - 1 : -1;
   };
+  // (Teil 146) a step stored before the in-between steps (no v): its index points at the old list – the same exercise now
+  const LADDER_V1 = {
+    push: ["str.wall_push_ups", "str.knee_push_ups", "str.push_ups", "str.close_push_ups", "str.feet_elevated_push_ups", "str.archer_push_ups"],
+    squat: ["str.bw_squats", "str.split_squats", "str.bulgarian_split_squats", "str.half_pistol_squats"],
+    pull: ["str.dead_hang", "str.negative_pull_ups", "str.pull_ups"],
+    legRaise: ["str.lying_leg_raises", "str.hanging_knee_raises", "str.hanging_leg_raises"],
+  };
+  const ladderStoredI = (k, st) => (st.v === 2 || !LADDER_V1[k] ? st.i : Math.max(0, LADDERS[k].steps.indexOf(LADDER_V1[k][Math.min(st.i, LADDER_V1[k].length - 1)])));
   /* the step that leads for a ladder, or null (no choice, no test: the planner's pick stays) */
   function ladderWant(k) {
     const l = LADDERS[k],
       st = (S.profile.ladders || {})[k],
       ft = fitnessFor(S.tests).test,
       sc = ft && Number.isFinite(ft.scores?.str) ? ft.scores.str : null;
-    if (st && (sc == null || !ft.date || st.d >= ft.date)) return Math.min(st.i, l.steps.length - 1);
+    if (st && (sc == null || !ft.date || st.d >= ft.date)) return Math.min(ladderStoredI(k, st), l.steps.length - 1);
     return sc != null ? l.test[sc] : null;
   }
   /* the form of step i that fits the unit; going down when the step does not fit; the grip of the week at the top */
   function ladderPick(k, i, loc, eq, ds, used) {
     const l = LADDERS[k];
     for (let j = i; j >= 0; j--) {
-      let keys = [l.steps[j]];
+      let keys = [l.steps[j], ...(LADDER_ALT[l.steps[j]] || [])];
       if (l.top && j === l.steps.length - 1) {
         const w = Math.floor((parse(ds).getTime() / 864e5 + 3) / 7);
         keys = l.top.map((_, n) => l.top[(w + n) % l.top.length]);
@@ -228,15 +297,17 @@
     if (!k) return false;
     const l = LADDERS[k],
       i = ladderStepOf(k, id),
-      thr = l.up[i];
+      // (Teil 146) Fitness & Figur: muscle building – all sets at the top of the stage's range (15 / 12 / 12), holds as they are
+      fb = blockInfo(ds),
+      thr = fb && fb.k === "fit" && !TIMED.has(id) && l.up[i] ? Math.min(l.up[i], fb.st === 0 ? 15 : 12) : l.up[i];
     if (!thr || i >= l.steps.length - 1) return false;
     const pf = ladderPerfs(id, ds, 2);
     return pf.length === 2 && pf.every((x) => x.minR >= thr && !x.hard);
   }
   const ladderTxt = () =>
     S.profile.lang === "de"
-      ? { easier: "Leichter", harder: "Schwerer", step: (i, n) => `Stufe ${i} von ${n}`, ready: (x) => `Zweimal geschafft – bereit für die nächste Stufe: ${x}`, done: (x) => `Neue Stufe: ${x}`, locked: "Schon begonnen – die Stufe wechselt ab der nächsten Einheit.", pre: (x) => `Zuerst ${x} – 3–5 explosiv, dann direkt:` }
-      : { easier: "Easier", harder: "Harder", step: (i, n) => `Step ${i} of ${n}`, ready: (x) => `Done twice – ready for the next step: ${x}`, done: (x) => `New step: ${x}`, locked: "Already started – the step changes from the next unit.", pre: (x) => `First ${x} – 3–5 explosive, then straight into:` };
+      ? { fit: "Muskelaufbau: 3 s ablassen, unten 1 s halten. Gehen alle Sätze sauber bis oben im Wiederholungsbereich, kommt die nächste Stufe.", easier: "Leichter", harder: "Schwerer", step: (i, n) => `Stufe ${i} von ${n}`, ready: (x) => `Zweimal geschafft – bereit für die nächste Stufe: ${x}`, done: (x) => `Neue Stufe: ${x}`, locked: "Schon begonnen – die Stufe wechselt ab der nächsten Einheit.", pre: (x) => `Zuerst ${x} – 3–5 explosiv, dann direkt:` }
+      : { fit: "Muscle building: 3 s down, 1 s hold at the bottom. Once every set reaches the top of the rep range cleanly, the next step comes.", easier: "Easier", harder: "Harder", step: (i, n) => `Step ${i} of ${n}`, ready: (x) => `Done twice – ready for the next step: ${x}`, done: (x) => `New step: ${x}`, locked: "Already started – the step changes from the next unit.", pre: (x) => `First ${x} – 3–5 explosive, then straight into:` };
   /* the line before a strength exercise with its contrast form */
   function ladderPreHtml(it) {
     if (!it.pre || !EX[it.pre]) return "";
@@ -252,6 +323,9 @@
       i = ladderStepOf(k, it.id),
       T = ladderTxt();
     let h = `<div class="altrow"><span class="sub">${esc(T.step(i + 1, l.steps.length))}</span>`;
+    // (Teil 146) Fitness & Figur: before the next step comes the tempo, then the reps
+    const fb = blockInfo(sess.date || ui.sel);
+    if (fb && fb.k === "fit" && !TIMED.has(it.id)) h = `<div class="sub">${esc(T.fit)}</div>` + h;
     if (i > 0) h += ` <button type="button" class="btn sec altbtn" data-ladder="${bi}.${ni}.-1"><span aria-hidden="true">▼</span><span>${T.easier}</span></button>`;
     if (i < l.steps.length - 1) h += ` <button type="button" class="btn sec altbtn" data-ladder="${bi}.${ni}.1"><span aria-hidden="true">▲</span><span>${T.harder}</span></button>`;
     h += `</div>`;
@@ -270,7 +344,7 @@
     if (!k || ![-1, 1].includes(dir)) return;
     const l = LADDERS[k],
       i = Math.max(0, Math.min(l.steps.length - 1, ladderStepOf(k, it.id) + dir));
-    S.profile.ladders = { ...(S.profile.ladders || {}), [k]: { i, d: iso(today()) } };
+    S.profile.ladders = { ...(S.profile.ladders || {}), [k]: { i, d: iso(today()), v: 2 } };
     if (altStarted(sess, bi, ni)) {
       store.save();
       toast(ladderTxt().locked);

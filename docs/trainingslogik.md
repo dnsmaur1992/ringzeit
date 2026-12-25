@@ -619,3 +619,113 @@ Aufträge des Betreibers vom 23.12.2026:
   - Beide Ansichten werden mit ihren Unterschieden erklärt. Es gibt keine Vorauswahl, „Weiter“ bleibt gesperrt, bis eine gewählt ist.
   - Unter dem Datumsfeld steht fett „Geburtstag“.
 
+## Teil 144: Beinübungen mit Band und Stuhl (25.12.2026)
+
+Auftrag des Betreibers vom 25.12.2026, nach einem Video mit Band-Übungen für die Beine: Die passenden Übungen mit Animation aufnehmen, und zwar nur, wenn Widerstandsband und Stuhl beide markiert sind.
+
+- **Neu im Katalog** (IDs 180–182, angehängt):
+  - **Knie strecken mit Band:** Ersatz für den Beinstrecker an der Maschine. Bei einer Knie-Einschränkung entfällt sie.
+  - **Beinbeuger mit Band:** Ein Knie liegt auf der Sitzfläche, auf einem Kissen, die Hände sind auf der Lehne, das andere Bein steht. Das Knie bleibt fixiert, die Ferse geht zum Po. Ersatz für den Beinbeuger an der Maschine, leichter als Nordic Curls. Bei einer Knie-Einschränkung entfällt sie.
+  - **Knie hochziehen gegen Band:** Kraft fürs Ausholen zum Kick und für Kniestöße. Bei einer Hüft-Einschränkung entfällt sie, im Boxen kommt sie nicht vor.
+  - Alle drei sind nur für zu Hause, werden je Bein protokolliert und haben Animation, Tipps und Sprachansage.
+- **Beides nötig:** Die Ausrüstung schreibt sich `bands+chair`. „+“ heißt, dass alles da sein muss, „|“ bleibt „eines davon“ (`eqFits`).
+- **Wo sie vorkommen:**
+  - in den freien Plätzen einer Krafteinheit nach den drei Grundübungen, also ab etwa 75 Minuten. Eine Übung, die zwei mitgebrachte Dinge nutzt, kommt dort vor einer, die nur eins nutzt.
+  - in der Kick-Kraft der Technik-Einheiten (`KF_STR`, `KF_FRONT`, Low-Kick-Abwehr, Knie);
+  - in der Sportart-Kraft von WT, ITF sowie Light und Full Contact.
+- **Ohne Band oder ohne Stuhl ändert sich nichts.**
+- **Sechs weitere Übungen nur mit Band** (IDs 183–188; Betreiber 10:38: „mehr sinnvolle Bandübungen … Feuer frei“). Alle haben Animation, Tipps und Sprachansage.
+  - **Kniebeuge mit Band** (bei Knie-Einschränkung nicht).
+  - **Seitschritte mit Band:** für Hüfte, Standbein und Beinarbeit, je Richtung 10–12 Schritte. Sie stehen auch in der Light/Full-Contact-Kraft und beim Fußarbeits-Schwerpunkt. Bei Hüft-Einschränkung nicht.
+  - **Band auseinanderziehen:** für Haltung und Deckung, auch in der Box-Kraft. Bei Schulter-Einschränkung nicht.
+  - **Hüftbeuge mit Band** (bei Rücken-Einschränkung nicht).
+  - **Liegestütze mit Band:** ab Stufe 1, nicht bei Schulter-, Handgelenk- oder Ellbogen-Einschränkung.
+  - **Glute Bridge mit Band.**
+- **Baseline neu geschrieben (Grund: neue Übungen im Pool).** Das betrifft nur die zwei Light-Contact-Profile mit Band in der Krafteinheit im Gym. Dort kommen jetzt die Seitschritte mit Band dazu, die Reihenfolge der übrigen Übungen ändert sich mit. Alle anderen Profile bleiben gleich.
+
+## Teil 145: Motivation in der Einrichtung, Block „Fitness & Figur“ (25.12.2026)
+
+Aufträge des Betreibers vom 25.12.2026:
+- 11:00: Trainingsfokus „Schöner Körper“ bzw. Fitness mit passenden Kraft- und Ausdauerübungen.
+- 11:16: In der Einrichtung soll gefragt werden, was die Motivation ist; danach werden die Übungen erzeugt. Die Auswahl: besser im Hauptsport, fitter, Optik, beweglicher, dazu weitere sinnvolle.
+
+- **Motivation** (`S.profile.motive`, Einrichtung Schritt 5 von 7, Pflicht; Profil → Trainingswoche → Motivation). Die Zyklen stehen in `MOTIVE_CYCLE`:
+
+  | Motivation | Plan |
+  |---|---|
+  | Besser im <Hauptsport> werden (`sport`) | wie bisher, kein Block |
+  | Fitter werden (`fit`) | Grundlagenausdauer → Fitness & Figur → … |
+  | Besser aussehen (`look`) | Fitness & Figur, durchgehend |
+  | Beweglicher werden (`mob`) | Beweglichkeit, durchgehend |
+  | Gesund & schmerzfrei bleiben (`health`) | Beweglichkeit → Fitness & Figur → … |
+  | Ausgleich & Kopf frei (`balance`) | Grundlagenausdauer → Beweglichkeit → … |
+
+  - Der Block der Motivation trägt `auto`. Er endet nicht: Jede weitere 6-Wochen-Runde ist der nächste Block im Zyklus. Das wird ausgerechnet, nicht gespeichert (`blockRaw`, `blockState`, Zyklusstart `cs` für die Progression).
+  - Turnierphasen haben weiter Vorrang.
+  - Wer den Block beendet, ist wieder bei „Sport“.
+  - Nach einem selbst gewählten Block läuft der Zyklus der Motivation weiter.
+  - Bisherige Nutzer haben keine Motivation gespeichert, bei ihnen ändert sich nichts.
+- **Block „Fitness & Figur“** (`fit`):
+  - Woche: zwei Krafteinheiten pro Woche, ab 4 Trainingstagen eine Ausdauer-Einheit. Technik bleibt.
+  - Krafteinheit: eine Übung mehr, zuerst die großen Bewegungen sowie Schultern, Arme und Po (`BLK_FIT_STR`).
+  - Sätze je Stufe: 3× 12–15 mit 60 s Pause, 4× 8–12 mit 90 s, 3× 10–12 mit 45 s. Für Einsteiger und in der Entlastungswoche bleibt es leichter.
+  - Finisher und Kondition: `BLK_FIT_COND`.
+  - Ausdauer-Einheit: locker → Schwelle → 4×4. Die Sicherheitsregeln bleiben (Entlastung, harter Vortag, Jugend).
+- **Neue Übungen** (IDs 189–195), nur im Block (`FIT_ONLY`), damit die Kampfsportpläne gleich bleiben: Bizeps-Curls, Bizeps-Curls mit Band, Seitheben (auch mit Wasserflaschen), Trizepsstrecken über Kopf, einarmiges Rudern, Donkey Kicks und Hampelmann.
+  - Die Donkey Kicks fallen im Boxen weg, weil ihr Name „Kick“ enthält und die Boxliste nach dem Text geht.
+- **Baseline unverändert**, weil keine Motivation gespeichert ist.
+- **Testanpassungen:** Die Teil-130- und Teil-143-Tests zählen einen Einrichtungsschritt mehr. Der Teil-131-Test hat den neuen Profilpunkt „Motivation“. Die Browser-Prüfung beantwortet die Motivation mit „Sport“.
+
+## Teil 146: Progressives Eigengewichtstraining (25.12.2026)
+
+Aufträge des Betreibers vom 25.12.2026:
+- 12:06: Für den Muskelaufbau progressives Eigengewichtstraining ergänzen (Plan um 12:11 freigegeben).
+- 12:19: „Aber auch das nötige Equipment dazunehmen.“
+
+Die Inhalte beruhen auf allgemeinen Trainingsgrundsätzen, in eigenen Worten. Ein hochgeladenes Buch wurde nicht verwendet.
+
+- **Zwischenstufen in den bestehenden Leitern** (`LADDERS`, gleiche Übungen, neue Indizes):
+  - Liegestütze: Wand → **Hände auf dem Stuhl** → Knie → normal → eng → Füße erhöht → Archer.
+  - Kniebeuge: Kniebeuge → **Tempo-Kniebeuge (3 s ab)** → Ausfallschritt → Bulgarian → **einbeinig auf den Stuhl** → halbe Pistol.
+  - Klimmzug: Hängen → **Schulterblatt-Klimmzug** → nur ablassen → Klimmzug.
+  - Beinheben: **Knie zur Brust im Liegen** → Beine im Liegen → Knie hängend → Beine hängend.
+- **Neue Leitern:**
+  - Rudern: Tischrudern mit gebeugten Knien → Beine gestreckt → Füße auf dem Stuhl. Mit Turnringen oder Schlingentrainer: Ringrudern → Ringrudern mit erhöhten Füßen.
+  - Drücken über Kopf: Pike-Liegestütze → Füße auf dem Stuhl → Handstand an der Wand halten → aus dem Handstand ablassen.
+  - Dips: Stuhl-Dips → am Barren nur ablassen → Dips am Barren.
+  - Am Dipbarren oder an Parallettes ersetzt der Knie-L-Sitz die hängenden Knieheber, wenn keine Stange da ist.
+- **Gleiche Stufe, anderes Gerät** (`LADDER_ALT`): Ringrudern steht für die Tischrudern-Stufen, der Knie-L-Sitz für die hängenden Knieheber. Passt die Stufe nicht zum Gerät, geht es wie bisher eine Stufe hinunter.
+- **Neue Geräte** in der Geräteauswahl:
+  - Stabiler Tisch (`table`), nur zu Hause;
+  - Turnringe / Schlingentrainer (`rings`) und Dipbarren / Parallettes (`dips`), überall.
+  - Die neuen Übungen kommen nur, wenn das Gerät markiert ist.
+- **Gespeicherte Stufen** von vor Teil 146 (ohne `v`) werden über `LADDER_V1` auf dieselbe Übung umgerechnet. Neue Stufen werden mit `v: 2` gespeichert; die Prüfung beim Laden behält `v`.
+- **Fitness & Figur:** Die Leitern laufen auch dort. Unter der Übung steht der Hinweis „3 s ablassen, unten 1 s halten“. Die nächste Stufe kommt, wenn alle Sätze zweimal hintereinander oben im Wiederholungsbereich der Stufe liegen (Grundlage 15, danach 12). Haltezeiten bleiben bei ihren Sekunden.
+- **Kampfsportpläne:** Die schwereren Formen (z. B. Tischrudern mit erhöhten Füßen, Handstand-Ablassen, Dips am Barren, Knie-L-Sitz) kommen nur über ihre Leiter (`LADDER_ONLY`). Ohne gespeicherte Stufe und ohne Test bleibt die Auswahl des Planers.
+- **Neue Übungen:** IDs 196–211, jede mit Skizze, Richtung, Tipps und deutscher Ansage. Die englischen Namen dieser Stufen spricht die Gerätestimme, weil das englische Sprachpaket sonst über die Größengrenze käme.
+- **Testanpassungen:**
+  - Der Teil-120-Test erwartet die neuen Indizes (gleiche Übungen).
+  - Der Kerntest zählt 212 Übungen.
+  - Neuer Teil-146-Test.
+
+## Teil 147: Motivation auf „Heute“, Leitern für Beinrückseite, Waden und Rumpf, ohne Nordic Curls (25.12.2026)
+
+Aufträge des Betreibers vom 25.12.2026:
+- 13:33: Die Motivation auf „Heute“ abfragen, aber nur alle 3 Monate.
+- 13:34 und 13:39: Die weiteren Leitern ja, aber ohne Nordic Curls („die Übung ist nicht gut“).
+
+- **Karte „Was ist deine Motivation?“ auf Heute** (`motiveAskHtml`, direkt nach „Deine erste Woche“):
+  - Wer noch nie gefragt wurde, sieht sie sofort. Das betrifft auch alle, die die App schon vor Teil 145 genutzt haben.
+  - Danach kommt sie alle 91 Tage wieder, mit der Frage „Passt deine Motivation noch?“ (`S.profile.motiveAsked`). Die Einrichtung zählt als gefragt.
+  - Ein Tipp auf eine Motivation setzt sie (`motiveSet`, startet deren Zyklus). „Passt so“ behält sie; ohne gespeicherte Motivation ist das „Sport“.
+  - Nicht im Beispielprofil. Ein ungültiges Datum aus einer Sicherung wird verworfen.
+- **Neue Leitern:**
+  - Beinrückseite (`ham`): Hamstring-Walkouts → Beinbeuger mit Handtuch (zu Hause, glatter Boden) → Glute Bridge einbeinig mit der Ferse auf dem Stuhl.
+  - Waden (`calf`): beidbeinig → einbeinig auf der Stufe → einbeinig tief von der Stufe, langsam.
+  - Rumpf (`core`): Unterarmstütz → langer Hebel → Rollout mit Handtuch (zu Hause) oder mit Bauchroller (überall).
+  - Ein Test führt bei Waden und Rumpf zur bisherigen Übung (einbeiniges Wadenheben, Unterarmstütz). Die Pläne bleiben also gleich, bis man „Schwerer“ wählt oder die nächste Stufe erreicht.
+- **Neues Gerät:** Bauchroller (`abwheel`), überall; dazu ein Eintrag im Ratgeber „Ausrüstung anschaffen“.
+- **Nordic Curls** kommen in keinem Plan mehr vor (`DROPPED_EX`, geprüft in `okEx`). Der Eintrag mit Skizze bleibt, damit ältere Einheiten und Sicherungen ihn weiter zeigen. In der WT-Kraftliste stehen an ihrer Stelle die Hamstring-Walkouts (frei wählbar). Die übrigen neuen Formen kommen nur über ihre Leiter.
+- **Neue Übungen:** IDs 212–219 mit Skizze, Richtung, Tipps und deutscher Ansage. Die englischen Namen spricht die Gerätestimme (siehe Teil 146).
+- **Baseline neu geschrieben (Grund: Nordic Curls aus dem Pool, Hamstring-Walkouts neu im Pool).** Das verschiebt die Zufallsauswahl. Geändert hat sich nur eine Finisher-Übung im Profil Light Contact, Einsteiger, Krafteinheit im Gym: leichte Beinarbeit → Kick-Intervalle. Alle anderen Profile bleiben gleich.
+- **Testanpassungen:** Der Kerntest zählt 220 Übungen. Neuer Teil-147-Test.

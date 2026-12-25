@@ -195,6 +195,46 @@ export const EX_KEYS = [
   "cond.skip_punches", // 178
   // Teil 140 (22.12.2026): the side kick over a chair – lifting the leg from a neutral stance (Wallace)
   "mob.chair_side_kick", // 179
+  "str.band_chair_leg_extension", // 180
+  "str.band_chair_hamstring_curl", // 181
+  "str.band_chair_knee_drive", // 182
+  "str.band_squats", // 183
+  "str.band_lateral_walk", // 184
+  "str.band_pull_aparts", // 185
+  "str.band_hip_hinge", // 186
+  "str.band_push_ups", // 187
+  "str.band_glute_bridge", // 188
+  "str.dumbbell_curls", // 189
+  "str.band_curls", // 190
+  "str.lateral_raises", // 191
+  "str.overhead_triceps", // 192
+  "str.dumbbell_rows", // 193
+  "str.donkey_kicks", // 194
+  "cond.jumping_jacks", // 195
+  "str.incline_push_ups", // 196
+  "str.tempo_squats", // 197
+  "str.chair_pistol", // 198
+  "str.scap_pulls", // 199
+  "str.lying_knee_tucks", // 200
+  "str.table_rows_bent", // 201
+  "str.table_rows", // 202
+  "str.table_rows_feet_up", // 203
+  "str.feet_elevated_pike", // 204
+  "str.wall_handstand_hold", // 205
+  "str.wall_handstand_negatives", // 206
+  "str.ring_rows", // 207
+  "str.ring_rows_feet_up", // 208
+  "str.dip_negatives", // 209
+  "str.bar_dips", // 210
+  "str.tuck_l_sit", // 211
+  "str.hamstring_walkouts", // 212
+  "str.elevated_single_leg_bridge", // 213
+  "str.towel_leg_curls", // 214
+  "str.calf_raises", // 215
+  "str.deficit_calf_raises", // 216
+  "str.long_lever_plank", // 217
+  "str.towel_rollouts", // 218
+  "str.ab_wheel_rollouts", // 219
 ];
 const LEGACY = new Map(EX_KEYS.map((k, i) => [k, i]));
 /** old numeric id → stable id (anything else is returned unchanged) */
