@@ -6737,10 +6737,11 @@ test('release 4: new information is shown once in both languages and survives a 
   assert.equal(a.run('needNews()'),true);
   for(const lang of ['de','en']){
     a.run(`S.profile.lang='${lang}'`);
-    // („Was ist neu“ 21, 21.12.2026: the tidied-up pages of Teil 130 join the holiday package of Teil 129 – both reach the
-    // phones in the same week; the express unit and easy movement share one point, still 4 points)
-    assert.equal(a.run('t("news").pts.length'),4);
-    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Form halten[\s\S]*Aufgeräumt[\s\S]*Nur 15 Minuten[\s\S]*lockere Bewegung[\s\S]*Jahresrückblick/:/Keep your form[\s\S]*Tidied up[\s\S]*Just 15 minutes[\s\S]*easy movement[\s\S]*Year in review/);
+    // („Was ist neu“ 22, Teil 150, 28.12.2026: the news of Teil 131–149 – motivation with Fitness & Figur, the bodyweight
+    // steps, the rounds at the bag, the fighter's style with own combinations and animations, rounds that add up: 5 points;
+    // the points of 21 were seen with 21)
+    assert.equal(a.run('t("news").pts.length'),5);
+    assert.match(a.run('t("news").pts.join(" ")'),lang==='de'?/Motivation[\s\S]*Fitness & Figur[\s\S]*Stufen[\s\S]*Runden am Sandsack[\s\S]*Kämpfers[\s\S]*Runden und Minuten/:/motivation[\s\S]*Fitness & physique[\s\S]*steps[\s\S]*Rounds at the heavy bag[\s\S]*fighter's style[\s\S]*Rounds and minutes/);
   }
   await a.click({dataset:{newsOk:'1'}});
   assert.equal(a.run('needNews()'),false);
@@ -12246,4 +12247,70 @@ test("Teil 149 (28.12.2026): rounds at the heavy bag – mixed, more bag, all on
   // a backup keeps the choice, nonsense goes
   const san = JSON.parse(a.run("JSON.stringify(sanitizeData({profile:{...S.profile,bagMode:{home:'all',gym:'viel',moon:'all'}},sessions:{},log:[],tests:[]}).data.profile.bagMode)"));
   assert.deepEqual(san, { home: "all" });
+});
+
+test("Teil 150 (28.12.2026): news and help for the new parts, the motivation cycle comes back, the test at the end of each block, Kick-Mobilität minutes, interval tips", async () => {
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.level=1;S.profile.birthYear=1992;S.profile.example=false;S.profile.minutes=60;S.profile.days=[0,2,4];S.sessions={};S.log=[];S.tests=[];S.profile.limits=[];S.profile.block=null;S.profile.sfoc=null;");
+  // „Was ist neu“ comes once more (22)
+  assert.equal(a.run("NEWS_V"), 22);
+  // help: the four new questions with their way there
+  for (const id of ["motive", "fitblk", "ladder", "bagm"]) {
+    assert.ok(a.run(`HELP_Q.some(q=>q[0]==='${id}')`), id);
+    for (const lg of ["de", "en"]) assert.equal(a.run(`HELP_TXT.${lg}.q.${id}.length`), 2, id + lg);
+    const go = a.run(`HELP_Q.find(q=>q[0]==='${id}')[3]`);
+    assert.ok(a.run(`!!HELP_GO['${go}']`), id);
+  }
+  // the motivation's cycle comes back after a technique goal
+  a.run("motiveSet('fit');");
+  assert.equal(a.run("S.profile.block.auto"), "fit");
+  a.run("sfSet('kicks');");
+  assert.equal(a.run("S.profile.block"), null);
+  assert.equal(a.run("motiveResume()"), false, "not while the goal runs");
+  a.run("sfSet(null);");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify([S.profile.block&&S.profile.block.k,S.profile.block&&S.profile.block.auto])")), ["base", "fit"]);
+  // a goal whose 4 weeks are over: a week later the cycle comes back by itself (at the start of the app)
+  a.run("S.profile.block=null;S.profile.sfoc={k:'kicks',start:iso(addDays(today(),-30))};");
+  assert.equal(a.run("motiveResume()"), false);
+  a.run("S.profile.sfoc={k:'kicks',start:iso(addDays(today(),-36))};");
+  assert.equal(a.run("motiveResume()"), true);
+  assert.equal(a.run("S.profile.block.auto"), "fit");
+  // never for the sport, a block chosen by hand or the example plan
+  a.run("S.profile.block=null;S.profile.motive='sport';");
+  assert.equal(a.run("motiveResume()"), false);
+  a.run("S.profile.motive='fit';S.profile.example=true;");
+  assert.equal(a.run("motiveResume()"), false);
+  a.run("S.profile.example=false;S.profile.block={k:'pow',start:iso(today()),paused:null};");
+  assert.equal(a.run("motiveResume()"), false);
+  // the last week of a block in the cycle: the test, then the comparison with the test before the block
+  a.run("S.profile.block={k:'base',start:iso(addDays(today(),-37)),paused:null,auto:'fit'};S.tests=[{id:'t0',date:iso(addDays(today(),-40)),scores:{str:2,spd:3,end:2,flx:3,tec:3}}];");
+  assert.equal(a.run("blockState().wk"), 6);
+  let h = a.run("blockHtml()");
+  assert.match(h, /Letzte Woche dieses Blocks: Mach den Fitnesstest[\s\S]*data-blk="test"/);
+  a.run("S.tests.push({id:'t1',date:iso(today()),scores:{str:3,spd:3,end:4,flx:3,tec:3}});");
+  h = a.run("blockHtml()");
+  assert.match(h, /Fitnesstest: vor dem Block → jetzt/);
+  assert.match(h, /class="up">2 → 4/);
+  // the second round of the cycle (Fitness & Figur): its own start, its own comparison
+  a.run("S.profile.block.start=iso(addDays(today(),-42-37));S.tests=[{id:'t0',date:iso(addDays(today(),-40)),scores:{str:2,spd:3,end:2,flx:3,tec:3}}];");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify([blockState().k,blockState().wk,blockState().cs])")), ["fit", 6, a.run("iso(addDays(today(),-37))")]);
+  assert.match(a.run("blockHtml()"), /Letzte Woche dieses Blocks/);
+  // not before the last week
+  a.run("S.profile.block.start=iso(addDays(today(),-10));");
+  assert.doesNotMatch(a.run("blockHtml()"), /Letzte Woche dieses Blocks|vor dem Block → jetzt/);
+  a.run("S.profile.block=null;S.profile.motive='sport';S.tests=[];");
+  // Kick-Mobilität: the three phases add up to the unit's minutes
+  for (const lv of [0, 1, 2])
+    for (const loc of ["gym", "home"]) {
+      a.run(`S.profile.level=${lv};`);
+      const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-12-30','M','${loc}',[],{}))`));
+      assert.equal(s.blocks.reduce((n, b) => n + b.min, 0), s.min, `${lv} ${loc}`);
+    }
+  // the interval forms and the preparation have their three tips
+  for (const id of ["cond.iv_run", "cond.iv_rope", "cond.iv_shadow", "cond.iv_bag", "cond.iv_machine", "cond.iv_sprint", "cond.iv_bike", "cond.iv_shadow_max", "cond.iv_bag_max", "cond.iv_shadow_range", "pre.focus_prep"])
+    assert.equal(a.run(`EXTIPS['${id}'][0].length+EXTIPS['${id}'][1].length`), 6, id);
+  assert.equal(a.run("Object.keys(EX).filter(k=>isNaN(+k)&&!EXTIPS[k]).length"), 0);
+  // a rebuilt unit keeps its bag rounds; planned units are rebuilt once with the new logic
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(enduOpts({bagm:'all',enduPick:'thr'}))")), { end: "iv", ivk: "thr", bagm: "all" });
+  assert.equal(a.run("PLAN_LOGIC"), 8);
 });
