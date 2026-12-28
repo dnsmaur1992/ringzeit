@@ -3578,7 +3578,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -3755,30 +3755,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -7106,7 +7106,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -7283,30 +7283,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -10891,7 +10891,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -11068,30 +11068,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -14432,7 +14432,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -14609,30 +14609,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -24663,7 +24663,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -24840,30 +24840,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -28323,7 +28323,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -28500,30 +28500,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -38879,7 +38879,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -39056,30 +39056,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -41772,7 +41772,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -41949,30 +41949,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -52663,7 +52663,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -52844,30 +52844,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -56179,7 +56179,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -56360,30 +56360,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -65921,7 +65921,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 8,
+        "min": 7,
         "items": [
          {
           "kind": "ex",
@@ -68379,7 +68379,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 8,
+        "min": 7,
         "items": [
          {
           "kind": "ex",
@@ -79179,7 +79179,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -79356,30 +79356,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
@@ -82751,7 +82751,7 @@
        {
         "key": "mob",
         "lbl": "mkick",
-        "min": 14,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -82928,30 +82928,30 @@
       ],
       [
        {
-        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 3 Positionen × 5 s, 2 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 4 Durchgänge · insgesamt ca. 5 Min.",
+        "dose": "je Seite 4 Durchgänge · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        },
        {
-        "dose": "je Seite 5 · insgesamt ca. 5 Min.",
+        "dose": "je Seite 5 · insgesamt ca. 4 Min.",
         "timer": {
          "phases": 3,
-         "seconds": 300,
+         "seconds": 240,
          "choices": [],
-         "perSet": 300
+         "perSet": 240
         }
        }
       ],
