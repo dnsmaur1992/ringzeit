@@ -5598,7 +5598,10 @@ test("14.11.2026 technique units (replaces 7b B6): no fitness add-on – a visib
   a.run("focusEx = _fx; chooseFocus = _cf7;");
   assert.ok(!blk(none, (b) => b.key === "str"), JSON.stringify(none.blocks.map((b) => [b.key, b.min])));
   const main = (s) => blk(s, (b) => b.key === "main");
-  assert.equal(main(none).min, main(ref).min + 10);
+  // (Teil 148: the round block shows what its rounds take, the rest of its time budget goes to the cool-down – the budget
+  // is main + cool-down now)
+  const cool = (s) => blk(s, (b) => b.key === "cool");
+  assert.equal(main(none).min + cool(none).min, main(ref).min + cool(ref).min + 10, JSON.stringify([ref, none].map((s) => s.blocks.map((b) => [b.key, b.min, b.items.length, b.w, b.b]))));
   assert.ok(main(none).items.length > main(ref).items.length, "more rounds instead " + main(ref).min + "/" + main(ref).items.length + " " + main(none).min + "/" + main(none).items.length + " " + JSON.stringify(none.blocks.map((b) => [b.key, b.min])));
   // conditioning units keep their conditioning block and show no focus
   const c = sess7(a, "kickboxing", "C");
@@ -5688,8 +5691,13 @@ test("7b B7: boxing conditioning in 3-minute rounds (≈33 min), strength 24 + f
   const k = sess7(a, "boxing", "K");
   const c = blk(k, (b) => b.key === "cond");
   assert.equal(c.w, 180);
-  assert.equal(c.b, 60);
-  assert.ok(c.min >= 31 && c.min <= 34, String(c.min));
+  // (Teil 148: boxing keeps the 1:00 of its format; the rest of the budget goes to the cool-down)
+  assert.ok(c.b >= 60 && c.b <= 120, String(c.b));
+  // (Teil 148: the block shows what its rounds and pauses take; the rest of its ≈33-minute budget – fewer rounds for this
+  // profile – lengthens the pauses and then goes to the cool-down, whose own share is max(5, 10 %))
+  assert.equal(c.min, Math.ceil((c.items.length * c.w + (c.items.length - 1) * c.b) / 60 - 0.25));
+  const budget = c.min + blk(k, (b) => b.key === "cool").min - Math.max(5, Math.round(k.min * 0.1));
+  assert.ok(budget >= 31 && budget <= 34, String(budget) + " " + JSON.stringify(k.blocks.map((b) => [b.key, b.min])));
   assert.ok(blk(k, (b) => b.key === "core").min <= 8);
   const s = sess7(a, "boxing", "S");
   // (Teil 121) the finisher keeps its 15 min; the 24 strength minutes now hold activation, plyo part, strength and holds
@@ -12118,4 +12126,124 @@ test("Teil 147 (25.12.2026): the motivation asked on Heute every three months; l
   const seen = new Set();
   for (let d = 0; d < 28; d++) for (const ty of ["S", "C"]) for (const loc of ["gym", "home"]) JSON.parse(a.run(`JSON.stringify(buildSession(iso(addDays(parse('2026-11-02'),${d})),'${ty}','${loc}',[],{sport:'taekwondo',min:60}))`)).blocks.forEach((b) => (b.items || []).forEach((it) => it.id && seen.add(it.id)));
   assert.ok(!seen.has("str.nordic_curls"));
+});
+
+test("Teil 148 (25.12.2026): the parts of an endurance or interval block fit its minutes – shorter parts, otherwise fewer", () => {
+  // Betreiber 25.12.2026 (screenshot): „Kondition 11 min · 2 × 10:00 / 2:00 Pause“ – the minimum count of two parts
+  // won over the room of a short unit
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.level=1;S.profile.birthYear=1992;S.profile.example=false;S.sessions={};S.log=[];S.tests=[];S.profile.block=null;");
+  const blk = (ivk, min, loc) =>
+    JSON.parse(a.run(`(()=>{const s=buildSession('2026-11-04','K','${loc}',[],{min:${min},end:'${ivk === "base" ? "base" : "iv"}',ivk:'${ivk}'});const b=s.blocks.find(b=>b.rounds);return JSON.stringify(b?{min:b.min,n:b.items.length,w:b.w,b:b.b,head:blockHead(b,s).replace(/<[^>]+>/g,' ')}:null)})()`));
+  for (const ivk of ["x4", "thr", "lac", "alac", "base", "auto"])
+    for (const min of [20, 25, 30, 40, 60, 90])
+      for (const loc of ["home", "gym"]) {
+        const b = blk(ivk, min, loc);
+        if (!b) continue;
+        assert.ok(b.n * b.w + (b.n - 1) * b.b <= b.min * 60 + 30, `${ivk} ${min} ${loc}: ${b.n} × ${b.w} / ${b.b} in ${b.min} min`);
+      }
+  // threshold: shorter parts while they are at least 5 min, then one part; full length when there is room
+  assert.deepEqual(["n", "w"].map((k) => blk("thr", 40, "home")[k]), [2, 480]);
+  assert.deepEqual(["n", "w"].map((k) => blk("thr", 25, "home")[k]), [1, 600]);
+  assert.deepEqual(["n", "w"].map((k) => blk("thr", 60, "home")[k]), [3, 600]);
+  // 4×4: not under 3 min; one part has no pause in the head
+  const one = blk("x4", 20, "home");
+  assert.equal(one.n, 1);
+  assert.match(one.head, /1 × 4:00/);
+  assert.doesNotMatch(one.head, /Pause/);
+  assert.match(blk("thr", 40, "home").head, /2 × 8:00 \/ 2:00 Pause/);
+  // the case of the screenshot: Form halten with 20 minutes, conditioning, intervals automatic
+  a.run("S.profile.minutes=60;S.profile.keep=[{from:'2026-12-20',to:'2027-01-05',min:20}];");
+  const k = JSON.parse(a.run("JSON.stringify(buildSession('2026-12-26','K','home',[],{end:'iv',ivk:'auto'}))"));
+  const kc = k.blocks.find((b) => b.rounds);
+  assert.equal(k.blocks.reduce((n, b) => n + b.min, 0), 20);
+  assert.ok(kc.items.length * kc.w + (kc.items.length - 1) * kc.b <= kc.min * 60 + 30 && kc.min * 60 - (kc.items.length * kc.w + (kc.items.length - 1) * kc.b) < 120, JSON.stringify(kc));
+  a.run("S.profile.keep=[];");
+  // fewer rounds than the time holds (a beginner): longer pauses first, up to 2:00 (operator's choice 26.12.2026)
+  // (boxing keeps the pause of its age-class format, 4a-U)
+  a.run("S.profile.sport='kickboxing';S.profile.level=0;S.profile.minutes=60;");
+  const rests = [];
+  for (const ty of ["T", "C", "K"])
+    for (let d = 0; d < 14; d++) {
+      const b = JSON.parse(a.run(`JSON.stringify(buildSession(iso(addDays(parse('2026-11-02'),${d})),'${ty}','gym',['bag'],{}))`)).blocks.find((x) => x.rounds && !x.ivx);
+      if (b) rests.push(b.b);
+    }
+  assert.ok(rests.some((r) => r > 63) && rests.every((r) => r <= 120), rests.join());
+  a.run("S.profile.sport='boxing';S.profile.level=0;");
+  for (let d = 0; d < 7; d++) assert.equal(JSON.parse(a.run(`JSON.stringify(buildSession(iso(addDays(parse('2026-11-02'),${d})),'T','gym',['bag'],{}))`)).blocks.find((x) => x.rounds).b, 60);
+  a.run("S.profile.sport='kickboxing';S.profile.level=1;");
+  // every round block: its minutes are what the rounds and pauses take (up to a minute more); the rest of the time
+  // budget goes to the cool-down, the unit keeps its minutes
+  for (const sp of ["kickboxing", "boxing", "taekwondo"])
+    for (const ty of ["T", "C", "P", "K"])
+      for (const min of [30, 45, 60, 90])
+        for (const loc of ["home", "gym"]) {
+          a.run(`S.profile.sport='${sp}';S.profile.minutes=${min};`);
+          const eq = ty === "P" ? ["partner"] : loc === "gym" ? ["bag", "rope"] : [];
+          const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-04','${ty}','${loc}',${JSON.stringify(eq)},{}))`));
+          assert.equal(s.blocks.reduce((n, b) => n + b.min, 0), s.min, `${sp} ${ty} ${min} ${loc}`);
+          for (const b of s.blocks.filter((b) => b.rounds)) {
+            const w = b.w || (b.items.some((i) => i.k !== "ex") ? 180 : 120),
+              sec = b.items.reduce((n, it) => n + (it.w || w), 0) + (b.items.length - 1) * (b.b || 60);
+            assert.ok(sec <= b.min * 60 + 30 && b.min * 60 - sec < 120, `${sp} ${ty} ${min} ${loc}: ${sec} s in ${b.min} min`);
+          }
+        }
+});
+
+test("Teil 149 (28.12.2026): rounds at the heavy bag – mixed, more bag, all on the bag; remembered per place", async () => {
+  // Betreiber 28.12.2026: „eine Einstellung bzgl der Anzahl der Schattenbox-Runden – wenn ich das ganze Workout am Sandsack
+  // machen möchte“
+  const a = app();
+  a.run("loading=async()=>{};S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='k1';S.profile.level=1;S.profile.birthYear=1992;S.profile.example=false;S.profile.minutes=60;S.profile.days=[0,2,4];S.sessions={};S.log=[];S.tests=[];S.profile.limits=[];delete S.profile.bagMode;");
+  const rounds = (sp, m, ty = "T", loc = "home", eq = ["bag"]) =>
+    JSON.parse(a.run(`(S.profile.sport='${sp}',JSON.stringify((()=>{const s=buildSession('2026-11-04','${ty}','${loc}',${JSON.stringify(eq)},{bagm:'${m}'});return {m:s.bagm||null,r:s.blocks.find(b=>b.rounds).items.map(i=>({k:i.k,at:!!i.atBag,sw:!!i.swing,d:roundDesc(i,0)}))}})()))`));
+  for (const sp of ["kickboxing", "boxing", "taekwondo"]) {
+    const mix = rounds(sp, "mix"),
+      more = rounds(sp, "more"),
+      all = rounds(sp, "all");
+    // mixed: as before – no marks on the unit or the rounds
+    assert.equal(mix.m, null, sp);
+    assert.ok(mix.r.every((r) => !r.at && !r.sw), sp);
+    // more bag: about half of the rounds after the first
+    assert.equal(more.m, "more", sp);
+    assert.ok(more.r.filter((r) => r.k === "bag" || r.at).length >= Math.ceil((more.r.length - 1) / 2), sp + " " + more.r.map((r) => r.k).join());
+    // all on the bag: only the first round shadow boxing, the themes of the others at the bag
+    assert.equal(all.m, "all", sp);
+    assert.equal(all.r[0].k, "shadow", sp);
+    assert.ok(all.r.slice(1).every((r) => r.k === "bag" || r.at || !["shadow", "dist", "evade", "angle", "foot"].includes(r.k)), sp + " " + all.r.map((r) => r.k + (r.at ? "@" : "")).join());
+    assert.ok(all.r.slice(1).every((r) => r.k !== "shadow"), sp);
+    for (const r of all.r.filter((r) => r.at)) assert.match(r.d, /^Am Sandsack: /, sp);
+    for (const r of all.r.filter((r) => r.k === "bag")) assert.match(r.d, /wenn er zurückschwingt/, sp);
+  }
+  // no partner rounds change, outdoors there is no bag, the conditioning unit keeps its exercises
+  a.run("S.profile.sport='kickboxing';");
+  assert.equal(rounds("kickboxing", "all", "T", "home", ["bag", "partner"]).m, null);
+  assert.equal(rounds("kickboxing", "all", "T", "out", ["bag"]).m, null);
+  // with a limit of wrist, shoulder or elbow at most „more“, the form says why
+  a.run("S.profile.limits=['wrist'];");
+  assert.equal(rounds("kickboxing", "all").m, "more");
+  let h = a.run("setupFields({ds:'x',type:'T',loc:'home',eq:['bag'],bagm:'more',sport:'kickboxing',min:60},'T')");
+  assert.match(h, /data-bagm="all" aria-pressed="false" disabled/);
+  assert.match(h, /Wegen deiner Einschränkung höchstens „Mehr Sack“/);
+  a.run("S.profile.limits=[];");
+  h = a.run("setupFields({ds:'x',type:'T',loc:'home',eq:['bag'],bagm:'all',sport:'kickboxing',min:60},'T')");
+  assert.match(h, /Runden am Sandsack[\s\S]*data-bagm="all" aria-pressed="true"[\s\S]*Nur die erste Runde Schattenboxen/);
+  // only with a bag and without a partner, only for technique and fight units
+  assert.doesNotMatch(a.run("setupFields({ds:'x',type:'T',loc:'home',eq:[],sport:'kickboxing',min:60},'T')"), /data-bagm/);
+  assert.doesNotMatch(a.run("setupFields({ds:'x',type:'T',loc:'home',eq:['bag','partner'],sport:'kickboxing',min:60},'T')"), /data-bagm/);
+  assert.doesNotMatch(a.run("setupFields({ds:'x',type:'K',loc:'home',eq:['bag'],end:'iv',ivk:'auto',sport:'kickboxing',min:60},'K')"), /data-bagm/);
+  // in the settings form of a unit: choose, rebuild – remembered for this place, the plan of the place follows it
+  a.run("{const d='2026-11-04';S.sessions[d]=buildSession(d,'T','home',['bag'],{});ui.sel=d;ui.tab='session';ui.setup=setupOf(S.sessions[d],d);}");
+  assert.equal(a.run("setupDirty('2026-11-04')"), false);
+  await a.click({ dataset: { bagm: "all" } });
+  assert.equal(a.run("setupDirty('2026-11-04')"), true);
+  await a.run("rebuildFromSetup('2026-11-04')");
+  assert.equal(a.run("S.sessions['2026-11-04'].bagm"), "all");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(S.profile.bagMode)")), { home: "all" });
+  assert.equal(a.run("setupOf(S.sessions['2026-11-04'],'2026-11-04').bagm"), "all");
+  assert.equal(a.run("buildSession('2026-11-06','T','home',['bag'],{}).bagm"), "all");
+  assert.equal(a.run("buildSession('2026-11-06','T','gym',['bag'],{}).bagm||null"), null);
+  // a backup keeps the choice, nonsense goes
+  const san = JSON.parse(a.run("JSON.stringify(sanitizeData({profile:{...S.profile,bagMode:{home:'all',gym:'viel',moon:'all'}},sessions:{},log:[],tests:[]}).data.profile.bagMode)"));
+  assert.deepEqual(san, { home: "all" });
 });
