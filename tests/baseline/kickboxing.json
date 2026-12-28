@@ -1162,7 +1162,7 @@
         "min": 35,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 85,
         "items": [
          {
           "kind": "round",
@@ -2022,7 +2022,7 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 36,
         "rounds": true,
         "w": 120,
         "b": 63,
@@ -2140,7 +2140,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 10,
         "items": [
          {
           "kind": "ex",
@@ -3216,7 +3216,8 @@
          }
         ],
         "load": 1.05,
-        "fitnessLevel": 0
+        "fitnessLevel": 0,
+        "b": 90
        },
        {
         "key": "core",
@@ -4460,10 +4461,10 @@
        },
        {
         "key": "main",
-        "min": 40,
+        "min": 33,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -4587,7 +4588,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -4879,10 +4880,10 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 28,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -4964,7 +4965,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -5709,10 +5710,10 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 30,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -5802,7 +5803,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 16,
         "items": [
          {
           "kind": "ex",
@@ -6751,7 +6752,8 @@
           "id": 39
          }
         ],
-        "fitnessLevel": 0
+        "fitnessLevel": 0,
+        "b": 90
        },
        {
         "key": "core",
@@ -8481,7 +8483,7 @@
         "min": 35,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 85,
         "items": [
          {
           "kind": "round",
@@ -9325,7 +9327,7 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 36,
         "rounds": true,
         "w": 120,
         "b": 63,
@@ -9443,7 +9445,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 10,
         "items": [
          {
           "kind": "ex",
@@ -10527,7 +10529,8 @@
          }
         ],
         "load": 1.05,
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "core",
@@ -11776,10 +11779,10 @@
        },
        {
         "key": "main",
-        "min": 40,
+        "min": 33,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -11904,7 +11907,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -12201,10 +12204,10 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 28,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -12286,7 +12289,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -13021,10 +13024,10 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 30,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -13114,7 +13117,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 16,
         "items": [
          {
           "kind": "ex",
@@ -14071,7 +14074,8 @@
           "id": 15
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "core",
@@ -15735,7 +15739,7 @@
         "min": 35,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 85,
         "items": [
          {
           "kind": "round",
@@ -16565,7 +16569,7 @@
         "min": 38,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 70,
         "items": [
          {
           "kind": "round",
@@ -17168,7 +17172,8 @@
           "id": 16
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 80
        },
        {
         "key": "hard",
@@ -17485,7 +17490,8 @@
           "id": 112
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "cool",
@@ -18554,10 +18560,10 @@
        },
        {
         "key": "main",
-        "min": 40,
+        "min": 33,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -18678,7 +18684,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -18954,10 +18960,10 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 28,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -19039,7 +19045,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -19774,10 +19780,10 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 30,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -19867,7 +19873,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 16,
         "items": [
          {
           "kind": "ex",
@@ -20636,7 +20642,8 @@
           "id": 112
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "cool",
@@ -21766,7 +21773,7 @@
        },
        {
         "key": "main",
-        "min": 40,
+        "min": 38,
         "rounds": true,
         "w": 120,
         "b": 60,
@@ -21997,7 +22004,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 10,
         "items": [
          {
           "kind": "ex",
@@ -22314,7 +22321,7 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 32,
         "rounds": true,
         "w": 120,
         "b": 60,
@@ -22432,7 +22439,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 11,
         "items": [
          {
           "kind": "ex",
@@ -23196,7 +23203,7 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 35,
         "rounds": true,
         "w": 120,
         "b": 60,
@@ -23315,7 +23322,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 11,
         "items": [
          {
           "kind": "ex",
@@ -24274,7 +24281,7 @@
        },
        {
         "key": "cond",
-        "min": 17,
+        "min": 14,
         "rounds": true,
         "items": [
          {
@@ -24328,7 +24335,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 11,
         "items": [
          {
           "kind": "ex",
@@ -25580,7 +25587,7 @@
        },
        {
         "key": "main",
-        "min": 40,
+        "min": 26,
         "rounds": true,
         "w": 120,
         "b": 60,
@@ -25753,7 +25760,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 22,
         "items": [
          {
           "kind": "ex",
@@ -26055,7 +26062,7 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 23,
         "rounds": true,
         "w": 120,
         "b": 60,
@@ -26154,7 +26161,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 20,
         "items": [
          {
           "kind": "ex",
@@ -26913,7 +26920,7 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 23,
         "rounds": true,
         "w": 120,
         "b": 60,
@@ -27008,7 +27015,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 23,
         "items": [
          {
           "kind": "ex",
@@ -27933,7 +27940,7 @@
        },
        {
         "key": "cond",
-        "min": 17,
+        "min": 14,
         "rounds": true,
         "items": [
          {
@@ -27987,7 +27994,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 11,
         "items": [
          {
           "kind": "ex",
@@ -29686,7 +29693,7 @@
         "min": 35,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 85,
         "items": [
          {
           "kind": "round",
@@ -30520,11 +30527,47 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 36,
         "rounds": true,
         "w": 120,
         "b": 63,
         "items": [
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 15,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 21,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 9,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 83,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 12,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 19,
+          "pace": false
+         },
          {
           "kind": "round",
           "k": "ex",
@@ -30604,7 +30647,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 10,
         "items": [
          {
           "kind": "ex",
@@ -30708,6 +30751,30 @@
        }
       ],
       [
+       {
+        "dose": "15 Wdh.",
+        "timer": null
+       },
+       {
+        "dose": "3 Min.",
+        "timer": null
+       },
+       {
+        "dose": "47 s Belastung, 14 s Pause",
+        "timer": null
+       },
+       {
+        "dose": "4 × (11 s / 19 s locker)",
+        "timer": null
+       },
+       {
+        "dose": "3 × (21 s Vollgas / 10 s locker)",
+        "timer": null
+       },
+       {
+        "dose": "47 s (ca. 10 m hin und zurück), 14 s Pause",
+        "timer": null
+       },
        {
         "dose": "15 Wdh.",
         "timer": null
@@ -30845,7 +30912,7 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 36,
         "rounds": true,
         "w": 120,
         "b": 63,
@@ -30878,6 +30945,48 @@
           "kind": "round",
           "k": "ex",
           "id": 9,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 19,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 12,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 83,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 21,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 9,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 19,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 12,
           "pace": false
          }
         ],
@@ -30922,7 +31031,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 10,
         "items": [
          {
           "kind": "ex",
@@ -31044,6 +31153,34 @@
        },
        {
         "dose": "47 s Belastung, 14 s Pause",
+        "timer": null
+       },
+       {
+        "dose": "47 s (ca. 10 m hin und zurück), 14 s Pause",
+        "timer": null
+       },
+       {
+        "dose": "3 × (21 s Vollgas / 10 s locker)",
+        "timer": null
+       },
+       {
+        "dose": "4 × (11 s / 19 s locker)",
+        "timer": null
+       },
+       {
+        "dose": "3 Min.",
+        "timer": null
+       },
+       {
+        "dose": "47 s Belastung, 14 s Pause",
+        "timer": null
+       },
+       {
+        "dose": "47 s (ca. 10 m hin und zurück), 14 s Pause",
+        "timer": null
+       },
+       {
+        "dose": "3 × (21 s Vollgas / 10 s locker)",
         "timer": null
        }
       ],
@@ -31812,7 +31949,8 @@
          }
         ],
         "load": 1.05,
-        "fitnessLevel": 2
+        "fitnessLevel": 2,
+        "b": 90
        },
        {
         "key": "core",
@@ -32992,10 +33130,10 @@
        },
        {
         "key": "main",
-        "min": 40,
+        "min": 33,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -33123,7 +33261,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -33421,10 +33559,10 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 28,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -33508,7 +33646,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -34243,10 +34381,10 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 30,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -34282,6 +34420,18 @@
           "kind": "round",
           "k": "ex",
           "id": 19,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 15,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 21,
           "pace": false
          }
         ],
@@ -34326,7 +34476,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 16,
         "items": [
          {
           "kind": "ex",
@@ -34448,6 +34598,14 @@
        {
         "dose": "45 s (ca. 10 m hin und zurück), 15 s Pause",
         "timer": null
+       },
+       {
+        "dose": "15 Wdh.",
+        "timer": null
+       },
+       {
+        "dose": "3 Min.",
+        "timer": null
        }
       ],
       [
@@ -34562,10 +34720,10 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 30,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -34595,6 +34753,24 @@
           "kind": "round",
           "k": "ex",
           "id": 9,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 19,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 12,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 83,
           "pace": false
          }
         ],
@@ -34638,7 +34814,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 16,
         "items": [
          {
           "kind": "ex",
@@ -34755,6 +34931,18 @@
        },
        {
         "dose": "45 s Belastung, 15 s Pause",
+        "timer": null
+       },
+       {
+        "dose": "45 s (ca. 10 m hin und zurück), 15 s Pause",
+        "timer": null
+       },
+       {
+        "dose": "3 × (20 s Vollgas / 10 s locker)",
+        "timer": null
+       },
+       {
+        "dose": "4 × (10 s / 20 s locker)",
         "timer": null
        }
       ],
@@ -35426,7 +35614,8 @@
           "id": 15
          }
         ],
-        "fitnessLevel": 2
+        "fitnessLevel": 2,
+        "b": 90
        },
        {
         "key": "core",
@@ -36528,7 +36717,7 @@
         "min": 22,
         "rounds": true,
         "w": 90,
-        "b": 60,
+        "b": 75,
         "items": [
          {
           "kind": "round",
@@ -36900,7 +37089,7 @@
         "min": 22,
         "rounds": true,
         "w": 90,
-        "b": 60,
+        "b": 75,
         "items": [
          {
           "kind": "round",
@@ -38191,7 +38380,8 @@
           "id": 12
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "cool",
@@ -38447,7 +38637,8 @@
           "id": 112
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "cool",
@@ -39493,10 +39684,10 @@
        },
        {
         "key": "main",
-        "min": 22,
+        "min": 19,
         "rounds": true,
         "w": 90,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -39586,7 +39777,7 @@
        },
        {
         "key": "cool",
-        "min": 5,
+        "min": 8,
         "items": [
          {
           "kind": "ex",
@@ -39843,10 +40034,10 @@
        },
        {
         "key": "main",
-        "min": 22,
+        "min": 19,
         "rounds": true,
         "w": 90,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -39913,7 +40104,7 @@
        },
        {
         "key": "cool",
-        "min": 5,
+        "min": 8,
         "items": [
          {
           "kind": "ex",
@@ -40576,10 +40767,10 @@
        },
        {
         "key": "cond",
-        "min": 24,
+        "min": 22,
         "rounds": true,
         "w": 60,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -40654,7 +40845,7 @@
        },
        {
         "key": "cool",
-        "min": 5,
+        "min": 7,
         "items": [
          {
           "kind": "ex",
@@ -41080,7 +41271,8 @@
           "id": 12
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "cool",
@@ -41337,7 +41529,8 @@
           "id": 112
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "cool",
@@ -42458,7 +42651,7 @@
        },
        {
         "key": "main",
-        "min": 40,
+        "min": 36,
         "rounds": true,
         "w": 180,
         "b": 63,
@@ -42604,7 +42797,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 12,
         "items": [
          {
           "kind": "ex",
@@ -42906,10 +43099,10 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 33,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -42998,7 +43191,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 10,
         "items": [
          {
           "kind": "ex",
@@ -43751,7 +43944,7 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 33,
         "rounds": true,
         "w": 120,
         "b": 63,
@@ -43863,7 +44056,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 13,
         "items": [
          {
           "kind": "ex",
@@ -44951,7 +45144,8 @@
          }
         ],
         "load": 1.05,
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "core",
@@ -46145,10 +46339,10 @@
        },
        {
         "key": "main",
-        "min": 40,
+        "min": 28,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -46258,7 +46452,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 20,
         "items": [
          {
           "kind": "ex",
@@ -46542,10 +46736,10 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 23,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -46621,7 +46815,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 20,
         "items": [
          {
           "kind": "ex",
@@ -47353,10 +47547,10 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 30,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -47446,7 +47640,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 16,
         "items": [
          {
           "kind": "ex",
@@ -48410,7 +48604,8 @@
           "id": 15
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "core",
@@ -49623,7 +49818,7 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 31,
         "rounds": true,
         "w": 180,
         "b": 57,
@@ -49764,7 +49959,7 @@
        },
        {
         "key": "cool",
-        "min": 13,
+        "min": 17,
         "items": [
          {
           "kind": "ex",
@@ -50080,7 +50275,7 @@
         "min": 31,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 90,
         "items": [
          {
           "kind": "round",
@@ -50885,7 +51080,7 @@
        },
        {
         "key": "cond",
-        "min": 34,
+        "min": 32,
         "rounds": true,
         "w": 120,
         "b": 57,
@@ -50997,7 +51192,7 @@
        },
        {
         "key": "cool",
-        "min": 13,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -51589,7 +51784,8 @@
          }
         ],
         "load": 1.05,
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 100
        },
        {
         "key": "core",
@@ -53366,10 +53562,10 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 28,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -53483,7 +53679,7 @@
        },
        {
         "key": "cool",
-        "min": 13,
+        "min": 20,
         "items": [
          {
           "kind": "ex",
@@ -53783,10 +53979,10 @@
        },
        {
         "key": "main",
-        "min": 31,
+        "min": 23,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -53862,7 +54058,7 @@
        },
        {
         "key": "cool",
-        "min": 13,
+        "min": 21,
         "items": [
          {
           "kind": "ex",
@@ -54567,10 +54763,10 @@
        },
        {
         "key": "cond",
-        "min": 34,
+        "min": 30,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -54660,7 +54856,7 @@
        },
        {
         "key": "cool",
-        "min": 13,
+        "min": 17,
         "items": [
          {
           "kind": "ex",
@@ -55178,7 +55374,8 @@
           "id": 136
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 100
        },
        {
         "key": "core",
@@ -56381,7 +56578,7 @@
        },
        {
         "key": "main",
-        "min": 45,
+        "min": 43,
         "rounds": true,
         "w": 480,
         "b": 63,
@@ -56594,7 +56791,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 10,
         "items": [
          {
           "kind": "ex",
@@ -57357,7 +57554,7 @@
         "min": 35,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 85,
         "items": [
          {
           "kind": "round",
@@ -58184,7 +58381,7 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 36,
         "rounds": true,
         "w": 120,
         "b": 63,
@@ -58248,6 +58445,18 @@
           "k": "ex",
           "id": 18,
           "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 7,
+          "pace": false
+         },
+         {
+          "kind": "round",
+          "k": "ex",
+          "id": 20,
+          "pace": false
          }
         ],
         "load": 1.05,
@@ -58290,7 +58499,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 10,
         "items": [
          {
           "kind": "ex",
@@ -58431,6 +58640,14 @@
        },
        {
         "dose": "pro Bein 10",
+        "timer": null
+       },
+       {
+        "dose": "2 Min. im Wechsel (32 s zügig / 28 s locker)",
+        "timer": null
+       },
+       {
+        "dose": "42 s Belastung, 19 s Pause",
         "timer": null
        }
       ],
@@ -59354,7 +59571,8 @@
          }
         ],
         "load": 1.05,
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "core",
@@ -60578,10 +60796,10 @@
        },
        {
         "key": "main",
-        "min": 40,
+        "min": 33,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -60702,7 +60920,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -60991,10 +61209,10 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 28,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -61076,7 +61294,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -61783,10 +62001,10 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 30,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -61876,7 +62094,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 16,
         "items": [
          {
           "kind": "ex",
@@ -62828,7 +63046,8 @@
           "id": 112
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "core",
@@ -63532,7 +63751,7 @@
        },
        {
         "key": "main",
-        "min": 10,
+        "min": 7,
         "rounds": true,
         "w": 180,
         "b": 63,
@@ -63580,7 +63799,7 @@
        },
        {
         "key": "cool",
-        "min": 4,
+        "min": 7,
         "items": [
          {
           "kind": "ex",
@@ -63830,7 +64049,7 @@
        },
        {
         "key": "main",
-        "min": 10,
+        "min": 7,
         "rounds": true,
         "w": 180,
         "b": 63,
@@ -63883,7 +64102,7 @@
        },
        {
         "key": "cool",
-        "min": 4,
+        "min": 7,
         "items": [
          {
           "kind": "ex",
@@ -64133,7 +64352,7 @@
        },
        {
         "key": "main",
-        "min": 10,
+        "min": 7,
         "rounds": true,
         "w": 180,
         "b": 63,
@@ -64191,7 +64410,7 @@
        },
        {
         "key": "cool",
-        "min": 4,
+        "min": 7,
         "items": [
          {
           "kind": "ex",
@@ -64441,7 +64660,7 @@
        },
        {
         "key": "main",
-        "min": 6,
+        "min": 3,
         "rounds": true,
         "w": 180,
         "b": 63,
@@ -64487,7 +64706,7 @@
        },
        {
         "key": "cool",
-        "min": 4,
+        "min": 7,
         "items": [
          {
           "kind": "ex",
@@ -66045,10 +66264,10 @@
        },
        {
         "key": "main",
-        "min": 10,
+        "min": 8,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -66092,7 +66311,7 @@
        },
        {
         "key": "cool",
-        "min": 4,
+        "min": 6,
         "items": [
          {
           "kind": "ex",
@@ -66337,10 +66556,10 @@
        },
        {
         "key": "main",
-        "min": 10,
+        "min": 8,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -66389,7 +66608,7 @@
        },
        {
         "key": "cool",
-        "min": 4,
+        "min": 6,
         "items": [
          {
           "kind": "ex",
@@ -66634,10 +66853,10 @@
        },
        {
         "key": "main",
-        "min": 10,
+        "min": 8,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -66691,7 +66910,7 @@
        },
        {
         "key": "cool",
-        "min": 4,
+        "min": 6,
         "items": [
          {
           "kind": "ex",
@@ -67227,10 +67446,10 @@
        },
        {
         "key": "cond",
-        "min": 12,
+        "min": 10,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -67275,7 +67494,7 @@
        },
        {
         "key": "cool",
-        "min": 4,
+        "min": 6,
         "items": [
          {
           "kind": "ex",
@@ -69474,7 +69693,7 @@
         "min": 35,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 85,
         "items": [
          {
           "kind": "round",
@@ -70292,7 +70511,7 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 36,
         "rounds": true,
         "w": 120,
         "b": 63,
@@ -70410,7 +70629,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 10,
         "items": [
          {
           "kind": "ex",
@@ -71496,7 +71715,8 @@
          }
         ],
         "load": 1.05,
-        "fitnessLevel": 2
+        "fitnessLevel": 2,
+        "b": 90
        },
        {
         "key": "core",
@@ -72690,10 +72910,10 @@
        },
        {
         "key": "main",
-        "min": 40,
+        "min": 33,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -72821,7 +73041,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -73110,10 +73330,10 @@
        },
        {
         "key": "main",
-        "min": 35,
+        "min": 28,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -73195,7 +73415,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 15,
         "items": [
          {
           "kind": "ex",
@@ -73915,10 +74135,10 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 30,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -74008,7 +74228,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 16,
         "items": [
          {
           "kind": "ex",
@@ -74964,7 +75184,8 @@
           "id": 15
          }
         ],
-        "fitnessLevel": 2
+        "fitnessLevel": 2,
+        "b": 90
        },
        {
         "key": "core",
@@ -76174,7 +76395,7 @@
         "min": 27,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 95,
         "items": [
          {
           "kind": "round",
@@ -76622,7 +76843,7 @@
         "min": 26,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 80,
         "items": [
          {
           "kind": "round",
@@ -77495,7 +77716,7 @@
         "min": 38,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 70,
         "items": [
          {
           "kind": "round",
@@ -78602,7 +78823,8 @@
           "id": 15
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "core",
@@ -79852,10 +80074,10 @@
        },
        {
         "key": "main",
-        "min": 27,
+        "min": 18,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -79980,7 +80202,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 17,
         "items": [
          {
           "kind": "ex",
@@ -80275,10 +80497,10 @@
        },
        {
         "key": "main",
-        "min": 26,
+        "min": 18,
         "rounds": true,
         "w": 180,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -80371,7 +80593,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 16,
         "items": [
          {
           "kind": "ex",
@@ -81122,10 +81344,10 @@
        },
        {
         "key": "cond",
-        "min": 38,
+        "min": 30,
         "rounds": true,
         "w": 120,
-        "b": 60,
+        "b": 120,
         "items": [
          {
           "kind": "round",
@@ -81215,7 +81437,7 @@
        },
        {
         "key": "cool",
-        "min": 8,
+        "min": 16,
         "items": [
          {
           "kind": "ex",
@@ -82172,7 +82394,8 @@
           "id": 15
          }
         ],
-        "fitnessLevel": 1
+        "fitnessLevel": 1,
+        "b": 90
        },
        {
         "key": "core",
