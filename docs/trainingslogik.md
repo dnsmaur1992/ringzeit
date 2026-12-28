@@ -729,3 +729,51 @@ Aufträge des Betreibers vom 25.12.2026:
 - **Neue Übungen:** IDs 212–219 mit Skizze, Richtung, Tipps und deutscher Ansage. Die englischen Namen spricht die Gerätestimme (siehe Teil 146).
 - **Baseline neu geschrieben (Grund: Nordic Curls aus dem Pool, Hamstring-Walkouts neu im Pool).** Das verschiebt die Zufallsauswahl. Geändert hat sich nur eine Finisher-Übung im Profil Light Contact, Einsteiger, Krafteinheit im Gym: leichte Beinarbeit → Kick-Intervalle. Alle anderen Profile bleiben gleich.
 - **Testanpassungen:** Der Kerntest zählt 220 Übungen. Neuer Teil-147-Test.
+
+## Teil 148: Runden passen in die Blockzeit (26.12.2026)
+
+Anlass: Der Betreiber hat am 25.12.2026 per Screenshot gemeldet: „Kondition 11 min · 2 × 10:00 / 2:00 Pause“, also 22 Minuten Inhalt in 11 Minuten Blockzeit.
+
+- **Ursache:** Bei den festen Ausdauer-Protokollen (4×4, Schwelle, laktazid, alaktazid, Grundlage) galt eine Mindestzahl von Teilen: 2, bei alaktazid 6. Diese Mindestzahl ging vor die verfügbare Zeit. Die Blockzeit wurde gekappt, die Teile blieben gleich. Betroffen waren kurze Einheiten: Schwelle bis 40 Minuten Einheit, 4×4 und Grundlage bei 20 Minuten.
+- **Jetzt:**
+  - Passen die Teile nicht, werden sie zuerst kürzer: Schwelle nicht unter 5 Minuten, 4×4 nicht unter 3 Minuten, Grundlage nicht unter 4 Minuten.
+  - Reicht das nicht, gibt es weniger Teile, bis hin zu einem Teil über die vorhandenen Minuten.
+  - Ein einzelner Teil zeigt keine Pause im Kopf („1 × 10:00“).
+  - Bleiben bis zu 3 Minuten übrig, gehören sie zum Block (auslaufen), damit die Einheit ihre Minuten behält. Bei mehr Zeit greift wie bisher der Rumpf- bzw. Kraftausdauer-Teil.
+- **Beispiele:**
+
+  | Einheit | Schwelle | 4×4 |
+  |---|---|---|
+  | 20 min | 1 × 6:00 | 1 × 4:00 |
+  | 25 min | 1 × 10:00 | |
+  | 30 min | 2 × 6:00 / 2:00 | 2 × 4:00 / 3:00 |
+  | 40 min | 2 × 8:00 / 2:00 | |
+  | 60 min | 3 × 10:00 / 2:00 (unverändert) | |
+
+- **Alle Rundenblöcke** (Technik, Sparring, Kondition, Hauptteil) zeigen jetzt, was Runden und Pausen wirklich dauern (`fitRounds`). Bisher stand dort das geplante Zeitbudget, auch wenn die App weniger Runden eingeteilt hatte: bei schlechter Form, in Entlastungs-, Turnier- und Erholungswochen, als Rest der Rundenlänge. Im Extremfall waren das 38 Minuten angezeigt bei 23 Minuten Inhalt.
+- **Wohin die übrige Zeit geht** (Entscheidung des Betreibers am 26.12.2026: „Längere Pausen, Rest ins Cool-down“):
+  - Zuerst werden die Pausen länger, in 5-s-Schritten bis höchstens 2:00.
+  - Was dann noch übrig ist, wird Cool-down.
+  - Die Einheit bleibt gleich lang, die Belastung steigt nicht. Bis zu 1 Minute Rest bleibt im Block.
+  - Nicht verlängert werden die Pausen fester Intervall-Protokolle, des offiziellen Wettkampfformats, des Box-Formats der Altersklasse (DBV) und der Dichte-Steigerung. Ein dichterer Block endet bewusst früher; die gewonnene Zeit wird Cool-down.
+- **Kondition zu Hause ohne Geräte:** Gibt es weniger verschiedene Übungen als Runden, kommen sie wieder dran. Bisher blieben dann Runden einfach weg.
+- **Baseline neu geschrieben.** Grund: die Blockminuten der Rundenblöcke, die Pausen und die Cool-down-Minuten. Rundenanzahl und Übungen sind unverändert, außer zu Hause bei der Kondition (siehe oben).
+- **Testanpassungen:**
+  - Der Technik-Test „14.11.2026 technique units“ vergleicht jetzt Hauptteil + Cool-down, also das Zeitbudget.
+  - Der Test „7b B7“ prüft das Budget von etwa 33 Minuten als Konditionsblock + übrige Cool-down-Zeit.
+- **Test:** Neuer Teil-148-Test. Er prüft für alle Protokolle und Längen von 20 bis 90 Minuten, dass die Teile samt Pausen in die Blockzeit passen. Dazu kommen der Fall aus dem Screenshot, die längeren Pausen und, für alle Sportarten und Einheitentypen, dass Blockzeit und Inhalt übereinstimmen.
+
+## Teil 149: Runden am Sandsack (28.12.2026)
+
+Auftrag des Betreibers vom 28.12.2026: eine Einstellung für die Zahl der Schattenbox-Runden, damit das ganze Workout am Sandsack laufen kann.
+
+- **„Runden am Sandsack“** in „Einheit anpassen“. Erscheint bei Technik- und Kampfeinheiten, wenn „Sandsack“ gewählt ist und kein Partner da ist; nicht draußen und nicht bei wenig Zeit. Drei Stufen:
+  - **Gemischt** (wie bisher): Schattenboxen, Sack, Distanz, Ausweichen, Winkel im Wechsel.
+  - **Mehr Sack:** Schattenbox-Runden nach der ersten werden zu Sackrunden, bis etwa die Hälfte der Runden am Sack ist. Hat ein Schwerpunkt viele Distanz-, Ausweich- oder Winkelrunden, werden einige davon am Sack geübt.
+  - **Alles am Sack:** Nur die erste Runde bleibt Schattenboxen. Alle anderen Schattenbox-Runden werden Sackrunden. Distanz, Meiden & Kontern, Winkel und Beinarbeit bleiben als Themen und werden am Sack geübt (`atBag`): Die Beschreibung beginnt mit „Am Sandsack: …“, etwa Abstand mit dem Jab messen, vor der Kombi abtauchen, nach der Kombi seitlich raus und den Sack umkreisen.
+- Bei „Mehr Sack“ und „Alles am Sack“ tragen die Sackrunden den Hinweis „Triff ihn, wenn er zurückschwingt, und bewege dich nach jedem Schlag“ (`swing`).
+- **Gilt für Kickboxen, Boxen und Taekwondo** (`fightRounds`, `boxRounds`, `tkdRounds` → `bagKinds`/`bagMark`). Partnerrunden bleiben unverändert.
+- **Merken pro Ort:** Beim Neu-Erstellen speichert die App die Wahl in `S.profile.bagMode[ort]`. Der Plan dieses Orts folgt ihr, z. B. zu Hause „Alles am Sack“, in der Halle gemischt. Die Einheit trägt `bagm`, solange es nicht „Gemischt“ ist.
+- **Einschränkung** an Handgelenk, Schulter oder Ellbogen: höchstens „Mehr Sack“. Das Formular sagt warum.
+- Die Prüfung beim Laden behält gültige Werte und verwirft alles andere.
+- **Baseline unverändert:** Ohne Wahl bleibt es „Gemischt“. Neuer Teil-149-Test.
