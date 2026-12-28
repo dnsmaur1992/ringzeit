@@ -1287,6 +1287,22 @@
       enduQ: "Art der Ausdauer",
       enduOpt: { base: "Grundausdauer", iv: "Intervall", free: "Freier Lauf" },
       ivkQ: "Intervallart",
+      // (Teil 149) the rounds at the bag
+      bagmQ: "Runden am Sandsack",
+      bagm: { mix: "Gemischt", more: "Mehr Sack", all: "Alles am Sack" },
+      bagmSub: {
+        mix: "Schattenboxen, Sack, Distanz, Ausweichen und Winkel im Wechsel.",
+        more: "Etwa die Hälfte der Runden am Sack.",
+        all: "Nur die erste Runde Schattenboxen – Distanz, Ausweichen, Winkel und Beinarbeit übst du am Sack.",
+      },
+      bagmLim: "Wegen deiner Einschränkung höchstens „Mehr Sack“ – viele Sackrunden belasten Hand und Schulter.",
+      bagAt: {
+        dist: "Am Sandsack: Mit dem Jab den Abstand messen, rein, Kombination, wieder raus.",
+        evade: "Am Sandsack: Vor der Kombination abtauchen oder pendeln, dann kontern.",
+        angle: "Am Sandsack: Nach der Kombination seitlich raus und den Sack umkreisen.",
+        foot: "Am Sandsack: In Bewegung bleiben, den Sack umkreisen und aus der Bewegung treffen.",
+      },
+      bagSwing: "Triff ihn, wenn er zurückschwingt, und bewege dich nach jedem Schlag.",
       ivk: { auto: "Automatisch", x4: "4×4", thr: "Schwelle", lac: "Laktazid", alac: "Alaktazid", fight: "Kampfrunden", base: "Grundausdauer" },
       ivkHint: {
         base: "Locker und lang: 30–60 Min. in Zone 2 – draußen als Lauf, drinnen mit dem, was da ist (Seil, Sack, Schattenboxen, Cardiogerät).",
@@ -3047,6 +3063,22 @@
       enduQ: "Kind of endurance",
       enduOpt: { base: "Basic endurance", iv: "Intervals", free: "Free run" },
       ivkQ: "Interval kind",
+      // (Teil 149) the rounds at the bag
+      bagmQ: "Rounds at the heavy bag",
+      bagm: { mix: "Mixed", more: "More bag", all: "All on the bag" },
+      bagmSub: {
+        mix: "Shadowboxing, bag, range, evading and angles in turn.",
+        more: "About half of the rounds on the bag.",
+        all: "Only the first round shadowboxing – range, evading, angles and footwork happen at the bag.",
+      },
+      bagmLim: "Because of your limit at most “More bag” – many bag rounds load hands and shoulders.",
+      bagAt: {
+        dist: "At the bag: measure the range with the jab, step in, combination, back out.",
+        evade: "At the bag: slip or bob before the combination, then counter.",
+        angle: "At the bag: after the combination step off to the side and circle the bag.",
+        foot: "At the bag: keep moving, circle the bag and hit out of the movement.",
+      },
+      bagSwing: "Hit it as it swings back towards you, and move after every punch.",
       ivk: { auto: "Automatic", x4: "4×4", thr: "Threshold", lac: "Lactic", alac: "Alactic", fight: "Fight rounds", base: "Basic endurance" },
       ivkHint: {
         base: "Easy and long: 30–60 min in zone 2 – outdoors as a run, indoors with what is there (rope, bag, shadowboxing, cardio machine).",

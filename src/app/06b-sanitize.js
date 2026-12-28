@@ -133,6 +133,11 @@
     if (p.fdHint !== undefined && p.fdHint !== 1) delete p.fdHint;
     // (Teil 145) the motivation: one of the six, else none (= the plan as before)
     if (p.motive !== undefined && !["sport", "fit", "look", "mob", "health", "balance"].includes(p.motive)) delete p.motive;
+    // (Teil 149) the rounds at the bag per place
+    if (p.bagMode !== undefined) {
+      if (!p.bagMode || typeof p.bagMode !== "object" || Array.isArray(p.bagMode)) delete p.bagMode;
+      else for (const k of Object.keys(p.bagMode)) if (!["home", "gym", "out", "studio"].includes(k) || !["mix", "more", "all"].includes(p.bagMode[k])) delete p.bagMode[k];
+    }
     // (Teil 147) when the motivation was last asked on Heute
     if (p.motiveAsked !== undefined && !(typeof p.motiveAsked === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.motiveAsked))) delete p.motiveAsked;
     if (p.sfocHist != null)

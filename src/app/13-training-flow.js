@@ -475,6 +475,8 @@
     // kind of endurance (29.11.2026); an older run unit counts as basic endurance
     end: sess.enduPick === "base" || (sess.run && !sess.enduPick) ? "base" : "iv",
     ivk: sess.enduPick && sess.enduPick !== "base" ? sess.enduPick : "auto",
+    // (Teil 149) the rounds at the bag
+    bagm: sess.bagm || "mix",
     sport: sess.sport || mainSport(),
     tstyle: sess.tstyle || tkdStyle(),
     disc: sess.disc || S.profile.disc,
@@ -497,6 +499,7 @@
       ((su.sport || mainSport()) === "kickboxing" && (su.disc || S.profile.disc) !== base.disc) ||
       !!su.run !== base.run ||
       (su.type === "K" && ((su.end || "iv") !== base.end || ((su.end || "iv") === "iv" && (su.ivk || "auto") !== base.ivk))) ||
+      ((su.type === "T" || su.type === "C") && su.eq.includes("bag") && !su.eq.includes("partner") && (su.bagm || "mix") !== base.bagm) ||
       eqKey(su.eq, su.type, su.loc) !== eqKey(base.eq, base.type, base.loc)
     );
   }
@@ -524,6 +527,12 @@
     if (low) h += `<div class="field"><span class="sub">${t("life").lowSetup}</span></div>`;
     if (fight)
       h += `<div class="field"><span class="lab">${t("pbQ")}</span><div class="seg${low ? "" : " g2"}">${(low ? ["bag", "none"] : ["bag", "partner", "group", "none"]).map((k) => `<button type="button" data-pb="${k}" aria-pressed="${k === "none" ? !has("partner") && !has("bag") : k === "partner" ? has(k) && !has("group") : has(k)}">${t("pb")[k]}</button>`).join("")}</div>${has("group") && !low ? `<span class="sub">${t("grpHint")}</span>` : ""}</div>`;
+    // (Teil 149) with a bag and without a partner: how many rounds at the bag
+    if ((ty === "T" || ty === "C") && !low && has("bag") && !has("partner") && setup.loc !== "out") {
+      const bm = setup.bagm || "mix",
+        lim = bagLim();
+      h += `<div class="field"><span class="lab">${t("bagmQ")}</span><div class="seg g3">${BAG_MODES.map((k) => `<button type="button" data-bagm="${k}" aria-pressed="${bm === k}" ${k === "all" && lim ? "disabled" : ""}>${t("bagm")[k]}</button>`).join("")}</div><span class="sub">${esc(lim && bm !== "mix" ? t("bagmLim") : t("bagmSub")[bm])}</span></div>`;
+    }
     // conditioning (29.11.2026): basic endurance or intervals (with the kind), outdoors also the free run
     if (ty === "K" && !low) {
       const es = setup.run === "free" ? "free" : setup.end === "base" ? "base" : "iv",

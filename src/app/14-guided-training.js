@@ -157,11 +157,15 @@
       run: ui.setup.run === "free" ? false : ui.setup.run,
       end: ui.setup.end,
       ivk: ui.setup.ivk,
+      bagm: ui.setup.bagm,
       sport: ui.setup.sport,
       tstyle: ui.setup.tstyle,
       disc: ui.setup.disc,
       min: ui.setup.min,
     });
+    // (Teil 149) the choice of the bag rounds is remembered for this place
+    if ((ty === "T" || ty === "C") && ui.setup.eq.includes("bag") && !ui.setup.eq.includes("partner") && BAG_MODES.includes(ui.setup.bagm))
+      S.profile.bagMode = { ...(S.profile.bagMode || {}), [ui.setup.loc]: ui.setup.bagm };
     // the form now shows what the new session really uses
     ui.setup = setupOf(S.sessions[d], d);
     clearSessionTimer();

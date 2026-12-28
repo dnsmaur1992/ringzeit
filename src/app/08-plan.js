@@ -577,6 +577,59 @@
   // (Teil 144) the equipment of an exercise: "a|b" = one of them, "a+b" = all of them (a resistance band and a chair)
   // (Teil 145) the focus block of the unit being built (buildSession) – for the exercises only one block brings
   let blkBuild = null;
+  /* (Teil 149, Betreiber 28.12.2026: „eine Einstellung bzgl der Anzahl der Schattenbox-Runden – wenn ich das ganze
+     Workout am Sandsack machen möchte“) with a bag and without a partner, technique and fight rounds come
+       mix  – as before (shadow, bag, range, evade, angles),
+       more – about half of the rounds at the bag (shadow rounds become bag rounds; with a focus full of range,
+              evade or angle rounds some of these are practised at the bag),
+       all  – only the first round shadow boxing; the other shadow rounds go to the bag, range, evade & counter,
+              angles and footwork are practised at the bag (r.atBag).
+     In „more“ and „all“ the bag rounds carry the timing cue (r.swing). Remembered per place (S.profile.bagMode[loc]);
+     with a limit of wrist, hand, elbow or shoulder at most „more“. */
+  let bagBuild = "mix";
+  const BAG_MODES = ["mix", "more", "all"];
+  const bagLim = () => S.profile.limits.some((x) => x === "wrist" || x === "shoulder") || elbLim();
+  const bagModeOf = (loc, pick) => {
+    const m = BAG_MODES.includes(pick) ? pick : (S.profile.bagMode || {})[loc] || "mix";
+    return m === "all" && bagLim() ? "more" : m;
+  };
+  function bagKinds(kinds) {
+    const at = new Set();
+    if (bagBuild === "mix") return at;
+    const n = kinds.length;
+    if (bagBuild === "all") {
+      for (let i = 1; i < n; i++) {
+        if (kinds[i] === "shadow") kinds[i] = "bag";
+        else if (["dist", "evade", "angle", "foot"].includes(kinds[i])) at.add(i);
+      }
+      return at;
+    }
+    const want = Math.ceil((n - 1) / 2);
+    let have = kinds.filter((k) => k === "bag").length;
+    const sh = [];
+    for (let i = 1; i < n; i++) if (kinds[i] === "shadow") sh.push(i);
+    // every second shadow round from the back, then the rest
+    const order = [...sh.filter((x, j) => (sh.length - 1 - j) % 2 === 0), ...sh.filter((x, j) => (sh.length - 1 - j) % 2 === 1)];
+    for (const i of order) {
+      if (have >= want) break;
+      kinds[i] = "bag";
+      have++;
+    }
+    // a focus with many range, evade or angle rounds: some of them at the bag, from the back
+    for (let i = n - 1; i >= 1 && have < want; i--)
+      if (["dist", "evade", "angle", "foot"].includes(kinds[i])) {
+        at.add(i);
+        have++;
+      }
+    return at;
+  }
+  function bagMark(out, at) {
+    if (bagBuild === "mix") return;
+    out.forEach((r, i) => {
+      if (at.has(i)) r.atBag = 1;
+      if (r.k === "bag" || r.atBag) r.swing = 1;
+    });
+  }
   const eqFits = (need, eq) => need.split("|").some((q) => q.split("+").every((r) => eq.includes(r)));
   const DROPPED_EX = new Set(["str.nordic_curls"]);
   function okEx(e, loc, eq) {
@@ -1965,7 +2018,9 @@
   // round text; the heavy bag reads differently in Full Contact (impact) and Leichtkontakt (speed)
   /* taekwondo rounds carry sp: "t" and read their own texts */
   const rtOf = (it) => (it.sp === "t" && tkm().RT[it.k]) || RT[it.k];
-  const roundDesc = (it, lg) => it.ang ? angDesc(it, lg) : (it.pow ? t("wtPow") + " " : "") + (it.dist ? distTxt(it, lg) + " " : "") + ((it.k === "bag" && it.sp !== "t" && t("bagDisc")[discOf()]) || (rtOf(it) || [])[lg + 2] || "");
+  // (Teil 149) a range, evade, angle or footwork round at the bag says so first; the bag rounds of „more“/„all“ add the timing
+  const roundDesc = (it, lg) => (it.atBag && t("bagAt")[it.k] ? t("bagAt")[it.k] + " " : "") + roundDesc0(it, lg) + (it.swing ? " " + t("bagSwing") : "");
+  const roundDesc0 = (it, lg) => it.ang ? angDesc(it, lg) : (it.pow ? t("wtPow") + " " : "") + (it.dist ? distTxt(it, lg) + " " : "") + ((it.k === "bag" && it.sp !== "t" && t("bagDisc")[discOf()]) || (rtOf(it) || [])[lg + 2] || "");
   /* rough difficulty of a combo: length, kicks, head kicks and advanced techniques */
   const comboLevel = (c) =>
     c.length + 0.5 * c.filter((x) => KICKS.has(x)).length + c.filter((x) => HIGHK.has(x)).length + 1.5 * c.filter((x) => ADV.has(x)).length;
@@ -2003,6 +2058,8 @@
     }
     focusKinds(kinds, theme, easy);
     angFromFoot(kinds, "t");
+    // (Teil 149) the rounds at the bag
+    const bagAt = bag && !partner ? bagKinds(kinds) : new Set();
     const usedAng = new Set();
     const M = tkm(),
       counters = M.COUNTER.filter((c) => c.lvl <= lvl && c.c.every((x) => M.allowed(x, ctx)) && (!kid || (M.KID_DEFS.has(c.d) && c.c.length <= 2)));
@@ -2042,6 +2099,7 @@
     }
     // ease into it: the first round(s) at 70 %
     for (let i = 0; i < Math.min(easy, out.length - 1); i++) out[i].ease = 1;
+    bagMark(out, bagAt);
     return out;
   }
   function boxRounds(type, n, loc, eq, theme, easy) {
@@ -2060,6 +2118,8 @@
     }
     focusKinds(kinds, theme, easy);
     angFromFoot(kinds, "b");
+    // (Teil 149) the rounds at the bag
+    const bagAt = bag && !partner ? bagKinds(kinds) : new Set();
     const usedAng = new Set();
     const counters0 = BOXT.BOX_COUNTER.filter((c) => c.lvl <= lvl && (!kid || ["parry", "step", "block"].includes(c.d)) && (!kid || c.c.length <= 2)),
       // (Teil 105) head movement: the defences that move the head first
@@ -2116,6 +2176,7 @@
       usedAtt.clear();
       order.slice(0, want).forEach(({ i }) => (out[i].react = partnerReact(out[i].combo, theme)));
     }
+    bagMark(out, bagAt);
     return out;
   }
   function fightRounds(type, n, loc, eq, theme, easy = 1) {
@@ -2150,6 +2211,9 @@
       const ai = angSlot(kinds, cover, easy);
       if (ai >= 0) kinds[ai] = "angle";
     }
+    // (Teil 149) the rounds at the bag
+    const bagAt = bag && !partner ? bagKinds(kinds) : new Set();
+    if (bag && !partner && bagBuild === "all" && cover.dist > 0) bagAt.add(cover.dist);
     const usedAng = new Set();
     const lvlK = techniqueLevel() || 0,
       kbCounters = KB_COUNTER.filter((c) => c.lvl <= lvlK && !(c.low && (ka || !EXTRA[discOf()] || grpLk())) && !(ageGroup() === "kids" && (c.lvl > 0 || c.c.length > 2))),
@@ -2321,6 +2385,7 @@
       if (cover.def != null && out[cover.def] && out[cover.def].combo && !out[cover.def].react) out[cover.def].react = partnerReact(out[cover.def].combo, theme);
       if (cover.def != null && out[cover.def]) out[cover.def].cover = "def";
     }
+    bagMark(out, bagAt);
     return out;
   }
   /* Equipment that is relevant per session type – everything else the user selected is ignored */
@@ -2345,8 +2410,9 @@
      entry (basic endurance instead), before the tournament (taper) alactic only. */
   const IVK = ["x4", "thr", "lac", "alac", "fight"];
   const IV_PROT = {
-    x4: { w: () => 240, b: 180, n: [3, 4, 4], rpe: ["7–8", 8] },
-    thr: { w: (lv) => (lv === 0 ? 480 : 600), b: 120, n: [2, 3, 3], rpe: ["6–7", 7] },
+    // (Teil 148) wMin: the shortest part that still counts when a short unit has no room for two full ones
+    x4: { w: () => 240, b: 180, n: [3, 4, 4], wMin: 180, rpe: ["7–8", 8] },
+    thr: { w: (lv) => (lv === 0 ? 480 : 600), b: 120, n: [2, 3, 3], wMin: 300, rpe: ["6–7", 7] },
     lac: { w: () => 30, b: 180, n: [4, 5, 6], rpe: ["8–9", 9] },
     alac: { w: () => 8, b: 60, n: [10, 15, 20], min: 6, rpe: ["6–7", 7] },
     base: { w: () => 600, b: 60, rpe: ["3–4", 4] },
@@ -2804,9 +2870,12 @@
     buildGrp = (eqIn || []).includes("group") && (eqIn || []).includes("partner") && !lowTime() && !koLock(dateStr);
     sfBuild = null;
     fdBuild = null;
+    bagBuild = (type === "T" || type === "C") && (eqIn || []).includes("bag") && !(eqIn || []).includes("partner") ? bagModeOf(loc, opts.bagm) : "mix";
     let s;
     try {
       s = buildSessionCore(dateStr, type, loc, eqIn, opts);
+      // (Teil 149) the choice of the bag rounds travels with the unit (only when it is not the usual mix)
+      if (bagBuild !== "mix" && s.blocks.some((b) => b.rounds && b.items.some((it) => it.swing))) s.bagm = bagBuild;
       // (Teil 140) the fighter focus: the marks of the turn, one exercise of his, a focus point in the preparation
       if (fdBuild) Object.assign(s, fdBuild);
       // (Teil 141) his athletic profile: one exercise in the unit of its kind
@@ -2871,6 +2940,7 @@
       s.blocks.forEach(b => { b.fitnessLevel = s.fitnessLevel; });
     } finally {
       repPool = null;
+      bagBuild = "mix";
       sfBuild = null;
       fdBuild = null;
       buildSport = null;
@@ -2878,6 +2948,7 @@
       unitStyle = null;
       buildGrp = false;
     }
+    fitRounds(s);
     s.sport = opts.sport || mainSport();
     // boxing opening rounds name no kicks (7b B3): every easy round of a boxing unit gets the boxing text
     if (s.sport === "boxing") s.blocks.forEach((b) => b.rounds && b.items.forEach((it) => it.ease && (it.box = 1)));
@@ -2890,6 +2961,39 @@
     if (lr) s.ld = ldSig(lr);
     s.id = s.id || "s" + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
     return s;
+  }
+  /* (Teil 148, Betreiber 25.12.2026: „Rechne mal die Zeiteinteilung der Runden zusammen“) the minutes of a round block
+     are what its rounds and pauses take. What is left of its time budget – the remainder of the round length, fewer
+     rounds in a deload, taper or recovery week or with a low form – first makes the pauses longer, up to 2:00 (operator's
+     choice 26.12.2026: „Längere Pausen, Rest ins Cool-down“), then goes to the cool-down: no load is added, the unit keeps
+     its minutes. Not longer: the pauses of a fixed interval protocol, of the official competition format and of the
+     density progression (DENS_BLK – a denser block ends earlier on purpose). Up to a minute stays with the block. */
+  const DENS_BLK = new WeakSet();
+  function roundsSec(b) {
+    const w = b.w || (b.items.some((i) => i.k !== "ex") ? 180 : 120),
+      r = b.b || 60;
+    return b.items.reduce((n, it) => n + (it.w || w), 0) + Math.max(0, b.items.length - 1) * r;
+  }
+  function fitRounds(s) {
+    const cool = s.blocks.find((b) => b.key === "cool");
+    s.blocks.forEach((b) => {
+      if (!b.rounds || !b.items.length || !b.min) return;
+      let spare = b.min - Math.ceil(roundsSec(b) / 60 - 0.25);
+      const to = cool || s.blocks.filter((x) => x !== b && !x.rounds).pop();
+      if (spare < 2 || !to) return;
+      const n = b.items.length,
+        r = b.b || 60;
+      if (n >= 2 && r < 120 && !b.ivx && !DENS_BLK.has(b) && !b.items.some((it) => it.pace)) {
+        const r2 = Math.min(120, Math.floor((r + ((spare - 1) * 60) / (n - 1)) / 5) * 5);
+        if (r2 > r) {
+          b.b = r2;
+          spare = b.min - Math.ceil(roundsSec(b) / 60 - 0.25);
+          if (spare < 2) return;
+        }
+      }
+      b.min -= spare;
+      to.min += spare;
+    });
   }
   function buildSessionCore(dateStr, type, loc, eqIn, opts = {}) {
     loadCache = {};
@@ -3290,15 +3394,34 @@
         const pm = endu.blk != null ? BLK_BASE_MIN[endu.blk] : 10;
         n = Math.max(endu.blk === 2 ? 1 : 2, Math.round(room / 60 / (pm + 1)));
         w = Math.max(240, Math.floor((room - (n - 1) * bb) / n / 60) * 60);
+        // (Teil 148, Betreiber 25.12.2026: „Rechne mal die Zeiteinteilung der Runden zusammen“) in a short unit two parts
+        // of at least 4 min do not fit: one part over the minutes there are
+        if (n * w + (n - 1) * bb > room) (n = 1), (w = Math.max(60, Math.floor(room / 60) * 60));
       } else {
         w = P.w(lv);
         n = P.n[lv];
         if (masters) n = Math.max(2, n - 1);
         if (load.deload) n = Math.max(2, Math.round(n * 0.7));
         if (ramp) n = Math.max(2, Math.round(n * ramp.f));
-        n = Math.max(P.min || 2, Math.min(n, Math.floor((room + bb) / (w + bb))));
+        // (Teil 148, Betreiber 25.12.2026: „Rechne mal die Zeiteinteilung der Runden zusammen“) before, the minimum count
+        // (2, alactic 6) won over the room: 2 × 10:00 / 2:00 in an 11-minute block. Now the parts must fit – shorter
+        // parts first (threshold not under 5 min, 4×4 not under 3 min), otherwise fewer, down to one part over the
+        // minutes there are
+        const nMin = P.min || 2,
+          fit = Math.floor((room + bb) / (w + bb));
+        if (fit >= nMin) n = Math.max(nMin, Math.min(n, fit));
+        else {
+          const w2 = Math.floor((room - (nMin - 1) * bb) / nMin / 60) * 60;
+          if (P.wMin && w2 >= P.wMin) (n = nMin), (w = w2);
+          else {
+            n = Math.max(1, fit);
+            if (n === 1 && w > room) w = Math.max(60, Math.floor(room / 60) * 60);
+          }
+        }
       }
-      const main = Math.min(rest, Math.round((n * w + (n - 1) * bb) / 60));
+      // (Teil 148) up to 3 minutes left over stay with the block (walking it out), so the unit keeps its minutes
+      const main0 = Math.min(rest, Math.round((n * w + (n - 1) * bb) / 60)),
+        main = rest - main0 > 0 && rest - main0 < 4 ? rest : main0;
       blocks.push({
         key: "cond",
         min: main,
@@ -3338,7 +3461,11 @@
         rounds: true,
         w,
         b: bb,
-        items: pickEx("cond", n, loc, eq, used, br ? byName(BLK_END, machines) : machines).map((x) => ({
+        items: (() => {
+          // (Teil 148) fewer different exercises than rounds (at home without equipment): they come round again
+          const p = pickEx("cond", n, loc, eq, used, br ? byName(BLK_END, machines) : machines);
+          return Array.from({ length: p.length ? n : 0 }, (_, i) => p[i % p.length]);
+        })().map((x) => ({
           kind: "round",
           k: "ex",
           id: x.id,
@@ -3606,6 +3733,9 @@
     if (kneeAnk() && EXTRA[discOf()] && theme && !isTkd()) notes.push(t("noLowNote")(discOf()));
     // (Teil 120) the step of each bodyweight ladder and the contrast form before push-ups and squats – before the targets
     ladderApply(blocks, loc, eq, dateStr, load.deload || soft || work === "phys");
+    // (Teil 148) the official competition format and the boxing format of the age class (DBV) keep their pauses when
+    // the block is fitted to its rounds
+    if (fmtR || box) blocks.forEach((b) => b.rounds && DENS_BLK.add(b));
     return progressSession({
       date: dateStr,
       type,

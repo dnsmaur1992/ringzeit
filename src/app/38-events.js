@@ -829,6 +829,12 @@
       render();
       return;
     }
+    // (Teil 149) the rounds at the bag
+    if (ds.bagm) {
+      ui.setup.bagm = ds.bagm;
+      render();
+      return;
+    }
     if (ds.stype) {
       ui.setup.type = ds.stype;
       ui.setup.min = sessMin(ds.stype, ui.sel);

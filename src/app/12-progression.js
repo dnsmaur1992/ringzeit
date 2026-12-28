@@ -794,6 +794,8 @@
             ? sess.effortDose.eligible ? sess.effortDose.factor : Math.min(1, sess.effortDose.factor, 1 + pr.step * 0.05)
             : 1 + pr.step * 0.05) * wave * BASE_LOAD;
         b.b = Math.max(30, Math.round(old / factor));
+        // (Teil 148) the pauses of the density progression stay as they are when the block is fitted to its rounds
+        DENS_BLK.add(b);
         const maxRounds = Math.max(1, Math.floor((b.min * 60 + b.b) / (b.w + b.b)));
         // partner theme blocks (Teil 43): none falls out – the blocks get shorter so the unit keeps its time
         if (b.pblk) {
