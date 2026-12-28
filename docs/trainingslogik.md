@@ -777,3 +777,24 @@ Auftrag des Betreibers vom 28.12.2026: eine Einstellung für die Zahl der Schatt
 - **Einschränkung** an Handgelenk, Schulter oder Ellbogen: höchstens „Mehr Sack“. Das Formular sagt warum.
 - Die Prüfung beim Laden behält gültige Werte und verwirft alles andere.
 - **Baseline unverändert:** Ohne Wahl bleibt es „Gemischt“. Neuer Teil-149-Test.
+
+## Teil 150: Neuigkeiten, Hilfe, Motivations-Zyklus, Kick-Mobilität, Intervall-Tipps (28.12.2026)
+
+Auftrag des Betreibers vom 28.12.2026: „Prüfe die App und sage mir, was noch angepasst werden sollte“. Ergebnis der Prüfung: 17.280 erzeugte Einheiten ohne Fehler und Lücken, Texte DE/EN vollständig, keine Konsolenfehler. Danach am selben Tag: Punkte 1–5 umsetzen („Ja“).
+
+1. **„Was ist neu“ 22** (`NEWS_V`): Motivation mit Fitness & Figur, Stufen beim Eigengewicht samt neuen Geräten, Runden am Sandsack, Training im Stil eines Kämpfers mit eigenen Kombinationen und Animationen, Runden und Minuten passen. Die Punkte von 21 sind ersetzt, sie wurden mit 21 gesehen.
+2. **Hilfe:** vier neue Fragen.
+   - Was bewirkt meine Motivation? → Profil → Trainingswoche
+   - Was ist Fitness & Figur?
+   - Was heißt „Stufe 3 von 7“? → zu „Leichter/Schwerer“
+   - Kann ich die ganze Einheit am Sandsack machen? → „Einheit anpassen“
+3. **Motivations-Zyklus:**
+   - **Er kommt zurück** (`motiveResume`). Ein Technik-Ziel beendet den Block, weil nur ein Schwerpunkt auf einmal läuft. Sobald kein Ziel mehr läuft, startet die Motivation ihren Zyklus neu: wenn das Ziel beendet oder auf „automatisch“ gestellt wird, oder beim App-Start eine Woche nach Ablauf seiner 4 Wochen. Nicht bei „Sport“, nicht bei einem von Hand gewählten Block, nicht im Beispielprofil.
+   - **Vergleich am Blockende** (`autoCmpHtml`): Ein Motivations-Zyklus erreicht nie „fertig“. Deshalb fragt die Karte auf „Heute“ in der letzten Woche jedes 6-Wochen-Blocks nach dem Fitnesstest. Danach zeigt sie den Vergleich mit dem Test vor diesem Block. `blockState` liefert dafür den Beginn der aktuellen Runde (`cs`).
+4. **Kick-Mobilität:** Durch die Rundung der drei Phasen war die Einheit eine Minute länger als angegeben (46 statt 45). Die letzte Phase gibt die Minute jetzt zurück. Die Baseline ist deshalb neu geschrieben: Nur die Einheiten „Kick-Mobilität zu Hause“ der LC/FC-Profile ändern sich, die letzte Phase hat 1 Minute weniger.
+5. **Tipps** für die Intervallformen der Kondition (Laufen, Seil, Schattenboxen, Sandsack, Gerät, Sprint, Rad, Distanz) und für die Vorbereitung auf den Schwerpunkt. Jetzt hat jede Übung ihre drei Kurztipps.
+
+Außerdem:
+- **`PLAN_LOGIC` 8:** Geplante, nicht begonnene Einheiten werden einmal neu gebaut, damit sie die Rundenzeiten aus Teil 148 und die Kick-Mobilität zeigen. Begonnene und erledigte Einheiten bleiben, wie sie sind.
+- **Die Sandsack-Wahl bleibt** (`bagm`), wenn eine Einheit neu gebaut wird (`enduOpts`).
+- **Testanpassung:** Der Test „release 4: new information“ erwartet die 5 neuen Punkte von „Was ist neu“ 22. Neuer Teil-150-Test.
