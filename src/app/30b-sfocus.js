@@ -267,6 +267,8 @@
     if (S.profile.block) blockFinish();
     if (k) S.profile.sfoc = { k, start: iso(today()), ...(sfRate(r0) ? { r0: sfRate(r0) } : {}) };
     sfSync();
+    // (Teil 150) no goal any more: the motivation's cycle comes back
+    if (!k) motiveResume();
   }
   /* an older profile with „more kicks / more boxing“: the switch becomes the goal of the same name (once) */
   function sfMigrate(p) {
@@ -360,6 +362,7 @@
       sfEnd();
       if (S.profile.block) blockFinish();
       sfSync();
+      motiveResume(); // (Teil 150)
       closeSheet();
       render();
       return toast(T.autoT);

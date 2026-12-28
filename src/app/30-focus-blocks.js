@@ -81,7 +81,8 @@
     const ref = b.paused || td;
     let days = daysBetween(parse(b.start), parse(ref)),
       wk = Math.floor(days / 7) + 1,
-      k = b.k;
+      k = b.k,
+      cs = b.start;
     if (wk > 6 && !b.auto) return { s: "done", k: b.k, wk: 6, st: 2, days: 42 };
     // (Teil 145) a motivation cycle never ends: the block of this round
     if (b.auto && wk > 6) {
@@ -89,6 +90,7 @@
       k = blockCyc(b, n);
       days -= n * 42;
       wk -= n * 6;
+      cs = iso(addDays(parse(b.start), n * 42));
     }
     const st = Math.floor((wk - 1) / 2);
     if (b.paused) return { s: "paused", k, wk, st, days, auto: b.auto || null };
@@ -100,6 +102,7 @@
       st,
       days,
       auto: b.auto || null,
+      cs,
     };
   }
   /* fight endurance: round length, rest and (fixed) number of rounds per week */
@@ -286,12 +289,40 @@
             : bs.s === "paused"
               ? B.pausedSince(fmtDate(b.paused))
               : blockWeekTxt(soon ? { k: bs.k, wk: 1, st: 0 } : bs);
-      return `<div class="blkc" style="--bc:${BLK_COL[bs.k]}">${head(title)}<div class="pbar"><span style="width:${Math.round((100 * bs.days) / 42)}%"></span></div>${blockStages(bs.k, bs.st, soon)}<p class="sub">${esc(txt)}</p>${bs.auto ? `<p class="sub">${esc(motiveLbl(bs.auto))} · ${esc(t("motive").auto)}</p>` : ""}</div>`;
+      return `<div class="blkc" style="--bc:${BLK_COL[bs.k]}">${head(title)}<div class="pbar"><span style="width:${Math.round((100 * bs.days) / 42)}%"></span></div>${blockStages(bs.k, bs.st, soon)}<p class="sub">${esc(txt)}</p>${bs.auto ? `<p class="sub">${esc(motiveLbl(bs.auto))} · ${esc(t("motive").auto)}</p>${autoCmpHtml(bs)}` : ""}</div>`;
     }
     const sg = blockSuggest(),
       ph = phaseInfo().phase;
     if (!sg || S.profile.blkSeen === sg.test.id || !(ph === "base" || ph === "grade")) return "";
     return `<div class="blks" style="--bc:${BLK_COL[sg.k]}"><div class="bsrow"><span class="bico">${BLK_ICO[sg.k]}</span><div><b>${esc(B.sugT(t("cats")[sg.cat]))}</b><span class="sub">${esc(B.sugS(fmtDate(sg.test.date)))}</span></div></div><div class="acts2"><button type="button" class="btn" data-blk="view:${sg.k}">${B.view}</button><button type="button" class="btn sec" data-blk="later:${sg.test.id}">${B.later}</button></div></div>`;
+  }
+  /* (Teil 150) a motivation cycle never reaches „done“: in the last week of each 6-week block the card asks for the
+     fitness test, and once it is done shows the comparison with the test before the block began */
+  function autoCmpHtml(bs) {
+    if (bs.s !== "run" || bs.wk !== 6 || !bs.cs) return "";
+    const M = t("motive"),
+      cut = iso(addDays(parse(bs.cs), 35)),
+      before = S.tests.filter((x) => x.date < bs.cs).pop(),
+      after = S.tests.filter((x) => x.date >= cut).pop();
+    if (!after) return `<div class="bcmp"><span class="sub">${esc(M.cycTest)}</span></div><div class="acts2"><button type="button" class="btn sec" data-blk="test">${t("blk").testGo}</button></div>`;
+    const rows = BLK_CATS[bs.k]
+      .map((c) => {
+        const a = before && before.scores[c],
+          z = after.scores[c];
+        return `<div><span>${t("cats")[c]}</span><span class="${a && z > a ? "up" : ""}">${a ?? "–"} → ${z ?? "–"}</span></div>`;
+      })
+      .join("");
+    return `<div class="bcmp"><span class="sub">${esc(M.cycCmp)}</span>${rows}</div>`;
+  }
+  /* (Teil 150) the cycle of the motivation comes back: a technique goal ends the block (one focus at a time) – once no
+     goal runs any more (ended, or its 4 weeks are a week past), the motivation starts its cycle again */
+  function motiveResume() {
+    const m = S.profile.motive;
+    if (!m || m === "sport" || !MOTIVE_CYCLE[m] || S.profile.block || S.profile.example) return false;
+    const f = typeof sfState === "function" ? sfState() : null;
+    if (f && (f.s === "run" || f.days < SF_DAYS + 7)) return false;
+    blockStart(MOTIVE_CYCLE[m][0], "today", m);
+    return true;
   }
   /* (Teil 145) Profile: the motivation – the six as buttons, the sport one with the main sport's name */
   const motiveLbl = (m) => {

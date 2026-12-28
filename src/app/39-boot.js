@@ -11,7 +11,9 @@
   // 5: the technical difficulty decides the length of the combinations (01.12.2026)
   // 6: Kicker-Beweglichkeit in light and full contact – mobility sequence, leg swings and leg stretches (04.12.2026)
   // 7: bodyweight targets follow the last performance, also beyond the range and on days without progression (06.12.2026)
-  const PLAN_LOGIC = 7; // 3: preparation for the focus (17.11.2026); 4: strength unit in the fitness gym (18.11.2026)
+  // 8: the minutes of a round block are what its rounds and pauses take, intervals fit short units (Teil 148), the
+  //    Kick-Mobilität unit keeps its minutes (Teil 150) – planned units still show the old minutes otherwise
+  const PLAN_LOGIC = 8; // 3: preparation for the focus (17.11.2026); 4: strength unit in the fitness gym (18.11.2026)
   function refreshLegacyPlans() {
     const from = iso(today()), resume = resumeRead(),
       newLogic = S.profile.planLogic !== PLAN_LOGIC;
@@ -80,6 +82,8 @@
     }
     if (!S.profile.planStart) S.profile.planStart = iso(today());
     if (local && refreshLegacyPlans()) store.save();
+    // (Teil 150) a technique goal ended the motivation's block: its cycle comes back (saves itself)
+    if (local) motiveResume();
     // Teil 86: units planned earlier take the newest history (e.g. a training saved on another day or from a backup)
     if (local && retargetOpen(iso(today()))) store.save();
     askPersist();

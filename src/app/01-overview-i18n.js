@@ -54,10 +54,11 @@
         sub: "Die Neuerungen der letzten Updates",
         h: "Was ist neu",
         pts: [
-          "<b>Form halten:</b> Feiertage, Urlaub oder Reise im Profil (Alltag & Pausen) eintragen – Ringzeit plant dann nur 2–3 kurze Einheiten pro Woche, zu Hause ohne Geräte. Danach geht es normal weiter.",
-          "<b>Aufgeräumt:</b> Die Abschnitte einer Einheit und die Woche als Liste sind gefaltet, die Seiten kürzer. Was du nicht brauchst, schaltest du unter Profil → App & Daten → Hinweise & Extras aus.",
-          "<b>Nur 15 Minuten</b> bei jeder Einheit – und <b>lockere Bewegung</b> (Spaziergang, Rodeln & Co.) unter „Weitere Einheit“ mit einem Tipp eintragen.",
-          "<b>Jahresrückblick</b> zwischen den Jahren und im Januar ein Vorschlag für den Neustart mit Fitnesstest.",
+          "<b>Deine Motivation:</b> Bei der Einrichtung und alle drei Monate auf „Heute“ fragt Ringzeit, wofür du trainierst – besser im Sport, fitter, besser aussehen, beweglicher, Gesundheit oder Ausgleich. Danach richtet sich die Woche, mit dem neuen Block <b>Fitness & Figur</b>.",
+          "<b>Stufen beim Eigengewicht:</b> Liegestütze, Kniebeuge, Klimmzug, Rudern, Dips, Rumpf und mehr haben Stufen – „Stufe 3 von 7“ mit „Leichter“ und „Schwerer“. Die nächste Stufe schlägt Ringzeit vor, wenn alle Sätze oben im Bereich liegen. Neue Geräte: Tisch, Ringe/Schlingentrainer, Dipbarren, Bauchroller, Widerstandsband mit Stuhl.",
+          "<b>Runden am Sandsack:</b> In „Einheit anpassen“ wählst du gemischt, mehr Sack oder alles am Sack – die Wahl gilt für den Ort.",
+          "<b>Im Stil eines Kämpfers trainieren</b> (Ratgeber), <b>eigene Kombinationen</b> (Profil → Über mich) und Animationen auch für Gürtelprüfung, Fallschule und Abhärtung.",
+          "<b>Runden und Minuten passen:</b> Runden × Zeit + Pausen ergeben jetzt die Minuten im Kopf jedes Blocks.",
         ],
         ok: "Verstanden",
       },
@@ -1550,6 +1551,9 @@
         askT: "Passt deine Motivation noch?",
         askS: "Danach richtet Ringzeit deine Woche aus. Tippe an, was gerade passt – in drei Monaten fragt Ringzeit wieder.",
         keep: "Passt so",
+        // (Teil 150) the end of each 6-week block of the cycle
+        cycTest: "Letzte Woche dieses Blocks: Mach den Fitnesstest – dann siehst du, was er gebracht hat.",
+        cycCmp: "Fitnesstest: vor dem Block → jetzt",
       },
       sportNames: { kickboxing: "Kickboxen", boxing: "Boxen", taekwondo: "Taekwondo" },
       tkd: {
@@ -1867,10 +1871,11 @@
         sub: "The changes of the last updates",
         h: "What's new",
         pts: [
-          "<b>Keep your form:</b> add holidays, vacation or travel in the profile (Everyday life & breaks) – Ringzeit then plans just 2–3 short sessions a week, at home without equipment. Afterwards training goes on normally.",
-          "<b>Tidied up:</b> the parts of a session and the week as a list are folded, the pages shorter. Whatever you don't need, you switch off under Profile → App & data → Hints & extras.",
-          "<b>Just 15 minutes</b> at any session – and log <b>easy movement</b> (a walk, sledging and the like) with one tap under “Another unit”.",
-          "<b>Year in review</b> between the years, and in January a suggestion for a new start with the fitness test.",
+          "<b>Your motivation:</b> at the setup and every three months on “Today” Ringzeit asks what you train for – your sport, getting fitter, looking better, mobility, health or balance. The week follows it, with the new block <b>Fitness & physique</b>.",
+          "<b>Bodyweight steps:</b> push-ups, squats, pull-ups, rows, dips, the trunk and more have steps – “Step 3 of 7” with “Easier” and “Harder”. Ringzeit suggests the next step when every set reaches the top of the range. New equipment: table, rings/suspension trainer, dip bars, ab wheel, resistance band with a chair.",
+          "<b>Rounds at the heavy bag:</b> in “Adjust session” choose mixed, more bag or all on the bag – the choice holds for the place.",
+          "<b>Train in a fighter's style</b> (guide), <b>your own combinations</b> (Profile → About me) and animations for gradings, break falls and conditioning too.",
+          "<b>Rounds and minutes add up:</b> rounds × time + rests now make the minutes at the top of every block.",
         ],
         ok: "Got it",
       },
@@ -3324,6 +3329,9 @@
         askT: "Is your motivation still the same?",
         askS: "Ringzeit shapes your week around it. Tap what fits right now – Ringzeit asks again in three months.",
         keep: "Keep it",
+        // (Teil 150) the end of each 6-week block of the cycle
+        cycTest: "Last week of this block: do the fitness test – then you see what it brought.",
+        cycCmp: "Fitness test: before the block → now",
       },
       sportNames: { kickboxing: "Kickboxing", boxing: "Boxing", taekwondo: "Taekwondo" },
       tkd: {

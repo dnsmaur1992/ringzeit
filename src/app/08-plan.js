@@ -2455,7 +2455,8 @@
     alac: ["cond.iv_bike", "cond.iv_sprint", "cond.iv_shadow_max", "cond.iv_bag_max", "cond.iv_shadow"],
   };
   // a rebuilt unit keeps its chosen kind of endurance
-  const enduOpts = (s) => (s && s.enduPick ? (s.enduPick === "base" ? { end: "base" } : { end: "iv", ivk: s.enduPick }) : {});
+  // (Teil 150) the choice of the bag rounds travels along when a unit is rebuilt
+  const enduOpts = (s) => ({ ...(s && s.enduPick ? (s.enduPick === "base" ? { end: "base" } : { end: "iv", ivk: s.enduPick }) : {}), ...(s && s.bagm ? { bagm: s.bagm } : {}) });
   const ivMods = (k, loc, eq) => IV_MOD[k].filter((id) => okEx(EX[id], loc, eq) && !(loc === "studio" && id === "cond.iv_sprint"));
   /*
    * Hardening (Abhärtung) closes every session except mobility. p = with partner, b = on the bag, s = solo.
@@ -3111,6 +3112,10 @@
         const items = pick.map(take);
         blocks.push({ key: "mob", lbl, min: Math.max(3, Math.round((min * pick.length) / n)), items, sets: t("kickMob").sets[i] });
       });
+      // (Teil 150) the rounding of the three phases may give a minute too much: the last phase gives it back
+      const over = blocks.reduce((n, b) => n + b.min, 0) + cool - D,
+        lastMob = blocks.filter((b) => b.key === "mob").pop();
+      if (over > 0 && lastMob) lastMob.min = Math.max(3, lastMob.min - over);
       blocks.push({ key: "cool", min: cool, items: [take("cool.breathing")] });
       notes.push(t("kickMob").note);
       return progressSession({
