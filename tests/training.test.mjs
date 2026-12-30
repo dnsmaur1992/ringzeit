@@ -12437,3 +12437,73 @@ test("Teil 152 (30.12.2026): the nine ITF Tul Chon-Ji to Choong-Moo step by step
   // the Taegeuk stay as they were
   assert.equal(a.run("pmLine(pmBuild('wt:1'),14)"), "Schritt vor, rechter Fuß · Vorwärts-Gehstellung (Ap-seogi), rechts vorn · Vorwärtstritt rechts (Ap-chagi), dann Fauststoß Mitte rechts (Momtong-jireugi)");
 });
+test("Teil 153 (30.12.2026): the form unit – parts, difficult spots, put together, the exam run, the voice in time", () => {
+  // Betreiber 30.12.2026: „gezielt nur Formen … die schwierigen Parts drillen und am Ende der Einheit zusammenbauen“
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='taekwondo';S.profile.sports=['taekwondo'];S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'itf',itf:'k6',exams:[]});S.profile.example=false;S.profile.pmHard={};");
+  const B = (min, extra = "") => JSON.parse(a.run(`(()=>{${extra}const s=buildSession('2027-01-05','T','home',['bag','partner'],{forms:1,min:${min},sport:'taekwondo',tstyle:'itf'});const r=s.blocks.find(b=>b.rounds);return JSON.stringify({fm:s.fm,type:s.type,keys:s.blocks.map(b=>b.key),lbl:r.lbl,w:r.w,b:r.b,min:s.blocks.reduce((x,b)=>x+b.min,0),items:r.items,notes:s.notes,bad:r.items.filter(itemBad).length})})()`));
+  const u = B(45);
+  // the form for the next exam, an older one to refresh; warm-up, forms, cool-down; no partner, no bag in it
+  assert.equal(u.fm.id, "itf:k5");
+  assert.ok(["itf:k8", "itf:k7", "itf:k6"].includes(u.fm.rv));
+  assert.equal(u.type, "T");
+  assert.deepEqual(u.keys.filter((k) => k !== "prep"), ["warm", "main", "cool"]);
+  assert.equal(u.lbl, "forms");
+  assert.equal(u.bad, 0);
+  assert.ok(u.min <= 46, "the time of the unit: " + u.min);
+  assert.ok(u.items.every((it) => it.kind === "round" && it.k === "form"));
+  // the didactic order: the parts slowly before in tempo, the spots, putting together, the whole form, the exam run last
+  const ph = u.items.map((it) => it.ph);
+  assert.equal(ph[0], "sec");
+  assert.equal(ph[ph.length - 1], "exam");
+  assert.ok(ph.includes("spot") && ph.includes("chain") && ph.includes("whole"));
+  assert.ok(ph.lastIndexOf("sec") < ph.indexOf("spot") && ph.lastIndexOf("spot") < ph.indexOf("chain") && ph.lastIndexOf("chain") < ph.indexOf("whole"));
+  assert.equal(u.items.find((it) => it.ph === "exam").cl, 0);
+  // learning, not density: no load cycle on it, the pauses stay
+  assert.equal(u.b, 30);
+  assert.ok(!u.notes.some((n) => /Belastungszyklus|Rundenzeit/.test(n)));
+  assert.match(u.notes[0], /^Formen-Einheit: erst die Teile langsam/);
+  // the sections of Chon-Ji follow its lines; the difficult spots of Won-Hyo: the bending ready stance with the side kick, the 270° turn
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(fmSections(pmBuild('itf:k8')))")), [[1, 4], [5, 8], [9, 12], [13, 19]]);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(fmSpots(pmBuild('itf:k5'),3,[]).map(x=>[x.i,x.dk]))")).slice(0, 2), [[8, "bal"], [13, "spin"]]);
+  // short units: the sections in pairs, the hardest spot, the whole form, the exam run
+  const s15 = B(15);
+  assert.deepEqual(s15.items.map((it) => it.ph), ["spot", "whole", "exam"]);
+  const s30 = B(30);
+  assert.ok(s30.items.filter((it) => it.ph === "sec").length >= 2 && s30.items.some((it) => it.ph === "exam"));
+  // a step marked in the sheet comes as a spot of its own
+  a.run("pmHardToggle('itf:k5',20)");
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(S.profile.pmHard)")), { "itf:k5": [20] });
+  assert.ok(B(45).items.some((it) => it.ph === "spot" && it.sp === 20 && it.dk === "mark"));
+  assert.equal(a.run("pmHardToggle('itf:k5',20)"), false);
+  // the words of a round
+  const fi = JSON.parse(a.run("JSON.stringify(fmRoundInfo({kind:'round',k:'form',fid:'itf:k5',ph:'spot',sp:13,fa:12,fb:14,dk:'spin',tp:'slow',cl:1}))"));
+  assert.equal(fi.label, "Schwierige Stelle");
+  assert.equal(fi.title, "Won-Hyo · Schritt 13");
+  assert.match(fi.desc, /Drehung nach links \(270°\)[\s\S]*Nur die Drehung/);
+  assert.match(fi.svg, /<svg class="sketch pmtop fmtop"/);
+  // the voice: from the start of the part, its steps in order, back to the start, again – none in the exam run
+  const calls = a.run("(()=>{const out=[],keep=cmdSay;cmdSay=(c)=>out.push(c.show);const it={kind:'round',k:'form',fid:'itf:k5',ph:'sec',tp:'slow',fa:9,fb:12,cl:1};const tm={round:1,left:120};for(let l=120;l>0;l--){tm.left=l;fmTick(tm,it);}cmdSay=keep;return out.slice(0,7).join(' | ')})()");
+  assert.equal(calls, "Ab Schritt 9 | 9. Handkanten-Schutzabwehr Mitte | 10. Handkanten-Schutzabwehr Mitte | 11. Handkanten-Schutzabwehr Mitte | 12. Gerader Fingerspitzenstich | Ende – zurück an den Anfang | Ab Schritt 9");
+  assert.equal(a.run("cmdOf({kind:'round',k:'form',fid:'itf:k5',ph:'sec',cl:1})"), "form");
+  assert.equal(a.run("cmdOf({kind:'round',k:'form',fid:'itf:k5',ph:'exam',cl:0})"), null);
+  // WT: the Taegeuk of the next exam
+  a.run("S.profile.tkd=Object.assign(S.profile.tkd,{style:'wt',wt:'k4'});");
+  const w = JSON.parse(a.run("JSON.stringify(buildSession('2027-01-05','T','home',[],{forms:1,min:30,sport:'taekwondo',tstyle:'wt'}).fm)"));
+  assert.equal(w.id, "wt:5");
+  // without the switch the technique unit stays as it was
+  assert.equal(a.run("buildSession('2027-01-05','T','home',[],{min:30,sport:'taekwondo',tstyle:'wt'}).fm"), undefined);
+  // the switch: a taekwondo technique or partner unit, not kickboxing or conditioning
+  assert.ok(a.run("fmUnitOk({type:'T',sport:'taekwondo',tstyle:'wt'})&&fmUnitOk({type:'P',sport:'taekwondo',tstyle:'itf'})&&!fmUnitOk({type:'C',sport:'taekwondo'})&&!fmUnitOk({type:'T',sport:'kickboxing'})"));
+  assert.match(a.run("fmChipBtn(null)"), /data-fmu="on"[\s\S]*Nur Formen/);
+  // before an exam (no form unit in the week yet) the line under the switch says so
+  a.run("S.profile.tkd.exams=[{date:iso(addDays(today(),20)),style:'wt'}];");
+  assert.match(a.run("fmChipSub(iso(today()),null,{type:'T',sport:'taekwondo',tstyle:'wt'})"), /^Prüfung in 20 Tagen/);
+  // stored safely: a form round of an unknown form is shown as not available, wrong marks go
+  assert.ok(a.run("itemBad({kind:'round',k:'form',fid:'wt:99'})&&!itemBad({kind:'round',k:'form',fid:'wt:3',fa:1,fb:4})"));
+  const san = JSON.parse(a.run("JSON.stringify((()=>{const p={...S.profile,pmHard:{'wt:3':[4,4,2,'x',0],'zz':[1],'itf:k5':[]}};sanProfile(p,{bad:0,drop:0});return p.pmHard;})())"));
+  assert.deepEqual(san, { "wt:3": [2, 4] });
+  // the sheet: the mark button, opened at the start of a part
+  assert.match(a.run("poomSheetHtml('itf:k5')"), /data-pmgo="hard"/);
+  assert.match(a.run("poomBtn('itf:k5',9)"), /data-pmfrom="9"/);
+});
