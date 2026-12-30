@@ -12314,3 +12314,61 @@ test("Teil 150 (28.12.2026): news and help for the new parts, the motivation cyc
   assert.deepEqual(JSON.parse(a.run("JSON.stringify(enduOpts({bagm:'all',enduPick:'thr'}))")), { end: "iv", ivk: "thr", bagm: "all" });
   assert.equal(a.run("PLAN_LOGIC"), 8);
 });
+
+test("Teil 151 (30.12.2026): the eight Taegeuk step by step – floor pattern from above, technique from the front, words, voice", () => {
+  // Betreiber 30.12.2026: „die ganzen Poomsae … inkl Abfolge, Animationen für die Einzeltechniken und wie bei der
+  // Winkelarbeit die Laufbahnen“ (Teil 151: the Taegeuk; the Dan forms and the Tul follow)
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='taekwondo';S.profile.sports=['taekwondo'];S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'wt'});S.profile.example=false;");
+  // the steps: every code is known, the counts, the Kihap
+  const counts = { 1: 18, 2: 18, 3: 28, 4: 24, 5: 26, 6: 25, 7: 27, 8: 33 };
+  for (const f of Object.keys(counts)) {
+    const r = JSON.parse(
+      a.run(`(()=>{const P=pmBuild('wt:${f}');const bad=[];P.steps.slice(1).forEach((s,i)=>{if(!PM_ST[s.st])bad.push(i+' st '+s.st);if(s.te&&!PM_TE[s.te])bad.push(i+' te '+s.te);if(s.te&&!['hecheoA','hecheo','xlow','up2','bojumeok'].includes(s.te)&&!['L','R'].includes(s.side))bad.push(i+' side');if(s.k&&!PM_KI[s.k.n])bad.push(i+' k '+s.k.n);if(!PM_DIR[s.f])bad.push(i+' f');});
+      return JSON.stringify({n:P.steps.length-1,ki:P.steps.map((s,i)=>s.ki?i:0).filter(Boolean),bad,txt:P.steps.map((s,i)=>pmLine(P,i)).filter(t=>/undefined|NaN|null/.test(t)).length,
+        svg:P.steps.map((s,i)=>[0,0.33,0.66,1].map(u=>pmTopSvg(P,i,u)+pmFrontSvg(P,i,u)).join('')).join('').match(/NaN|undefined/g)})})()`),
+    );
+    assert.equal(r.n, counts[f], "T" + f);
+    assert.deepEqual(r.bad, [], "T" + f);
+    assert.equal(r.txt, 0, "T" + f);
+    assert.equal(r.svg, null, "T" + f);
+    // the Kihap: at the end, in Taegeuk 6 with the second roundhouse kick, in Taegeuk 8 with the two jumping kicks
+    assert.deepEqual(r.ki, f === "6" ? [15] : f === "8" ? [3, 22] : [counts[f]], "T" + f);
+  }
+  // the pattern draws itself from the steps: Taegeuk 1 – line 1 left and right, up the middle, back down to the start
+  const P1 = JSON.parse(a.run("JSON.stringify(pmBuild('wt:1').steps.map(s=>[s.f,(s.L[0]+s.R[0])/2,(s.L[1]+s.R[1])/2]))"));
+  assert.ok(P1[2][1] < -1 && P1[4][1] > 0.5 && Math.abs(P1[4][2]) < 0.2, "line 1 to both sides");
+  assert.ok(P1[11][2] > 1.8 && P1[14][1] < -1 && P1[16][1] > 0.5 && P1[16][2] > 2.5, "line 3");
+  assert.ok(Math.abs(P1[18][1]) < 0.5 && Math.abs(P1[18][2]) < 1.2 && P1[18][0] === "S", "back down the middle");
+  // turns: the short way, 180° to the side of the moving foot, 270° where it is written
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(pmBuild('wt:2').steps.map(s=>s.turn).slice(1,4).concat(pmBuild('wt:2').steps[13].turn))")), [-90, 0, 180, -270]);
+  // the words
+  assert.equal(a.run("pmLine(pmBuild('wt:1'),1)"), "Drehung nach links (90°), linker Fuß – Blick nach links · Vorwärts-Gehstellung (Ap-seogi), links vorn · Abwehr unten links (Arae-makgi)");
+  assert.equal(a.run("pmLine(pmBuild('wt:1'),14)"), "Schritt vor, rechter Fuß · Vorwärts-Gehstellung (Ap-seogi), rechts vorn · Vorwärtstritt rechts (Ap-chagi), dann Fauststoß Mitte rechts (Momtong-jireugi)");
+  assert.match(a.run("pmLine(pmBuild('wt:4'),2)"), /Fingerspitzenstich rechts, die andere Hand drückt \(Pyeonsonkkeut-sewo-tzireugi\)/);
+  assert.match(a.run("pmLine(pmBuild('wt:8'),8)"), /Drehung nach links \(90°\), linker Fuß – Blick nach rechts · Vorwärtsstellung \(Ap-kubi\), rechts vorn · Einseitiger Bergblock rechts \(Oesanteul-makgi\)/);
+  assert.match(a.run("pmLine(pmBuild('wt:7'),27)"), /Reitstellung \(Juchum-seogi\) · Fauststoß zur Seite rechts \(Yeop-jireugi\)/);
+  assert.equal(a.run("pmSay(pmBuild('wt:1'),18)"), "18. Fauststoß Mitte. Kihap!");
+  a.run("S.profile.lang='en';");
+  assert.match(a.run("pmLine(pmBuild('wt:1'),1)"), /^Turn left \(90°\), left foot – eyes to the left · Walking stance \(Ap-seogi\), left foot in front · Low block left \(Arae-makgi\)$/);
+  a.run("S.profile.lang='de';");
+  // the sheet: both views, the controls, the list with the Kihap
+  const h = a.run("poomSheetHtml('wt:3')");
+  assert.match(h, /data-poom="wt:3"[\s\S]*class="sketch pmfront"[\s\S]*data-pmgo="prev"[\s\S]*data-pmgo="play"[\s\S]*data-pmgo="next"[\s\S]*data-pmgo="tempo"/);
+  assert.equal((h.match(/data-pmi="/g) || []).length, 29);
+  assert.match(h, /data-pmi="28"[^<]*<span class="pmn">28<\/span>[^<]*<b class="pmki">Kihap<\/b>/);
+  // the controls: next, back, a line, automatic with the voice, the tempo
+  a.run("globalThis.said=[];say=(t)=>said.push(t);globalThis.pmEl={dataset:{poom:'wt:1'}};");
+  assert.equal(a.run("pmGo(pmEl,'next',undefined,1000).i"), 1);
+  assert.equal(a.run("pmGo(pmEl,'next',undefined,2000).i"), 2);
+  assert.equal(a.run("pmGo(pmEl,'prev',undefined,3000).i"), 1);
+  assert.equal(a.run("pmGo(pmEl,undefined,'17',4000).i"), 17);
+  assert.equal(a.run("pmGo(pmEl,'play',undefined,5000).play"), true);
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify(said)")), ["17. Abwehr unten"]);
+  assert.equal(a.run("pmGo(pmEl,'tempo',undefined,6000).tempo"), "slow");
+  assert.ok(a.run("pmDur(pmBuild('wt:1').steps[2],'slow')>pmDur(pmBuild('wt:1').steps[2],'normal')"));
+  // where it opens: the grade card of a WT exam and the Taegeuk round of a technique unit
+  assert.match(a.run("poomsaeInfoHtml(5)"), /data-poomopen="wt:5"/);
+  assert.match(a.run("poomBtn('wt:2')"), /Ablauf ansehen/);
+  assert.equal(a.run("poomBtn('wt:9')"), "");
+});
