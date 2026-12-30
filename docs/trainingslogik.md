@@ -871,3 +871,31 @@ Auftrag des Betreibers vom 30.12.2026: „Mach zuerst die ITF Tuls“. Dasselbe 
 **Wo es aufgeht:** „Ablauf ansehen“ auf der Gürtelkarte einer ITF-Prüfung (`tulInfoHtml`) und in der Tul-Runde einer Technik-Einheit (`it_tul_<Grad>`).
 
 **Prüfung:** Baseline unverändert. Neuer Teil-152-Test: Zahl der Bewegungen = offizielle Zählung, alle Codes bekannt, keine Lücken in Text und Bild, Ende nahe am Start, das Kreuz von Chon-Ji, die langen Drehungen, die Schrägen, die Texte, die Ansage, die Tritte von oben, das Blatt, die Einstiege, die Taegeuk unverändert.
+
+## Teil 153: Formen-Einheit – Teile üben, schwierige Stellen drillen, zusammenbauen (30.12.2026)
+
+Auftrag des Betreibers vom 30.12.2026: „Eine Möglichkeit, wo man gezielt nur Formen machen kann – didaktisch die schwierigen Parts drillen und am Ende der Einheit zusammenbauen.“ Danach („Feuer frei“) als eigener Teil vor den WT-Dan-Formen.
+
+**Einstieg** (`20r-form-unit.js`): In einer Taekwondo-Technik- oder Partner-Einheit steht neben „Nur 15 Minuten“ der Schalter **„Nur Formen“** (`data-fmu`). Er baut die Einheit als Technik-Einheit neu (`opts.forms`, die Einheit trägt `fm: { id, rv }`); derselbe Schalter führt zurück. In den 4 Wochen vor einer Prüfung steht darunter ein Hinweis, solange in der Woche noch keine Formen-Einheit liegt. Von selbst wird nichts umgestellt, der Plan bleibt, wie er ist (Baseline unverändert).
+
+**Welche Form:** die Form für die nächste Prüfung (bzw. die der Prüfung in den nächsten 4 Wochen), wie bei der Form-Runde (`formCodes`/`formTask`). Gibt es für diese Form noch keine Schritte (Dan-Formen), nimmt die Einheit die höchste vorhandene. Dazu eine ältere Form zum Auffrischen, von Tag zu Tag wechselnd.
+
+**Aufbau (Teil-Ganz-Methode):** Aufwärmen · Formen (Runden zu 2:00, 0:30 Pause; Kinder bis 9 Jahre 1:30) · Cool-down.
+- **Abschnitte** aus der Laufbahn: Bei einer Drehung um 90° oder mehr beginnt eine neue Linie; Linien werden zu Abschnitten von mindestens 4 Schritten zusammengefasst (Chon-Ji: 1–4, 5–8, 9–12, 13–19). Kurze Einheiten nehmen die Abschnitte paarweise, damit die ganze Form in Teilen vorkommt.
+- **Schwierige Stellen** aus den Schritten:
+  - lange Drehungen (≥ 270°, Drehsprung) und Sprünge zählen 3;
+  - Beuge-Bereitschaftsstellung und Seit-/Rückwärtstritt (Gleichgewicht) zählen 2;
+  - Tritt mit Landung, langsame Bewegung, Schräge und zwei Fußbewegungen in einem Schritt zählen 1;
+  - im Blatt markierte Schritte zählen 4.
+  - Je Stelle ein eigener Drill-Hinweis (z. B. „Nur die Drehung …“, „Gleichgewicht: auf einem Bein …“); die Ansage nimmt den Schritt davor und danach dazu.
+- **Reihenfolge:** jeder Abschnitt langsam, dann im Tempo · die schwierigen Stellen · zusammenbauen (Abschnitt 1–2, 1–3 …) · die ganze Form mit Ansage · die ältere Form · der Prüfungsdurchgang ohne Ansage zuletzt.
+- **Was in die Zeit passt:** Jede Runde hat ein Gewicht. Immer dabei sind die ganze Form und der Prüfungsdurchgang, dann die schwierigste Stelle, die Abschnitte langsam, die zweite Stelle, die ältere Form, das Zusammenbauen, die Abschnitte im Tempo, ein zweiter Prüfungsdurchgang. 15 Minuten: schwierigste Stelle, ganze Form, Prüfungsdurchgang; 60 Minuten: alles.
+- Die Formen-Einheit ist Lernen, keine Dichte: kein Belastungszyklus, die Pausen bleiben (`progressSession` lässt sie aus).
+
+**Ansage im Takt:** In jeder Runde mit Ansage sagt der Runden-Timer die Schritte des Teils nacheinander. Er beginnt mit „Junbi“ bzw. „Ab Schritt N“, dann folgen die Schritte, dann kommt „Ende – zurück an den Anfang“, dann wieder von vorn (`cmdOf` → `"form"`, `fmTick`). Langsam mit etwa doppeltem Abstand. Im Prüfungsdurchgang bleibt sie still. Im Vollbild zeigt die Runde die Laufbahn bis zum Ende des Teils.
+
+**Markieren:** Im Ablauf („Ablauf ansehen“) markiert „⚑ Als schwierig markieren“ den gezeigten Schritt (`S.profile.pmHard`, höchstens 12 je Form, in der Sicherung enthalten und beim Laden geprüft). „Ablauf ansehen“ in einer Formen-Runde öffnet den Ablauf am Anfang des Teils.
+
+**Hilfe:** neuer Eintrag „Kann ich gezielt nur Formen üben?“.
+
+**Prüfung:** Baseline unverändert. Neuer Teil-153-Test: Form und ältere Form, Aufbau, Reihenfolge, Prüfungsdurchgang ohne Ansage, keine Dichte-Progression, Abschnitte von Chon-Ji, schwierige Stellen von Won-Hyo, 15/30/45 Minuten, Markieren, Worte, Ansage im Takt, WT, Schalter, Prüfungshinweis, Sicherung, Blatt.
