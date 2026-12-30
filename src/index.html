@@ -964,6 +964,69 @@
   .combo[data-ang] {
     cursor: pointer;
   }
+  /* Teil 151: poomsae step by step – from above and from the front, the controls, the list */
+  .pmbox {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .pmhead {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .pmcount {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--ice);
+  }
+  .pmviews {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 8px;
+  }
+  .pmnow {
+    font-weight: 600;
+    min-height: 3em;
+  }
+  .pmctl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .pmctl .btn {
+    flex: 1 1 40%;
+  }
+  .pmlist {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+    font-size: 13px;
+    max-height: 40vh;
+    overflow: auto;
+  }
+  .pmlist li {
+    padding: 5px 4px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .pmlist li.now {
+    color: var(--ice);
+    font-weight: 700;
+  }
+  .pmn {
+    display: inline-block;
+    min-width: 2em;
+    font-family: var(--mono);
+    color: var(--mist);
+  }
+  .pmki {
+    color: var(--ice);
+  }
+  .pmopen {
+    margin-top: 6px;
+  }
   .angcues li.now {
     color: var(--ice);
     font-weight: 700;
