@@ -108,6 +108,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
   - Ändern lässt sich das unter Profil → Trainingswoche → Motivation.
 - **6-Wochen-Block „Fitness & Figur“:** zwei Ganzkörper-Krafteinheiten pro Woche (Grundlage 12–15, Muskelaufbau 8–12, Definition 10–12 mit kurzen Pausen), dazu Ausdauer-Finisher und eine Ausdauer-Einheit (locker → Schwelle → 4×4). Eigene Übungen kommen nur hier vor: Bizeps-Curls, Seitheben, Trizepsstrecken, einarmiges Rudern, Donkey Kicks, Hampelmann.
 - **Progressives Eigengewichtstraining:** Stufenleitern für Liegestütze, Kniebeuge, Klimmzug, Beinheben, Rudern (Tisch oder Ringe/Schlingentrainer), Drücken über Kopf (Pike bis Handstand an der Wand), Dips (Stuhl bis Barren), Beinrückseite (Walkouts bis einbeinige Brücke), Waden und Rumpf (Unterarmstütz bis Rollout). Jede Übung zeigt ihre Stufe mit „Leichter“/„Schwerer“; die nächste Stufe wird vorgeschlagen, wenn alle Sätze zweimal oben im Wiederholungsbereich liegen – im Block Fitness & Figur mit 3 s Ablassen zuerst. Neue Geräte: stabiler Tisch (zu Hause), Turnringe/Schlingentrainer, Dipbarren/Parallettes, Bauchroller. Nordic Curls sind seit Teil 147 aus allen Plänen genommen.
+- **Poomsae Schritt für Schritt (WT):** Taegeuk 1–8 mit Laufbahn von oben, Technik von vorn und dem Schritt in Worten – Weiter/Zurück oder automatisch mit Ansage, zu öffnen über „Ablauf ansehen“ auf der Gürtelkarte und in der Taegeuk-Runde einer Technik-Einheit.
 - **Runden am Sandsack:** In „Einheit anpassen“ wählbar – gemischt, mehr Sack oder alles am Sack (nur die erste Runde Schattenboxen, die Themen der Runden am Sack). Die App merkt sich die Wahl pro Ort.
 - **Motivation auf „Heute“:** Alle 3 Monate fragt eine Karte, ob die Motivation noch passt – ein Tipp ändert sie, „Passt so“ behält sie.
 - **Einfach oder ausführlich:** In der Einrichtung eine eigene Seite, die beantwortet werden muss – beide Ansichten mit ihren Unterschieden erklärt –, später unter Profil → App & Daten. Einfach zeigt auf Heute nur das Training; Fitnesstest und Verlauf liegen dann im Profil statt in der Leiste. Auch „Einheit anpassen“ fragt dann nur Trainingsart, Dauer, Ort und Partner/Sandsack – ohne Tagesform, Zusatz-Geräte und Fachbegriffe
@@ -259,7 +260,7 @@ Die ausführliche Anleitung mit QR-Code (auch zum Ausdrucken für die Halle): **
 
 ## Entwicklung und Prüfungen
 
-Stand Teil 150 (28.12.2026): **457 automatisierte Tests**, **220 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
+Stand Teil 151 (30.12.2026): **458 automatisierte Tests**, **220 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
 
 ```bash
 npm ci                           # esbuild (Build-Werkzeug, keine Laufzeitabhängigkeit der App)
