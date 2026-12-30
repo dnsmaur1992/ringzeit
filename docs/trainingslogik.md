@@ -798,3 +798,49 @@ Außerdem:
 - **`PLAN_LOGIC` 8:** Geplante, nicht begonnene Einheiten werden einmal neu gebaut, damit sie die Rundenzeiten aus Teil 148 und die Kick-Mobilität zeigen. Begonnene und erledigte Einheiten bleiben, wie sie sind.
 - **Die Sandsack-Wahl bleibt** (`bagm`), wenn eine Einheit neu gebaut wird (`enduOpts`).
 - **Testanpassung:** Der Test „release 4: new information“ erwartet die 5 neuen Punkte von „Was ist neu“ 22. Neuer Teil-150-Test.
+
+## Teil 151: Poomsae Schritt für Schritt – die acht Taegeuk (30.12.2026)
+
+Auftrag des Betreibers vom 30.12.2026: „die ganzen Poomsae und Formen im Taekwondo … inkl. Abfolge, inkl. Animationen für die Einzeltechniken und wie bei der Winkelarbeit die Laufbahnen“.
+
+Umfang laut Antwort des Betreibers: WT Taegeuk 1–8, WT-Dan-Formen und ITF-Tul bis zum 1. Dan; Schritt für Schritt, automatisch mit Ansage und als Übung im Training; direkt in Dev und Prod. Teil 151 bringt das Grundgerüst und die **Taegeuk 1–8**. Die Dan-Formen folgen in Teil 152, die Tul in Teil 153.
+
+**Abfolgen** (`sports/taekwondo/wt-poomsae-steps.js`, `POOM_STEPS`): in eigener Kurzschrift, ein Schritt pro Technik.
+- Jeder Schritt enthält: Richtung, Stellung, vorderer Fuß, bewegter Fuß, Technik mit Seite, Tritt davor, Sprung, Drehung über 270°, Blick, langsam, Kihap.
+- Geprüft gegen mehrere Quellen; bei Abweichungen gilt die Mehrheit:
+  - die NBTKDA-Formtafeln (Kukkiwon-Zählung, Technik und Arm je Zählzeit);
+  - die Schrittblätter des Taekwondo-Clubs der Universität Bristol (Richtungen);
+  - das Taekwondo-Wiki (Kukkiwon-Formulierung, Drehrichtungen);
+  - die schriftlichen Formen der Schule Yonggi.
+- Beispiel für eine Mehrheitsentscheidung: Beim Bergblock in Taegeuk 8 geht der rechte Arm hoch und der linke nach unten (Bristol und Wiki, gegen NBTKDA).
+- Die Zählung weicht von der offiziellen ab, weil Kukkiwon manche Techniken zusammenfasst. Das steht im Blatt.
+
+**Laufbahn von oben** (`pmTopSvg`):
+- Die Füße werden aus den Schritten errechnet: Der stehende Fuß bleibt, der bewegte setzt je nach Stellung vor oder hinter ihn (Länge und Breite je Stellung).
+- Jede Stellung ist eine Linie vom stehenden zum bewegten Fuß. Zusammen ergeben sie das Muster: Kommendes ist gestrichelt, Erledigtes messingfarben.
+- Dazu kommen die Fußabdrücke, der Startpunkt und die Figur mit Blickrichtung (die Figur der Winkelarbeit, `angFig`, etwas kleiner).
+- „VORN“ ist die Seite der Prüfer.
+
+**Technik von vorn** (`pmFrontSvg`): eine neue Figur, weil eine Abwehr von der Seite nicht zu erkennen ist.
+- Stellung: Hüfthöhe, Fußbreite, Knie über einfache Zwei-Glieder-Rechnung.
+- Arme: Ellbogen und Hand je Technik (`PM_POSE`), von der Ausgangshaltung (`PM_CH`: von der anderen Seite, von oben, von der Hüfte) in die Endhaltung.
+- Faust, Handkante und Handballen sind unterschieden.
+- Tritte: Knie anziehen, strecken, zurück. Doppeltritte ein Bein nach dem anderen, gesprungen mit angehobenem Körper.
+- Kihap wird angezeigt.
+
+**Blatt** (`poomSheetHtml`):
+- Zähler, beide Ansichten, der Schritt in Worten (Fußarbeit, Stellung mit koreanischem Namen, Technik mit Seite und koreanischem Namen, Blick, „langsam, mit Spannung“).
+- „Zurück“, „Weiter“, ein Tipp auf eine Zeile der Liste.
+- **„Automatisch“** spielt Schritt für Schritt ab und sagt jeden an (Nummer und Technik, Kihap), in den Tempi normal und langsam (`pmGo`).
+- Die Ansage nutzt die Gerätestimme, eigene Aufnahmen gibt es dafür nicht.
+- Bei „Bewegung reduzieren“ steht jeder Schritt gleich in der Endhaltung.
+
+**Wo es aufgeht:**
+- „Ablauf ansehen“ auf der Gürtelkarte einer WT-Prüfung (`poomsaeInfoHtml`);
+- in der Taegeuk-Runde einer Technik-Einheit (`tk_form_N`).
+
+**Prüfung:** Baseline unverändert. Neuer Teil-151-Test:
+- alle Codes bekannt, Schrittzahlen, Kihap-Stellen;
+- keine Lücken in Text und Bild;
+- das Muster von Taegeuk 1, die Drehungen, die Texte;
+- die Steuerung mit Ansage, die Einstiege.
