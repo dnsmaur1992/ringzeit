@@ -5,7 +5,7 @@
     if (!x) return "";
     const de = S.profile.lang === "de",
       L = de ? 0 : 1;
-    return `<div class="tulinfo"><div><b>${esc(x.n)}</b> · ${esc(x.tri[0])} – ${esc(de ? x.tri[1] : x.tri[2])}</div><span class="sub">${esc(x.m[L])}</span><span class="sub">${de ? "Typisch" : "Typical"}: ${esc(x.keys[L])}</span><span class="sub">${de ? "Worauf es ankommt" : "What matters"}: ${esc(x.cues[L].join(" · "))}</span></div>`;
+    return `<div class="tulinfo"><div><b>${esc(x.n)}</b> · ${esc(x.tri[0])} – ${esc(de ? x.tri[1] : x.tri[2])}</div><span class="sub">${esc(x.m[L])}</span><span class="sub">${de ? "Typisch" : "Typical"}: ${esc(x.keys[L])}</span><span class="sub">${de ? "Worauf es ankommt" : "What matters"}: ${esc(x.cues[L].join(" · "))}</span>${poomBtn("wt:" + num)}</div>`;
   }
   function wtReads() {
     const secs = (de) => [
