@@ -54,7 +54,7 @@
     if (!x) return "";
     const de = S.profile.lang === "de",
       L = de ? 0 : 1;
-    return `<div class="tulinfo"><div><b>${esc(x.n)}</b> · ${x.mv} ${de ? "Bewegungen" : "movements"} · ${esc(x.rp[L])}</div><span class="sub">${esc(x.m[L])}</span><span class="sub">${de ? "Typisch" : "Typical"}: ${esc(x.keys[L])}</span><span class="sub">${de ? "Worauf es ankommt" : "What matters"}: ${esc(x.cues[L].join(" · "))}</span></div>`;
+    return `<div class="tulinfo"><div><b>${esc(x.n)}</b> · ${x.mv} ${de ? "Bewegungen" : "movements"} · ${esc(x.rp[L])}</div><span class="sub">${esc(x.m[L])}</span><span class="sub">${de ? "Typisch" : "Typical"}: ${esc(x.keys[L])}</span><span class="sub">${de ? "Worauf es ankommt" : "What matters"}: ${esc(x.cues[L].join(" · "))}</span>${poomBtn("itf:" + code)}</div>`;
   }
 
   /* the ITF articles (Wissen) */

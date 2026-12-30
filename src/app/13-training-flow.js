@@ -787,7 +787,7 @@ ${setupFields(setup, ty)}
       } else if (it.k === "task") {
         // (Teil 136) a fighter drill shows the fighter and the drill
         const tv = taskView(it);
-        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><span class="last">${sparModeLbl(it)}</span><br><b>${esc(tv.name)}</b><div>${esc(tv.desc)}</div>${/^tk_form_\d$/.test(it.id) ? poomBtn("wt:" + it.id.slice(8)) : ""}</div></div>`;
+        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><span class="last">${sparModeLbl(it)}</span><br><b>${esc(tv.name)}</b><div>${esc(tv.desc)}</div>${/^tk_form_\d$/.test(it.id) ? poomBtn("wt:" + it.id.slice(8)) : /^it_tul_[a-z]\d$/.test(it.id) ? poomBtn("itf:" + it.id.slice(7)) : ""}</div></div>`;
       } else if (it.kind === "exam") {
         const x = examItem(it.id);
         if (x)

@@ -910,7 +910,8 @@
     const kFoot = kk ? (kk.l === "r" ? s.rf : s.lf) : null;
     h += foot(s.lf, kk && kk.l === "l") + foot(s.rf, kk && kk.l === "r");
     if (kk) {
-      const tgt = O([46, kk.l === "r" ? -6 * k : 2 * k]),
+      // Teil 152: a side kick (sd ±1: to the right/left of the body) and a back kick (b) – the Tul use them
+      const tgt = kk.sd ? O([4, 44 * kk.sd]) : kk.b ? O([-46, 0]) : O([46, kk.l === "r" ? -6 * k : 2 * k]),
         p = [kFoot[0] + (tgt[0] - kFoot[0]) * kk.e, kFoot[1] + (tgt[1] - kFoot[1]) * kk.e];
       h += `<line x1="${n1(c[0])}" y1="${n1(c[1])}" x2="${n1(p[0])}" y2="${n1(p[1])}" stroke="${BG}" stroke-width="10" stroke-linecap="round"/><line x1="${n1(c[0])}" y1="${n1(c[1])}" x2="${n1(p[0])}" y2="${n1(p[1])}" stroke="${pal.foot}" stroke-width="6" stroke-linecap="round"/>`;
       if (kk.e > 0.9 && nose) h += `<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="6" fill="none" stroke="${SK.BRASS}" stroke-width="2.5"/>`;
