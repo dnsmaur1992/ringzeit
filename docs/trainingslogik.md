@@ -803,7 +803,7 @@ Außerdem:
 
 Auftrag des Betreibers vom 30.12.2026: „die ganzen Poomsae und Formen im Taekwondo … inkl. Abfolge, inkl. Animationen für die Einzeltechniken und wie bei der Winkelarbeit die Laufbahnen“.
 
-Umfang laut Antwort des Betreibers: WT Taegeuk 1–8, WT-Dan-Formen und ITF-Tul bis zum 1. Dan; Schritt für Schritt, automatisch mit Ansage und als Übung im Training; direkt in Dev und Prod. Teil 151 bringt das Grundgerüst und die **Taegeuk 1–8**. Die Dan-Formen folgen in Teil 152, die Tul in Teil 153.
+Umfang laut Antwort des Betreibers: WT Taegeuk 1–8, WT-Dan-Formen und ITF-Tul bis zum 1. Dan; Schritt für Schritt, automatisch mit Ansage und als Übung im Training; direkt in Dev und Prod. Teil 151 bringt das Grundgerüst und die **Taegeuk 1–8**. Auf Wunsch des Betreibers („Mach zuerst die ITF Tuls“) folgen in Teil 152 die Tul, danach die Dan-Formen.
 
 **Abfolgen** (`sports/taekwondo/wt-poomsae-steps.js`, `POOM_STEPS`): in eigener Kurzschrift, ein Schritt pro Technik.
 - Jeder Schritt enthält: Richtung, Stellung, vorderer Fuß, bewegter Fuß, Technik mit Seite, Tritt davor, Sprung, Drehung über 270°, Blick, langsam, Kihap.
@@ -844,3 +844,30 @@ Umfang laut Antwort des Betreibers: WT Taegeuk 1–8, WT-Dan-Formen und ITF-Tul 
 - keine Lücken in Text und Bild;
 - das Muster von Taegeuk 1, die Drehungen, die Texte;
 - die Steuerung mit Ansage, die Einstiege.
+
+## Teil 152: ITF-Tul Schritt für Schritt – Chon-Ji bis Choong-Moo (30.12.2026)
+
+Auftrag des Betreibers vom 30.12.2026: „Mach zuerst die ITF Tuls“. Dasselbe Blatt wie bei den Taegeuk (Teil 151) für die neun Tul der Schülergrade bis zur Prüfung zum 1. Dan.
+
+**Abfolgen** (`sports/taekwondo/itf-tul-steps.js`, `TUL_STEPS`, `TUL_READY`, `TUL_END`): dieselbe Kurzschrift, aber **ein Schritt = eine Bewegung der offiziellen Zählung** (Encyclopedia: 19, 21, 24, 28, 38, 32, 37, 29, 30 – gleich der Zahl auf der Gürtelkarte).
+- Geprüft gegen mehrere schriftliche Abläufe, bei Abweichungen gilt die Mehrheit; in eigener Kurzschrift, kein Text übernommen:
+  - die Tul-Seiten von ITF Taekwondo (itftaekwondo.com, nach der Encyclopedia);
+  - die Kurzübersicht von ITF Neuseeland (Stellungen, Techniken, schnelle, langsame, fließende Bewegungen);
+  - die Seiten von R. Parris zu Dan-Gun und Do-San, dotaekwondo.net zu Chon-Ji (Richtungen);
+  - die Hyong-Beschreibungen von K. Steinberger (Toi-Gye 13–18), Black Belt Wiki (Choong-Moo).
+- Richtungen wie in der Encyclopedia: D vorn, C hinten, A und E rechts, B und F links, dazu die Schrägen AD, BD, CE, CF (Yul-Gok, Do-San).
+- Neu in der Kurzschrift: ITF-Stellungen (Gunnun, Niunja, Annun, Gojung, Dwitbal, Kyocha, Guburyo Junbi A, Nachuo, Soojik, Moa Sogi), die Drehrichtung (`t:cw`/`t:ccw`, auch 270° und der 360°-Sprung in Choong-Moo 19), „erst der andere Fuß heran“ (`dr`), Drehen auf einem Fuß (`pv`), Drehung vor dem Tritt (`tf`), der getretene Fuß landet zuerst (`p1`), Sprung (`jp`), rutschend/gleitend/stampfend, schnell/langsam/fließend/verbunden, Befreiung.
+- ITF benennt die L-Stellung, die Hinterfußstellung und die senkrechte Stellung nach dem hinteren Bein („rechte L-Stellung“ = links vorn); das Blatt sagt immer, welcher Fuß vorn ist.
+- Ein Tul beginnt und endet am selben Punkt. Wo die Schrittlängen der Rechnung das nicht von selbst treffen, landet der Schritt auf der Linie AB bzw. CD, die die Encyclopedia nennt (`o:y`/`o:x`; Do-San 23, Yul-Gok 36, Joong-Gun 31, Toi-Gye 37, Hwa-Rang 26).
+- Kihap: Die Encyclopedia setzt in diesen Tul keinen – das Blatt sagt „so, wie es deine Schule hält“.
+
+**Bilder:**
+- Seitwärtstritte gehen von oben zur Seite des Beins, der Rückwärtstritt nach hinten (`angFig`: `kk.sd`, `kk.b` – die Winkelarbeit nutzt sie nicht).
+- Die Beuge-Bereitschaftsstellung hebt das Bein von vorn ans Knie; der gesprungene Seitwärtstritt und der Drehsprung heben den Körper.
+- Neue Armhaltungen für die ITF-Techniken (Doppelunterarm, Keil, W-, U-, X-Abwehren, Ellbogen, Fingerspitzen, Befreiung).
+
+**Worte:** ITF-Namen der Encyclopedia; wo sie für eine Bewegung keinen eigenen Namen hat (Faust ausstrecken in Yul-Gok, Kopf greifen, Vorbereitung in Hwa-Rang 11), steht nur Deutsch/Englisch. Bei einem Tritt steht der Tritt vorn, dann wo der Fuß landet. Die Ansage sagt Nummer und Technik ohne den Nachsatz. Die Seite steht vor dem Nachsatz („Kniestoß aufwärts rechts, beide Hände ziehen“ – das gilt jetzt auch für die Taegeuk).
+
+**Wo es aufgeht:** „Ablauf ansehen“ auf der Gürtelkarte einer ITF-Prüfung (`tulInfoHtml`) und in der Tul-Runde einer Technik-Einheit (`it_tul_<Grad>`).
+
+**Prüfung:** Baseline unverändert. Neuer Teil-152-Test: Zahl der Bewegungen = offizielle Zählung, alle Codes bekannt, keine Lücken in Text und Bild, Ende nahe am Start, das Kreuz von Chon-Ji, die langen Drehungen, die Schrägen, die Texte, die Ansage, die Tritte von oben, das Blatt, die Einstiege, die Taegeuk unverändert.
