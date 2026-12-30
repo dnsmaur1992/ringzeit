@@ -9,6 +9,7 @@
 import { KICKS, LIGHT, HEAD, SIDED as WT_SIDED, FIXED as WT_FIXED, SIDE_DEF as WT_SIDE_DEF } from "./techniques.js";
 import { TUL } from "./itf-tul.js";
 export * from "./itf-tul.js";
+export * from "./itf-tul-steps.js";
 
 /* [de, en, ITF spelling or null] */
 export const TECH = {
