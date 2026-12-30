@@ -1027,6 +1027,21 @@
   .pmopen {
     margin-top: 6px;
   }
+  /* Teil 153: steps marked as difficult, the pattern of a form round in the training mode */
+  .pmlist li.hard .pmn::after {
+    content: " ⚑";
+    color: var(--ember);
+  }
+  .pmhard[aria-pressed="true"] {
+    color: var(--ember);
+  }
+  .fmsk {
+    margin-top: 8px;
+  }
+  .fmsk .sketch {
+    width: 100%;
+    max-height: 18vh;
+  }
   .angcues li.now {
     color: var(--ice);
     font-weight: 700;
