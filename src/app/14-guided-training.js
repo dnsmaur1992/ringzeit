@@ -162,6 +162,8 @@
       tstyle: ui.setup.tstyle,
       disc: ui.setup.disc,
       min: ui.setup.min,
+      // (Teil 153) the form unit
+      forms: ui.setup.forms && ty === "T" ? 1 : 0,
     });
     // (Teil 149) the choice of the bag rounds is remembered for this place
     if ((ty === "T" || ty === "C") && ui.setup.eq.includes("bag") && !ui.setup.eq.includes("partner") && BAG_MODES.includes(ui.setup.bagm))

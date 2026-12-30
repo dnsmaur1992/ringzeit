@@ -481,6 +481,8 @@
     tstyle: sess.tstyle || tkdStyle(),
     disc: sess.disc || S.profile.disc,
     min: sess.min || sessMin(sess.type),
+    // (Teil 153) the form unit
+    forms: sess.fm ? 1 : 0,
   });
   function setupDirty(ds) {
     const sess = S.sessions[ds],
@@ -662,8 +664,10 @@
        while one of them is on; both can be switched off in the profile) */
     if (ds >= iso(today()) && !doneOn(ds) && hintOn("chips")) {
       const xpOk = ty !== "M" && !(sess && (sess.flow || (sess.perf && Object.keys(sess.perf).length)));
-      h += `<div class="lowrow">${lowChipBtn()}${xpOk ? xpChipBtn(sess) : ""}</div>`;
-      const on = [lowTime() ? t("life").lowChipOnS : "", sess && sess.xp ? xpT().onS : ""].filter(Boolean);
+      // (Teil 153) „Nur Formen“ for a taekwondo technique unit
+      const fmOk = xpOk && fmUnitOk(setup);
+      h += `<div class="lowrow">${lowChipBtn()}${xpOk && !(sess && sess.fm) ? xpChipBtn(sess) : ""}${fmOk ? fmChipBtn(sess) : ""}</div>`;
+      const on = [lowTime() ? t("life").lowChipOnS : "", sess && sess.xp ? xpT().onS : "", fmOk ? fmChipSub(ds, sess, setup) : ""].filter(Boolean);
       if (on.length) h += `<span class="sub lowsub">${esc(on.join(" "))}</span>`;
     }
     h += `<details class="panel session-settings" data-session-settings="${ds}" ${!sess || ui.sessionSettings?.[ds]?"open":""}><summary>${flowText().adjust}</summary><div>`;
@@ -784,6 +788,10 @@ ${setupFields(setup, ty)}
         h += `<div class="ex${checked ? " past" : ""}" ${itemAttr}>${checkButton(sess, bi, n, pad(n + 1), preview)}<div class="tx">${SKETCH[hd.sk] ? `<button type="button" class="exn" data-hardinfo="${hd.id}${it.h ? "|h" : ""}"><b>${esc(x[0])}</b><span class="exi" aria-hidden="true">i</span></button>` : `<b>${esc(x[0])}</b>`}<div>${esc(x[1])}</div></div></div>`;
       } else if (it.k === "sim") {
         h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><b>${t("simT")(it.fight, it.r)}</b><div>${it.fight > 1 && it.r === 1 ? t("simD2") : t("simD1")}${it.beg ? t("simBeg") : ""}</div></div></div>`;
+      } else if (it.k === "form") {
+        // (Teil 153) a round of the form unit: what it is, the part, the way – and the sequence from the start of the part
+        const fi = fmRoundInfo(it);
+        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><span class="last">${esc(fi.label)}</span><br><b>${esc(fi.title)}</b><div>${esc(fi.desc)}</div>${poomBtn(it.fid, it.fa)}</div></div>`;
       } else if (it.k === "task") {
         // (Teil 136) a fighter drill shows the fighter and the drill
         const tv = taskView(it);

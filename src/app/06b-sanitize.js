@@ -139,6 +139,16 @@
       else for (const k of Object.keys(p.bagMode)) if (!["home", "gym", "out", "studio"].includes(k) || !["mix", "more", "all"].includes(p.bagMode[k])) delete p.bagMode[k];
     }
     // (Teil 147) when the motivation was last asked on Heute
+    // (Teil 153) the steps marked as difficult in the sheet of a form
+    if (p.pmHard !== undefined) {
+      if (!p.pmHard || typeof p.pmHard !== "object" || Array.isArray(p.pmHard)) delete p.pmHard;
+      else
+        for (const k of Object.keys(p.pmHard)) {
+          const v = Array.isArray(p.pmHard[k]) ? [...new Set(p.pmHard[k].filter((i) => Number.isInteger(i) && i >= 1 && i <= 99))].sort((a, b) => a - b).slice(0, 12) : [];
+          if (!/^(wt:\d|itf:[kd]\d)$/.test(k) || !v.length) delete p.pmHard[k];
+          else p.pmHard[k] = v;
+        }
+    }
     if (p.motiveAsked !== undefined && !(typeof p.motiveAsked === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.motiveAsked))) delete p.motiveAsked;
     if (p.sfocHist != null)
       p.sfocHist = sanArr(p.sfocHist)
@@ -291,13 +301,16 @@
     Array.isArray(it) ||
     (it.kind != null && !SAN_ITEM_KINDS.includes(it.kind)) ||
     ((it.kind == null || it.kind === "ex") && !(typeof it.id === "string" && EX[it.id])) ||
-    (it.kind === "round" && (!sanKey(it.k) || (it.k === "ex" && !(typeof it.id === "string" && EX[it.id])) || (it.k === "task" && !TASKS.some((q) => q.id === it.id)))) ||
+    (it.kind === "round" && (!sanKey(it.k) || (it.k === "ex" && !(typeof it.id === "string" && EX[it.id])) || (it.k === "task" && !TASKS.some((q) => q.id === it.id)) || (it.k === "form" && !(typeof it.fid === "string" && pmBuild(it.fid))))) ||
     (it.kind === "hard" && !HARD.some((h) => h.id === it.id));
   function sanSession(s, ds, cnt) {
     // (Prüfung 03.12.2026) type null is no older shape (those lack the field) and can't be drawn – left out
     if (!sanObj(s) || s.type === null || (s.type != null && !TYPES_OK.includes(s.type)) || !Array.isArray(s.blocks)) return undefined;
     if (s.date != null && s.date !== ds && !sanDate(s.date)) delete s.date;
     if (s.sfoc != null && !sfKnown(s.sfoc)) delete s.sfoc; // (Teil 105) the goal the unit carried
+    // (Teil 153) the form unit: its forms
+    if (s.fm != null && !(sanObj(s.fm) && typeof s.fm.id === "string" && sanKey(s.fm.id.replace(":", "_")))) delete s.fm;
+    else if (s.fm && s.fm.rv != null && !(typeof s.fm.rv === "string" && sanKey(s.fm.rv.replace(":", "_")))) delete s.fm.rv;
     if (s.min != null) {
       const m = sanNum(s.min, 5, 300);
       if (m === undefined) delete s.min;
@@ -337,6 +350,8 @@
         if (it.mineLong != null && it.mineLong !== 1) delete it.mineLong;
         if (it.pb && sanObj(it.pb) && it.pb.rep != null && it.pb.rep !== 1) delete it.pb.rep;
         for (const f of ["sec", "w", "b", "sets", "reps"]) if (typeof it[f] !== "string") sanField(it, f, 0, 100000);
+        // (Teil 153) the part of a form round
+        if (it.k === "form") for (const f of ["fa", "fb", "sp", "sn", "sc"]) if (it[f] != null && !(Number.isInteger(it[f]) && it[f] >= 1 && it[f] <= 99)) delete it[f];
         if (it.target != null) {
           if (!sanObj(it.target)) delete it.target;
           else for (const f of ["kg", "r", "s", "reps", "rL", "rR"]) sanField(it.target, f, 0, 100000);

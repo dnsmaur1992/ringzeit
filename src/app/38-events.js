@@ -460,6 +460,7 @@
     // (Teil 129) Form halten, express unit, year in review, new start, easy movement
     if (ds.keep) return keepAction(ds.keep);
     if (ds.xp) return xpAction(ds.xp);
+    if (ds.fmu) return fmAction(ds.fmu); // (Teil 153) the form unit
     if (ds.yr) return yearOpen(ds.yr);
     if (ds.ny) return newYearAction(ds.ny);
     if (ds.mvact && ui.sheet && ui.sheet.kind === "freerun" && ui.sheet.xtra) {

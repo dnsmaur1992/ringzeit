@@ -3234,6 +3234,17 @@
         created: Date.now(),
       });
     }
+    // (Teil 153) the form unit: chosen at the unit for a taekwondo technique unit (20r-form-unit.js)
+    if (opts.forms && type === "T" && isTkd()) {
+      const fm = fmBlocks(dateStr, tkdUnitStyle(), loc, eq.filter((x) => !["partner", "pads", "group", "bag"].includes(x)), used, D);
+      if (fm) {
+        notes.unshift(fmT().note);
+        if (fm.F.ex) notes.unshift(fmT().examNote(fm.F.ex.days, PM_NAME(fm.F.main)));
+        if (ramp) notes.unshift(t("rampNote")(ramp.left));
+        if (ko) notes.unshift(t("koNoteTkd"));
+        return progressSession({ date: dateStr, type: "T", loc, eq, blocks: fm.blocks, notes, rpe: "3–4", tHi: 4, min: D, fm: { id: fm.F.main, ...(fm.F.rv ? { rv: fm.F.rv } : {}) }, created: Date.now() });
+      }
+    }
     // (Teil 129) the express unit: 15 minutes, its own short layout (36b-keep.js)
     if (D <= XP_MIN) {
       notes.unshift(xpT().note);

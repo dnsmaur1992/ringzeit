@@ -760,9 +760,11 @@
   }
   /* ---- the sheet ---- */
   const PM_NAME = (id) => (id.startsWith("wt:") && TKDT.POOMSAE[id.slice(3)] ? TKDT.POOMSAE[id.slice(3)].n : id.startsWith("itf:") && ITFT.TUL[id.slice(4)] ? ITFT.TUL[id.slice(4)].n : id);
-  function poomBtn(id) {
+  // (Teil 153) from: the sheet opens at the start of a part (the position before its first step)
+  function poomBtn(id, from) {
     if (!pmBuild(id)) return "";
-    return `<button type="button" class="btn sec pmopen" data-poomopen="${esc(id)}">${pmLg() === 0 ? "Ablauf ansehen" : "Watch the sequence"}</button>`;
+    const f = Number.isInteger(from) && from > 1 ? ` data-pmfrom="${from}"` : "";
+    return `<button type="button" class="btn sec pmopen" data-poomopen="${esc(id)}"${f}>${pmLg() === 0 ? "Ablauf ansehen" : "Watch the sequence"}</button>`;
   }
   function poomSheetHtml(id) {
     const P = pmBuild(id);
@@ -770,8 +772,10 @@
     const lg = pmLg(),
       de = lg === 0,
       n = P.steps.length - 1;
-    const list = P.steps.map((s, k) => `<li data-pmi="${k}"${k === 0 ? ' class="now"' : ""}><span class="pmn">${k || "·"}</span>${esc(pmLine(P, k, lg))}${s.ki ? ` <b class="pmki">Kihap</b>` : ""}</li>`).join("");
-    return `<div class="pmbox" data-pmid="${esc(id)}"><div class="pmhead"><span class="pmcount">0 / ${n}</span><span class="sub">${de ? "Von oben die Laufbahn, rechts die Technik von vorn" : "From above the floor pattern, right the technique from the front"}</span></div><div class="pmviews"><svg class="sketch pmtop" viewBox="0 0 240 210" data-poom="${esc(id)}" role="img" aria-label="${esc(PM_NAME(id))}"><g class="fm">${pmTopSvg(P, 0, 1)}</g></svg><svg class="sketch pmfront" viewBox="0 0 160 170" aria-hidden="true"><g class="fm">${pmFrontSvg(P, 0, 1)}</g></svg></div><div class="pmnow">${esc(pmLine(P, 0, lg))}</div><div class="pmctl"><button type="button" class="btn sec" data-pmgo="prev">◀ ${de ? "Zurück" : "Back"}</button><button type="button" class="btn" data-pmgo="play">${de ? "▶ Automatisch" : "▶ Auto"}</button><button type="button" class="btn sec" data-pmgo="next">${de ? "Weiter" : "Next"} ▶</button><button type="button" class="btn sec" data-pmgo="tempo">${de ? "Tempo: normal" : "Tempo: normal"}</button></div><ol class="pmlist">${list}</ol><span class="sub">${
+    // (Teil 153) the steps marked as difficult (the form unit drills them)
+    const hard = typeof pmHardOf === "function" ? pmHardOf(id) : [];
+    const list = P.steps.map((s, k) => `<li data-pmi="${k}"${k === 0 || hard.includes(k) ? ` class="${[k === 0 ? "now" : "", hard.includes(k) ? "hard" : ""].filter(Boolean).join(" ")}"` : ""}><span class="pmn">${k || "·"}</span>${esc(pmLine(P, k, lg))}${s.ki ? ` <b class="pmki">Kihap</b>` : ""}</li>`).join("");
+    return `<div class="pmbox" data-pmid="${esc(id)}"><div class="pmhead"><span class="pmcount">0 / ${n}</span><span class="sub">${de ? "Von oben die Laufbahn, rechts die Technik von vorn" : "From above the floor pattern, right the technique from the front"}</span></div><div class="pmviews"><svg class="sketch pmtop" viewBox="0 0 240 210" data-poom="${esc(id)}" role="img" aria-label="${esc(PM_NAME(id))}"><g class="fm">${pmTopSvg(P, 0, 1)}</g></svg><svg class="sketch pmfront" viewBox="0 0 160 170" aria-hidden="true"><g class="fm">${pmFrontSvg(P, 0, 1)}</g></svg></div><div class="pmnow">${esc(pmLine(P, 0, lg))}</div><div class="pmctl"><button type="button" class="btn sec" data-pmgo="prev">◀ ${de ? "Zurück" : "Back"}</button><button type="button" class="btn" data-pmgo="play">${de ? "▶ Automatisch" : "▶ Auto"}</button><button type="button" class="btn sec" data-pmgo="next">${de ? "Weiter" : "Next"} ▶</button><button type="button" class="btn sec" data-pmgo="tempo">${de ? "Tempo: normal" : "Tempo: normal"}</button><button type="button" class="btn ghost pmhard" data-pmgo="hard" aria-pressed="false" hidden>⚑ ${esc(fmT().mark)}</button></div><ol class="pmlist">${list}</ol><span class="sub">${
       P.itf
         ? de
           ? `Ein Schritt ist hier eine Bewegung der offiziellen Zählung (${n}). Zum Schluss den ${(ITFT.TUL_END || {})[id.slice(4)] === "R" ? "rechten" : "linken"} Fuß zurück in die Bereitschaft – das Tul endet, wo es begann. Kihap: so, wie es deine Schule hält. Kleine Unterschiede zwischen Schulen gibt es; im Zweifel gilt, was dein Trainer zeigt. Mit Ansage: das Handy nicht stumm schalten.`
@@ -802,6 +806,7 @@
         c = box.querySelector(".pmcount"),
         t = box.querySelector(".pmnow");
       if (c) c.textContent = `${st.i} / ${n}`;
+      pmHardBtn(box, st);
       if (t) t.textContent = pmLine(P, st.i) + (s.ki ? " · Kihap!" : "");
       box.querySelectorAll(".pmlist li").forEach((li, k) => li.classList.toggle("now", k === st.i));
       const cur = box.querySelector(".pmlist li.now");
@@ -861,7 +866,19 @@
         if (typeof say === "function") say(pmSay(P, st.i));
       }
     } else if (cmd === "tempo") st.tempo = st.tempo === "slow" ? "normal" : "slow";
+    // (Teil 153) mark the step shown as difficult – or take the mark away
+    else if (cmd === "hard" && st.i > 0 && typeof pmHardToggle === "function") st.hardNow = pmHardToggle(st.id, st.i);
     return st;
+  }
+  /* the mark button of the step shown (not on the ready posture) */
+  function pmHardBtn(box, st) {
+    const hb = box.querySelector('[data-pmgo="hard"]');
+    if (!hb || typeof pmHardOf !== "function") return;
+    const on = pmHardOf(st.id).includes(st.i);
+    hb.hidden = st.i < 1;
+    hb.setAttribute("aria-pressed", String(on));
+    hb.textContent = `⚑ ${on ? fmT().marked : fmT().mark}`;
+    box.querySelectorAll(".pmlist li").forEach((li, k) => li.classList.toggle("hard", pmHardOf(st.id).includes(k)));
   }
   if (typeof document !== "undefined" && document.addEventListener)
     document.addEventListener("click", (ev) => {
@@ -870,6 +887,16 @@
         const id = op.dataset.poomopen;
         if (!pmBuild(id)) return;
         openSheet({ kind: "show", title: PM_NAME(id), html: poomSheetHtml(id) });
+        // (Teil 153) opened from a part of the form unit: at the position before its first step
+        const from = +op.dataset.pmfrom;
+        if (from > 1) {
+          const el = document.querySelector(".pmbox svg[data-poom]");
+          if (el) {
+            const st = pmStateOf(el);
+            st.i = Math.min(from - 1, pmBuild(id).steps.length - 1);
+            st.t0 = 0;
+          }
+        }
         if (typeof mvKick === "function") mvKick();
         return;
       }
@@ -880,5 +907,6 @@
       if (!el) return;
       const st = pmGo(el, b.dataset.pmgo, b.dataset.pmi, typeof performance !== "undefined" ? performance.now() : Date.now());
       pmCtl(box, st);
+      pmHardBtn(box, st);
       if (typeof mvKick === "function") mvKick();
     });

@@ -270,6 +270,8 @@
   function cmdOf(it) {
     if (!it) return null;
     if (it.k === "bounce") return "round";
+    // (Teil 153) a form round with the voice: its steps, called at their tempo
+    if (it.k === "form") return it.cl ? "form" : null;
     const e = it.id && EX[it.id];
     if (e && COACH_EX.has(e.key)) return "coach";
     if (e && e.key === "cond.skip_punches") return "skip";
@@ -433,6 +435,7 @@
       tm.cmdTxt = "";
       tm.cmdNext = tm.work - 3 - Math.floor(Math.random() * 2);
     }
+    if (set === "form") return fmTick(tm, it);
     if (tm.left <= tm.cmdNext && tm.left > 2 && !(tm.left >= 9 && tm.left <= 11)) {
       if (set === "coach" && coachHold()) return;
       if (set === "coach") coachMark();
