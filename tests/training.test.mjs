@@ -12372,3 +12372,68 @@ test("Teil 151 (30.12.2026): the eight Taegeuk step by step – floor pattern fr
   assert.match(a.run("poomBtn('wt:2')"), /Ablauf ansehen/);
   assert.equal(a.run("poomBtn('wt:9')"), "");
 });
+test("Teil 152 (30.12.2026): the nine ITF Tul Chon-Ji to Choong-Moo step by step – the official count, the lines, the words", () => {
+  // Betreiber 30.12.2026: „Mach zuerst die ITF Tuls“ – the same sheet as the Taegeuk (Teil 151); one step = one movement
+  // of the Encyclopedia count, so the count of every Tul is the count of the grade card (itf-tul.js mv)
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='taekwondo';S.profile.sports=['taekwondo'];S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'itf'});S.profile.example=false;");
+  const codes = ["k8", "k7", "k6", "k5", "k4", "k3", "k2", "k1", "d1"];
+  for (const c of codes) {
+    const r = JSON.parse(
+      a.run(`(()=>{const P=pmBuild('itf:${c}');const bad=[];P.steps.slice(1).forEach((s,i)=>{if(!PM_LEN.hasOwnProperty(s.st))bad.push(i+' st '+s.st);if(s.te&&!PM_TE[s.te])bad.push(i+' te '+s.te);if(s.te&&!PM_NOSIDE.has(s.te)&&!['L','R'].includes(s.side))bad.push(i+' side '+s.te);if(s.te&&!s.te.startsWith('i_'))bad.push(i+' wt '+s.te);if(s.k&&!/^i/.test(s.k.n))bad.push(i+' k '+s.k.n);if(!PM_DIR[s.f])bad.push(i+' f');if(!s.te&&!s.k&&s.st!=='gub')bad.push(i+' empty');});
+      const e=P.steps[P.steps.length-1];
+      return JSON.stringify({n:P.steps.length-1,mv:ITFT.TUL['${c}'].mv,bad,ki:P.steps.filter(s=>s.ki).length,end:[e.L,e.R],txt:P.steps.map((s,i)=>pmLine(P,i)+pmSay(P,i)).filter(t=>/undefined|NaN|null|\t/.test(t)).length,
+        svg:P.steps.map((s,i)=>[0,0.33,0.66,1].map(u=>pmTopSvg(P,i,u)+pmFrontSvg(P,i,u)).join('')).join('').match(/NaN|undefined/g)})})()`),
+    );
+    assert.equal(r.n, r.mv, c);
+    assert.deepEqual(r.bad, [], c);
+    assert.equal(r.txt, 0, c);
+    assert.equal(r.svg, null, c);
+    // the Encyclopedia sets no Kihap – the sheet leaves it to the school
+    assert.equal(r.ki, 0, c);
+    // a Tul ends where it began: the foot that stays at the end is near the start (within one stance)
+    const near = Math.min(...r.end.map((p) => Math.hypot(p[0], p[1])));
+    assert.ok(near < 1.2, c + " ends " + JSON.stringify(r.end));
+  }
+  // Chon-Ji draws the cross: left and right on line AB, up to D, back to C
+  const C = JSON.parse(a.run("JSON.stringify(pmBuild('itf:k8').steps.map(s=>[s.f,(s.L[0]+s.R[0])/2,(s.L[1]+s.R[1])/2]))"));
+  assert.ok(C[2][1] < -1.5 && C[4][1] > 0.5 && C[6][2] > 1.5 && C[8][2] < -0.8, "the cross of Chon-Ji");
+  // the long turns: Dan-Gun 9 and 18 go 270° anticlockwise, the jump of Choong-Moo 19 the whole round
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify([pmBuild('itf:k7').steps[9].turn,pmBuild('itf:k7').steps[18].turn,pmBuild('itf:k7').steps[3].turn,pmBuild('itf:d1').steps[19].turn])")), [-270, -270, 180, -360]);
+  // the diagonals of Do-San and Yul-Gok, the sitting stance facing D (Yul-Gok 1: the left foot to B)
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify([pmBuild('itf:k6').steps[13].f,pmBuild('itf:k6').steps[17].f,pmBuild('itf:k4').steps[7].f,pmBuild('itf:k4').steps[11].f])")), ["SE", "SW", "NE", "NW"]);
+  assert.ok(a.run("(()=>{const s=pmBuild('itf:k4').steps[1];return s.L[0]<-1&&Math.abs(s.L[1])<0.1&&s.deg===-90})()"));
+  // the words: ITF stances and terms, the side before the clause, the kick first and where the foot lands
+  assert.equal(a.run("pmLine(pmBuild('itf:k8'),1)"), "Drehung nach links (90°), linker Fuß – Blick nach links · Gehstellung (Gunnun Sogi), links vorn · Abwehr unten links, Außenunterarm (Najunde Bakat Palmok Makgi)");
+  assert.equal(a.run("pmLine(pmBuild('itf:k8'),0)"), "Bereitschaft: Paralleler Bereitschaftsstand (Narani Junbi Sogi)");
+  assert.match(a.run("pmLine(pmBuild('itf:k5'),0)"), /Moa Junbi Sogi A/);
+  assert.match(a.run("pmLine(pmBuild('itf:k7'),9)"), /^Drehung nach links \(270°\), linker Fuß – Blick nach rechts · L-Stellung \(Niunja Sogi\), links vorn · Doppelunterarm-Abwehr links \(Sang Palmok Makgi\)$/);
+  assert.match(a.run("pmLine(pmBuild('itf:k5'),7)"), /Beuge-Bereitschaftsstellung A \(Guburyo Junbi Sogi A\), auf dem rechten Bein, linker Fuß am Knie/);
+  assert.match(a.run("pmLine(pmBuild('itf:k6'),15)"), /^Den rechten Fuß vorn absetzen · Gehstellung \(Gunnun Sogi\), rechts vorn · Fauststoß Mitte rechts \(Kaunde Ap Jirugi\) · schnelle Bewegung$/);
+  assert.match(a.run("pmLine(pmBuild('itf:k1'),12)"), /^Seitwärtstritt rechts \(Yopcha Jirugi\) · Den rechten Fuß vorn absetzen, dabei Drehung nach rechts \(90°\)/);
+  assert.match(a.run("pmLine(pmBuild('itf:d1'),25)"), /^Drehung nach links \(180°\) · Seitwärtstritt rechts \(Yopcha Jirugi\) · Den rechten Fuß zur Seite absetzen$/);
+  assert.match(a.run("pmLine(pmBuild('itf:k2'),21)"), /Kniestoß aufwärts rechts, beide Hände ziehen \(Moorup Ollyo Chagi\)/);
+  assert.match(a.run("pmLine(pmBuild('itf:k3'),27)"), /Linker Fuß rutscht vor · Tiefe Stellung \(Nachuo Sogi\), links vorn · Druckabwehr mit dem Handballen rechts \(Sonbadak Noollo Makgi\) · langsame Bewegung/);
+  assert.match(a.run("pmLine(pmBuild('itf:d1'),19)"), /^Sprung mit ganzer Drehung nach links \(360°\), Landung am selben Punkt/);
+  assert.match(a.run("pmLine(pmBuild('itf:k5'),27)"), /^Rechten Fuß nach hinten absetzen, dann Drehung nach links \(180°\), linker Fuß/);
+  // the voice: the number and the technique, without the clause
+  assert.equal(a.run("pmSay(pmBuild('itf:k6'),6)"), "6. Gerader Fingerspitzenstich");
+  assert.equal(a.run("pmSay(pmBuild('itf:k5'),8)"), "8. Seitwärtstritt");
+  a.run("S.profile.lang='en';");
+  assert.match(a.run("pmLine(pmBuild('itf:k8'),9)"), /^Turn left \(90°\), left foot – eyes to the right · L-stance \(Niunja Sogi\), left foot in front · Middle side block left, inner forearm \(An Palmok Kaunde Yop Makgi\)$/);
+  a.run("S.profile.lang='de';");
+  // the side kick goes to the side, the back kick backwards (from above)
+  assert.ok(a.run("(()=>{const s=pmTopState(pmBuild('itf:k5'),8,0.3);return s.kk&&s.kk.sd===-1})()"));
+  assert.ok(a.run("(()=>{const s=pmTopState(pmBuild('itf:d1'),15,0.5);return s.kk&&s.kk.b===1})()"));
+  // the sheet: one line per movement, no Kihap, the end and the school
+  const h = a.run("poomSheetHtml('itf:k4')");
+  assert.equal((h.match(/data-pmi="/g) || []).length, 39);
+  assert.doesNotMatch(h, /class="pmki"/);
+  assert.match(h, /offiziellen Zählung \(38\)[\s\S]*linken Fuß zurück in die Bereitschaft/);
+  // where it opens: the grade card of an ITF exam and the Tul round of a technique unit
+  assert.match(a.run("tulInfoHtml('k5')"), /data-poomopen="itf:k5"/);
+  assert.match(a.run("poomBtn('itf:d1')"), /Ablauf ansehen/);
+  assert.equal(a.run("poomBtn('itf:d2')"), "");
+  // the Taegeuk stay as they were
+  assert.equal(a.run("pmLine(pmBuild('wt:1'),14)"), "Schritt vor, rechter Fuß · Vorwärts-Gehstellung (Ap-seogi), rechts vorn · Vorwärtstritt rechts (Ap-chagi), dann Fauststoß Mitte rechts (Momtong-jireugi)");
+});
