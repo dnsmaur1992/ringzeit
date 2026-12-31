@@ -12588,3 +12588,19 @@ test("Teil 154 (31.12.2026): „Technik & Kondition“ becomes „Formen“ (tae
   // the planned untouched units are built again once with the new logic
   assert.equal(a.run("PLAN_LOGIC"), 9);
 });
+test("Teil 155 (31.12.2026): „Angriff & Abwehr“ moves – the attack, the defence, the pair, the counter as the figure of the combinations", () => {
+  // Betreiber 31.12.2026: „Mir fehlen die Animationen bei Angriff und Abwehr – bitte auch für die Verteidigungen“
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.sports=['kickboxing'];S.profile.disc='k1';S.profile.example=false;");
+  const it = (ph) => `{kind:'round',k:'ad',ph:'${ph}',tp:'slow',cl:1,pa:'cross',pd:'slip',pc:['hookb','hook']}`;
+  assert.deepEqual(JSON.parse(a.run(`JSON.stringify(['atk','def','pair','ctr','free'].map(p=>adAnimSeq(${it("x")}.ph?Object.assign(${it("x")},{ph:p}):0)))`)), [["cross"], ["slip"], ["cross", "slip"], ["slip", "hookb", "hook"], ["cross", "slip", "hookb", "hook"]]);
+  // every round of the unit carries the moving figure – also the defence alone; every defence of the pairs has its frames
+  const h = a.run("adAnimHtml(" + it("def") + ")");
+  assert.match(h, /class="cbanim adanim"[\s\S]*data-cmb="slip"[\s\S]*class="fm"/);
+  assert.ok(a.run("[...new Set([...KB_COUNTER,...BOXT.BOX_COUNTER].flatMap(x=>[x.att,x.d,...x.c]))].every(x=>cbFrames(x,'L').length>0)"), "a defence without frames");
+  const sess = a.run("(()=>{ui.sel='2027-01-06';ui.tab='session';S.sessions[ui.sel]=buildSession(ui.sel,'C','home',['bag'],{min:45,sport:'kickboxing'});ui.setup=null;const r=S.sessions[ui.sel].blocks.find(b=>b.rounds);return r.items.length+' '+(renderSession().match(/class=\"cbanim adanim\"/g)||[]).length})()");
+  const [n, anims] = sess.split(" ").map(Number);
+  assert.equal(anims, n);
+  // in the training mode the round shows it too (compact)
+  assert.match(a.run("adRoundInfo(" + it("ctr") + ").svg"), /data-cmb="slip,hookb,hook"/);
+});
