@@ -2682,7 +2682,7 @@ const PLYO_UNITS = [
 const plyoSet = (a, sp, sty, disc, lv, extra = "") =>
   a.run(`S.profile.sport='${sp}';S.profile.disc='${disc || "lc"}';S.profile.birthYear=1995;S.profile.level=${lv};S.profile.limits=[];S.sessions={};S.log=[];${sty ? `S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${sty}'});` : ""}${extra}`);
 const plyoBuild = (a, ty, sp, sty, disc, ds = "2026-11-09") =>
-  JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','${ty}','gym',['bag','rope','weights'],{sport:'${sp}'${sty ? `,tstyle:'${sty}'` : ""}${disc ? `,disc:'${disc}'` : ""}${ty === "K" ? ",end:'iv',ivk:'fight'" : ""}});S.sessions['u'+Object.keys(S.sessions).length]=s;buildDate='${ds}';const L=plyoLimits();buildDate=null;return JSON.stringify({s,load:plyoBudget(s),L})})()`));
+  JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','${ty}','gym',['bag','rope','weights'],{sport:'${sp}'${sty ? `,tstyle:'${sty}'` : ""}${disc ? `,disc:'${disc}'` : ""}${ty === "K" ? ",end:'iv',ivk:'fight'" : ty === "C" ? ",tk:1" : ""}});S.sessions['u'+Object.keys(S.sessions).length]=s;buildDate='${ds}';const L=plyoLimits();buildDate=null;return JSON.stringify({s,load:plyoBudget(s),L})})()`));
 // Schritt 5 (E13): Federzeit, counted landings and intensive landings of a unit stay within the limits of its fitness level
 const within = (o, L) => o.fed <= L.fed && o.land <= L.land && o.int <= L.int;
 test("17.11.2026 E35 seeded: with a counter focus the partner attacks with what the focus counters – counter actions and the defence round; the quick answer stays in the focus", () => {
@@ -3130,7 +3130,7 @@ test("17.11.2026 seeded: Grundabdeckung Kickboxen – range & exit and defence i
           const ty = i % 3 === 2 ? "C" : "T",
             min = [45, 60, 90, 30][i % 4],
             ds = a.run(`iso(addDays(parse('2026-11-09'),${i}))`);
-          const s = JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','${ty}','gym',${JSON.stringify(eq)},{sport:'kickboxing',disc:'${disc}',min:${min}});s.created=${i + 1};S.sessions['${ds}']=s;return JSON.stringify(s)})()`));
+          const s = JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','${ty}','gym',${JSON.stringify(eq)},{sport:'kickboxing',disc:'${disc}',min:${min}${ty === "C" ? ",tk:1" : ""}});s.created=${i + 1};S.sessions['${ds}']=s;return JSON.stringify(s)})()`));
           const k = kinds(s),
             th = JSON.parse(a.run(`JSON.stringify(focusOf(${JSON.stringify(s.theme)})||{})`)),
             covDist = th.kinds === "foot" || th.kinds === "bounce",
@@ -3626,13 +3626,13 @@ test("16.11.2026 guiding sentence of the focus: every unit with technique rounds
   for (const [sp, ty, eq] of [["kickboxing", "T", ["bag"]], ["boxing", "T", ["bag"]], ["taekwondo", "T", ["bag"]], ["taekwondo", "C", ["bag"]], ["kickboxing", "C", ["bag"]], ["taekwondo", "P", ["partner"]]]) {
     let hit = 0;
     for (let i = 0; i < 6; i++) {
-      const s = JSON.parse(a.run(`S.profile.sport='${sp}';JSON.stringify(buildSession('2026-11-02','${ty}','gym',${JSON.stringify(eq)},{sport:'${sp}',min:60${sp === "taekwondo" ? ",tstyle:'wt'" : ""}}))`));
+      const s = JSON.parse(a.run(`S.profile.sport='${sp}';JSON.stringify(buildSession('2026-11-02','${ty}','gym',${JSON.stringify(eq)},{sport:'${sp}',min:60${sp === "taekwondo" ? ",tstyle:'wt'" : ""}${ty === "C" ? ",tk:1" : ""}}))`));
       if (a.run(`sessCue(${JSON.stringify(s)})`)) hit++;
     }
     assert.ok(hit >= 5, `${sp} ${ty}: ${hit}/6`);
   }
   // taekwondo conditioning: a kick, no broad focus (the round kinds stay)
-  for (let i = 0; i < 8; i++) assert.match(a.run("S.profile.sport='taekwondo';buildSession('2026-11-02','C','gym',['bag'],{sport:'taekwondo',tstyle:'wt',min:60}).theme||'k_'"), /^k_/);
+  for (let i = 0; i < 8; i++) assert.match(a.run("S.profile.sport='taekwondo';buildSession('2026-11-02','C','gym',['bag'],{sport:'taekwondo',tstyle:'wt',min:60,tk:1}).theme||'k_'"), /^k_/);
   // strength or mobility: no rounds, no sentence
   const st = JSON.parse(a.run("S.profile.sport='kickboxing';JSON.stringify(buildSession('2026-11-02','S','gym',['weights'],{sport:'kickboxing',min:60}))"));
   assert.equal(a.run(`sessCue(${JSON.stringify(st)})`), "");
@@ -7583,7 +7583,7 @@ test("Teil 43: partner units (technique and conditioning, all sports, children, 
       S.profile.sport=sp;S.profile.disc=disc;S.profile.level=lvl;S.profile.birthYear=by;S.profile.birth=by+'-05-01';
       // (01.12.2026: WT and ITF keep their own technique level – the style of the profile carries the level under test)
       if(tstyle)S.profile.tkd=Object.assign(S.profile.tkd||{},{style:tstyle});
-      const s=buildSession('2026-11-26',ty,'gym',['partner','pads'],{sport:sp,disc,tstyle,min});const rb=s.blocks.find(b=>b.rounds);const tag=sp+(disc||tstyle||'')+' L'+lvl+' '+ty+min+' by'+by;
+      const s=buildSession('2026-11-26',ty,'gym',['partner','pads'],{sport:sp,disc,tstyle,min,tk:ty==='C'?1:0});const rb=s.blocks.find(b=>b.rounds);const tag=sp+(disc||tstyle||'')+' L'+lvl+' '+ty+min+' by'+by;
       st.units++;if(!rb.pblk||!rb.items.every(x=>x.pb&&x.k==='partner'))bad.push('not blocks '+tag);
       const kid=by===2016,n=rb.items.length,w=rb.w,tot=n*w+(n-1)*rb.b;
       // (the progression may shorten the breaks afterwards: then the unit is a little shorter, never longer)
@@ -10653,6 +10653,12 @@ test("Teil 129 (21.12.2026): the express unit – 15 minutes, jump form before t
   a.run("S.profile.lang='de';S.profile.example=false;loading=async()=>{};");
   for (const ty of ["T", "S", "K", "C", "P"]) {
     const s = JSON.parse(a.run(`JSON.stringify(buildSession('2026-11-04','${ty}','home',['bag','partner'],{min:15}))`));
+    // (Teil 154) C is „Angriff & Abwehr“ now – it has its own short form (pair, counter, free round), not the express unit
+    if (ty === "C") {
+      assert.equal(s.cv, "ad");
+      assert.ok(!s.xp && s.blocks.find((b) => b.rounds).items.length >= 3);
+      continue;
+    }
     assert.equal(s.xp, 1);
     assert.equal(s.type, "T");
     assert.equal(s.min, 15);
@@ -11596,7 +11602,7 @@ test("Teil 140 (22.12.2026): his exercises – only when they serve the aim and 
   a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.disc='lc';S.profile.limits=[];S.profile.birthYear=1992;S.weights=[];S.profile.myc=[];S.profile.level=2;S.sessions={};");
   a.run("S.profile.sfoc={k:'far',start:'2026-11-02'};S.profile.sfF='Bill Wallace';");
   const items = (s) => s.blocks.flatMap((b) => b.items);
-  const unit = (ds, ty, eq, loc = "home") => JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','${ty}','${loc}',${eq},{sport:'kickboxing',min:60});S.sessions['${ds}']=s;return JSON.stringify(s)})()`));
+  const unit = (ds, ty, eq, loc = "home") => JSON.parse(a.run(`(()=>{const s=buildSession('${ds}','${ty}','${loc}',${eq},{sport:'kickboxing',min:60${ty === "C" ? ",tk:1" : ""}});S.sessions['${ds}']=s;return JSON.stringify(s)})()`));
   // the new exercise: catalogue id 179 at the end, chair at home, not with a hip or knee limit, drawn, coached, dosed
   assert.equal(a.run("EX_KEYS[179]"), "mob.chair_side_kick");
   assert.equal(a.run("EX['mob.chair_side_kick'].de"), "Sidekick über den Stuhl");
@@ -11709,7 +11715,7 @@ test("Teil 141 (22.12.2026): the athletic profile of the fighter – strength & 
   const eq = "['bag','weights','kb','bands','rope','chair']";
   const unit = (sp, f, ds, ty) => {
     a.run(`S.profile.lang='de';S.profile.sport='${sp}';S.profile.disc='k1';S.profile.limits=[];S.profile.birthYear=1992;S.profile.level=2;S.sessions={};S.weights=[];` + `S.profile.sfoc={k:'far',start:'2026-11-02'};` + (f ? `S.profile.sfF=${JSON.stringify(f)};` : "delete S.profile.sfF;"));
-    return JSON.parse(a.run(`JSON.stringify(buildSession('${ds}','${ty}','gym',${eq},{sport:'${sp}',min:60}))`));
+    return JSON.parse(a.run(`JSON.stringify(buildSession('${ds}','${ty}','gym',${eq},{sport:'${sp}',min:60${ty === "C" ? ",tk:1" : ""}}))`));
   };
   const tilted = (s, l) => s.blocks.flatMap((b) => b.items || []).filter((it) => it && it.fx && l.includes(it.id)).map((it) => it.id);
   const L = JSON.parse(a.run("JSON.stringify(Object.fromEntries(Object.entries(FD_AP).map(([k,v])=>[k,v.l])))"));
@@ -12312,7 +12318,8 @@ test("Teil 150 (28.12.2026): news and help for the new parts, the motivation cyc
   assert.equal(a.run("Object.keys(EX).filter(k=>isNaN(+k)&&!EXTIPS[k]).length"), 0);
   // a rebuilt unit keeps its bag rounds; planned units are rebuilt once with the new logic
   assert.deepEqual(JSON.parse(a.run("JSON.stringify(enduOpts({bagm:'all',enduPick:'thr'}))")), { end: "iv", ivk: "thr", bagm: "all" });
-  assert.equal(a.run("PLAN_LOGIC"), 8);
+  // (Teil 154: 9 – the planned C units are rebuilt as Formen / Angriff & Abwehr)
+  assert.equal(a.run("PLAN_LOGIC"), 9);
 });
 
 test("Teil 151 (30.12.2026): the eight Taegeuk step by step – floor pattern from above, technique from the front, words, voice", () => {
@@ -12441,16 +12448,18 @@ test("Teil 153 (30.12.2026): the form unit – parts, difficult spots, put toget
   // Betreiber 30.12.2026: „gezielt nur Formen … die schwierigen Parts drillen und am Ende der Einheit zusammenbauen“
   const a = app();
   a.run("S.profile.lang='de';S.profile.sport='taekwondo';S.profile.sports=['taekwondo'];S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'itf',itf:'k6',exams:[]});S.profile.example=false;S.profile.pmHard={};");
-  const B = (min, extra = "") => JSON.parse(a.run(`(()=>{${extra}const s=buildSession('2027-01-05','T','home',['bag','partner'],{forms:1,min:${min},sport:'taekwondo',tstyle:'itf'});const r=s.blocks.find(b=>b.rounds);return JSON.stringify({fm:s.fm,type:s.type,keys:s.blocks.map(b=>b.key),lbl:r.lbl,w:r.w,b:r.b,min:s.blocks.reduce((x,b)=>x+b.min,0),items:r.items,notes:s.notes,bad:r.items.filter(itemBad).length})})()`));
-  const u = B(45);
+  const B = (min, extra = "") => JSON.parse(a.run(`(()=>{${extra}const s=buildSession('2027-01-05','C','home',['bag','partner'],{min:${min},sport:'taekwondo',tstyle:'itf'});const r=s.blocks.find(b=>b.rounds);return JSON.stringify({fm:s.fm,type:s.type,keys:s.blocks.map(b=>b.key),lbl:r.lbl,w:r.w,b:r.b,min:s.blocks.reduce((x,b)=>x+b.min,0),items:r.items,notes:s.notes,bad:r.items.filter(itemBad).length})})()`));
+  // (Teil 154: with the fight-like finish the full order of the parts needs 60 minutes – 45 keep their most important parts)
+  const u = B(60);
   // the form for the next exam, an older one to refresh; warm-up, forms, cool-down; no partner, no bag in it
   assert.equal(u.fm.id, "itf:k5");
   assert.ok(["itf:k8", "itf:k7", "itf:k6"].includes(u.fm.rv));
-  assert.equal(u.type, "T");
-  assert.deepEqual(u.keys.filter((k) => k !== "prep"), ["warm", "main", "cool"]);
+  // (Teil 154) the form unit is the unit type C of taekwondo now („Formen“ in the list), with the short fight-like finish
+  assert.equal(u.type, "C");
+  assert.deepEqual(u.keys.filter((k) => k !== "prep"), ["warm", "main", "cond", "cool"]);
   assert.equal(u.lbl, "forms");
   assert.equal(u.bad, 0);
-  assert.ok(u.min <= 46, "the time of the unit: " + u.min);
+  assert.equal(u.min, 60, "the time of the unit");
   assert.ok(u.items.every((it) => it.kind === "round" && it.k === "form"));
   // the didactic order: the parts slowly before in tempo, the spots, putting together, the whole form, the exam run last
   const ph = u.items.map((it) => it.ph);
@@ -12489,13 +12498,12 @@ test("Teil 153 (30.12.2026): the form unit – parts, difficult spots, put toget
   assert.equal(a.run("cmdOf({kind:'round',k:'form',fid:'itf:k5',ph:'exam',cl:0})"), null);
   // WT: the Taegeuk of the next exam
   a.run("S.profile.tkd=Object.assign(S.profile.tkd,{style:'wt',wt:'k4'});");
-  const w = JSON.parse(a.run("JSON.stringify(buildSession('2027-01-05','T','home',[],{forms:1,min:30,sport:'taekwondo',tstyle:'wt'}).fm)"));
+  const w = JSON.parse(a.run("JSON.stringify(buildSession('2027-01-05','C','home',[],{min:30,sport:'taekwondo',tstyle:'wt'}).fm)"));
   assert.equal(w.id, "wt:5");
   // without the switch the technique unit stays as it was
   assert.equal(a.run("buildSession('2027-01-05','T','home',[],{min:30,sport:'taekwondo',tstyle:'wt'}).fm"), undefined);
   // the switch: a taekwondo technique or partner unit, not kickboxing or conditioning
   assert.ok(a.run("fmUnitOk({type:'T',sport:'taekwondo',tstyle:'wt'})&&fmUnitOk({type:'P',sport:'taekwondo',tstyle:'itf'})&&!fmUnitOk({type:'C',sport:'taekwondo'})&&!fmUnitOk({type:'T',sport:'kickboxing'})"));
-  assert.match(a.run("fmChipBtn(null)"), /data-fmu="on"[\s\S]*Nur Formen/);
   // before an exam (no form unit in the week yet) the line under the switch says so
   a.run("S.profile.tkd.exams=[{date:iso(addDays(today(),20)),style:'wt'}];");
   assert.match(a.run("fmChipSub(iso(today()),null,{type:'T',sport:'taekwondo',tstyle:'wt'})"), /^Prüfung in 20 Tagen/);
@@ -12506,4 +12514,77 @@ test("Teil 153 (30.12.2026): the form unit – parts, difficult spots, put toget
   // the sheet: the mark button, opened at the start of a part
   assert.match(a.run("poomSheetHtml('itf:k5')"), /data-pmgo="hard"/);
   assert.match(a.run("poomBtn('itf:k5',9)"), /data-pmfrom="9"/);
+});
+test("Teil 154 (31.12.2026): „Technik & Kondition“ becomes „Formen“ (taekwondo) and „Angriff & Abwehr“ (kickboxing, boxing) – one attack, its defence, the counter, a short fight-like finish", () => {
+  // Betreiber 31.12.2026: „in Taekwondo durch Formen ersetzen“ – „nur speziell 1 Schlag oder 1 Tritt zusammen mit einer
+  // Verteidigung“ – „Ja, Feuer frei“
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.sports=['kickboxing'];S.profile.disc='kl';S.profile.level=1;S.profile.limits=[];S.profile.example=false;S.profile.sfoc=null;");
+  const B = (eq, min, extra = "") => JSON.parse(a.run(`(()=>{${extra}const s=buildSession('2027-01-06','C','home',${JSON.stringify(eq)},{min:${min},sport:S.profile.sport});const r=s.blocks.find(b=>b.rounds);return JSON.stringify({s,r,info:r.items.map(it=>it.k==='ad'?adRoundInfo(it):fmRoundInfo(it))})})()`));
+  const u = B(["bag"], 60);
+  // the unit type stays C (its place and load in the week), its content and name are new
+  assert.equal(u.s.type, "C");
+  assert.equal(u.s.cv, "ad");
+  assert.equal(u.s.blocks.reduce((n, b) => n + b.min, 0), 60);
+  assert.deepEqual(u.s.blocks.map((b) => b.key).filter((k) => k !== "prep"), ["warm", "main", "cond", "cool"]);
+  assert.equal(u.r.lbl, "ad");
+  assert.equal(u.s.blocks.find((b) => b.key === "cond").lbl, "fin");
+  assert.ok(!u.s.blocks.find((b) => b.key === "cond").rounds, "the finish is a circuit, the round timer has one round block");
+  // one pair from the evade & counter table of the sport: every round the same attack and defence
+  const pair = [u.s.ad.a, u.s.ad.d];
+  assert.ok(u.r.items.every((it) => it.k === "ad" && it.pa === pair[0] && it.pd === pair[1]));
+  assert.ok(JSON.parse(a.run("JSON.stringify(KB_COUNTER.map(x=>x.att+'/'+x.d))")).includes(pair.join("/")));
+  // the order of learning: attack, defence, the pair, the counter, free – the free round without the voice
+  const ph = u.r.items.map((it) => it.ph);
+  assert.equal(ph[0], "atk");
+  assert.equal(ph[ph.length - 1], "free");
+  assert.ok(ph.indexOf("def") < ph.indexOf("pair") && ph.indexOf("pair") < ph.indexOf("ctr"));
+  assert.equal(u.r.items[u.r.items.length - 1].cl, 0);
+  assert.match(u.info[0].label, /^Angriff allein · (langsam|im Tempo)$/);
+  assert.match(u.s.notes.join(" "), /Angriff & Abwehr: heute/);
+  // short: the counter and the free round stay; with a partner A and B take turns
+  const s15 = B([], 15);
+  assert.ok(s15.r.items.length >= 3 && s15.r.items.some((it) => it.ph === "ctr") && s15.r.items.some((it) => it.ph === "free"));
+  assert.ok(!s15.s.xp, "not the express unit");
+  const p = B(["partner"], 45);
+  assert.ok(p.r.items.every((it) => it.pt === 1) && /A greift an, B wehrt ab/.test(p.info.find((x, i) => p.r.items[i].ph === "pair").desc));
+  // no low kick in Light Contact, no check for children, a goal brings its pair (low kicks)
+  a.run("S.profile.disc='lc';");
+  for (let k = 0; k < 6; k++) assert.ok(!JSON.parse(a.run(`JSON.stringify(adPick(iso(addDays(parse('2027-01-04'),${k * 7}))))`)).low);
+  a.run("S.profile.disc='k1';S.profile.sfoc={k:'lowk',start:'2027-01-01'};");
+  assert.equal(JSON.parse(a.run("JSON.stringify(adPick('2027-01-06'))")).att, "lowk");
+  a.run("S.profile.sfoc=null;");
+  // the voice in the rounds: the attack, the defence against it, the counter after the defence
+  const call = (ph) => a.run(`(()=>{const out=[],keep=cmdSay;cmdSay=(c)=>out.push(c.speak);const it={kind:'round',k:'ad',ph:'${ph}',tp:'norm',cl:1,pa:'jab',pd:'parry',pc:['cross']};const tm={round:1,left:120};for(let l=120;l>100;l--){tm.left=l;adTick(tm,it);}cmdSay=keep;return out.slice(0,3).join(' | ')})()`);
+  assert.equal(call("atk"), "Jab | Jab | Jab");
+  assert.equal(call("def"), "Jab – Parieren | Jab – Parieren | Jab – Parieren");
+  assert.equal(call("ctr"), "Parieren, Cross | Parieren, Cross | Parieren, Cross");
+  assert.equal(a.run("cmdOf({kind:'round',k:'ad',ph:'free',cl:0})"), null);
+  // boxing: punches only
+  a.run("S.profile.sport='boxing';");
+  const bx = B(["bag"], 45);
+  assert.ok(!a.run(`KICKS.has('${bx.s.ad.a}')`));
+  // taekwondo: the form unit as C, with the finish from 45 minutes
+  a.run("S.profile.sport='taekwondo';S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'itf',itf:'k6',exams:[]});");
+  const tk = B([], 45);
+  assert.equal(tk.s.cv, "fm");
+  assert.equal(tk.s.fm.id, "itf:k5");
+  assert.ok(tk.s.blocks.some((b) => b.lbl === "fin"));
+  assert.ok(!B([], 30).s.blocks.some((b) => b.lbl === "fin"), "30 minutes of forms keep their time for the parts");
+  // the names: by the sport; the stamina block keeps the old unit; a done old unit keeps its name in the history
+  assert.equal(a.run("typeLbl('C',null,'taekwondo')"), "Formen");
+  assert.equal(a.run("typeLbl('C',null,'kickboxing')"), "Angriff & Abwehr");
+  assert.equal(a.run("typeLbl('C',{src:'own',type:'C',minutes:60})"), "Technik & Kondition");
+  assert.equal(a.run("typeLbl('C',{src:'own',type:'C',minutes:60,cv:'ad'})"), "Angriff & Abwehr");
+  a.run("S.profile.sport='kickboxing';");
+  assert.equal(a.run("t('types').C"), "Angriff & Abwehr");
+  assert.equal(a.run("CODE.C+' '+TYPE_ICO.C"), "A+D 🛡️");
+  // the stamina block („Kondition für die letzten Runden“) keeps the technique & conditioning unit
+  const end = JSON.parse(a.run("(()=>{S.profile.block={k:'end',start:'2027-01-04',paused:null};const s=buildSession('2027-01-06','C','gym',['bag'],{min:60,sport:'kickboxing'});const n=typeLbl('C',null,'kickboxing','2027-01-06');S.profile.block=null;return JSON.stringify({cv:s.cv||null,n,theme:!!s.theme})})()"));
+  assert.deepEqual(end, { cv: null, n: "Technik & Kondition", theme: true });
+  // the log keeps which unit it was; stored safely
+  assert.ok(a.run("itemBad({kind:'round',k:'ad',pa:'zz',pd:'parry'})&&!itemBad({kind:'round',k:'ad',pa:'jab',pd:'parry',pc:['cross']})"));
+  assert.equal(a.run("(()=>{const e={date:'2027-01-06',type:'C',cv:'xx',minutes:30};sanEntry(e,{n:0,bad:0});return String(e.cv)})()"), "undefined");
+  // the planned untouched units are built again once with the new logic
+  assert.equal(a.run("PLAN_LOGIC"), 9);
 });

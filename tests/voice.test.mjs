@@ -24,7 +24,9 @@ test("voice packs: every clip lies inside the file and is an MP3 frame; free voi
     // (Teil 88: the content of Teil 87/88 – tactics, defences, tasks – added about 1 MB per voice; still loaded only once)
     // (Teil 113: the English pack passed 10 MB with the new goals – raised to 11 MB: since Teil 111 the packs sit in their
     // own cache and are loaded once per voice version, not again with every app update)
-    assert.ok(bin.length < 11e6, lg + " pack size " + bin.length);
+    // (Teil 154: the English pack passed 11 MB with the names of Formen and Angriff & Abwehr, the form names and the
+    // sections – raised to 11.5 MB for the same reason as in Teil 113: loaded once per voice version)
+    assert.ok(bin.length < 11.5e6, lg + " pack size " + bin.length);
   }
 });
 
