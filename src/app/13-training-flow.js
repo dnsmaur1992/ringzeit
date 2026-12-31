@@ -791,7 +791,7 @@ ${setupFields(setup, ty)}
       } else if (it.k === "ad") {
         // (Teil 154) a round of „Angriff & Abwehr“
         const ai = adRoundInfo(it);
-        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><span class="last">${esc(ai.label)}</span><br><b>${esc(ai.title)}</b><div>${esc(ai.desc)}</div></div></div>`;
+        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><span class="last">${esc(ai.label)}</span><br><b>${esc(ai.title)}</b><div>${esc(ai.desc)}</div>${ai.svg}</div></div>`;
       } else if (it.k === "form") {
         // (Teil 153) a round of the form unit: what it is, the part, the way – and the sequence from the start of the part
         const fi = fmRoundInfo(it);

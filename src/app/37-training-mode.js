@@ -111,6 +111,8 @@
     el.innerHTML = h;
     el.hidden = false;
     updFocus();
+    // (Teil 155) moving pictures of the round (Angriff & Abwehr)
+    if (typeof mvKick === "function") mvKick();
   }
   function updateWorkoutRoundStatus() {
     if (!ui.workout || ui.focus) return;

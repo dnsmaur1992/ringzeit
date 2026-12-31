@@ -235,7 +235,7 @@
       // the call at the start of the round: parts the recorded voice has – the phase, the tempo, the techniques
       w1 = (x) => comboWords([x]),
       sayT = it.ph === "atk" ? w1(it.pa) : it.ph === "def" ? w1(it.pd) : it.ph === "pair" ? `${w1(it.pa)}. ${w1(it.pd)}` : it.ph === "ctr" ? `${w1(it.pd)}. ${comboWords(it.pc || [])}` : "";
-    return { title, desc, label, say: [T.ph[it.ph] + (it.ph === "free" ? "" : `, ${T.tp[slow ? "slow" : "norm"]}`), sayT].filter(Boolean).join(". ") };
+    return { title, desc, label, svg: adAnimHtml(it), say: [T.ph[it.ph] + (it.ph === "free" ? "" : `, ${T.tp[slow ? "slow" : "norm"]}`), sayT].filter(Boolean).join(". ") };
   }
   /* the voice in a round of „Angriff & Abwehr“: the attack, the defence (with the attack it answers), the pair in turn,
      the defence with its counter – again and again at the tempo of the round; the free round stays silent */
@@ -266,4 +266,25 @@
     tm.cmdTxt = tm.cmdLast = show;
     cmdSay({ show, speak });
     tm.adNext = tm.left - gap;
+  }
+
+  /* (Teil 155, Betreiber 31.12.2026: „Mir fehlen die Animationen bei Angriff und Abwehr – bitte auch für die Verteidigungen“)
+     every round shows what it trains as the moving figure of the combinations (19b-motion.js, data-cmb): the attack, the
+     defence, both in turn, the defence with its counter – the free round the whole chain. The technique of the moment is
+     named below and marked in the chips. */
+  function adAnimSeq(it) {
+    const pc = (it.pc || []).filter((x) => TECH[x]);
+    if (it.ph === "atk") return [it.pa];
+    if (it.ph === "def") return [it.pd];
+    if (it.ph === "pair") return [it.pa, it.pd];
+    if (it.ph === "ctr") return [it.pd, ...pc];
+    return [it.pa, it.pd, ...pc];
+  }
+  function adAnimHtml(it) {
+    const c = adAnimSeq(it).filter((x) => TECH[x]);
+    if (!c.length) return "";
+    const L = S.profile.lang === "de",
+      sd = sides(c),
+      nm = c.map((x, i) => (sd[i] ? techNm(x) + " · " + sideLbl(sd[i]) : techNm(x)));
+    return `<div class="cbanim adanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}" data-nm="${esc(nm.join("|"))}" role="img" aria-label="${esc((L ? "Animation: " : "Animation: ") + c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, true)}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c, sd)}</div>`;
   }

@@ -243,6 +243,9 @@
       // (Teil 132) the defences and the footwork of own combos
       case "slipin":
         return [{ q: { h: [119, 55], s: [117, 73], p: [114, 104] }, d: 0.22, hold: 0.12 }];
+      // (Teil 155) slip to the outside with the cross at the same time (an answer of „Angriff & Abwehr“)
+      case "slipx":
+        return [{ q: { h: [119, 55], s: [118, 72], p: [114, 104], w: [162, 60], ea: [0, 1], W: [134, 50] }, d: 0.24, hold: 0.16 }];
       case "duck":
         return [{ q: { h: [127, 64], s: [121, 84], p: [114, 114], w: [131, 70], W: [141, 73] }, d: 0.24, hold: 0.12 }];
       case "weave":
