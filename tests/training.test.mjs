@@ -12664,3 +12664,18 @@ test("Teil 156 (31.12.2026): „Angriff & Abwehr“ – slip the straight, then 
   assert.ok(JSON.parse(a.run("JSON.stringify(adPairs())")).every((x) => [x.att, x.d, ...x.c].every((y) => a.run(`!!TECH['${y}']`))));
   assert.equal(a.run("(()=>{S.sessions={};return buildSession('2026-11-04','C','gym',['bag'],{sport:'kickboxing',disc:'k1',min:75}).cv})()"), "ad");
 });
+test("Teil 158 (31.12.2026): no belt yet (10th Kup) – the form unit starts with the first form, not the highest", () => {
+  // Betreiber 31.12.2026: „Ich habe keinen Gürtel bei ITF und auch deshalb den 10. Kup eingetragen. Warum bekomme ich bei
+  // Formen als erstes Choong-Moo?“ – the exam to the 9th Kup has no form, so the way up leads to Chon-Ji (Taegeuk Il Jang)
+  const a = app();
+  const B = (st, g, exams = "[]") =>
+    JSON.parse(a.run(`(()=>{S.profile.lang='de';S.profile.sport='taekwondo';S.profile.sports=['taekwondo'];S.profile.example=false;S.profile.pmHard={};S.profile.tkd=Object.assign(S.profile.tkd||{},{style:'${st}',${st}:'${g}',exams:${exams}});S.sessions={};const s=buildSession('2027-01-05','C','home',['bag'],{min:60,sport:'taekwondo',tstyle:'${st}'});return JSON.stringify(s.fm)})()`));
+  assert.equal(B("itf", "k10").id, "itf:k8");
+  assert.equal(B("itf", "k9").id, "itf:k8");
+  // also with the exam to the 9th Kup in the next weeks
+  assert.equal(B("itf", "k10", "[{date:'2027-01-20',style:'itf',target:'k9'}]").id, "itf:k8");
+  assert.equal(B("wt", "k10").id, "wt:1");
+  // unchanged: a grade with its form, and the 1st Dan (no steps for the Dan forms yet) keeps the highest
+  assert.equal(B("itf", "k6").id, "itf:k5");
+  assert.equal(B("itf", "d1").id, "itf:d1");
+});
