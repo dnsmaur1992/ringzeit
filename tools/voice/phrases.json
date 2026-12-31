@@ -1300,14 +1300,6 @@
    "Abblocken mit Arm oder Schienbein gegen einen gedachten Angriff",
    ""
   ],
-  "abducken": [
-   "Abducken",
-   ""
-  ],
-  "abducken gegen einen gedachten angriff": [
-   "Abducken gegen einen gedachten Angriff",
-   ""
-  ],
   "ableiten": [
    "Ableiten",
    ""
@@ -1356,16 +1348,12 @@
    "absetzen – die Hände bleiben oben",
    ""
   ],
-  "abtauchen": [
-   "Abtauchen",
+  "abtauchen unter dem haken": [
+   "Abtauchen unter dem Haken",
    ""
   ],
-  "abtauchen hinein": [
-   "Abtauchen hinein",
-   ""
-  ],
-  "abtauchen nach innen": [
-   "Abtauchen nach innen",
+  "abtauchen unter dem haken gegen einen gedachten angriff": [
+   "Abtauchen unter dem Haken gegen einen gedachten Angriff",
    ""
   ],
   "abwehr allein": [
@@ -5404,8 +5392,16 @@
    "Skippings mit Schlägen",
    ""
   ],
+  "slip": [
+   "Slip",
+   ""
+  ],
   "slip & step außen": [
    "Slip & Step außen",
+   ""
+  ],
+  "slip hinein": [
+   "Slip hinein",
    ""
   ],
   "slip nach außen": [
@@ -8310,16 +8306,12 @@
    "Double kick body–head (same leg) rear",
    ""
   ],
-  "duck": [
-   "Duck",
+  "duck under the hook": [
+   "Duck under the hook",
    ""
   ],
-  "duck against an imagined attack": [
-   "Duck against an imagined attack",
-   ""
-  ],
-  "duck in": [
-   "Duck in",
+  "duck under the hook against an imagined attack": [
+   "Duck under the hook against an imagined attack",
    ""
   ],
   "dumbbell press": [
@@ -10700,6 +10692,10 @@
   ],
   "slip & step outside": [
    "Slip & step outside",
+   ""
+  ],
+  "slip in": [
+   "Slip in",
    ""
   ],
   "slip inside": [
