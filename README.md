@@ -111,7 +111,7 @@ Hauptsport im Profil jederzeit wechselbar; einzelne Einheiten lassen sich auf ei
 - **Poomsae Schritt für Schritt (WT):** Taegeuk 1–8 mit Laufbahn von oben, Technik von vorn und dem Schritt in Worten – Weiter/Zurück oder automatisch mit Ansage, zu öffnen über „Ablauf ansehen“ auf der Gürtelkarte und in der Taegeuk-Runde einer Technik-Einheit.
 - **Tul Schritt für Schritt (ITF):** Chon-Ji bis Choong-Moo, eine Bewegung je Schritt nach der offiziellen Zählung, mit ITF-Stellungen und -Namen, Schrägen, 270°- und Sprungdrehungen – genauso über „Ablauf ansehen“ auf der Gürtelkarte und in der Tul-Runde.
 - **Formen-Einheit (Taekwondo):** „Formen“ in der Auswahl der Einheit, im Plan anstelle von „Technik & Kondition“ – die Form in Abschnitten langsam und im Tempo, die schwierigen Stellen einzeln (auch selbst markierte), zusammenbauen, die ganze Form, eine ältere zum Auffrischen und ein Prüfungsdurchgang ohne Ansage; die Ansage sagt die Schritte im Takt.
-- **Angriff & Abwehr (Kickboxen, Boxen):** anstelle von „Technik & Kondition“ – ein Angriff und seine Abwehr (je Woche ein Paar, nach Stufe, Disziplin und Ziel): erst jedes allein, dann als Paar, dann mit Konter, zum Schluss frei; danach ein kurzer kampfnaher Abschluss. Im 6-Wochen-Block „Kondition für die letzten Runden“ bleibt die Technik-&-Kondition-Einheit.
+- **Angriff & Abwehr (Kickboxen, Boxen):** anstelle von „Technik & Kondition“ – ein Angriff und seine Abwehr (je Woche ein Paar, nach Stufe, Disziplin und Ziel): erst jedes allein, dann als Paar, dann mit Konter, zum Schluss frei, jede Runde als bewegte Figur (auch die Abwehr); danach ein kurzer kampfnaher Abschluss. Im 6-Wochen-Block „Kondition für die letzten Runden“ bleibt die Technik-&-Kondition-Einheit.
 - **Runden am Sandsack:** In „Einheit anpassen“ wählbar – gemischt, mehr Sack oder alles am Sack (nur die erste Runde Schattenboxen, die Themen der Runden am Sack). Die App merkt sich die Wahl pro Ort.
 - **Motivation auf „Heute“:** Alle 3 Monate fragt eine Karte, ob die Motivation noch passt – ein Tipp ändert sie, „Passt so“ behält sie.
 - **Einfach oder ausführlich:** In der Einrichtung eine eigene Seite, die beantwortet werden muss – beide Ansichten mit ihren Unterschieden erklärt –, später unter Profil → App & Daten. Einfach zeigt auf Heute nur das Training; Fitnesstest und Verlauf liegen dann im Profil statt in der Leiste. Auch „Einheit anpassen“ fragt dann nur Trainingsart, Dauer, Ort und Partner/Sandsack – ohne Tagesform, Zusatz-Geräte und Fachbegriffe
@@ -263,7 +263,7 @@ Die ausführliche Anleitung mit QR-Code (auch zum Ausdrucken für die Halle): **
 
 ## Entwicklung und Prüfungen
 
-Stand Teil 154 (31.12.2026): **461 automatisierte Tests**, **220 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
+Stand Teil 155 (31.12.2026): **462 automatisierte Tests**, **220 Übungen**, Kickbox-Vergleich mit 24 Profilen × 9 Einheiten. Verbindliche Prüfungen vor jedem Update-Paket:
 
 ```bash
 npm ci                           # esbuild (Build-Werkzeug, keine Laufzeitabhängigkeit der App)
