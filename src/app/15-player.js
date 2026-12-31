@@ -1414,7 +1414,7 @@
           .slice(0, 25)
           .map(
             (e) =>
-              `<div class="logi"><span class="rpe" style="color:${e.rpe >= 8 ? "var(--ember)" : e.rpe >= 5 ? "var(--frost)" : "var(--done)"}">${esc(e.rpe)}</span><div style="flex:1;min-width:0"><b>${esc(moveName(e)) || t("types")[e.type] || ""}${e.ck ? ` · ${t("clubKinds")[e.ck] || ""}` : ""}${logTag(e)}</b><div class="sub">${fmtDate(e.date)} · ${esc(e.minutes)} ${t("min")}${e.perf ? ` · ${t("exDone")(e.perf.length)}` : ""}${perfVolume(e.perf) ? ` · ${t("volume")} ${Math.round(perfVolume(e.perf)).toLocaleString(S.profile.lang === "de" ? "de-DE" : "en-GB")} kg` : ""}${runInfo(e)}${e.note ? ` · ${esc(e.note)}` : ""}</div></div><button type="button" class="btn ghost" data-edit="${e.id}">${t("edit")}</button><button type="button" class="btn ghost" data-del="${e.id}">${t("del")}</button></div>`,
+              `<div class="logi"><span class="rpe" style="color:${e.rpe >= 8 ? "var(--ember)" : e.rpe >= 5 ? "var(--frost)" : "var(--done)"}">${esc(e.rpe)}</span><div style="flex:1;min-width:0"><b>${esc(moveName(e)) || esc(typeLbl(e.type, e))}${e.ck ? ` · ${t("clubKinds")[e.ck] || ""}` : ""}${logTag(e)}</b><div class="sub">${fmtDate(e.date)} · ${esc(e.minutes)} ${t("min")}${e.perf ? ` · ${t("exDone")(e.perf.length)}` : ""}${perfVolume(e.perf) ? ` · ${t("volume")} ${Math.round(perfVolume(e.perf)).toLocaleString(S.profile.lang === "de" ? "de-DE" : "en-GB")} kg` : ""}${runInfo(e)}${e.note ? ` · ${esc(e.note)}` : ""}</div></div><button type="button" class="btn ghost" data-edit="${e.id}">${t("edit")}</button><button type="button" class="btn ghost" data-del="${e.id}">${t("del")}</button></div>`,
           )
           .join("") +
         `</div></div>`;

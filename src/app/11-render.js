@@ -87,7 +87,8 @@
   const rulesPanelHtml = () =>
     `<div class="panel"><div class="field"><span class="lab">${t("hints").rules}</span>${ruleTags()}<p class="foot">${t("disclaimer")}${rulesLink()}</p></div></div>`;
   /* simple view: a picture per session type instead of the short English codes (TEC, STR …) */
-  const TYPE_ICO = { T: "🥊", C: "⚡", P: "🤼", S: "🏋️", K: "🏃", M: "🧘", V: "👥" };
+  // (Teil 154) C follows the sport: Formen 🥋 / Angriff & Abwehr 🛡️
+  const TYPE_ICO = { T: "🥊", get C() { return mainSport() === "taekwondo" ? "🥋" : "🛡️"; }, P: "🤼", S: "🏋️", K: "🏃", M: "🧘", V: "👥" };
   /* (Teil 131, Betreiber 21.12.2026: „ich finde die Symbol-Übersicht über die Wochenübersicht besser, bitte als Standard
      verwenden“) symbols in every view; the letter codes stay as a choice in the profile (App & Daten → Ansicht) */
   const codeIco = () => S.profile.codes !== true;

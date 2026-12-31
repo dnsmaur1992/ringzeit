@@ -35,8 +35,9 @@
         title: t("simT")(it.fight, it.r),
         desc: it.fight > 1 && it.r === 1 ? t("simD2") : t("simD1"),
       };
-    // (Teil 153) a round of the form unit
+    // (Teil 153) a round of the form unit, (Teil 154) of „Angriff & Abwehr“
     if (it.k === "form") return fmRoundInfo(it);
+    if (it.k === "ad") return adRoundInfo(it);
     if (it.k === "task") {
       // (Teil 136) a fighter drill: its name and text on the screen, the call says the task („Fighter-Drill“)
       const tv = taskView(it);

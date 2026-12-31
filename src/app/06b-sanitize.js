@@ -263,6 +263,7 @@
     if (e.src != null && !["own", "club"].includes(e.src)) e.src = "own";
     if (e.type != null && !TYPES_OK.includes(e.type)) delete e.type;
     if (e.ck != null && !CK_OK.includes(e.ck)) delete e.ck;
+    if (e.cv != null && !["fm", "ad"].includes(e.cv)) delete e.cv; // (Teil 154) which C unit it was
     if (e.rpe === "" || e.rpe == null) delete e.rpe;
     else sanField(e, "rpe", 0, 10);
     if (e.minutes != null) e.minutes = sanNum(e.minutes, 0, 600) ?? 0;
@@ -301,13 +302,16 @@
     Array.isArray(it) ||
     (it.kind != null && !SAN_ITEM_KINDS.includes(it.kind)) ||
     ((it.kind == null || it.kind === "ex") && !(typeof it.id === "string" && EX[it.id])) ||
-    (it.kind === "round" && (!sanKey(it.k) || (it.k === "ex" && !(typeof it.id === "string" && EX[it.id])) || (it.k === "task" && !TASKS.some((q) => q.id === it.id)) || (it.k === "form" && !(typeof it.fid === "string" && pmBuild(it.fid))))) ||
+    (it.kind === "round" && (!sanKey(it.k) || (it.k === "ex" && !(typeof it.id === "string" && EX[it.id])) || (it.k === "task" && !TASKS.some((q) => q.id === it.id)) || (it.k === "form" && !(typeof it.fid === "string" && pmBuild(it.fid))) || (it.k === "ad" && !(typeof it.pa === "string" && TECH[it.pa] && typeof it.pd === "string" && TECH[it.pd])))) ||
     (it.kind === "hard" && !HARD.some((h) => h.id === it.id));
   function sanSession(s, ds, cnt) {
     // (Prüfung 03.12.2026) type null is no older shape (those lack the field) and can't be drawn – left out
     if (!sanObj(s) || s.type === null || (s.type != null && !TYPES_OK.includes(s.type)) || !Array.isArray(s.blocks)) return undefined;
     if (s.date != null && s.date !== ds && !sanDate(s.date)) delete s.date;
     if (s.sfoc != null && !sfKnown(s.sfoc)) delete s.sfoc; // (Teil 105) the goal the unit carried
+    // (Teil 154) which C unit: Formen / Angriff & Abwehr
+    if (s.cv != null && !["fm", "ad"].includes(s.cv)) delete s.cv;
+    if (s.ad != null && !(sanObj(s.ad) && typeof s.ad.a === "string" && typeof s.ad.d === "string")) delete s.ad;
     // (Teil 153) the form unit: its forms
     if (s.fm != null && !(sanObj(s.fm) && typeof s.fm.id === "string" && sanKey(s.fm.id.replace(":", "_")))) delete s.fm;
     else if (s.fm && s.fm.rv != null && !(typeof s.fm.rv === "string" && sanKey(s.fm.rv.replace(":", "_")))) delete s.fm.rv;
@@ -351,6 +355,7 @@
         if (it.pb && sanObj(it.pb) && it.pb.rep != null && it.pb.rep !== 1) delete it.pb.rep;
         for (const f of ["sec", "w", "b", "sets", "reps"]) if (typeof it[f] !== "string") sanField(it, f, 0, 100000);
         // (Teil 153) the part of a form round
+        if (it.k === "ad" && it.pc != null && !(Array.isArray(it.pc) && it.pc.every((x) => typeof x === "string" && TECH[x]))) it.pc = [];
         if (it.k === "form") for (const f of ["fa", "fb", "sp", "sn", "sc"]) if (it[f] != null && !(Number.isInteger(it[f]) && it[f] >= 1 && it[f] <= 99)) delete it[f];
         if (it.target != null) {
           if (!sanObj(it.target)) delete it.target;

@@ -13,7 +13,8 @@
   // 7: bodyweight targets follow the last performance, also beyond the range and on days without progression (06.12.2026)
   // 8: the minutes of a round block are what its rounds and pauses take, intervals fit short units (Teil 148), the
   //    Kick-Mobilität unit keeps its minutes (Teil 150) – planned units still show the old minutes otherwise
-  const PLAN_LOGIC = 8; // 3: preparation for the focus (17.11.2026); 4: strength unit in the fitness gym (18.11.2026)
+  // 9: „Technik & Kondition“ becomes „Formen“ (taekwondo) and „Angriff & Abwehr“ (kickboxing, boxing) (Teil 154)
+  const PLAN_LOGIC = 9; // 3: preparation for the focus (17.11.2026); 4: strength unit in the fitness gym (18.11.2026)
   function refreshLegacyPlans() {
     const from = iso(today()), resume = resumeRead(),
       newLogic = S.profile.planLogic !== PLAN_LOGIC;

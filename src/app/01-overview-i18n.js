@@ -1395,7 +1395,7 @@
           formTo: "Lastverteilung: heute hart – übernommen von einem Tag mit schlechter Tagesform.",
         },
       },
-      blkLbl: { act: "Aktivierung", plyoMax: "Plyo – explosiv", iso: "Halten zum Abschluss", lowstr: "Kraft erhalten", lowiv: "Kurze Intervalle", prep: "Vorbereitung auf den Schwerpunkt", plyo: "Federn & Antritt", amob: "Aktive Beweglichkeit", mstat: "Ruhig dehnen", mact: "Beine aktiv heben", mkick: "Ausholen und Tritte in Zeitlupe", foot: "Lockere Beinarbeit & Schatten", hf: "Lockere Hand-Fuß-Verbindungen", tough: "Handgelenk & Körperabhärtung", tstr: "Kraft für die Technik", forms: "Formen" },
+      blkLbl: { act: "Aktivierung", plyoMax: "Plyo – explosiv", iso: "Halten zum Abschluss", lowstr: "Kraft erhalten", lowiv: "Kurze Intervalle", prep: "Vorbereitung auf den Schwerpunkt", plyo: "Federn & Antritt", amob: "Aktive Beweglichkeit", mstat: "Ruhig dehnen", mact: "Beine aktiv heben", mkick: "Ausholen und Tritte in Zeitlupe", foot: "Lockere Beinarbeit & Schatten", hf: "Lockere Hand-Fuß-Verbindungen", tough: "Handgelenk & Körperabhärtung", tstr: "Kraft für die Technik", forms: "Formen", ad: "Angriff & Abwehr", fin: "Kampfnaher Abschluss" },
       core: "Rumpf",
       min: "min",
       round: "Runde",
@@ -1607,7 +1607,7 @@
         onbGrade: "Welchen Grad hast du?",
         onbGradeNone: "Weißer Gürtel / weiß nicht",
         onbGradeNote: "Ohne Auswahl zeichnet Ringzeit einen weißen Gürtel – das ist keine bestätigte Graduierung. Du kannst den Grad später im Profil eintragen.",
-        onbS: "Beim Taekwondo gibt es keine Kickbox-Disziplin zur Auswahl. Du bekommst Technik, Technik & Kondition und Sparring: nach den WT-Regeln (WT / DTU) mit Tritten im Mittelpunkt, nach den ITF-D-Regeln mit Hand-Fuß-Verbindungen und Matsogi-Drills. Den Style kannst du jederzeit ändern, auch pro Einheit.",
+        onbS: "Beim Taekwondo gibt es keine Kickbox-Disziplin zur Auswahl. Du bekommst Technik, Formen und Sparring: nach den WT-Regeln (WT / DTU) mit Tritten im Mittelpunkt, nach den ITF-D-Regeln mit Hand-Fuß-Verbindungen und Matsogi-Drills. Den Style kannst du jederzeit ändern, auch pro Einheit.",
       },
       freeRunHint: "Ohne geführten Timer: Du läufst frei und trägst danach Minuten, Strecke und Anstrengung ein.",
       freeRunLog: "Lauf eintragen",
@@ -3175,7 +3175,7 @@
           formTo: "Load distribution: hard today – taken over from a day with bad form.",
         },
       },
-      blkLbl: { act: "Activation", plyoMax: "Plyo – explosive", iso: "Holds to finish", lowstr: "Keep strength", lowiv: "Short intervals", prep: "Preparing the focus", plyo: "Bounce & burst", amob: "Active flexibility", mstat: "Stretch calmly", mact: "Lift the legs actively", mkick: "Chamber and slow-motion kicks", foot: "Easy footwork & shadow", hf: "Easy hand-foot links", tough: "Wrists & body conditioning", tstr: "Strength for the technique", forms: "Forms" },
+      blkLbl: { act: "Activation", plyoMax: "Plyo – explosive", iso: "Holds to finish", lowstr: "Keep strength", lowiv: "Short intervals", prep: "Preparing the focus", plyo: "Bounce & burst", amob: "Active flexibility", mstat: "Stretch calmly", mact: "Lift the legs actively", mkick: "Chamber and slow-motion kicks", foot: "Easy footwork & shadow", hf: "Easy hand-foot links", tough: "Wrists & body conditioning", tstr: "Strength for the technique", forms: "Forms", ad: "Attack & defence", fin: "Fight-like finish" },
       core: "Core",
       min: "min",
       round: "Round",
@@ -3385,7 +3385,7 @@
         onbGrade: "Which grade do you hold?",
         onbGradeNone: "White belt / not sure",
         onbGradeNote: "Without a choice Ringzeit draws a white belt – that is not a confirmed grading. You can enter your grade in the profile later.",
-        onbS: "Taekwondo has no kickboxing discipline to pick. You get technique, technique & conditioning and sparring: following the WT rules (WT / DTU) with kicks in the centre, following the ITF-D rules with hand-foot connections and Matsogi drills. You can change the style at any time, also per unit.",
+        onbS: "Taekwondo has no kickboxing discipline to pick. You get technique, forms and sparring: following the WT rules (WT / DTU) with kicks in the centre, following the ITF-D rules with hand-foot connections and Matsogi drills. You can change the style at any time, also per unit.",
       },
       freeRunHint: "No guided timer: you run freely and enter minutes, distance and effort afterwards.",
       freeRunLog: "Log run",
@@ -3603,5 +3603,6 @@
       exDone: (n) => `${n} strength exercises`,
     },
   };
-  const CODE = { T: "TEC", C: "MIX", P: "SPA", S: "STR", K: "CON", M: "MOB" };
+  // (Teil 154) C follows the sport: Formen (taekwondo) / Angriff & Abwehr (kickboxing, boxing)
+  const CODE = { T: "TEC", get C() { return mainSport() === "taekwondo" ? "FRM" : "A+D"; }, P: "SPA", S: "STR", K: "CON", M: "MOB" };
 

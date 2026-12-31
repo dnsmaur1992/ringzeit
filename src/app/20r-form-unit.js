@@ -9,18 +9,15 @@
      The sections come from the floor pattern (a new line starts at a turn), the difficult spots from the steps (long turns,
      jumps, one-leg stances and side kicks, kick and landing, slow motion, the diagonals, two foot moves in one step) and
      from the steps marked in the sheet. In the rounds the voice calls the steps at their tempo, again and again; in the
-     exam run it stays silent. Round items: { kind: "round", k: "form", fid, ph, fa, fb, tp, cl, sp, dk } – the unit
+     exam run it stays silent. (Teil 154: no switch any more – the form unit is the unit type C of taekwondo, „Formen“ in
+     the list of the unit and planned where „Technik & Kondition“ was, 20s-attack-defence.js.) Round items: { kind: "round", k: "form", fid, ph, fa, fb, tp, cl, sp, dk } – the unit
      carries fm: { id, rv }. */
   const FM_W = 120,
     FM_B = 30;
   const FM_ORDER = { wt: ["wt:1", "wt:2", "wt:3", "wt:4", "wt:5", "wt:6", "wt:7", "wt:8"], itf: ["itf:k8", "itf:k7", "itf:k6", "itf:k5", "itf:k4", "itf:k3", "itf:k2", "itf:k1", "itf:d1"] };
   const FM_TXT = {
     de: {
-      chip: "Nur Formen",
-      chipS: "Formen-Einheit: Teile üben, schwierige Stellen drillen, am Ende zusammenbauen",
-      on: "Formen-Einheit",
-      onS: "Zurück zur normalen Technik-Einheit",
-      exam: (d) => `Prüfung in ${d} Tagen – eine Formen-Einheit pro Woche hilft beim Zusammenbauen.`,
+      exam: (d) => `Prüfung in ${d} Tagen – eine Formen-Einheit pro Woche hilft beim Zusammenbauen: oben „Formen“ wählen.`,
       note: "Formen-Einheit: erst die Teile langsam, dann im Tempo, die schwierigen Stellen einzeln, am Ende die ganze Form – zuletzt ohne Ansage wie in der Prüfung. Die Ansage sagt die Schritte im Takt; im Prüfungsdurchgang bleibt sie still.",
       examNote: (d, nm) => `Prüfung in ${d} Tagen: ${nm} steht im Mittelpunkt.`,
       blk: "Formen",
@@ -55,11 +52,7 @@
       markS: "Markierte Schritte übt die Formen-Einheit als schwierige Stellen.",
     },
     en: {
-      chip: "Forms only",
-      chipS: "Form unit: practise the parts, drill the difficult spots, put it together at the end",
-      on: "Form unit",
-      onS: "Back to the usual technique unit",
-      exam: (d) => `Exam in ${d} days – one form unit a week helps to put it together.`,
+      exam: (d) => `Exam in ${d} days – one form unit a week helps to put it together: choose “Forms” above.`,
       note: "Form unit: the parts slowly first, then in tempo, the difficult spots on their own, the whole form at the end – last without the voice as in the exam. The voice calls the steps in time; in the exam run it stays silent.",
       examNote: (d, nm) => `Exam in ${d} days: ${nm} is the centre of it.`,
       blk: "Forms",
@@ -196,26 +189,23 @@
     // the didactic order: the sections (slow, then in tempo, each after its slow run), the spots, putting it together,
     // the whole form, the refresher, the exam run(s) last
     const rank = (it) => (it.ph === "sec" ? it.sn * 2 + (it.tp === "norm" ? 1 : 0) : it.ph === "spot" ? 100 + it.sp : it.ph === "chain" ? 200 + it.sn : it.ph === "whole" ? 300 : it.ph === "rv" ? 400 : 500);
-    return L.filter((x, k) => keep.has(k)).map((x) => x.it).sort((p, q) => rank(p) - rank(q));
+    const out = L.filter((x, k) => keep.has(k)).map((x) => x.it).sort((p, q) => rank(p) - rank(q));
+    // (Teil 154) more time than parts: the whole form and the hardest spot again, before the exam runs
+    const ex = out.findIndex((it) => it.ph === "exam"),
+      more = [{ kind: "round", k: "form", fid: main, ph: "whole", tp: "norm", fa: 1, fb: n, cl: 1 }, ...(spots[0] ? [{ kind: "round", k: "form", fid: main, ph: "spot", tp: "norm", fa: Math.max(1, spots[0].i - 1), fb: Math.min(n, spots[0].i + 1), sp: spots[0].i, dk: spots[0].dk, cl: 1 }] : [])];
+    for (let k = 0; out.length < N; k++) out.splice(ex < 0 ? out.length : ex, 0, { ...more[k % more.length] });
+    return out;
   }
-  /* the blocks of the unit (built inside buildSessionCore): warm-up · forms · cool-down */
-  function fmBlocks(ds, st, loc, eq, used, D) {
+  /* the forms block of the unit for the minutes it has (built inside buildSessionCore, with the warm-up and the
+     cool-down of every unit around it) */
+  function fmMain(ds, st, mins) {
     const F = fmForms(ds, st);
     if (!F) return null;
     const ka = kidAge(),
       w = ka != null && ka <= 9 ? 90 : FM_W,
-      warm = D <= 20 ? 5 : 8,
-      cool = D <= 20 ? 3 : 5,
-      N = Math.max(3, Math.floor(((D - warm - cool) * 60 + FM_B) / (w + FM_B))),
+      N = Math.max(3, Math.floor((mins * 60 + FM_B) / (w + FM_B))),
       items = fmRounds(N, F.main, F.rv);
-    return {
-      F,
-      blocks: [
-        { key: "warm", min: warm, items: pickEx("warm", D <= 20 ? 2 : 3, loc, eq, used) },
-        { key: "main", lbl: "forms", min: Math.ceil((items.length * (w + FM_B) - FM_B) / 60), rounds: true, w, b: FM_B, items },
-        { key: "cool", min: cool, items: pickEx("cool", 2, loc, eq, used) },
-      ],
-    };
+    return { F, block: { key: "main", lbl: "forms", min: Math.ceil((items.length * (w + FM_B) - FM_B) / 60), rounds: true, w, b: FM_B, items } };
   }
   /* the title and text of a form round (list, training mode, the call at the start) */
   function fmRoundInfo(it) {
@@ -237,7 +227,9 @@
     else if (it.ph === "exam") (title = T.examT(nm)), (desc = T.examD), (label = T.ph.exam);
     else if (it.ph === "rv") (title = T.whole(nm)), (desc = T.rvD), (label = T.ph.rv);
     else (title = T.whole(nm)), (desc = T.wholeD), (label = T.ph.whole);
-    return { title, desc, label, say: `${label}. ${title}`, svg: `<svg class="sketch pmtop fmtop" viewBox="0 0 240 210" aria-hidden="true">${pmTopSvg(P, b, 1)}</svg>` };
+    // the call at the start of the round: parts the recorded voice has – the phase, the form, the section
+    const say = [label, nm, it.ph === "sec" ? (S.profile.lang === "de" ? "Abschnitt " : "Section ") + (it.sn || 1) : ""].filter(Boolean).join(". ");
+    return { title, desc, label, say, svg: `<svg class="sketch pmtop fmtop" viewBox="0 0 240 210" aria-hidden="true">${pmTopSvg(P, b, 1)}</svg>` };
   }
   /* the voice in a form round: the steps of the part in order at their tempo, then back to its start and again */
   function fmTick(tm, it) {
@@ -273,33 +265,16 @@
     cmdSay({ show, speak: show });
     tm.fmNext = tm.left - gap;
   }
-  /* the quick switch at the unit (a technique or a partner unit of taekwondo – the form unit is a technique unit) */
+  /* (Teil 154) the switch „Nur Formen“ is gone – „Formen“ is the unit type C of taekwondo; before an exam a technique or
+     partner unit of taekwondo still says when no form unit is in the week yet */
   const fmUnitOk = (setup) => !!setup && (setup.type === "T" || setup.type === "P") && (setup.sport || mainSport()) === "taekwondo" && fmAvail(setup.tstyle || tkdStyle());
-  function fmChipBtn(sess) {
-    const T = fmT(),
-      on = !!(sess && sess.fm);
-    return `<button type="button" class="btn sec lowchip" data-fmu="${on ? "off" : "on"}" aria-pressed="${on}"><span class="lowic" aria-hidden="true">🥋</span><span>${esc(on ? T.on : T.chip)}</span></button>`;
-  }
   /* the line under the switches: on – the way back; before an exam (no form unit in the week yet) – the hint */
   function fmChipSub(ds, sess, setup) {
     const T = fmT();
-    if (sess && sess.fm) return T.onS;
     if (!fmUnitOk(setup)) return "";
     const ex = tkdExamNow(ds);
     if (!ex) return "";
     const mo = monday(parse(ds)),
       week = Array.from({ length: 7 }, (_, k) => iso(addDays(mo, k)));
     return week.some((d) => S.sessions[d] && S.sessions[d].fm) ? "" : T.exam(ex.days);
-  }
-  function fmAction(v) {
-    const d = ui.sel;
-    if (!d || !ui.setup || doneOn(d)) return;
-    const s = S.sessions[d];
-    if (s && (s.flow || (s.perf && Object.keys(s.perf).length))) return; // a begun unit stays as it is
-    ui.setup.forms = v === "on" ? 1 : 0;
-    if (v === "on") {
-      ui.setup.type = "T";
-      ui.setup.sport = "taekwondo";
-    }
-    return rebuildFromSetup(d);
   }

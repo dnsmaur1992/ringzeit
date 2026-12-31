@@ -47,7 +47,8 @@
     onb: null,
     tour: null,
   };
-  const t = (k) => L[S.profile.lang][k];
+  // (Teil 154) the name of the unit type C follows the sport (20s-attack-defence.js)
+  const t = (k) => (k === "types" && typeof typesNow === "function" ? typesNow(L[S.profile.lang][k]) : L[S.profile.lang][k]);
   const esc = (s) =>
     String(s ?? "").replace(
       /[&<>"']/g,

@@ -116,7 +116,7 @@
     const de = S.profile.lang === "de", f = effortFace(d.rpe), dose = sess?.effortDose;
     if (!f) return "";
     if (!dose?.eligible) return `<p class="sub">${de ? "Bewertung gespeichert für Belastung und Verlauf. Die heutigen Schutz- und Erholungsvorgaben haben Vorrang." : "Rating counts towards load and history. Today's protection and recovery rules take priority."}</p>`;
-    const choice = d.doseChoice || "hold", percent = effortRequest(d.rpe, choice), type = t("types")[sess.type];
+    const choice = d.doseChoice || "hold", percent = effortRequest(d.rpe, choice), type = typeLbl(sess.type, sess);
     const question = f === 6 ? (de ? "Nächste Einheit dieser Art etwas fordernder?" : "Make the next session of this type a little harder?")
       : (de ? "Nächste Einheit dieser Art etwas leichter?" : "Make the next session of this type a little easier?");
     const controls = f >= 6 ? `<span class="lab">${question}</span><div class="chips">${["hold","change"].map(v => `<button type="button" class="chip" data-dose-choice="${v}"${sheet ? ' data-dose-sheet="1"' : ''} aria-pressed="${choice === v}">${v === "hold" ? (de ? "Beibehalten" : "Keep it") : f === 6 ? "+5 %" : f === 8 ? "−5 %" : "−10 %"}</button>`).join("")}</div>` : "";
@@ -188,6 +188,8 @@
       type: ty,
       minutes,
       perf: collectPerf(sess),
+      // (Teil 154) which C unit it was (Formen / Angriff & Abwehr; without: the old technique & conditioning)
+      ...(sess && sess.cv ? { cv: sess.cv } : {}),
       plannedRounds: (roundBlock(sess) || { items: [] }).items.length,
       rounds: sess ? (roundBlock(sess)?.items || []).filter((it, i) => roundDone(sess, i + 1)).length : 0,
       completedRounds: sess
@@ -481,8 +483,6 @@
     tstyle: sess.tstyle || tkdStyle(),
     disc: sess.disc || S.profile.disc,
     min: sess.min || sessMin(sess.type),
-    // (Teil 153) the form unit
-    forms: sess.fm ? 1 : 0,
   });
   function setupDirty(ds) {
     const sess = S.sessions[ds],
@@ -565,7 +565,7 @@
     let h = xs
       .map(
         (e) =>
-          `<div class="clubbox xtrabox"><span>+ ${esc(moveName(e) || t("types")[e.type] || "")} · ${e.minutes} ${t("min")}${e.rpe ? " · " + esc(effortTxt(e.rpe)) : ""}${e.km ? ` · ${e.km} km` : ""}</span><span class="minirow"><button type="button" class="btn ghost" data-edit="${e.id}">${t("edit")}</button><button type="button" class="btn ghost" data-del="${e.id}">${t("del")}</button></span></div>`,
+          `<div class="clubbox xtrabox"><span>+ ${esc(moveName(e) || typeLbl(e.type, e))} · ${e.minutes} ${t("min")}${e.rpe ? " · " + esc(effortTxt(e.rpe)) : ""}${e.km ? ` · ${e.km} km` : ""}</span><span class="minirow"><button type="button" class="btn ghost" data-edit="${e.id}">${t("edit")}</button><button type="button" class="btn ghost" data-del="${e.id}">${t("del")}</button></span></div>`,
       )
       .join("");
     h += `<div class="minirow" style="justify-content:flex-end"><button type="button" class="btn ghost" data-xtra="${ds}">+ ${t("xtraAdd")}</button></div>`;
@@ -632,7 +632,7 @@
       if (lgd)
         return (
           h +
-          `<div class="note ok">✓ ${t("already")} ${t("types")[lgd.type] || ""} · ${effortTxt(lgd.rpe)} · ${lgd.minutes} ${t("min")}</div>`
+          `<div class="note ok">✓ ${t("already")} ${typeLbl(lgd.type, lgd)} · ${effortTxt(lgd.rpe)} · ${lgd.minutes} ${t("min")}</div>`
         );
       const info =
         ow.off === "moved" ? t("movedTo")(dayLbl(ow.to)) : ow.off === "skip" ? t("skipped") : t("noTraining");
@@ -658,15 +658,15 @@
             };
     ui.setup = setup;
     const ty = setup.type;
-    h += `<h2>${t("weekday")[i]} · ${t("types")[ty]} · ${setup.min} ${t("min")}</h2>`;
+    h += `<h2>${t("weekday")[i]} · ${esc(sess && sess.type === ty ? typeLbl(ty, sess) : typeLbl(ty, null, setup.sport, ds))} · ${setup.min} ${t("min")}</h2>`;
     // short on time: right at the unit, visible without opening the settings (not for a day already done)
     /* (Teil 130: the two quick switches in one compact row right at the unit – the explanation in one line below only
        while one of them is on; both can be switched off in the profile) */
     if (ds >= iso(today()) && !doneOn(ds) && hintOn("chips")) {
       const xpOk = ty !== "M" && !(sess && (sess.flow || (sess.perf && Object.keys(sess.perf).length)));
-      // (Teil 153) „Nur Formen“ for a taekwondo technique unit
+      // (Teil 153/154) before a taekwondo exam: the hint to the form unit (now „Formen“ in the list of the unit)
       const fmOk = xpOk && fmUnitOk(setup);
-      h += `<div class="lowrow">${lowChipBtn()}${xpOk && !(sess && sess.fm) ? xpChipBtn(sess) : ""}${fmOk ? fmChipBtn(sess) : ""}</div>`;
+      h += `<div class="lowrow">${lowChipBtn()}${xpOk ? xpChipBtn(sess) : ""}</div>`;
       const on = [lowTime() ? t("life").lowChipOnS : "", sess && sess.xp ? xpT().onS : "", fmOk ? fmChipSub(ds, sess, setup) : ""].filter(Boolean);
       if (on.length) h += `<span class="sub lowsub">${esc(on.join(" "))}</span>`;
     }
@@ -677,7 +677,7 @@
     const durs = [...new Set([...(ty !== "M" ? [XP_MIN] : []), ...(lowTime() || keepOn(ds) ? [20, 30] : [30, 45, 60, S.profile.minutes])])]
       .filter((m) => (ty !== "M" || m <= 45) && (kidAge() == null || m <= (kidAge() <= 9 ? 30 : 45)))
       .sort((a, b) => a - b);
-    h += `<div class="panel">${sportRow("data-usport", setup.sport)}${unitSubRow(setup)}<div class="field"><span class="lab">${t("sessType")}</span><div class="seg g3">${(lowTime() ? ["T", "C", "S", "K", "M"] : ["T", "C", "P", "S", "K", "M"]).map((k) => `<button type="button" data-stype="${k}" aria-pressed="${ty === k}" ${k === "P" && (koLock(ds) || ageGroup() === "kids") ? "disabled" : ""}>${t("types")[k]}${k === planned ? `<small>${t("suggested")}</small>` : ""}</button>`).join("")}</div>${koLock(ds) ? `<span class="sub">${t("koNote")}</span>` : ""}</div>
+    h += `<div class="panel">${sportRow("data-usport", setup.sport)}${unitSubRow(setup)}<div class="field"><span class="lab">${t("sessType")}</span><div class="seg g3">${(lowTime() ? ["T", "C", "S", "K", "M"] : ["T", "C", "P", "S", "K", "M"]).map((k) => `<button type="button" data-stype="${k}" aria-pressed="${ty === k}" ${k === "P" && (koLock(ds) || ageGroup() === "kids") ? "disabled" : ""}>${esc(typeLbl(k, null, setup.sport, ds))}${k === planned ? `<small>${t("suggested")}</small>` : ""}</button>`).join("")}</div>${koLock(ds) ? `<span class="sub">${t("koNote")}</span>` : ""}</div>
  <div class="field"><span class="lab">${t("dur")}</span><div class="seg">${durs.map((m) => `<button type="button" data-dur="${m}" aria-pressed="${setup.min === m}">${m}</button>`).join("")}</div></div>
  <div class="field"><span class="lab">${t("where")}</span><div class="seg ${ty === "S" || ty === "K" ? "g2" : ""}">${(ty === "S" || ty === "K" ? ["gym", "studio", "home", "out"] : ["gym", "home", "out"]).map((l) => `<button type="button" data-loc="${l}" aria-pressed="${setup.loc === l}">${t("locs")[l]}</button>`).join("")}</div></div>
 ${setupFields(setup, ty)}
@@ -788,6 +788,10 @@ ${setupFields(setup, ty)}
         h += `<div class="ex${checked ? " past" : ""}" ${itemAttr}>${checkButton(sess, bi, n, pad(n + 1), preview)}<div class="tx">${SKETCH[hd.sk] ? `<button type="button" class="exn" data-hardinfo="${hd.id}${it.h ? "|h" : ""}"><b>${esc(x[0])}</b><span class="exi" aria-hidden="true">i</span></button>` : `<b>${esc(x[0])}</b>`}<div>${esc(x[1])}</div></div></div>`;
       } else if (it.k === "sim") {
         h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><b>${t("simT")(it.fight, it.r)}</b><div>${it.fight > 1 && it.r === 1 ? t("simD2") : t("simD1")}${it.beg ? t("simBeg") : ""}</div></div></div>`;
+      } else if (it.k === "ad") {
+        // (Teil 154) a round of „Angriff & Abwehr“
+        const ai = adRoundInfo(it);
+        h += `<div class="ex${checked ? " past" : ""}" ${itemAttr} ${preview ? "" : `data-rd="${n + 1}"`}>${checkButton(sess, bi, n, t("roundAbbr") + (n + 1), preview)}<div class="tx"><span class="last">${esc(ai.label)}</span><br><b>${esc(ai.title)}</b><div>${esc(ai.desc)}</div></div></div>`;
       } else if (it.k === "form") {
         // (Teil 153) a round of the form unit: what it is, the part, the way – and the sequence from the start of the part
         const fi = fmRoundInfo(it);

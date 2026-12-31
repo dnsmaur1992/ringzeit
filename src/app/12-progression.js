@@ -779,7 +779,7 @@
     sess.effortDose = effortDoseState(sess, pr);
     if (sess.blocks.some((b) => b.items.some((it) => it.basic))) sess.notes.push(flowText().anchors);
     // (Teil 153) a form unit is learning, not density: no load cycle, the rounds stay as planned
-    if (!["T", "C", "K", "S"].includes(sess.type) || sess.run || young() || sess.fm) return sess;
+    if (!["T", "C", "K", "S"].includes(sess.type) || sess.run || young() || sess.fm || sess.cv) return sess;
     sess.notes.push(pr.eligible ? `${txt.cycle(pr.week, pr.weeks, pr.step)} ${sess.effortDose?.active ? (S.profile.lang === "de" ? "Die Abschlussbewertung steuert die nächste Dosierung." : "Final effort controls the next dose.") : txt[pr.reason]}` : txt.protected);
     if (!pr.eligible) return bwKeep(sess);
     sess.notes.push(txt.data(pr.data.level, pr.data.count, pr.data.weeks));

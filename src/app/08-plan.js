@@ -3234,19 +3234,13 @@
         created: Date.now(),
       });
     }
-    // (Teil 153) the form unit: chosen at the unit for a taekwondo technique unit (20r-form-unit.js)
-    if (opts.forms && type === "T" && isTkd()) {
-      const fm = fmBlocks(dateStr, tkdUnitStyle(), loc, eq.filter((x) => !["partner", "pads", "group", "bag"].includes(x)), used, D);
-      if (fm) {
-        notes.unshift(fmT().note);
-        if (fm.F.ex) notes.unshift(fmT().examNote(fm.F.ex.days, PM_NAME(fm.F.main)));
-        if (ramp) notes.unshift(t("rampNote")(ramp.left));
-        if (ko) notes.unshift(t("koNoteTkd"));
-        return progressSession({ date: dateStr, type: "T", loc, eq, blocks: fm.blocks, notes, rpe: "3–4", tHi: 4, min: D, fm: { id: fm.F.main, ...(fm.F.rv ? { rv: fm.F.rv } : {}) }, created: Date.now() });
-      }
-    }
+    // (Teil 154) the unit type C: taekwondo „Formen“ (the form unit of Teil 153), kickboxing and boxing „Angriff &
+    // Abwehr“, each with a short fight-like finish (20s-attack-defence.js) – in the stamina block (and when asked for
+    // with opts.tk, as that block builds it) the old technique & conditioning unit stays. (Teil 153's switch „Nur
+    // Formen“ at a technique unit, opts.forms: the same C unit.) It gets the warm-up and the cool-down of every unit.
+    const cNew = (type === "C" && bk !== "end" && !opts.tk) || (opts.forms && type === "T" && isTkd());
     // (Teil 129) the express unit: 15 minutes, its own short layout (36b-keep.js)
-    if (D <= XP_MIN) {
+    if (D <= XP_MIN && !cNew) {
       notes.unshift(xpT().note);
       if (ramp) notes.unshift(t("rampNote")(ramp.left));
       if (ko) notes.unshift(t(box ? "koNoteBox" : isTkd() ? "koNoteTkd" : "koNote"));
@@ -3292,6 +3286,30 @@
       const wb = blocks[blocks.length - 1],
         pre = EX["pre.short_pre_stretch"];
       wb.items.splice(wb.items.length - 1, 0, { kind: "ex", id: pre.id });
+    }
+    // (Teil 154) Formen / Angriff & Abwehr: their main part and the finish between this warm-up and the usual cool-down
+    if (cNew) {
+      const wb = blocks[blocks.length - 1],
+        cool = D <= 20 ? 3 : coolMin;
+      if (D <= 20) wb.min = Math.min(wb.min, 5);
+      const cu = cUnit(dateStr, loc, eq, used, D - wb.min - cool, D);
+      if (cu) {
+        blocks.push(...cu.blocks, { key: "cool", min: cool, items: pickEx("cool", 3, loc, eq, used, kickMobOn() ? byName(KICK_COOL) : undefined) });
+        // the minutes of the unit: what the rounds leave goes to the cool-down (at most 3 more) and the warm-up
+        let diff = D - blocks.reduce((n, b) => n + b.min, 0);
+        const cb = blocks[blocks.length - 1];
+        if (diff > 0) {
+          const x = Math.min(3, diff);
+          (cb.min += x), (diff -= x), (wb.min += diff);
+        } else if (diff < 0) {
+          const x = Math.min(-diff, Math.max(0, cb.min - 3));
+          (cb.min -= x), (wb.min = Math.max(4, wb.min + diff + x));
+        }
+        notes.unshift(...cu.notes);
+        if (ramp) notes.unshift(t("rampNote")(ramp.left));
+        if (ko) notes.unshift(t(box ? "koNoteBox" : isTkd() ? "koNoteTkd" : "koNote"));
+        return progressSession({ date: dateStr, type: "C", loc, eq, blocks, notes, rpe: "5–6", tHi: 6, min: D, cv: cu.cv, ...cu.meta, created: Date.now() });
+      }
     }
     // strength is maintained, not built, before a tournament: fewer, explosive reps
     const sets = taper
