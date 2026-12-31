@@ -20,7 +20,7 @@
     // (Teil 106: getting into close range)
     in: ["Schritt hinein", "Step in"],
     // (Teil 156: against his jab it is a slip, not ducking – Betreiber „trennen auf Rollen und Slippen“)
-    duckin: ["Slip hinein", "Slip in"],
+    duckin: ["Slip nach außen und hinein", "Slip outside and in"],
     parry: ["Parieren", "Parry"],
     land: ["Kick-Fuß vorne absetzen", "Land the kicking foot forward"],
     // (Teil 113: low kicks)
@@ -438,17 +438,17 @@
       lvl: 1,
       opp: "jab",
       lim: ["knee", "back"],
-      nm: ["Slip hinein", "Slip in"],
+      nm: ["Slip nach außen und hinein", "Slip outside and in"],
       parts: ["@duckin", "upper", "hook"],
       how: [
         [
           "Er jabt.",
-          "Mit einer kleinen Drehung aus Knie und Hüfte den Kopf knapp neben seinen Jab bringen (Slip) und dabei ein Schritt hinein – der Blick bleibt bei ihm, die Hände oben.",
+          "Mit einer kleinen Drehung aus Knie und Hüfte den Kopf zur Außenseite seines Jabs bringen (Slip nach außen) und dabei ein Schritt hinein – der Blick bleibt bei ihm, die Hände oben.",
           "Nah an ihm hochkommen: Uppercut und Haken.",
         ],
         [
           "He jabs.",
-          "Slip your head just past his jab with a small turn of knee and hip and step in as you do – your eyes stay on him, hands up.",
+          "Slip your head to the outside of his jab with a small turn of knee and hip and step in as you do – your eyes stay on him, hands up.",
           "Come up close to him: uppercut and hook.",
         ],
       ],

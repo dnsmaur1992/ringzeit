@@ -77,8 +77,8 @@
       lowk: "Schräg nach unten durch den Oberschenkel, das Standbein dreht mit, die Hände oben.",
       side: "Knie anziehen, Ferse vorn, Hüfte eindrehen und gerade durchstoßen.",
       parry: "Mit der offenen Hand kurz zur Seite ablenken – nicht ausholen, nicht greifen.",
-      slip: "Gegen die Gerade: aus den Knien und der Hüfte den Kopf knapp neben die Gerade bringen, Blick nach vorn.",
-      slipx: "Slip nach außen: der Kopf geht außen an seiner Geraden vorbei und bleibt außerhalb seiner Schlaghand.",
+      slip: "Gegen die Gerade: aus Knie und Hüfte den Kopf nach außen neben seinen Schlagarm bringen – weg von seiner anderen Hand, Blick nach vorn.",
+      slipx: "Der Kopf geht außen an seiner Geraden vorbei, und im selben Moment kommt deine Gerade über seinen Arm.",
       duck: "In einer kleinen Rollbewegung unter dem Haken durch: in die Knie, auf der anderen Seite wieder hoch, nicht nach vorn beugen, Hände oben.",
       block: "Den Arm kurz an den Kopf bzw. den Ellbogen an den Körper, Spannung beim Treffer.",
       check: "Das Knie heben und das Schienbein nach außen drehen, der Treffer landet auf dem Schienbein.",
@@ -100,8 +100,8 @@
       lowk: "Diagonally down through the thigh, the standing leg turns along, hands up.",
       side: "Knee up, heel in front, turn the hip in and push straight through.",
       parry: "Deflect briefly to the side with the open hand – no wind-up, no grabbing.",
-      slip: "From knees and hip move the head just beside the straight punch, eyes forward.",
-      slipx: "Slip to the outside, the head stays outside his punching hand.",
+      slip: "Against the straight: from knees and hip move the head to the outside of his punching arm – away from his other hand, eyes forward.",
+      slipx: "The head moves outside past his straight, and at the same moment your straight comes over his arm.",
       duck: "Roll under the hook: into the knees, up again on the other side, don't bend forward, hands up.",
       block: "The arm briefly to the head or the elbow to the body, tense on impact.",
       check: "Lift the knee and turn the shin out, the kick lands on the shin.",
@@ -155,8 +155,7 @@
       const key = x.att + "/" + x.d + (x.d2 ? "/" + x.att2 + "/" + x.d2 : "");
       if (seen.has(key)) return false;
       if ((x.lvl || 0) > lvl || (x.low && !low) || (ka && x.d === "check") || (lim && (KICKS.has(x.att) || x.d === "check")) || !AD_CUE.de[x.att] || !AD_CUE.de[x.d] || (x.d2 && !(AD_CUE.de[x.att2] && AD_CUE.de[x.d2]))) return false;
-      // (Teil 156) every part needs its name and a place in the store – slipx („Slip nach außen, dabei Cross“) is a defence
-      // of the counter table only (no technique of its own): it would break the unit
+      // (Teil 156) every part needs its name and a place in the store (slipx is a technique of its own since Teil 156)
       if (![x.att, x.d, ...(x.d2 ? [x.att2, x.d2] : []), ...x.c].every((y) => TECH[y])) return false;
       seen.add(key);
       return true;

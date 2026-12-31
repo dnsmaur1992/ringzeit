@@ -226,8 +226,8 @@
   }
   /* ---- commands: one list gives the word on the screen and the word that is said ---- */
   const CMD_W = {
-    de: { fwd: "Vor", back: "Zurück", left: "Links", right: "Rechts", stop: "Stopp", sw: "Wechsel", sw2: "Doppelwechsel", fwd2: "Doppelt vor", back2: "Doppelt zurück", slip: "Slip", roll: "Rollen", pfwd: "Nach vorne", pup: "Nach oben", pdown: "Nach unten" },
-    en: { fwd: "Forward", back: "Back", left: "Left", right: "Right", stop: "Stop", sw: "Switch", sw2: "Double switch", fwd2: "Double forward", back2: "Double back", slip: "Slip", roll: "Roll", pfwd: "Punch forward", pup: "Punch up", pdown: "Punch down" },
+    de: { fwd: "Vor", back: "Zurück", left: "Links", right: "Rechts", stop: "Stopp", sw: "Wechsel", sw2: "Doppelwechsel", fwd2: "Doppelt vor", back2: "Doppelt zurück", slip: "Slip nach außen", roll: "Rollen", pfwd: "Nach vorne", pup: "Nach oben", pdown: "Nach unten" },
+    en: { fwd: "Forward", back: "Back", left: "Left", right: "Right", stop: "Stop", sw: "Switch", sw2: "Double switch", fwd2: "Double forward", back2: "Double back", slip: "Slip outside", roll: "Roll", pfwd: "Punch forward", pup: "Punch up", pdown: "Punch down" },
   };
   /* the gap between two commands (seconds) by technique level */
   const CMD_GAP = [

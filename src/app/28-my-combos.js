@@ -34,7 +34,7 @@
       "sided",
     ],
     // (Teil 132) every defence and every footwork element – complete combos
-    def: ["slip", "slipin", "duck", "weave", "roll", "lean", "parry", "block", "cover", "deflect", "check", "jam"],
+    def: ["slip", "slipx", "slipin", "duck", "weave", "roll", "lean", "parry", "block", "cover", "deflect", "check", "jam"],
     move: ["step", "stepin", "stepbk", "angle", "pivot", "swst", "cut", "feint", "fakek", "legup"],
   };
   /* (Teil 132, Betreiber 21.12.2026: „Wenn ich selbst Kombis bauen möchte, kann ich nicht bei allen Techniken zwischen
