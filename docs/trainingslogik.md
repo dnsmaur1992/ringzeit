@@ -982,3 +982,11 @@ Betreiber: „Abtauchen ist mir zu neutral.“ Ab jetzt gibt es zwei klar getren
 - Interne Codes bleiben gleich, alte Sicherungen und Kombis funktionieren unverändert.
 - Sprachclips: zwei neue je Stimme („Abtauchen unter dem Haken“, „Duck under the hook“).
 - Test Teil 132 erwartet den neuen Namen in den Kombi-Wörtern (Begründung: Umbenennung durch den Betreiber; Code `duck` unverändert). Baseline neu geschrieben: nur zwei Hinweistexte („Abwehr Abtauchen“ → „Abwehr Slip“) haben sich geändert.
+
+## Teil 158: Ohne Gürtel (10. Kup) beginnt die Formen-Einheit mit der ersten Form (31.12.2026)
+
+Betreiber: „Ich habe keinen Gürtel bei ITF und auch deshalb den 10. Kup eingetragen. Warum bekomme ich bei Formen als erstes Choong-Moo?“
+
+- Ursache: Die Prüfung vom 10. zum 9. Kup hat keine Form. Die Formen-Einheit fand für den eigenen und den nächsten Grad keine Form und nahm dann die höchste, für die es einen Ablauf gibt – gedacht nur für Dan-Grade.
+- Jetzt: Gibt es für den eigenen, den nächsten oder den Prüfungsgrad keine Form, geht die Einheit den Weg nach oben bis zur ersten Form mit Ablauf – ITF Chon-Ji, WT Taegeuk Il Jang. Nur wenn oben keine mehr kommt (1. Dan, die Dan-Formen haben noch keinen Ablauf), bleibt es bei der höchsten.
+- Unverändert: alle Grade mit eigener Form, die Wiederholungsform, die Technik-Einheiten. Neuer Test Teil 158.
