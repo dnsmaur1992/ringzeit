@@ -11053,7 +11053,8 @@ test("Teil 133 (21.12.2026): combos in the style of a fighter – one tap puts t
   const my = JSON.parse(a.run("JSON.stringify(S.profile.myc)"));
   assert.equal(my.length, 4);
   // (Teil 136: the researched combos of Frazier)
-  assert.deepEqual(my.map((m) => m.name), ["Frazier: Ausweichen, Haken", "Frazier: Pendeln und Haken", "Frazier: Haken Körper, Haken Kopf", "Frazier: Pendeln, Haken, Gerade"]);
+  // (Teil 156: the slip names its side – operator 31.12.2026 „diese Unterscheidung und Definition in der ganzen App“)
+  assert.deepEqual(my.map((m) => m.name), ["Frazier: Slip außen, Haken", "Frazier: Pendeln und Haken", "Frazier: Haken Körper, Haken Kopf", "Frazier: Pendeln, Haken, Gerade"]);
   assert.ok(my.every((m) => m.on));
   assert.deepEqual(my[1].s, [null, "L"]);
   assert.deepEqual(JSON.parse(a.run("JSON.stringify(sides(S.profile.myc[1].c))")), [null, "L"]);
@@ -12610,15 +12611,18 @@ test("Teil 156 (31.12.2026): no neutral „Abtauchen“ – the slip goes agains
   // Betreiber 31.12.2026: „abtauchen entweder das Abtauchen unter Haken (also Rollen) oder Slip gegen Gerade – Abtauchen ist mir zu neutral“
   const a = app();
   a.run("S.profile.lang='de';S.profile.sport='kickboxing';S.profile.sports=['kickboxing'];S.profile.example=false;");
-  assert.equal(a.run("TECH.slip[0]+'|'+TECH.slipin[0]+'|'+TECH.duck[0]"), "Slip|Slip nach innen|Abtauchen unter dem Haken");
+  // (Betreiber: „diese Unterscheidung und Definition in der ganzen App“) the slip always names its side
+  assert.equal(a.run("TECH.slip[0]+'|'+TECH.slipx[0]+'|'+TECH.slipin[0]+'|'+TECH.duck[0]"), "Slip nach außen|Slip nach außen, dabei Cross|Slip nach innen|Abtauchen unter dem Haken");
   assert.equal(a.run("TECH.duck[1]"), "Duck under the hook");
   // no technique, term, cue or fighter text keeps the bare word
   const names = JSON.parse(a.run("JSON.stringify([...Object.values(TECH).map(x=>x[0]),...Object.values(BOXT.TECH||{}).map(x=>x[0])])"));
   assert.ok(!names.some((n) => /^Abtauchen$|Abducken/.test(n)), "a neutral name is left");
-  assert.match(a.run("TERM_TECH.slip[0]"), /^Slip gegen die Gerade/);
+  assert.match(a.run("TERM_TECH.slip[0]"), /^Slip nach außen: gegen die Gerade .*Außenseite seines Schlagarms/);
+  assert.match(a.run("TERM_TECH.slipin[0]"), /^Slip nach innen: .*zwischen seine Arme.*nur mit sofortigem Konter/);
+  assert.ok(a.run("TERM_BASIC.some(r=>r[0]==='Slip nach außen und nach innen'&&/sichere Seite/.test(r[1])&&/nur mit sofortigem Konter/.test(r[1]))"));
   assert.match(a.run("TERM_TECH.duck[0]"), /^Abtauchen unter dem Haken: .*Rollbewegung/);
   assert.match(a.run("AD_CUE.de.duck"), /Rollbewegung unter dem Haken/);
-  assert.match(a.run("AD_CUE.de.slip"), /^Gegen die Gerade/);
+  assert.match(a.run("AD_CUE.de.slip"), /^Gegen die Gerade: .*nach außen/);
   // the figure rolls: down to one side, under, up on the other – two frames, the head goes across
   const f = JSON.parse(a.run("JSON.stringify(cbFrames('duck','L'))"));
   assert.equal(f.length, 2);
@@ -12630,7 +12634,7 @@ test("Teil 156 (31.12.2026): no neutral „Abtauchen“ – the slip goes agains
   const bare = files.flatMap((f) => readFileSync(f, "utf8").split("\n").filter((l) => !/^\s*\/\//.test(l)).flatMap((l) => l.match(/[^.,;:„"(]{0,40}(abtauch|abduck|taucht ab|\bducken)[^.,;“")]{0,40}/gi) || []))
     .filter((x) => !/unter (dem|den|einem) Haken|Haken abtauch/i.test(x));
   assert.deepEqual(bare, []);
-  assert.equal(a.run("ANG_BY.duckin.nm[0]+'|'+ANG_ST.duckin[0]"), "Slip hinein|Slip hinein");
+  assert.equal(a.run("ANG_BY.duckin.nm[0]+'|'+ANG_ST.duckin[0]"), "Slip nach außen und hinein|Slip nach außen und hinein");
 });
 test("Teil 156 (31.12.2026): „Angriff & Abwehr“ – slip the straight, then roll straight the other way under the hook", () => {
   // Betreiber 31.12.2026: „Auch die Kombination nach einem Slip direkt in die andere Richtung zu rollen ist legitim“
@@ -12642,9 +12646,9 @@ test("Teil 156 (31.12.2026): „Angriff & Abwehr“ – slip the straight, then 
   }
   const it = (ph) => `{kind:'round',k:'ad',ph:'${ph}',tp:'norm',cl:1,pa:'jab',pd:'slip',pa2:'hook',pd2:'duck',pc:['hook','cross']}`;
   const r = JSON.parse(a.run(`JSON.stringify(adRoundInfo(${it("def")}))`));
-  assert.equal(r.title, "Slip → Abtauchen unter dem Haken gegen Jab → Haken");
+  assert.equal(r.title, "Slip nach außen → Abtauchen unter dem Haken gegen Jab → Haken");
   assert.match(r.desc, /Gegen die Gerade: .*Dann direkt in die andere Richtung: In einer kleinen Rollbewegung unter dem Haken durch/);
-  assert.match(r.say, /Slip, Abtauchen unter dem Haken$/);
+  assert.match(r.say, /Slip nach außen, Abtauchen unter dem Haken$/);
   // the figure: each attack with its defence in turn, the counter after the roll
   assert.equal(a.run(`adAnimSeq(${it("pair")}).join()`), "jab,slip,hook,duck");
   assert.equal(a.run(`adAnimSeq(${it("ctr")}).join()`), "slip,duck,hook,cross");
@@ -12654,7 +12658,7 @@ test("Teil 156 (31.12.2026): „Angriff & Abwehr“ – slip the straight, then 
   // stored safely; a single pair stays as before
   assert.equal(a.run(`itemBad(${it("def")})`), false);
   assert.equal(a.run(`itemBad(${it("def").replace("'duck'", "'zz'")})`), true);
-  assert.equal(a.run("adRoundInfo({kind:'round',k:'ad',ph:'def',tp:'norm',cl:1,pa:'cross',pd:'slip',pc:['hook']}).title"), "Slip gegen Cross");
+  assert.equal(a.run("adRoundInfo({kind:'round',k:'ad',ph:'def',tp:'norm',cl:1,pa:'cross',pd:'slip',pc:['hook']}).title"), "Slip nach außen gegen Cross");
   // found with it: a pair whose defence is no technique of its own (slipx) broke the unit – no longer picked
   a.run("S.profile.sport='kickboxing';S.profile.sports=['kickboxing'];S.profile.level=2;S.profile.limits=['knee'];");
   assert.ok(JSON.parse(a.run("JSON.stringify(adPairs())")).every((x) => [x.att, x.d, ...x.c].every((y) => a.run(`!!TECH['${y}']`))));
