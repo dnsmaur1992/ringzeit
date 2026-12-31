@@ -29,7 +29,10 @@ export const TECH = {
   knee: ["Knie Körper", "Knee body"],
   // (Teil 156, Betreiber 31.12.2026: „Abtauchen ist mir zu neutral“) the slip goes against the straight punch, ducking under
   // the hook is its own defence (duck: „Abtauchen unter dem Haken“, a small roll)
-  slip: ["Slip", "Slip"],
+  // (Teil 156, Betreiber: „diese Unterscheidung und Definition in der ganzen App“) the slip always names its side: outside
+  // (the safe side, away from his other hand) or inside (between his arms – only with a counter at once)
+  slip: ["Slip nach außen", "Slip outside"],
+  slipx: ["Slip nach außen, dabei Cross", "Slip outside with a cross"],
   step: ["Seitschritt", "Side step"],
   block: ["Block", "Block"],
   // Teil 87 (08.12.2026): what comes before the combination in the tactical foci – no strike, no side
