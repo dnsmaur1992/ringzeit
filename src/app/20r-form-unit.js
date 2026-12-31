@@ -155,6 +155,19 @@
       ids = codes.map((c) => fmSheetId(formTask(st, c))).filter((id) => id && pmBuild(id)),
       order = FM_ORDER[st] || [];
     let main = ids[ids.length - 1] || null;
+    /* (Teil 158, Betreiber 31.12.2026: „Ich habe keinen Gürtel bei ITF und deshalb den 10. Kup eingetragen – warum bekomme
+       ich bei Formen als erstes Choong-Moo?“) below the first form (10th Kup: the exam to the 9th has no form) the next form
+       on the way up – Chon-Ji, Taegeuk Il Jang – and never the highest */
+    if (!main) {
+      const age = ageAt(today());
+      let c = (ex && ex.style === st && ex.code) || tkdGradeOf(st) || null;
+      for (let k = 0; c && k < 12 && !main; k++) {
+        const ft = formTask(st, c),
+          id = ft && fmSheetId(ft);
+        if (id && pmBuild(id)) main = id;
+        else c = TKDT.nextGrade(st, c, age);
+      }
+    }
     // no steps for the form of the grade yet (a Dan form): the highest form there are steps for
     if (!main) main = order.filter((id) => pmBuild(id)).pop() || null;
     if (!main) return null;
