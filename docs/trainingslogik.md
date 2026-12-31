@@ -899,3 +899,53 @@ Auftrag des Betreibers vom 30.12.2026: „Eine Möglichkeit, wo man gezielt nur 
 **Hilfe:** neuer Eintrag „Kann ich gezielt nur Formen üben?“.
 
 **Prüfung:** Baseline unverändert. Neuer Teil-153-Test: Form und ältere Form, Aufbau, Reihenfolge, Prüfungsdurchgang ohne Ansage, keine Dichte-Progression, Abschnitte von Chon-Ji, schwierige Stellen von Won-Hyo, 15/30/45 Minuten, Markieren, Worte, Ansage im Takt, WT, Schalter, Prüfungshinweis, Sicherung, Blatt.
+
+## Teil 154: „Technik & Kondition“ wird „Formen“ und „Angriff & Abwehr“ (31.12.2026)
+
+Auftrag des Betreibers vom 31.12.2026. Er zweifelt die Trainingsform „Technik & Kondition“ allgemein an:
+- im Taekwondo soll sie insgesamt durch „Formen“ ersetzt werden;
+- in Boxen und Kickboxen wird „nur speziell 1 Schlag oder 1 Tritt zusammen mit einer Verteidigung“ geübt;
+- Freigabe: „Ja, Feuer frei“; im Anschluss die Prod-Fassung.
+
+**Grundsatz:** Technik lernt man frisch, Kondition braucht Belastung – beides gemischt ist ein Kompromiss. Die Einheit lernt jetzt, und ein kurzer kampfnaher Abschluss trägt die Kondition, getrennt vom Lernen. So verliert die Woche keine Belastung.
+
+**Was bleibt:** Der Typ-Code C bleibt. Damit bleiben sein Platz im Wochenplan, die Regeln für harte Einheiten, die Last und die Farben gleich. Neu sind Inhalt und Name (`20s-attack-defence.js`):
+- **Taekwondo: „Formen“** – die Formen-Einheit aus Teil 153.
+  - Abschluss erst ab 45 Minuten (45: 6, ab 60: 8 Minuten), damit kürzere Einheiten ihre Zeit für die Teile behalten.
+  - Der Schalter „Nur Formen“ aus Teil 153 entfällt; „Formen“ steht in der Auswahl „Was trainierst du heute?“. Der Prüfungshinweis bleibt.
+- **Kickboxen und Boxen: „Angriff & Abwehr“** – ein Paar aus Angriff und Abwehr mit Konter.
+  - Die Paare kommen aus der Tabelle der Abwehr-&-Konter-Runden (`KB_COUNTER`, `BOXT.BOX_COUNTER`), also mit den bisherigen Regeln: keine Doppeldeckung als Antwort, Low Kicks nur in Kick Light und K1, Stufen. Kinder bekommen kein Checken, Knie-/Knöchel-/Hüft-Einschränkungen keine Tritte und kein Checken.
+  - Je Woche ein Paar; ein Ziel bringt seine Art (Low Kicks → Low Kick/Checken, Headmovement → Kopfbewegung, mehr Kicks/mehr Boxen, Infight).
+  - Runden zu 2 Minuten (ab 75 Minuten 3, Kinder bis 9 Jahre 1:30), 30 s Pause. Reihenfolge: Angriff allein (langsam, Tempo) · Abwehr allein (langsam, Tempo) · Angriff und Abwehr im Wechsel · Abwehr mit Konter (langsam, Tempo) · freie Runde ohne Ansage.
+  - Kurze Einheiten behalten zuerst Konter und freie Runde, dann das Paar, die Abwehr, den Angriff. Lange wiederholen Konter und Paar im Tempo.
+  - Mit Partner wechseln A und B; mit Sack: Angriff am Sack oder als Schattenboxen.
+- **Kampfnaher Abschluss** (`lbl: "fin"`): ein Zirkel aus 3–4 Konditionsübungen (`key: "cond"`, Sätze wie der Konditionszirkel der alten Einheit), 6 Minuten ab 30, 8 ab 45 Minuten. Er ist bewusst keine zweite Rundengruppe, denn der Runden-Timer führt eine Rundengruppe je Einheit.
+- Aufwärmen und Cool-down sind die jeder Einheit (mit Kicker-Beweglichkeit, Vorbereitung auf den Schwerpunkt usw.); die Minuten gehen genau auf.
+- Keine Dichte-Progression (`progressSession` lässt Einheiten mit `cv` aus).
+
+**Ausnahme:** Im 6-Wochen-Block „Kondition für die letzten Runden“ bleibt die alte Technik-&-Kondition-Einheit samt ihren kampfnahen Runden, denn der Block ist genau dafür gewählt. Dort heißt sie weiter so. Tests, die diesen Baustein prüfen, rufen ihn mit `opts.tk` auf.
+
+**Namen:**
+- `typeLbl()`: In Plan und Auswahl richtet sich der Name nach der Sportart (der Einheit bzw. der Hauptsportart).
+- Eine Einheit und ein Eintrag im Verlauf behalten, was sie waren (`cv: "fm" | "ad"`; ohne `cv`: „Technik & Kondition“).
+- `t("types").C` folgt der Hauptsportart; Kürzel „FRM“/„A+D“, Symbol 🥋/🛡️.
+
+**Ansage:**
+- In jeder Runde sagt der Timer im Takt den Angriff, die Abwehr gegen ihn, im Wechsel das Paar oder die Abwehr mit Konter (`cmdOf` → `"ad"`, `adTick`).
+- Die Rundenansage setzt sich aus aufgenommenen Teilen zusammen (Phase, Tempo, Techniken bzw. Form und Abschnitt).
+- 38 neue Teile je Stimme aufgenommen (`build_voice.py --missing`, die bestehenden Clips bleiben Byte für Byte). Das englische Paket liegt damit bei 11,16 MB; die Grenze im Test ist begründet auf 11,5 MB angehoben, wie in Teil 113 (es wird einmal je Stimmen-Version geladen).
+
+**Planlogik 9:** Geplante, nicht begonnene C-Einheiten werden einmal neu gebaut.
+
+**Hilfe:** neuer Eintrag „Was ist „Angriff & Abwehr“?“, der Eintrag zu den Formen ist angepasst; der Onboarding-Text für Taekwondo sagt „Technik, Formen und Sparring“.
+
+**Prüfung:**
+- Baseline neu geschrieben. Begründung: Nur die C-Einheiten ändern sich, wie beauftragt.
+- Angepasste Tests, jeweils begründet:
+  - Tests des alten Bausteins bekommen `opts.tk`, denn sie prüfen weiter die Einheit des Ausdauer-Blocks.
+  - Die 15-Minuten-Express-Einheit gilt nicht für C, weil C jetzt eine eigene Kurzform hat.
+  - Teil 153 prüft die Formen-Einheit als C mit 60 Minuten, der Schalter-Test ist entfallen.
+  - Planlogik 9.
+  - Grenze des englischen Sprachpakets auf 11,5 MB.
+- Neuer Teil-154-Test.
+
