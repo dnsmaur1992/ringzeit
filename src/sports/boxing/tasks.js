@@ -15,7 +15,7 @@ export const BOX_TASKS = [
   },
   {
     id: "bx_counter", sport: "boxing", light: true, lvl: 1,
-    de: ["Konter nach Meiden", "A greift an, B meidet (Abtauchen, Parieren) und kontert sofort. Nach 3–5 Aktionen tauschen.", "Stell dir einen Angriff vor: meiden, dann sofort kontern."],
+    de: ["Konter nach Meiden", "A greift an, B meidet (Slip, Abtauchen unter dem Haken, Parieren) und kontert sofort. Nach 3–5 Aktionen tauschen.", "Stell dir einen Angriff vor: meiden, dann sofort kontern."],
     en: ["Counter after slipping", "A attacks, B slips or parries and counters straight away. Swap every 3–5 exchanges.", "Picture an attack: slip or parry, then counter straight away."],
   },
   {
