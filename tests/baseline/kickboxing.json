@@ -9084,11 +9084,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -9099,11 +9100,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -9114,11 +9116,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -9129,11 +9132,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -9144,11 +9148,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -9159,11 +9164,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -9174,11 +9180,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -9189,11 +9196,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -9204,11 +9212,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -9219,11 +9228,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -9234,11 +9244,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -9249,11 +9260,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -9264,11 +9276,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -9326,7 +9339,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -9335,8 +9348,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -12869,11 +12882,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -12884,11 +12898,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -12899,11 +12914,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -12914,11 +12930,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -12929,11 +12946,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -12944,11 +12962,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -12959,11 +12978,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -12974,11 +12994,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -12989,11 +13010,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -13004,11 +13026,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -13019,11 +13042,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -13034,11 +13058,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -13049,11 +13074,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -13111,7 +13137,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -13120,8 +13146,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -16499,10 +16525,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -16515,10 +16541,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -16531,10 +16557,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -16547,10 +16573,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -16563,10 +16589,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -16579,10 +16605,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -16595,10 +16621,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -16611,10 +16637,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -16627,10 +16653,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -16643,10 +16669,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -16659,10 +16685,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -16675,10 +16701,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -16691,10 +16717,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -16753,7 +16779,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Slip – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -16763,7 +16789,7 @@
       "cv": "ad",
       "ad": {
        "a": "cross",
-       "d": "step"
+       "d": "slip"
       },
       "progression": {
        "v": 1,
@@ -19800,10 +19826,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -19816,10 +19842,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -19832,10 +19858,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -19848,10 +19874,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -19864,10 +19890,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -19880,10 +19906,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -19896,10 +19922,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -19912,10 +19938,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -19928,10 +19954,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -19944,10 +19970,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -19960,10 +19986,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -19976,10 +20002,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -19992,10 +20018,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -20054,7 +20080,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Slip – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -20064,7 +20090,7 @@
       "cv": "ad",
       "ad": {
        "a": "cross",
-       "d": "step"
+       "d": "slip"
       },
       "progression": {
        "v": 1,
@@ -23300,12 +23326,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -23316,12 +23342,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -23332,12 +23358,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -23348,12 +23374,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -23364,12 +23390,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -23380,12 +23406,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -23396,12 +23422,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -23412,12 +23438,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -23428,12 +23454,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -23444,12 +23470,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -23460,12 +23486,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -23476,12 +23502,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -23492,12 +23518,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -23555,7 +23581,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Abtauchen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Haken und die Abwehr Abtauchen unter dem Haken – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -23564,8 +23590,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "hook",
+       "d": "duck"
       },
       "progression": {
        "v": 1,
@@ -27106,12 +27132,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -27122,12 +27148,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -27138,12 +27164,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -27154,12 +27180,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -27170,12 +27196,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -27186,12 +27212,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -27202,12 +27228,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -27218,12 +27244,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -27234,12 +27260,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -27250,12 +27276,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -27266,12 +27292,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -27282,12 +27308,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -27298,12 +27324,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "hook",
+          "pd": "duck",
           "pc": [
-           "hookb",
+           "cross",
            "hook",
-           "round"
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -27361,7 +27387,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Abtauchen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Haken und die Abwehr Abtauchen unter dem Haken – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -27370,8 +27396,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "hook",
+       "d": "duck"
       },
       "progression": {
        "v": 1,
@@ -30809,11 +30835,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -30824,11 +30851,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -30839,11 +30867,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -30854,11 +30883,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -30869,11 +30899,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -30884,11 +30915,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -30899,11 +30931,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -30914,11 +30947,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -30929,11 +30963,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -30944,11 +30979,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -30959,11 +30995,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -30974,11 +31011,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -30989,11 +31027,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -31051,7 +31090,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -31060,8 +31099,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -34753,11 +34792,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -34768,11 +34808,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -34783,11 +34824,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -34798,11 +34840,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -34813,11 +34856,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -34828,11 +34872,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -34843,11 +34888,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -34858,11 +34904,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -34873,11 +34920,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -34888,11 +34936,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -34903,11 +34952,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -34918,11 +34968,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -34933,11 +34984,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -34995,7 +35047,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -35004,8 +35056,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -38339,11 +38391,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -38354,11 +38407,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -38369,11 +38423,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -38384,11 +38439,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -38399,11 +38455,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -38414,11 +38471,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -38429,11 +38487,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -38444,11 +38503,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -38459,11 +38519,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -38520,7 +38581,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -38529,8 +38590,8 @@
       "min": 45,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -41311,11 +41372,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -41326,11 +41388,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -41341,11 +41404,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -41356,11 +41420,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -41371,11 +41436,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -41386,11 +41452,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -41401,11 +41468,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -41416,11 +41484,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -41431,11 +41500,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -41492,7 +41562,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -41501,8 +41571,8 @@
       "min": 45,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -44475,10 +44545,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -44491,10 +44561,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -44507,10 +44577,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -44523,10 +44593,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -44539,10 +44609,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -44555,10 +44625,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -44571,10 +44641,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -44587,10 +44657,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -44603,10 +44673,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -44619,10 +44689,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -44635,10 +44705,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -44651,10 +44721,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -44667,10 +44737,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -44729,7 +44799,7 @@
        }
       ],
       "notes": [
-       "Attack & defence: today Cross and the defence Side step – first each on its own, then as a pair, then with a counter, free at the end. Then a short fight-like finish.",
+       "Attack & defence: today Cross and the defence Slip – first each on its own, then as a pair, then with a counter, free at the end. Then a short fight-like finish.",
        "With a partner: A attacks, B defends, swap after 5 repetitions. Controlled, the defence matters more than the power.",
        "At the end a short fight-like finish – the conditioning of this unit, apart from the learning."
       ],
@@ -44739,7 +44809,7 @@
       "cv": "ad",
       "ad": {
        "a": "cross",
-       "d": "step"
+       "d": "slip"
       },
       "progression": {
        "v": 1,
@@ -48166,10 +48236,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -48182,10 +48252,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -48198,10 +48268,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -48214,10 +48284,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -48230,10 +48300,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -48246,10 +48316,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -48262,10 +48332,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -48278,10 +48348,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -48294,10 +48364,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -48310,10 +48380,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -48326,10 +48396,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -48342,10 +48412,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -48358,10 +48428,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -48420,7 +48490,7 @@
        }
       ],
       "notes": [
-       "Attack & defence: today Cross and the defence Side step – first each on its own, then as a pair, then with a counter, free at the end. Then a short fight-like finish.",
+       "Attack & defence: today Cross and the defence Slip – first each on its own, then as a pair, then with a counter, free at the end. Then a short fight-like finish.",
        "With a partner: A attacks, B defends, swap after 5 repetitions. Controlled, the defence matters more than the power.",
        "At the end a short fight-like finish – the conditioning of this unit, apart from the learning."
       ],
@@ -48430,7 +48500,7 @@
       "cv": "ad",
       "ad": {
        "a": "cross",
-       "d": "step"
+       "d": "slip"
       },
       "progression": {
        "v": 1,
@@ -51820,11 +51890,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -51835,11 +51906,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -51850,11 +51922,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -51865,11 +51938,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -51880,11 +51954,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -51895,11 +51970,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -51910,11 +51986,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -51925,11 +52002,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -51940,11 +52018,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -51955,11 +52034,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -51970,11 +52050,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -51985,11 +52066,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -52047,7 +52129,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen.",
        "Schwerpunkt Beweglichkeit · Kick-Mobilität: kontrollierte Bewegung statt Schwung."
@@ -52057,8 +52139,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -55606,11 +55688,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -55621,11 +55704,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -55636,11 +55720,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -55651,11 +55736,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -55666,11 +55752,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -55681,11 +55768,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -55696,11 +55784,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -55711,11 +55800,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -55726,11 +55816,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -55741,11 +55832,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -55756,11 +55848,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -55771,11 +55864,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -55833,7 +55927,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen.",
        "Schwerpunkt Beweglichkeit · Kick-Mobilität: kontrollierte Bewegung statt Schwung."
@@ -55843,8 +55937,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -59297,10 +59391,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -59313,10 +59407,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -59329,10 +59423,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -59345,10 +59439,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -59361,10 +59455,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -59377,10 +59471,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -59393,10 +59487,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -59409,10 +59503,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -59425,10 +59519,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -59441,10 +59535,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -59457,10 +59551,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -59473,10 +59567,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -59489,10 +59583,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -59551,7 +59645,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Slip – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -59561,7 +59655,7 @@
       "cv": "ad",
       "ad": {
        "a": "cross",
-       "d": "step"
+       "d": "slip"
       },
       "progression": {
        "v": 1,
@@ -63024,10 +63118,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -63040,10 +63134,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "atk",
@@ -63056,10 +63150,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -63072,10 +63166,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "def",
@@ -63088,10 +63182,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -63104,10 +63198,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -63120,10 +63214,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -63136,10 +63230,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -63152,10 +63246,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -63168,10 +63262,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "pair",
@@ -63184,10 +63278,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "ctr",
@@ -63200,10 +63294,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -63216,10 +63310,10 @@
           "kind": "round",
           "k": "ad",
           "pa": "cross",
-          "pd": "step",
+          "pd": "slip",
           "pc": [
-           "jab",
-           "cross",
+           "hookb",
+           "hook",
            "round"
           ],
           "ph": "free",
@@ -63278,7 +63372,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Slip – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -63288,7 +63382,7 @@
       "cv": "ad",
       "ad": {
        "a": "cross",
-       "d": "step"
+       "d": "slip"
       },
       "progression": {
        "v": 1,
@@ -66205,11 +66299,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -66219,11 +66314,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -66233,11 +66329,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -66289,7 +66386,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen.",
        "Wenig-Zeit-Modus: nur das Wesentliche – eigenes Körpergewicht (Sandsack oder Klimmzugstange, falls gewählt), kein Partner, alle Kicks auf Körperhöhe, Aufwärmen in voller Länge."
       ],
@@ -66298,8 +66395,8 @@
       "min": 30,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -68722,11 +68819,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -68736,11 +68834,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -68750,11 +68849,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -68806,7 +68906,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen.",
        "Wenig-Zeit-Modus: nur das Wesentliche – eigenes Körpergewicht (Sandsack oder Klimmzugstange, falls gewählt), kein Partner, alle Kicks auf Körperhöhe, Aufwärmen in voller Länge."
       ],
@@ -68815,8 +68915,8 @@
       "min": 30,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -71669,11 +71769,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -71684,11 +71785,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -71699,11 +71801,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -71714,11 +71817,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -71729,11 +71833,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -71744,11 +71849,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -71759,11 +71865,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -71774,11 +71881,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -71789,11 +71897,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -71804,11 +71913,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -71819,11 +71929,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -71834,11 +71945,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -71849,11 +71961,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -71911,7 +72024,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Low Kick Oberschenkel und die Abwehr Checken – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Slip – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -71920,8 +72033,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "lowk",
-       "d": "check"
+       "a": "cross",
+       "d": "slip"
       },
       "progression": {
        "v": 1,
@@ -75396,11 +75509,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -75411,11 +75525,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -75426,11 +75541,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -75441,11 +75557,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -75456,11 +75573,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -75471,11 +75589,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -75486,11 +75605,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -75501,11 +75621,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -75516,11 +75637,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -75531,11 +75653,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -75546,11 +75669,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -75561,11 +75685,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -75576,11 +75701,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "lowk",
-          "pd": "check",
+          "pa": "cross",
+          "pd": "slip",
           "pc": [
-           "cross",
-           "lowk"
+           "hookb",
+           "hook",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -75638,7 +75764,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Low Kick Oberschenkel und die Abwehr Checken – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Slip – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -75647,8 +75773,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "lowk",
-       "d": "check"
+       "a": "cross",
+       "d": "slip"
       },
       "progression": {
        "v": 1,
@@ -79056,11 +79182,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -79071,11 +79198,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -79086,11 +79214,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -79101,11 +79230,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -79116,11 +79246,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -79131,11 +79262,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -79146,11 +79278,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -79161,11 +79294,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -79176,11 +79310,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -79191,11 +79326,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -79206,11 +79342,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -79221,11 +79358,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -79236,11 +79374,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -79298,7 +79437,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -79307,8 +79446,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
@@ -82768,11 +82907,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -82783,11 +82923,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -82798,11 +82939,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -82813,11 +82955,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -82828,11 +82971,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -82843,11 +82987,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -82858,11 +83003,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -82873,11 +83019,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -82888,11 +83035,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -82903,11 +83051,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -82918,11 +83067,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -82933,11 +83083,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -82948,11 +83099,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "cross",
+          "pd": "step",
           "pc": [
            "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -83010,7 +83162,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Cross und die Abwehr Seitschritt – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -83019,8 +83171,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "cross",
+       "d": "step"
       },
       "progression": {
        "v": 1,
