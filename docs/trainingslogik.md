@@ -964,3 +964,19 @@ Auftrag des Betreibers vom 31.12.2026: „Mir fehlen die Animationen bei Angriff
 - Neu bewegt: „Slip nach außen, dabei Cross“ (`slipx`). Damit hat jede Technik der Abwehr-&-Konter-Paare ihre Bewegung, das prüft der Test.
 - **Prüfung:** Baseline unverändert (nur Darstellung). Neuer Teil-155-Test.
 
+
+## Teil 156: „Abtauchen“ eindeutig – Slip gegen die Gerade, Abtauchen unter dem Haken (31.12.2026)
+
+Betreiber: „Abtauchen ist mir zu neutral.“ Ab jetzt gibt es zwei klar getrennte Abwehren:
+
+- **Slip** (`slip`, früher „Abtauchen“): gegen die Gerade den Kopf mit einer kleinen Drehung aus Knie und Hüfte knapp neben die Schlaglinie bringen. `slipin` heißt „Slip nach innen“.
+- **Abtauchen unter dem Haken** (`duck`, früher „Abducken“): eine kleine Rollbewegung aus den Knien unter dem Haken oder hohen Kick durch und auf der anderen Seite wieder hoch. Die Figur rollt jetzt sichtbar (zwei Bilder: runter zur einen Seite, unten durch, hoch auf der anderen).
+- Angepasst: Technik-Namen (de/en), Begriffserklärungen, Hinweise bei „Angriff & Abwehr“, Tipps, Partneraufgabe im Boxen, Kämpfer-Kombis (kurz „durchrollen“, damit die Namen ≤ 40 Zeichen bleiben, z. B. Masato „Durchrollen, Haken, Körper“).
+- Nachgezogen (Betreiber: „überall, wo es um Abtauchen geht, trennen auf Rollen und Slippen“): alle freien Texte. Gegen die Gerade heißt es jetzt „slippen“, unter dem Haken „abtauchen unter dem Haken“ bzw. „durchrollen“, die Schulterrolle heißt „Schulterrolle“. Betroffen: Kämpfer-Stile und -Übungen (Boxen und Kickboxen), Trainingsschwerpunkte, Tipps, Sandsack-Hinweis, Fehlerbilder der Begriffe, der Hinweis zu „Slip nach außen“. Die Winkel-Übung „Abtauchen hinein“ geht unter dem Jab hindurch – sie heißt jetzt „Slip hinein“, Text und Figur slippen seitlich statt tief abzutauchen.
+- „Angriff & Abwehr“ (Betreiber: „Auch die Kombination nach einem Slip direkt in die andere Richtung zu rollen ist legitim“): zwei neue Paarungen mit zwei Angriffen und zwei Abwehren – Jab → Haken (ab Grundlage+) und Cross → Haken (ab Fortgeschritten): erst die Gerade slippen, dann direkt in die andere Richtung unter dem Haken durchrollen, Konter Haken → Cross. Nur in dieser Einheit, nicht in den Konter-Tabellen der anderen Einheiten. Titel, Hinweise, Ansagen und Animation zeigen beide Abwehren („Slip → Abtauchen unter dem Haken gegen Jab → Haken“; im Paar Jab, Slip, Haken, Durchrollen). Die Figur rollt von der Slip-Seite zur anderen Seite.
+- Dabei gefunden: Die Paarung „Slip nach außen, dabei Cross“ (`slipx`) ist keine eigene Technik und hätte die Einheit ab Fortgeschritten mit Knie-, Sprunggelenk- oder Hüftgrenze abbrechen lassen. Sie wird nicht mehr gewählt.
+- Baseline neu geschrieben: Mit den neuen Paarungen dreht die Wochen-Rotation weiter, nur die Einheiten „Angriff & Abwehr“ (C-gym) zeigen eine andere Paarung. Test Teil 154 lässt dafür die Paarungen aus beiden Tabellen zu.
+- Bewusst geblieben: „herausducken“ in der Selbstverteidigung (Befreiung aus einer Umklammerung, keine Abwehr gegen Schläge) und „Pendeln“ als eigene Technik.
+- Interne Codes bleiben gleich, alte Sicherungen und Kombis funktionieren unverändert.
+- Sprachclips: zwei neue je Stimme („Abtauchen unter dem Haken“, „Duck under the hook“).
+- Test Teil 132 erwartet den neuen Namen in den Kombi-Wörtern (Begründung: Umbenennung durch den Betreiber; Code `duck` unverändert). Baseline neu geschrieben: nur zwei Hinweistexte („Abwehr Abtauchen“ → „Abwehr Slip“) haben sich geändert.
