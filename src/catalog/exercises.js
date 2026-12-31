@@ -1114,7 +1114,7 @@ const X = [
     "plyo",
     "Federn und Slippen",
     "Bounce and slip",
-    "Locker federn. Auf Kommando am gedachten Schlag vorbei slippen, bei einer angesagten Technik direkt kontern, danach sofort zurück ins Federn.",
+    "Locker federn. Auf Kommando am gedachten Schlag nach außen vorbei slippen, bei einer angesagten Technik direkt kontern, danach sofort zurück ins Federn.",
     "Bounce lightly. On command slip past an imagined punch, counter at once when a technique is called, then straight back into the bounce.",
     "",
     "gho",
