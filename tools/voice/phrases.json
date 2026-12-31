@@ -5392,16 +5392,8 @@
    "Skippings mit Schlägen",
    ""
   ],
-  "slip": [
-   "Slip",
-   ""
-  ],
   "slip & step außen": [
    "Slip & Step außen",
-   ""
-  ],
-  "slip hinein": [
-   "Slip hinein",
    ""
   ],
   "slip nach außen": [
@@ -5410,6 +5402,10 @@
   ],
   "slip nach außen gegen einen gedachten angriff": [
    "Slip nach außen gegen einen gedachten Angriff",
+   ""
+  ],
+  "slip nach außen und hinein": [
+   "Slip nach außen und hinein",
    ""
   ],
   "slip nach innen": [
@@ -10682,20 +10678,12 @@
    "Sliding step",
    ""
   ],
-  "slip": [
-   "Slip",
-   ""
-  ],
   "slip & counter": [
    "Slip & counter",
    ""
   ],
   "slip & step outside": [
    "Slip & step outside",
-   ""
-  ],
-  "slip in": [
-   "Slip in",
    ""
   ],
   "slip inside": [
@@ -10712,6 +10700,10 @@
   ],
   "slip outside against an imagined attack": [
    "Slip outside against an imagined attack",
+   ""
+  ],
+  "slip outside and in": [
+   "Slip outside and in",
    ""
   ],
   "slip outside with a cross": [
