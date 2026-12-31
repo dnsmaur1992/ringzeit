@@ -27,7 +27,9 @@ export const TECH = {
   sweep: ["Fußfeger", "Foot sweep"],
   lowk: ["Low Kick Oberschenkel", "Low kick thigh"],
   knee: ["Knie Körper", "Knee body"],
-  slip: ["Abtauchen", "Slip"],
+  // (Teil 156, Betreiber 31.12.2026: „Abtauchen ist mir zu neutral“) the slip goes against the straight punch, ducking under
+  // the hook is its own defence (duck: „Abtauchen unter dem Haken“, a small roll)
+  slip: ["Slip", "Slip"],
   step: ["Seitschritt", "Side step"],
   block: ["Block", "Block"],
   // Teil 87 (08.12.2026): what comes before the combination in the tactical foci – no strike, no side
@@ -54,8 +56,8 @@ export const TECH = {
   swround: ["Switch-Roundhouse Körper (gewechseltes Bein)", "Switch roundhouse body (switched leg)"],
   /* Teil 132 (Betreiber 21.12.2026: „Baue auch alle Defensiv- und Fußarbeitselemente dazu, ich möchte komplette Kombis
      erstellen“) – only for own combos: the generated combos never pick them (no movement rule, 08g-flow.js) */
-  slipin: ["Abtauchen nach innen", "Slip inside"],
-  duck: ["Abducken", "Duck"],
+  slipin: ["Slip nach innen", "Slip inside"],
+  duck: ["Abtauchen unter dem Haken", "Duck under the hook"],
   weave: ["Pendeln", "Bob and weave"],
   roll: ["Schulterrolle", "Shoulder roll"],
   lean: ["Zurücklehnen", "Lean back"],
