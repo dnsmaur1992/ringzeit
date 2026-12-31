@@ -949,3 +949,18 @@ Auftrag des Betreibers vom 31.12.2026. Er zweifelt die Trainingsform „Technik 
   - Grenze des englischen Sprachpakets auf 11,5 MB.
 - Neuer Teil-154-Test.
 
+## Teil 155: Animationen bei „Angriff & Abwehr“ (31.12.2026)
+
+Auftrag des Betreibers vom 31.12.2026: „Mir fehlen die Animationen bei Angriff und Abwehr – bitte auch für die Verteidigungen.“
+
+- Jede Runde zeigt, was sie übt, als bewegte Figur der Kombinationen (`adAnimHtml`, die Figur aus `19b-motion.js`, `data-cmb`):
+  - Angriff allein: der Angriff;
+  - Abwehr allein: die Abwehr;
+  - Angriff und Abwehr: beide nacheinander;
+  - Abwehr mit Konter: die Abwehr, dann der Konter;
+  - freie Runde: die ganze Kette.
+- Darunter stehen der Name der Technik des Moments und die Chips, die mitlaufen.
+- Im Trainingsmodus zeigt die Runde die Figur kompakt (ohne Chips); die Bewegtbild-Schleife wird nach jedem Aufbau des Vollbilds angestoßen.
+- Neu bewegt: „Slip nach außen, dabei Cross“ (`slipx`). Damit hat jede Technik der Abwehr-&-Konter-Paare ihre Bewegung, das prüft der Test.
+- **Prüfung:** Baseline unverändert (nur Darstellung). Neuer Teil-155-Test.
+
