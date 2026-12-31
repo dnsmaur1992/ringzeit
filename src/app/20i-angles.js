@@ -19,7 +19,8 @@
     side: ["Seitschritt raus", "Side step out"],
     // (Teil 106: getting into close range)
     in: ["Schritt hinein", "Step in"],
-    duckin: ["Abtauchen hinein", "Duck in"],
+    // (Teil 156: against his jab it is a slip, not ducking – Betreiber „trennen auf Rollen und Slippen“)
+    duckin: ["Slip hinein", "Slip in"],
     parry: ["Parieren", "Parry"],
     land: ["Kick-Fuß vorne absetzen", "Land the kicking foot forward"],
     // (Teil 113: low kicks)
@@ -437,17 +438,17 @@
       lvl: 1,
       opp: "jab",
       lim: ["knee", "back"],
-      nm: ["Abtauchen hinein", "Duck in"],
+      nm: ["Slip hinein", "Slip in"],
       parts: ["@duckin", "upper", "hook"],
       how: [
         [
           "Er jabt.",
-          "In die Knie unter seinem Jab hindurch und dabei ein Schritt hinein – der Blick bleibt bei ihm, die Hände oben.",
+          "Mit einer kleinen Drehung aus Knie und Hüfte den Kopf knapp neben seinen Jab bringen (Slip) und dabei ein Schritt hinein – der Blick bleibt bei ihm, die Hände oben.",
           "Nah an ihm hochkommen: Uppercut und Haken.",
         ],
         [
           "He jabs.",
-          "Bend the knees under his jab and step in as you do – your eyes stay on him, hands up.",
+          "Slip your head just past his jab with a small turn of knee and hip and step in as you do – your eyes stay on him, hands up.",
           "Come up close to him: uppercut and hook.",
         ],
       ],
@@ -455,8 +456,8 @@
       gain: ["Sein Angriff ist dein Weg hinein.", "His attack is your way in."],
       fr: [
         [0, 0.6, AA(90, 84), AB()],
-        [1, 0.42, AA(98, 84, 0, { low: 1, lean: [3, -3] }), AB(150, 84, 180, { lh: 1 })],
-        [1, 0.42, AA(110, 86, 0, { low: 0.6 }), AB()],
+        [1, 0.42, AA(98, 84, 0, { low: 0.4, lean: [3, -8] }), AB(150, 84, 180, { lh: 1 })],
+        [1, 0.42, AA(110, 86, 0, { low: 0.3, lean: [2, -5] }), AB()],
         [2, 0.32, AA(112, 86, 0, { ru: 1 }), AB()],
         [2, 0.32, AA(112, 86, 0, { lk: 1 }), AB(150, 84, 175)],
         [2, 0.3, AA(112, 86), AB(150, 84, 172)],

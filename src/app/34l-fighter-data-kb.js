@@ -178,7 +178,7 @@
       w: [["Mit einer Kick-Finte in die Boxdistanz.", "Into boxing range with a kick feint."], ["Ausweichen und sofort mit einer Serie antworten.", "Evade and answer at once with a flurry."], ["Kicks in Kombinationen einbauen, nicht einzeln.", "Build kicks into combinations, not alone."]],
       dr: [
         { n: ["Finte und rein", "Feint and in"], s: ["Auf „Finte“ Kick antäuschen, dann Jab, Gerade, Haken.", "On “feint” fake a kick, then jab, straight, hook."], p: ["B hält Distanz, A täuscht einen Kick an; reagiert B, ist A mit Jab, Gerade, Haken drin.", "B keeps his distance, A fakes a kick; when B reacts, A is in with jab, straight, hook."] },
-        { n: ["Unter dem Schwinger durch", "Under the swing"], s: ["Abducken, Haken, Gerade zum Körper.", "Duck, hook, straight to the body."], p: ["B schwingt mit der Pratze langsam einen weiten Haken, A taucht ab und kontert mit Haken und Körpergerade.", "B slowly swings a wide hook with the mitt, A ducks under and counters with hook and body straight."], pc: 1 },
+        { n: ["Unter dem Schwinger durch", "Under the swing"], s: ["Unter dem Haken abtauchen, Haken, Gerade zum Körper.", "Duck, hook, straight to the body."], p: ["B schwingt mit der Pratze langsam einen weiten Haken, A rollt unter dem Haken durch und kontert mit Haken und Körpergerade.", "B slowly swings a wide hook with the mitt, A ducks under and counters with hook and body straight."], pc: 1 },
       ],
       tp: [["Locker auf den Füßen.", "Light on your feet."], ["Finte – und rein.", "Feint – and in."], ["Ausweichen ist erst die Hälfte.", "Evading is only half of it."]],
     },

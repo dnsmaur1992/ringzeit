@@ -1700,7 +1700,7 @@
     slip: ["Slip nach außen", "Slip outside"],
     slipx: ["Slip nach außen, dabei Cross", "Slip outside with a cross"],
     slipin: ["Slip nach innen, dabei Haken über den Jab", "Slip inside with a hook over the jab"],
-    duck: ["Abducken", "Duck"],
+    duck: ["Abtauchen unter dem Haken", "Duck under the hook"],
     block: ["Aktiv blocken (in den Schlag lehnen)", "Active block (lean into it)"],
     deflect: ["Ableiten", "Deflect"],
     check: ["Checken (Schienbein-Block)", "Check (shin block)"],

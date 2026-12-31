@@ -19,6 +19,8 @@
       lbl: { kickboxing: "Angriff & Abwehr", boxing: "Angriff & Abwehr", taekwondo: "Formen" },
       old: "Technik & Kondition",
       code: { kickboxing: "A+A", boxing: "A+A", taekwondo: "FRM" },
+      then1: "Dann: ",
+      then2: "Dann direkt in die andere Richtung: ",
       note: (a, d) => `Angriff & Abwehr: heute ${a} und die Abwehr ${d} – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.`,
       noteP: "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
       fin: "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen.",
@@ -40,6 +42,8 @@
       lbl: { kickboxing: "Attack & defence", boxing: "Attack & defence", taekwondo: "Forms" },
       old: "Technique & conditioning",
       code: { kickboxing: "A+D", boxing: "A+D", taekwondo: "FRM" },
+      then1: "Then: ",
+      then2: "Then straight the other way: ",
       note: (a, d) => `Attack & defence: today ${a} and the defence ${d} – first each on its own, then as a pair, then with a counter, free at the end. Then a short fight-like finish.`,
       noteP: "With a partner: A attacks, B defends, swap after 5 repetitions. Controlled, the defence matters more than the power.",
       fin: "At the end a short fight-like finish – the conditioning of this unit, apart from the learning.",
@@ -73,9 +77,9 @@
       lowk: "Schräg nach unten durch den Oberschenkel, das Standbein dreht mit, die Hände oben.",
       side: "Knie anziehen, Ferse vorn, Hüfte eindrehen und gerade durchstoßen.",
       parry: "Mit der offenen Hand kurz zur Seite ablenken – nicht ausholen, nicht greifen.",
-      slip: "Aus den Knien und der Hüfte den Kopf knapp neben die Gerade bringen, Blick nach vorn.",
-      slipx: "Nach außen abtauchen, der Kopf bleibt außerhalb seiner Schlaghand.",
-      duck: "Unter dem Haken durch in die Knie, nicht nach vorn beugen, Hände oben.",
+      slip: "Gegen die Gerade: aus den Knien und der Hüfte den Kopf knapp neben die Gerade bringen, Blick nach vorn.",
+      slipx: "Slip nach außen: der Kopf geht außen an seiner Geraden vorbei und bleibt außerhalb seiner Schlaghand.",
+      duck: "In einer kleinen Rollbewegung unter dem Haken durch: in die Knie, auf der anderen Seite wieder hoch, nicht nach vorn beugen, Hände oben.",
       block: "Den Arm kurz an den Kopf bzw. den Ellbogen an den Körper, Spannung beim Treffer.",
       check: "Das Knie heben und das Schienbein nach außen drehen, der Treffer landet auf dem Schienbein.",
       deflect: "Mit dem Unterarm den Tritt zur Seite schieben, schräg raus aus der Linie.",
@@ -98,7 +102,7 @@
       parry: "Deflect briefly to the side with the open hand – no wind-up, no grabbing.",
       slip: "From knees and hip move the head just beside the straight punch, eyes forward.",
       slipx: "Slip to the outside, the head stays outside his punching hand.",
-      duck: "Under the hook into the knees, don't bend forward, hands up.",
+      duck: "Roll under the hook: into the knees, up again on the other side, don't bend forward, hands up.",
       block: "The arm briefly to the head or the elbow to the body, tense on impact.",
       check: "Lift the knee and turn the shin out, the kick lands on the shin.",
       deflect: "Push the kick aside with the forearm, step diagonally off the line.",
@@ -128,18 +132,32 @@
     return cLbl(sport || (typeof mainSport === "function" ? mainSport() : "kickboxing"), ds);
   }
   /* the pairs: from the evade & counter table of the sport, as the evade rounds filter them */
+  /* (Teil 156, Betreiber 31.12.2026: „Auch die Kombination nach einem Slip direkt in die andere Richtung zu rollen ist
+     legitim“) two attacks in a row and two defences: he jabs (or throws the cross) and follows with the lead hook – slip the
+     straight, then roll under the hook straight the other way and answer. Only here, not in the counter lists of the
+     other units. */
+  const AD_SEQ = [
+    { att: "jab", att2: "hook", d: "slip", d2: "duck", c: ["hook", "cross"], lvl: 1 },
+    { att: "cross", att2: "hook", d: "slip", d2: "duck", c: ["hook", "cross"], lvl: 2 },
+  ];
+  const adAs = (it) => [it.pa, ...(it.pa2 ? [it.pa2] : [])],
+    adDs = (it) => [it.pd, ...(it.pd2 ? [it.pd2] : [])],
+    adNm = (l) => l.map((x) => techNm(x)).join(" → ");
   function adPairs() {
     const box = isBox(),
-      src = box ? BOXT.BOX_COUNTER : KB_COUNTER,
+      src = [...(box ? BOXT.BOX_COUNTER : KB_COUNTER), ...AD_SEQ],
       lvl = techniqueLevel(),
       ka = kidAge() != null,
       low = ["kl", "k1"].includes(discOf()),
       lim = kneeAnk() || hipLim(),
       seen = new Set();
     return src.filter((x) => {
-      const key = x.att + "/" + x.d;
+      const key = x.att + "/" + x.d + (x.d2 ? "/" + x.att2 + "/" + x.d2 : "");
       if (seen.has(key)) return false;
-      if ((x.lvl || 0) > lvl || (x.low && !low) || (ka && x.d === "check") || (lim && (KICKS.has(x.att) || x.d === "check")) || !AD_CUE.de[x.att] || !AD_CUE.de[x.d]) return false;
+      if ((x.lvl || 0) > lvl || (x.low && !low) || (ka && x.d === "check") || (lim && (KICKS.has(x.att) || x.d === "check")) || !AD_CUE.de[x.att] || !AD_CUE.de[x.d] || (x.d2 && !(AD_CUE.de[x.att2] && AD_CUE.de[x.d2]))) return false;
+      // (Teil 156) every part needs its name and a place in the store – slipx („Slip nach außen, dabei Cross“) is a defence
+      // of the counter table only (no technique of its own): it would break the unit
+      if (![x.att, x.d, ...(x.d2 ? [x.att2, x.d2] : []), ...x.c].every((y) => TECH[y])) return false;
       seen.add(key);
       return true;
     });
@@ -163,7 +181,7 @@
   /* the rounds: weights as in the form unit – what fits the time, in the order of learning */
   function adRounds(N, p, partner) {
     const L = [],
-      add = (w, it) => L.push({ w, it: { kind: "round", k: "ad", pa: p.att, pd: p.d, pc: p.c.slice(0, 3), ...it } });
+      add = (w, it) => L.push({ w, it: { kind: "round", k: "ad", pa: p.att, pd: p.d, ...(p.d2 ? { pa2: p.att2, pd2: p.d2 } : {}), pc: p.c.slice(0, 3), ...it } });
     add(3, { ph: "atk", tp: "slow", cl: 1 });
     add(4, { ph: "atk", tp: "norm", cl: 1 });
     add(2, { ph: "def", tp: "slow", cl: 1 });
@@ -213,35 +231,39 @@
       N = Math.max(3, Math.floor(((mins - fin) * 60 + AD_B) / (w + AD_B))),
       items = adRounds(N, p, partner).map((it) => (eq.includes("bag") ? { ...it, bag: 1 } : it)),
       f = adFinish(fin, loc, eq.filter((x) => x !== "partner"), used),
-      notes = [T.note(techNm(p.att), techNm(p.d)), ...(partner ? [T.noteP] : []), ...(f ? [T.fin] : [])];
-    return { blocks: [{ key: "main", lbl: "ad", min: Math.ceil((items.length * (w + AD_B) - AD_B) / 60), rounds: true, w, b: AD_B, items }, ...(f ? [f] : [])], notes, cv: "ad", meta: { ad: { a: p.att, d: p.d } } };
+      notes = [T.note(adNm([p.att, ...(p.att2 ? [p.att2] : [])]), adNm([p.d, ...(p.d2 ? [p.d2] : [])])), ...(partner ? [T.noteP] : []), ...(f ? [T.fin] : [])];
+    return { blocks: [{ key: "main", lbl: "ad", min: Math.ceil((items.length * (w + AD_B) - AD_B) / 60), rounds: true, w, b: AD_B, items }, ...(f ? [f] : [])], notes, cv: "ad", meta: { ad: { a: p.att, d: p.d, ...(p.d2 ? { a2: p.att2, d2: p.d2 } : {}) } } };
   }
   /* the title and text of a round of „Angriff & Abwehr“ */
   function adRoundInfo(it) {
     const T = adT(),
       lg = S.profile.lang === "de" ? "de" : "en",
-      a = techNm(it.pa),
-      d = techNm(it.pd),
+      a = adNm(adAs(it)),
+      d = adNm(adDs(it)),
+      cue = (l, th) => l.map((x, k) => (k ? th : "") + (AD_CUE[lg][x] || "")).join(" "),
       c = (it.pc || []).map((x) => techNm(x)).join(" · "),
       slow = it.tp === "slow",
       tp = it.ph === "free" ? "" : ` · ${T.tp[slow ? "slow" : "norm"]}`;
     let title, desc;
-    if (it.ph === "atk") (title = T.atkT(a)), (desc = T.atkD(AD_CUE[lg][it.pa] || "", slow, it.bag));
-    else if (it.ph === "def") (title = T.defT(d, a)), (desc = T.defD(AD_CUE[lg][it.pd] || "", slow));
+    if (it.ph === "atk") (title = T.atkT(a)), (desc = T.atkD(cue(adAs(it), T.then1), slow, it.bag));
+    else if (it.ph === "def") (title = T.defT(d, a)), (desc = T.defD(cue(adDs(it), T.then2), slow));
     else if (it.ph === "pair") (title = T.pairT(a, d)), (desc = T.pairD(it.pt));
     else if (it.ph === "ctr") (title = T.ctrT(d, c)), (desc = T.ctrD(it.pt, slow));
     else (title = T.freeT(a, d)), (desc = T.freeD(it.pt));
     const label = T.ph[it.ph] + tp,
       // the call at the start of the round: parts the recorded voice has – the phase, the tempo, the techniques
-      w1 = (x) => comboWords([x]),
-      sayT = it.ph === "atk" ? w1(it.pa) : it.ph === "def" ? w1(it.pd) : it.ph === "pair" ? `${w1(it.pa)}. ${w1(it.pd)}` : it.ph === "ctr" ? `${w1(it.pd)}. ${comboWords(it.pc || [])}` : "";
+      w1 = (l) => l.map((x) => comboWords([x])).join(", "),
+      sayT = it.ph === "atk" ? w1(adAs(it)) : it.ph === "def" ? w1(adDs(it)) : it.ph === "pair" ? `${w1(adAs(it))}. ${w1(adDs(it))}` : it.ph === "ctr" ? `${w1(adDs(it))}. ${comboWords(it.pc || [])}` : "";
     return { title, desc, label, svg: adAnimHtml(it), say: [T.ph[it.ph] + (it.ph === "free" ? "" : `, ${T.tp[slow ? "slow" : "norm"]}`), sayT].filter(Boolean).join(". ") };
   }
   /* the voice in a round of „Angriff & Abwehr“: the attack, the defence (with the attack it answers), the pair in turn,
      the defence with its counter – again and again at the tempo of the round; the free round stays silent */
   function adTick(tm, it) {
-    const say1 = (x) => comboWords([x]),
-      slow = it.tp === "slow";
+    const say1 = (l) => l.map((x) => comboWords([x])).join(", "),
+      slow = it.tp === "slow",
+      A = adAs(it),
+      D = adDs(it),
+      dbl = D.length > 1 ? 1 : 0;
     if (tm.adR !== tm.round) {
       tm.adR = tm.round;
       tm.adK = 0;
@@ -249,18 +271,18 @@
     }
     if (tm.left > tm.adNext || tm.left <= 2 || (tm.left >= 9 && tm.left <= 11)) return;
     let show, speak, gap;
-    if (it.ph === "atk") (show = techNm(it.pa)), (speak = say1(it.pa)), (gap = slow ? 4 : 2);
-    else if (it.ph === "def") (show = `${techNm(it.pa)} → ${techNm(it.pd)}`), (speak = `${say1(it.pa)} – ${say1(it.pd)}`), (gap = slow ? 5 : 3);
+    if (it.ph === "atk") (show = adNm(A)), (speak = say1(A)), (gap = (slow ? 4 : 2) + dbl);
+    else if (it.ph === "def") (show = `${adNm(A)} → ${adNm(D)}`), (speak = `${say1(A)} – ${say1(D)}`), (gap = (slow ? 5 : 3) + dbl);
     else if (it.ph === "pair") {
       const mine = tm.adK % 2 === 0;
-      show = mine ? techNm(it.pa) : `${techNm(it.pa)} → ${techNm(it.pd)}`;
-      speak = mine ? say1(it.pa) : `${say1(it.pa)} – ${say1(it.pd)}`;
-      gap = slow ? 4 : 3;
+      show = mine ? adNm(A) : `${adNm(A)} → ${adNm(D)}`;
+      speak = mine ? say1(A) : `${say1(A)} – ${say1(D)}`;
+      gap = (slow ? 4 : 3) + dbl;
     } else if (it.ph === "ctr") {
       const pc = it.pc || [];
-      show = [techNm(it.pd), ...pc.map((x) => techNm(x))].join(" · ");
-      speak = `${say1(it.pd)}, ${comboWords(pc)}`;
-      gap = (slow ? 5 : 3) + Math.max(0, pc.length - 1);
+      show = [...D, ...pc].map((x) => techNm(x)).join(" · ");
+      speak = `${say1(D)}, ${comboWords(pc)}`;
+      gap = (slow ? 5 : 3) + Math.max(0, pc.length - 1) + dbl;
     } else return;
     tm.adK++;
     tm.cmdTxt = tm.cmdLast = show;
@@ -274,11 +296,15 @@
      named below and marked in the chips. */
   function adAnimSeq(it) {
     const pc = (it.pc || []).filter((x) => TECH[x]);
-    if (it.ph === "atk") return [it.pa];
-    if (it.ph === "def") return [it.pd];
-    if (it.ph === "pair") return [it.pa, it.pd];
-    if (it.ph === "ctr") return [it.pd, ...pc];
-    return [it.pa, it.pd, ...pc];
+    // (two attacks: each with its defence in turn – jab, slip, hook, roll under it)
+    const A = adAs(it),
+      D = adDs(it),
+      pr = A.flatMap((x, k) => [x, D[k] || D[D.length - 1]]);
+    if (it.ph === "atk") return A;
+    if (it.ph === "def") return D;
+    if (it.ph === "pair") return pr;
+    if (it.ph === "ctr") return [...D, ...pc];
+    return [...pr, ...pc];
   }
   function adAnimHtml(it) {
     const c = adAnimSeq(it).filter((x) => TECH[x]);

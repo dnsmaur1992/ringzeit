@@ -246,8 +246,12 @@
       // (Teil 155) slip to the outside with the cross at the same time (an answer of „Angriff & Abwehr“)
       case "slipx":
         return [{ q: { h: [119, 55], s: [118, 72], p: [114, 104], w: [162, 60], ea: [0, 1], W: [134, 50] }, d: 0.24, hold: 0.16 }];
+      // (Teil 156) under the hook: a small roll – down, under, up on the other side
       case "duck":
-        return [{ q: { h: [127, 64], s: [121, 84], p: [114, 114], w: [131, 70], W: [141, 73] }, d: 0.24, hold: 0.12 }];
+        return [
+          { q: { h: [131, 63], s: [124, 83], p: [115, 113], w: [134, 69], W: [144, 72] }, d: 0.2 },
+          { q: { h: [123, 66], s: [119, 85], p: [114, 115], w: [129, 71], W: [139, 74] }, d: 0.2, hold: 0.1 },
+        ];
       case "weave":
         return [
           { q: { h: [133, 64], s: [125, 84], p: [116, 114], w: [136, 70], W: [146, 73] }, d: 0.22 },

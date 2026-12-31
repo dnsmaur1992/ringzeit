@@ -1299,7 +1299,7 @@
       bagmLim: "Wegen deiner Einschränkung höchstens „Mehr Sack“ – viele Sackrunden belasten Hand und Schulter.",
       bagAt: {
         dist: "Am Sandsack: Mit dem Jab den Abstand messen, rein, Kombination, wieder raus.",
-        evade: "Am Sandsack: Vor der Kombination abtauchen oder pendeln, dann kontern.",
+        evade: "Am Sandsack: Vor der Kombination eine gedachte Gerade slippen oder unter einem gedachten Haken durchrollen, dann kontern.",
         angle: "Am Sandsack: Nach der Kombination seitlich raus und den Sack umkreisen.",
         foot: "Am Sandsack: In Bewegung bleiben, den Sack umkreisen und aus der Bewegung treffen.",
       },

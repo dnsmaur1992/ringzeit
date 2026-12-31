@@ -572,7 +572,7 @@
     },
     {
       b: 1,
-      de: "Kopfbewegung braucht einen Grund: Stell dir den Jab des Gegners vor, dann erst abtauchen oder wegpendeln.",
+      de: "Kopfbewegung braucht einen Grund: Stell dir den Jab des Gegners vor, dann erst slippen – oder seinen Haken, dann erst darunter durchrollen.",
       en: "Head movement needs a reason: picture the opponent's jab first, then slip or roll away.",
     },
     {
@@ -582,7 +582,7 @@
     },
     {
       b: 1,
-      de: "Wer meidet, kontert: Nach dem Abtauchen sofort mit Cross oder Körperhaken antworten und wieder aus der Linie gehen.",
+      de: "Wer meidet, kontert: Nach dem Slip oder dem Abtauchen unter dem Haken sofort mit Cross oder Körperhaken antworten und wieder aus der Linie gehen.",
       en: "Slip, then counter: after the slip answer straight away with a cross or body hook and leave the line again.",
     },
     {
