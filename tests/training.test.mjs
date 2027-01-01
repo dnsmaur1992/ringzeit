@@ -12556,7 +12556,8 @@ test("Teil 154 (31.12.2026): „Technik & Kondition“ becomes „Formen“ (tae
   a.run("S.profile.disc='lc';");
   for (let k = 0; k < 6; k++) assert.ok(!JSON.parse(a.run(`JSON.stringify(adPick(iso(addDays(parse('2027-01-04'),${k * 7}))))`)).low);
   a.run("S.profile.disc='k1';S.profile.sfoc={k:'lowk',start:'2027-01-01'};");
-  assert.equal(JSON.parse(a.run("JSON.stringify(adPick('2027-01-06'))")).att, "lowk");
+  // (Teil 160/161: the low kick focus counts every low kick – the calf kick too; the week now runs Monday to Sunday)
+  assert.ok(["lowk", "lowki", "calf"].includes(JSON.parse(a.run("JSON.stringify(adPick('2027-01-06'))")).att));
   a.run("S.profile.sfoc=null;");
   // the voice in the rounds: the attack, the defence against it, the counter after the defence
   const call = (ph) => a.run(`(()=>{const out=[],keep=cmdSay;cmdSay=(c)=>out.push(c.speak);const it={kind:'round',k:'ad',ph:'${ph}',tp:'norm',cl:1,pa:'jab',pd:'parry',pc:['cross']};const tm={round:1,left:120};for(let l=120;l>100;l--){tm.left=l;adTick(tm,it);}cmdSay=keep;return out.slice(0,3).join(' | ')})()`);
@@ -12697,7 +12698,9 @@ test("Teil 159 (01.01.2027): the fighter of the focus chooses attack, defence an
   // the counter from his combos where one goes on after that defence (Petrosyan: step back – hook; before Teil 160 block –
   // jab, cross: the new kick pair „Sidekick → Schritt zurück“ fits his footwork and his combos better)
   const pet = weeks.map((ds) => pick("kickboxing", "Giorgio Petrosyan", ds)).find((p) => p.d === "stepbk");
-  assert.deepEqual([pet.att, pet.c, pet.fc], ["side", ["hook"], 1]);
+  // (Teil 161: also the new pair „High Kick → Schritt zurück“ – either kick, the counter from his combo stays)
+  assert.ok(["side", "roundh"].includes(pet.att));
+  assert.deepEqual([pet.c, pet.fc], [["hook"], 1]);
   // without a fighter as before (the same weekly rotation)
   assert.equal(pick("boxing", null).sf, undefined);
   assert.equal(JSON.stringify(pick("boxing", null)), a.run("(()=>{S.profile.sfoc=null;delete S.profile.sfF;return JSON.stringify(adPick('2027-01-05'))})()"));
@@ -12767,4 +12770,34 @@ test("Teil 160 (01.01.2027): every fighter of boxing and kickboxing – with the
       assert.ok(r.some((x) => x[2] > 0), `${sp} ${d}: ${n} nothing of his`);
     }
   }
+});
+test("Teil 161 (01.01.2027): Bill Wallace – his kind of defence first, the lead leg, a new footwork answer to the high kick, weeks from Monday", () => {
+  // Betreiber 01.01.2027 mit Bildschirmfotos („Ich habe Bill Wallace – warum diese Übungen?“: High Kick hinten → Doppeldeckung)
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.example=false;S.profile.birthYear=1992;S.profile.sport='kickboxing';S.profile.sports=['kickboxing'];S.profile.disc='lc';S.profile.level=2;S.profile.limits=['knee'];S.profile.sfoc={k:'highk',start:'2026-12-28'};S.profile.sfF='Bill Wallace';");
+  const ps = ["2026-12-29", "2027-01-05", "2027-01-12", "2027-01-19"].map((ds) => JSON.parse(a.run(`JSON.stringify(adPick('${ds}'))`)));
+  // footwork only (no double cover, no lean), the high kick of his focus comes, the side kick too
+  assert.ok(ps.every((p) => ["step", "stepbk", "angle", "pivot"].includes(p.d)), JSON.stringify(ps));
+  assert.ok(ps.some((p) => p.att === "roundh" && p.d === "stepbk") && ps.some((p) => p.att === "side"));
+  // his kicks with the lead leg: chips, figure and voice say „vorne“ / V
+  assert.deepEqual(JSON.parse(a.run("JSON.stringify([...adFighter('Bill Wallace').lk].sort())")), ["hookk", "round", "roundh", "side"]);
+  const s = JSON.parse(a.run("(()=>{S.sessions={};return JSON.stringify(buildSession('2027-01-05','C','gym',['bag'],{sport:'kickboxing',min:60}))})()"));
+  const its = s.blocks.find((b) => b.rounds).items,
+    info = (ph) => JSON.parse(a.run(`JSON.stringify(adRoundInfo(${JSON.stringify(its.find((i) => i.ph === ph))}))`));
+  assert.deepEqual(its[0].lk, ["roundh", "round"]);
+  assert.match(info("atk").say, /High Kick Kopf vorne$/);
+  assert.match(info("atk").svg, /data-nm="High Kick Kopf · V"/);
+  assert.match(info("ctr").say, /Jab, Cross, Roundhouse Körper vorne$/);
+  assert.equal(a.run(`itemBad(${JSON.stringify(its[0])})`), false);
+  assert.equal(a.run(`itemBad(${JSON.stringify({ ...its[0], lk: ["zz"] })})`), true);
+  // a fighter who kicks with both legs keeps the usual side (Aerts: high kick rear and lead)
+  assert.ok(!a.run("adFighter('Peter Aerts').lk.has('roundh')"));
+  // without a fighter no side is set
+  a.run("S.profile.sfoc=null;delete S.profile.sfF;");
+  assert.equal(JSON.parse(a.run("JSON.stringify(adPick('2027-01-05'))")).lk, undefined);
+  // the week of the rotation runs Monday to Sunday: Monday 4.1. and Sunday 10.1. the same pair, Sunday 3.1. the week before
+  const k = (ds) => a.run(`(p=>p.att+p.d)(adPick('${ds}'))`);
+  assert.equal(k("2027-01-04"), k("2027-01-10"));
+  assert.equal(k("2027-01-07"), k("2027-01-06"));
+  assert.notEqual(k("2027-01-03"), k("2027-01-04"));
 });
