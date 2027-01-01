@@ -25,9 +25,10 @@
      played through Web Audio instead (see clipSay); elsewhere the system voice as before */
   // (Teil 84) the built-in voice everywhere; the iPhone voice steps in where a part has no recording (not with „Musik hat Vorrang“)
   const voiceOn = () => S.profile.voice !== false && (musicTraining() ? clipVoiceOk() : clipVoiceOk() || canSpeak());
-  function comboWords(c) {
+  // (Teil 161) ov: sides a caller sets (the fighter's lead-leg kicks in „Angriff & Abwehr“)
+  function comboWords(c, ov) {
     const lg = S.profile.lang,
-      sd = sides(c),
+      sd = sides(c, ov),
       sp = SPEAK[lg];
     return c
       .map((x, i) => {

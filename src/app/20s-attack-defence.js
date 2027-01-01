@@ -155,10 +155,14 @@
     { att: "side", d: "stepbk", c: ["jab", "cross", "round"], lvl: 1 },
     { att: "calf", d: "check", c: ["cross", "lowk"], lvl: 1, low: 1 },
     { att: "roundh", d: "lean", c: ["cross", "round"], lvl: 2 },
+    // (Teil 161) the footwork answer to the high kick: out of his reach and straight back in
+    { att: "roundh", d: "stepbk", c: ["jab", "cross", "round"], lvl: 1 },
   ];
   const adAs = (it) => [it.pa, ...(it.pa2 ? [it.pa2] : [])],
     adDs = (it) => [it.pd, ...(it.pd2 ? [it.pd2] : [])],
-    adNm = (l) => l.map((x) => techNm(x)).join(" → ");
+    adNm = (l) => l.map((x) => techNm(x)).join(" → "),
+    // (Teil 161) the fighter's lead-leg kicks: their side for chips, figure and voice
+    adOv = (it, c) => (it.lk ? c.map((x) => (it.lk.includes(x) ? "L" : null)) : undefined);
   function adPairs() {
     const box = isBox(),
       src = [...(box ? BOXT.BOX_COUNTER : KB_COUNTER), ...AD_SEQ, ...(box ? [] : AD_KICK)],
@@ -207,7 +211,16 @@
   function adFighter(n) {
     const sp = typeof fdSport === "function" ? fdSport(n) : null,
       F = sp && STY_F[sp] ? STY_F[sp].find((f) => f.n === n) : null;
-    return F ? { F, cbs: fdPool(n, "shadow").map((c) => c[0]) } : null;
+    if (!F) return null;
+    /* (Teil 161, Betreiber 01.01.2027 with Bill Wallace: „Warum diese Übungen“) his kicking leg: a kick he only throws with
+       the lead leg in his combos (all of them, the limits do not matter for the side) – the same kick high or to the body
+       too (round/roundh) */
+    const L = new Set(),
+      R = new Set();
+    for (const [c, sd] of STY_CB[n] || []) c.forEach((x, i) => KICKS.has(x) && sd && (sd[i] === "L" ? L : sd[i] === "R" ? R : new Set()).add(x));
+    const lk = new Set([...L].filter((x) => !R.has(x)));
+    for (const [a, b] of [["round", "roundh"], ["roundh", "round"]]) if (lk.has(a) && !R.has(b)) lk.add(b);
+    return { F, cbs: fdPool(n, "shadow").map((c) => c[0]), lk };
   }
   function adFit(p, fi) {
     const { F, cbs } = fi,
@@ -258,6 +271,12 @@
     // (Teil 160) with a fighter the goal of his focus counts in his rating (+3) instead of filtering first – a filter left
     // one single pair for the whole focus (low kick focus in K1: only low kick → check) or pairs that do not fit him
     if (by && !fi && pool.some(by)) pool = pool.filter(by);
+    // (Teil 161) with a fighter the defence keeps to his kind (head movement, guard, footwork) while there are at least two
+    // such pairs – the goal of his focus and the rest of his rating then choose among them (Wallace: no double cover)
+    if (fi && AD_FAM[fi.F.a]) {
+      const fp = pool.filter((p) => [p.d, ...(p.d2 ? [p.d2] : [])].some((d) => AD_FAM[fi.F.a].has(d)));
+      if (fp.length >= 2) pool = fp;
+    }
     if (fi) {
       const sc = pool.map((p) => adFit(p, fi) + (by && by(p) ? 3 : 0)),
         best = Math.max(...sc);
@@ -269,7 +288,8 @@
         pool = pool.filter((p, k) => keep.has(k));
       }
     }
-    const wk = Math.floor(Math.round(new Date(ds + "T12:00:00").getTime() / 864e5) / 7);
+    // (Teil 161) the week of the rotation from Monday to Sunday (the day count starts on a Thursday, 1.1.1970)
+    const wk = Math.floor((Math.round(new Date(ds + "T12:00:00").getTime() / 864e5) + 3) / 7);
     // (Teil 160) kickboxing without a goal or fighter of its own: a week with a kick to attack, a week with the hands
     if (!fi && !by && !isBox()) {
       const kk = pool.filter((x) => KICKS.has(x.att)),
@@ -281,13 +301,15 @@
     }
     const p = pool[wk % pool.length];
     if (!fi) return p;
-    const fc = adFc(p, fi);
-    return { ...p, ...(fc ? { c: fc, fc: 1 } : {}), sf: n };
+    const fc = adFc(p, fi),
+      c = fc || p.c,
+      lk = [...new Set([p.att, ...(p.att2 ? [p.att2] : []), ...c].filter((x) => fi.lk.has(x)))];
+    return { ...p, ...(fc ? { c: fc, fc: 1 } : {}), sf: n, ...(lk.length ? { lk } : {}) };
   }
   /* the rounds: weights as in the form unit – what fits the time, in the order of learning */
   function adRounds(N, p, partner) {
     const L = [],
-      add = (w, it) => L.push({ w, it: { kind: "round", k: "ad", pa: p.att, pd: p.d, ...(p.d2 ? { pa2: p.att2, pd2: p.d2 } : {}), pc: p.c.slice(0, 3), ...(p.sf ? { sf: p.sf } : {}), ...it } });
+      add = (w, it) => L.push({ w, it: { kind: "round", k: "ad", pa: p.att, pd: p.d, ...(p.d2 ? { pa2: p.att2, pd2: p.d2 } : {}), pc: p.c.slice(0, 3), ...(p.sf ? { sf: p.sf } : {}), ...(p.lk ? { lk: p.lk } : {}), ...it } });
     add(3, { ph: "atk", tp: "slow", cl: 1 });
     add(4, { ph: "atk", tp: "norm", cl: 1 });
     add(2, { ph: "def", tp: "slow", cl: 1 });
@@ -360,14 +382,14 @@
     if (it.sf && (it.ph === "ctr" || it.ph === "free") && typeof fdKnown === "function" && fdKnown(it.sf)) desc += ` ${fdT().styleOf(it.sf)}.`;
     const label = T.ph[it.ph] + tp,
       // the call at the start of the round: parts the recorded voice has – the phase, the tempo, the techniques
-      w1 = (l) => l.map((x) => comboWords([x])).join(", "),
-      sayT = it.ph === "atk" ? w1(adAs(it)) : it.ph === "def" ? w1(adDs(it)) : it.ph === "pair" ? `${w1(adAs(it))}. ${w1(adDs(it))}` : it.ph === "ctr" ? `${w1(adDs(it))}. ${comboWords(it.pc || [])}` : "";
+      w1 = (l) => l.map((x) => comboWords([x], adOv(it, [x]))).join(", "),
+      sayT = it.ph === "atk" ? w1(adAs(it)) : it.ph === "def" ? w1(adDs(it)) : it.ph === "pair" ? `${w1(adAs(it))}. ${w1(adDs(it))}` : it.ph === "ctr" ? `${w1(adDs(it))}. ${comboWords(it.pc || [], adOv(it, it.pc || []))}` : "";
     return { title, desc, label, svg: adAnimHtml(it), say: [T.ph[it.ph] + (it.ph === "free" ? "" : `, ${T.tp[slow ? "slow" : "norm"]}`), sayT].filter(Boolean).join(". ") };
   }
   /* the voice in a round of „Angriff & Abwehr“: the attack, the defence (with the attack it answers), the pair in turn,
      the defence with its counter – again and again at the tempo of the round; the free round stays silent */
   function adTick(tm, it) {
-    const say1 = (l) => l.map((x) => comboWords([x])).join(", "),
+    const say1 = (l) => l.map((x) => comboWords([x], adOv(it, [x]))).join(", "),
       slow = it.tp === "slow",
       A = adAs(it),
       D = adDs(it),
@@ -389,7 +411,7 @@
     } else if (it.ph === "ctr") {
       const pc = it.pc || [];
       show = [...D, ...pc].map((x) => techNm(x)).join(" · ");
-      speak = `${say1(D)}, ${comboWords(pc)}`;
+      speak = `${say1(D)}, ${comboWords(pc, adOv(it, pc))}`;
       gap = (slow ? 5 : 3) + Math.max(0, pc.length - 1) + dbl;
     } else return;
     tm.adK++;
@@ -418,7 +440,7 @@
     const c = adAnimSeq(it).filter((x) => TECH[x]);
     if (!c.length) return "";
     const L = S.profile.lang === "de",
-      sd = sides(c),
+      sd = sides(c, adOv(it, c)),
       nm = c.map((x, i) => (sd[i] ? techNm(x) + " · " + sideLbl(sd[i]) : techNm(x)));
     return `<div class="cbanim adanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}" data-nm="${esc(nm.join("|"))}" role="img" aria-label="${esc((L ? "Animation: " : "Animation: ") + c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, true)}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c, sd)}</div>`;
   }
