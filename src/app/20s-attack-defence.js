@@ -78,6 +78,7 @@
       roundh: "Standbein weit aufdrehen, Hüfte über das Knie, schnell zurück.",
       lowk: "Schräg nach unten durch den Oberschenkel, das Standbein dreht mit, die Hände oben.",
       side: "Knie anziehen, Ferse vorn, Hüfte eindrehen und gerade durchstoßen.",
+      calf: "Mit dem Schienbein tief gegen seine Wade, die Hüfte dreht mit, die Hände oben.",
       parry: "Mit der offenen Hand kurz zur Seite ablenken – nicht ausholen, nicht greifen.",
       slip: "Gegen die Gerade: aus Knie und Hüfte den Kopf nach außen neben seinen Schlagarm bringen – weg von seiner anderen Hand, Blick nach vorn.",
       slipx: "Der Kopf geht außen an seiner Geraden vorbei, und im selben Moment kommt deine Gerade über seinen Arm.",
@@ -89,6 +90,8 @@
       roll: "Unter der Geraden über die Schulter abrollen, der Blick bleibt beim Gegner.",
       angle: "Ein V-Schritt schräg nach vorn außen, du stehst neben seiner Linie.",
       lean: "Kurz zurücklehnen, das Gewicht auf den hinteren Fuß – dann sofort wieder vor.",
+      cover: "Beide Unterarme eng an den Kopf, die Ellbogen zusammen, leicht in den Kick hinein – nicht wegdrehen, der Blick bleibt beim Gegner.",
+      stepbk: "Mit einem kurzen Schritt zurück knapp aus seiner Reichweite, die Hände oben – sofort wieder vor, wenn sein Bein unten ist.",
     },
     en: {
       jab: "Straight out of the shoulder, the fist turns at the end, the rear hand stays at the chin.",
@@ -101,6 +104,7 @@
       roundh: "Turn the standing foot wide, hip over the knee, quickly back.",
       lowk: "Diagonally down through the thigh, the standing leg turns along, hands up.",
       side: "Knee up, heel in front, turn the hip in and push straight through.",
+      calf: "The shin low against his calf, the hip turns with it, hands up.",
       parry: "Deflect briefly to the side with the open hand – no wind-up, no grabbing.",
       slip: "Against the straight: from knees and hip move the head to the outside of his punching arm – away from his other hand, eyes forward.",
       slipx: "The head moves outside past his straight, and at the same moment your straight comes over his arm.",
@@ -112,6 +116,8 @@
       roll: "Roll under the straight over the shoulder, the eyes stay on him.",
       angle: "A V-step diagonally forward and out, you stand beside his line.",
       lean: "Lean back briefly, the weight on the rear foot – then forward again at once.",
+      cover: "Both forearms tight to the head, elbows together, slightly into the kick – don't turn away, eyes stay on the opponent.",
+      stepbk: "A short step back just out of his reach, hands up – forward again at once when his leg is down.",
     },
   };
   /* the name of C: by the sport of the unit; in the stamina block (and a done unit without cv) the old unit */
@@ -142,21 +148,33 @@
     { att: "jab", att2: "hook", d: "slip", d2: "duck", c: ["hook", "cross"], lvl: 1 },
     { att: "cross", att2: "hook", d: "slip", d2: "duck", c: ["hook", "cross"], lvl: 2 },
   ];
+  /* (Teil 160, Betreiber 01.01.2027: „Gibt es auch Kicks bei Angriff und Verteidigung? Habe das bisher nur mit Jab und
+     Cross gesehen“) more kicks to attack and to defend – kickboxing only, only in this unit */
+  const AD_KICK = [
+    { att: "roundh", d: "cover", c: ["cross", "hook", "round"], lvl: 1 },
+    { att: "side", d: "stepbk", c: ["jab", "cross", "round"], lvl: 1 },
+    { att: "calf", d: "check", c: ["cross", "lowk"], lvl: 1, low: 1 },
+    { att: "roundh", d: "lean", c: ["cross", "round"], lvl: 2 },
+  ];
   const adAs = (it) => [it.pa, ...(it.pa2 ? [it.pa2] : [])],
     adDs = (it) => [it.pd, ...(it.pd2 ? [it.pd2] : [])],
     adNm = (l) => l.map((x) => techNm(x)).join(" → ");
   function adPairs() {
     const box = isBox(),
-      src = [...(box ? BOXT.BOX_COUNTER : KB_COUNTER), ...AD_SEQ],
+      src = [...(box ? BOXT.BOX_COUNTER : KB_COUNTER), ...AD_SEQ, ...(box ? [] : AD_KICK)],
       lvl = techniqueLevel(),
       ka = kidAge() != null,
       low = ["kl", "k1"].includes(discOf()),
       lim = kneeAnk() || hipLim(),
+      // (Teil 160) the limits as everywhere in the app (fdWhy, own combos): the knee keeps the safe kicks (no low kicks,
+      // knees, jumping or spinning ones), the hip also no high kicks – before Teil 160 every kick attack went with a limit
+      bad = (y) => (kneeAnk() && RISKY.has(y)) || (hipLim() && (RISKY.has(y) || HIGHK.has(y))) || !discOk(y) || (ka && ADV.has(y)),
       seen = new Set();
-    return src.filter((x) => {
+    // a counter ends before a kick the limits do not allow
+    return src.map((x) => (x.c.some(bad) ? { ...x, c: x.c.slice(0, x.c.findIndex(bad)) } : x)).filter((x) => {
       const key = x.att + "/" + x.d + (x.d2 ? "/" + x.att2 + "/" + x.d2 : "");
       if (seen.has(key)) return false;
-      if ((x.lvl || 0) > lvl || (x.low && !low) || (ka && x.d === "check") || (lim && (KICKS.has(x.att) || x.d === "check")) || !AD_CUE.de[x.att] || !AD_CUE.de[x.d] || (x.d2 && !(AD_CUE.de[x.att2] && AD_CUE.de[x.d2]))) return false;
+      if ((x.lvl || 0) > lvl || (x.low && !low) || (ka && x.d === "check") || (lim && x.d === "check") || !x.c.length || [x.att, ...(x.att2 ? [x.att2] : [])].some(bad) || !AD_CUE.de[x.att] || !AD_CUE.de[x.d] || (x.d2 && !(AD_CUE.de[x.att2] && AD_CUE.de[x.d2]))) return false;
       // (Teil 156) every part needs its name and a place in the store (slipx is a technique of its own since Teil 156)
       if (![x.att, x.d, ...(x.d2 ? [x.att2, x.d2] : []), ...x.c].every((y) => TECH[y])) return false;
       seen.add(key);
@@ -227,17 +245,21 @@
     if (!pool.length) return null;
     const g = typeof sfOn === "function" ? sfOn(ds) : null,
       by = {
-        lowk: (x) => x.att === "lowk",
+        // (Teil 160) every low kick, and the high kick focus of its own
+        lowk: (x) => ["lowk", "lowki", "calf"].includes(x.att),
+        highk: (x) => HIGHK.has(x.att),
         head: (x) => SF_HEAD_D.has(x.d),
         kicks: (x) => KICKS.has(x.att),
         hands: (x) => !KICKS.has(x.att),
         inf: (x) => ["hook", "hookb", "upper"].includes(x.att),
       }[g];
-    if (by && pool.some(by)) pool = pool.filter(by);
     const n = typeof fighterNow === "function" ? fighterNow(ds) : null,
       fi = n ? adFighter(n) : null;
+    // (Teil 160) with a fighter the goal of his focus counts in his rating (+3) instead of filtering first – a filter left
+    // one single pair for the whole focus (low kick focus in K1: only low kick → check) or pairs that do not fit him
+    if (by && !fi && pool.some(by)) pool = pool.filter(by);
     if (fi) {
-      const sc = pool.map((p) => adFit(p, fi)),
+      const sc = pool.map((p) => adFit(p, fi) + (by && by(p) ? 3 : 0)),
         best = Math.max(...sc);
       // the best ones (one point less still counts), at least two – so the weeks of his focus do not all train one pair
       if (best > 0) {
@@ -247,8 +269,17 @@
         pool = pool.filter((p, k) => keep.has(k));
       }
     }
-    const wk = Math.floor(Math.round(new Date(ds + "T12:00:00").getTime() / 864e5) / 7),
-      p = pool[wk % pool.length];
+    const wk = Math.floor(Math.round(new Date(ds + "T12:00:00").getTime() / 864e5) / 7);
+    // (Teil 160) kickboxing without a goal or fighter of its own: a week with a kick to attack, a week with the hands
+    if (!fi && !by && !isBox()) {
+      const kk = pool.filter((x) => KICKS.has(x.att)),
+        hh = pool.filter((x) => !KICKS.has(x.att));
+      if (kk.length && hh.length) {
+        const sub = wk % 2 ? hh : kk;
+        return sub[Math.floor(wk / 2) % sub.length];
+      }
+    }
+    const p = pool[wk % pool.length];
     if (!fi) return p;
     const fc = adFc(p, fi);
     return { ...p, ...(fc ? { c: fc, fc: 1 } : {}), sf: n };
