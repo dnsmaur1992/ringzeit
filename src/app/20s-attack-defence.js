@@ -161,8 +161,9 @@
   const adAs = (it) => [it.pa, ...(it.pa2 ? [it.pa2] : [])],
     adDs = (it) => [it.pd, ...(it.pd2 ? [it.pd2] : [])],
     adNm = (l) => l.map((x) => techNm(x)).join(" → "),
-    // (Teil 161) the fighter's lead-leg kicks: their side for chips, figure and voice
-    adOv = (it, c) => (it.lk ? c.map((x) => (it.lk.includes(x) ? "L" : null)) : undefined);
+    /* (Teil 161) the fighter's lead-leg kicks: their side for chips, figure and voice – only in the attack (the first n of
+       the sequence); the counter keeps the flow of its combination (no lead hook, lead kick) */
+    adOv = (it, c, n = c.length) => (it.lk ? c.map((x, i) => (i < n && it.lk.includes(x) && adAs(it).includes(x) ? "L" : null)) : undefined);
   function adPairs() {
     const box = isBox(),
       src = [...(box ? BOXT.BOX_COUNTER : KB_COUNTER), ...AD_SEQ, ...(box ? [] : AD_KICK)],
@@ -220,7 +221,13 @@
     for (const [c, sd] of STY_CB[n] || []) c.forEach((x, i) => KICKS.has(x) && sd && (sd[i] === "L" ? L : sd[i] === "R" ? R : new Set()).add(x));
     const lk = new Set([...L].filter((x) => !R.has(x)));
     for (const [a, b] of [["round", "roundh"], ["roundh", "round"]]) if (lk.has(a) && !R.has(b)) lk.add(b);
-    return { F, cbs: fdPool(n, "shadow").map((c) => c[0]), lk };
+    /* (Teil 161, all fighters checked) his own defences: the kind of his style – the shoulder roll only for those who use
+       it in their combos (Mayweather, Crawford, Canelo), not for every guard fighter (Klitschko, Lewis, Hagler …) */
+    const all = new Set((STY_CB[n] || []).flatMap((c) => c[0])),
+      fam = new Set(AD_FAM[F.a] || []);
+    if (all.has("roll")) fam.add("roll");
+    else fam.delete("roll");
+    return { F, cbs: fdPool(n, "shadow").map((c) => c[0]), lk, fam };
   }
   function adFit(p, fi) {
     const { F, cbs } = fi,
@@ -229,7 +236,7 @@
       D = [p.d, ...(p.d2 ? [p.d2] : [])],
       X = AD_X[F.x] || [];
     let s = 0;
-    if (F.a && AD_FAM[F.a] && D.some((d) => AD_FAM[F.a].has(d))) s += 3;
+    if (fi.fam.size && D.some((d) => fi.fam.has(d))) s += 3;
     if (A.some((x) => X.includes(x))) s += 2;
     if (p.c.some((x) => X.includes(x))) s += 1;
     if (D.some((d) => T.has(d))) s += 2;
@@ -273,8 +280,8 @@
     if (by && !fi && pool.some(by)) pool = pool.filter(by);
     // (Teil 161) with a fighter the defence keeps to his kind (head movement, guard, footwork) while there are at least two
     // such pairs – the goal of his focus and the rest of his rating then choose among them (Wallace: no double cover)
-    if (fi && AD_FAM[fi.F.a]) {
-      const fp = pool.filter((p) => [p.d, ...(p.d2 ? [p.d2] : [])].some((d) => AD_FAM[fi.F.a].has(d)));
+    if (fi && fi.fam.size) {
+      const fp = pool.filter((p) => [p.d, ...(p.d2 ? [p.d2] : [])].some((d) => fi.fam.has(d)));
       if (fp.length >= 2) pool = fp;
     }
     if (fi) {
@@ -303,7 +310,7 @@
     if (!fi) return p;
     const fc = adFc(p, fi),
       c = fc || p.c,
-      lk = [...new Set([p.att, ...(p.att2 ? [p.att2] : []), ...c].filter((x) => fi.lk.has(x)))];
+      lk = [...new Set([p.att, ...(p.att2 ? [p.att2] : [])].filter((x) => fi.lk.has(x)))];
     return { ...p, ...(fc ? { c: fc, fc: 1 } : {}), sf: n, ...(lk.length ? { lk } : {}) };
   }
   /* the rounds: weights as in the form unit – what fits the time, in the order of learning */
@@ -383,7 +390,7 @@
     const label = T.ph[it.ph] + tp,
       // the call at the start of the round: parts the recorded voice has – the phase, the tempo, the techniques
       w1 = (l) => l.map((x) => comboWords([x], adOv(it, [x]))).join(", "),
-      sayT = it.ph === "atk" ? w1(adAs(it)) : it.ph === "def" ? w1(adDs(it)) : it.ph === "pair" ? `${w1(adAs(it))}. ${w1(adDs(it))}` : it.ph === "ctr" ? `${w1(adDs(it))}. ${comboWords(it.pc || [], adOv(it, it.pc || []))}` : "";
+      sayT = it.ph === "atk" ? w1(adAs(it)) : it.ph === "def" ? w1(adDs(it)) : it.ph === "pair" ? `${w1(adAs(it))}. ${w1(adDs(it))}` : it.ph === "ctr" ? `${w1(adDs(it))}. ${comboWords(it.pc || [])}` : "";
     return { title, desc, label, svg: adAnimHtml(it), say: [T.ph[it.ph] + (it.ph === "free" ? "" : `, ${T.tp[slow ? "slow" : "norm"]}`), sayT].filter(Boolean).join(". ") };
   }
   /* the voice in a round of „Angriff & Abwehr“: the attack, the defence (with the attack it answers), the pair in turn,
@@ -411,7 +418,7 @@
     } else if (it.ph === "ctr") {
       const pc = it.pc || [];
       show = [...D, ...pc].map((x) => techNm(x)).join(" · ");
-      speak = `${say1(D)}, ${comboWords(pc, adOv(it, pc))}`;
+      speak = `${say1(D)}, ${comboWords(pc)}`;
       gap = (slow ? 5 : 3) + Math.max(0, pc.length - 1) + dbl;
     } else return;
     tm.adK++;
@@ -440,7 +447,7 @@
     const c = adAnimSeq(it).filter((x) => TECH[x]);
     if (!c.length) return "";
     const L = S.profile.lang === "de",
-      sd = sides(c, adOv(it, c)),
+      sd = sides(c, adOv(it, c, it.ph === "ctr" ? 0 : it.ph === "free" ? 2 * adAs(it).length : c.length)),
       nm = c.map((x, i) => (sd[i] ? techNm(x) + " · " + sideLbl(sd[i]) : techNm(x)));
     return `<div class="cbanim adanim"><svg class="sketch cbsk" viewBox="0 0 240 156" data-cmb="${esc(c.join(","))}" data-sd="${sd.map((x) => x || "").join(",")}" data-nm="${esc(nm.join("|"))}" role="img" aria-label="${esc((L ? "Animation: " : "Animation: ") + c.map((x) => techNm(x)).join(", "))}">${skProp(["floor"])}<g class="fm">${skFigure(CB_G, null, null, true)}</g></svg><div class="cbnow" aria-live="off">&nbsp;</div>${comboHtml(c, sd)}</div>`;
   }
