@@ -12536,7 +12536,8 @@ test("Teil 154 (31.12.2026): „Technik & Kondition“ becomes „Formen“ (tae
   const pair = [u.s.ad.a, u.s.ad.d];
   assert.ok(u.r.items.every((it) => it.k === "ad" && it.pa === pair[0] && it.pd === pair[1]));
   // (Teil 156: the table now also holds the slip-and-roll pairs of „Angriff & Abwehr“, AD_SEQ – operator 31.12.2026)
-  assert.ok(JSON.parse(a.run("JSON.stringify([...KB_COUNTER,...AD_SEQ].map(x=>x.att+'/'+x.d))")).includes(pair.join("/")));
+  // (Teil 160: and the kick pairs AD_KICK)
+  assert.ok(JSON.parse(a.run("JSON.stringify([...KB_COUNTER,...AD_SEQ,...AD_KICK].map(x=>x.att+'/'+x.d))")).includes(pair.join("/")));
   // the order of learning: attack, defence, the pair, the counter, free – the free round without the voice
   const ph = u.r.items.map((it) => it.ph);
   assert.equal(ph[0], "atk");
@@ -12693,9 +12694,10 @@ test("Teil 159 (01.01.2027): the fighter of the focus chooses attack, defence an
     // not one pair for the whole focus
     assert.ok(new Set(ps.map((p) => p.att + p.d)).size >= 2, n);
   }
-  // the counter from his combos where one goes on after that defence (Petrosyan: block – jab, cross)
-  const pet = weeks.map((ds) => pick("kickboxing", "Giorgio Petrosyan", ds)).find((p) => p.d === "block");
-  assert.deepEqual([pet.c, pet.fc], [["jab", "cross"], 1]);
+  // the counter from his combos where one goes on after that defence (Petrosyan: step back – hook; before Teil 160 block –
+  // jab, cross: the new kick pair „Sidekick → Schritt zurück“ fits his footwork and his combos better)
+  const pet = weeks.map((ds) => pick("kickboxing", "Giorgio Petrosyan", ds)).find((p) => p.d === "stepbk");
+  assert.deepEqual([pet.att, pet.c, pet.fc], ["side", ["hook"], 1]);
   // without a fighter as before (the same weekly rotation)
   assert.equal(pick("boxing", null).sf, undefined);
   assert.equal(JSON.stringify(pick("boxing", null)), a.run("(()=>{S.profile.sfoc=null;delete S.profile.sfF;return JSON.stringify(adPick('2027-01-05'))})()"));
@@ -12708,4 +12710,61 @@ test("Teil 159 (01.01.2027): the fighter of the focus chooses attack, defence an
   assert.equal(a.run(`itemBad(${JSON.stringify(s.it)})`), false);
   assert.equal(a.run(`itemBad(${JSON.stringify({ ...s.it, sf: "Niemand" })})`), true);
   assert.match(a.run("FD_TXT.de.adHow"), /„Angriff & Abwehr“ die Angriffe und Abwehren, die zu ihm passen/);
+});
+test("Teil 160 (01.01.2027): kicks in „Angriff & Abwehr“ – limits as everywhere, more kick pairs, kick and hand weeks", () => {
+  // Betreiber 01.01.2027: „Gibt es auch Kicks bei Angriff und Verteidigung? Habe das bisher nur mit Jab und Cross gesehen …
+  // z. B. bekomme ich bei Bill Wallace nur Jab als Bewegung und Parieren“ (knee limit: every kick attack was gone)
+  const a = app();
+  const set = (d, lv, lim, n) =>
+    a.run(`S.profile.lang='de';S.profile.example=false;S.profile.birthYear=1992;S.profile.sport='kickboxing';S.profile.sports=['kickboxing'];S.profile.disc='${d}';S.profile.level=${lv};S.profile.limits=${JSON.stringify(lim)};S.profile.sfoc=${n ? "{k:'far',start:'2026-12-28'}" : "null"};S.profile.sfF=${n ? JSON.stringify(n) : "undefined"};`);
+  const pool = () => JSON.parse(a.run("JSON.stringify(adPairs().map(x=>[x.att,x.d,x.c]))"));
+  const has = (P, at, d) => P.some((x) => x[0] === at && x[1] === d);
+  // knee: the safe kicks stay (as in own combos and the fighter combos), no low kick, no checking
+  set("lc", 2, ["knee"]);
+  let P = pool();
+  for (const [at, d] of [["round", "block"], ["front", "deflect"], ["roundh", "cover"], ["side", "stepbk"], ["roundh", "lean"]]) assert.ok(has(P, at, d), at + ">" + d);
+  assert.ok(!P.some((x) => x[1] === "check" || ["lowk", "calf"].includes(x[0])));
+  // the hip: no high kick, not even in the counter (it ends before it)
+  set("k1", 2, ["hip"]);
+  P = pool();
+  assert.ok(!P.some((x) => ["roundh", "hookk", "axe", "sideh", "lowk", "calf"].some((k) => x[0] === k || x[2].includes(k))), JSON.stringify(P));
+  assert.ok(has(P, "front", "deflect") && has(P, "side", "stepbk"));
+  // the calf kick only in K1 and without a knee limit; boxing keeps no kick at all
+  set("k1", 2, []);
+  assert.ok(has(pool(), "calf", "check"));
+  set("lc", 2, []);
+  assert.ok(!has(pool(), "calf", "check"));
+  a.run("S.profile.sport='boxing';S.profile.sports=['boxing'];");
+  assert.equal(a.run("adPairs().some(x=>[x.att,x.d,...x.c].some(y=>KICKS.has(y)||['check','deflect','cover','stepbk'].includes(y)))"), false);
+  // kickboxing: a week with a kick to attack, a week with the hands
+  set("lc", 2, ["knee"]);
+  const W = [0, 1, 2, 3, 4, 5].map((k) => a.run(`KICKS.has(adPick('${new Date(Date.UTC(2027, 0, 5 + 7 * k)).toISOString().slice(0, 10)}').att)`));
+  assert.deepEqual([...new Set(W.filter((x, k) => k % 2 === 0))].length + [...new Set(W.filter((x, k) => k % 2 === 1))].length, 2);
+  assert.ok(W.includes(true) && W.includes(false));
+  // Bill Wallace with the knee limit: his footwork and his kicks – no longer jab and parry
+  set("lc", 2, ["knee"], "Bill Wallace");
+  const bw = ["2027-01-05", "2027-01-12", "2027-01-19"].map((ds) => JSON.parse(a.run(`JSON.stringify(adPick('${ds}'))`)));
+  assert.ok(bw.some((p) => p.att === "side" && p.d === "stepbk"), JSON.stringify(bw));
+  assert.ok(!bw.some((p) => p.att === "jab" && p.d === "parry"));
+  // the new cues and their figures
+  for (const k of ["cover", "stepbk", "calf"]) assert.ok(a.run(`!!AD_CUE.de['${k}']&&!!AD_CUE.en['${k}']`), k);
+  for (const k of ["cover", "stepbk", "calf", "side", "roundh", "lean"]) assert.ok(a.run(`cbFrames('${k}','L').length`) > 0, k);
+});
+test("Teil 160 (01.01.2027): every fighter of boxing and kickboxing – with the focus that belongs to him – varies fitting pairs", () => {
+  // Betreiber 01.01.2027: „Gilt das für die Schwerpunkte aller Fighter?“ – the goal of his focus filtered first and left one
+  // pair for four weeks (Hoost, Dekkers, Masato in K1: only low kick → check; Dekkers, Grigorian: only hook → duck)
+  const a = app();
+  a.run("S.profile.lang='de';S.profile.example=false;S.profile.birthYear=1992;");
+  const weeks = ["2027-01-05", "2027-01-12", "2027-01-19", "2027-01-26"];
+  for (const [sp, d, lim] of [["boxing", "lc", ["knee"]], ["kickboxing", "lc", ["knee"]], ["kickboxing", "k1", []]]) {
+    const names = JSON.parse(a.run(`JSON.stringify(STY_F['${sp}'].map(f=>f.n))`));
+    for (const n of names) {
+      const r = JSON.parse(
+        a.run(`(()=>{S.profile.sport='${sp}';S.profile.sports=['${sp}'];S.profile.disc='${d}';S.profile.level=2;S.profile.limits=${JSON.stringify(lim)};const F=STY_F['${sp}'].find(f=>f.n===${JSON.stringify(n)});S.profile.sfoc={k:styFocus(F,'${sp}')||'dist',start:'2027-01-04'};S.profile.sfF=${JSON.stringify(n)};const fi=adFighter(${JSON.stringify(n)});return JSON.stringify(${JSON.stringify(weeks)}.map(ds=>{const p=adPick(ds);return [p.att+(p.att2||'')+'>'+p.d+(p.d2||''),p.sf,adFit(p,fi)]}))})()`),
+      );
+      assert.ok(r.every((x) => x[1] === n), `${sp} ${d}: ${n} not in his style`);
+      assert.ok(new Set(r.map((x) => x[0])).size >= 2, `${sp} ${d} ${lim}: ${n} one pair only ${JSON.stringify(r)}`);
+      assert.ok(r.some((x) => x[2] > 0), `${sp} ${d}: ${n} nothing of his`);
+    }
+  }
 });
