@@ -1013,3 +1013,15 @@ Betreiber: „Gibt es auch Kicks bei Angriff und Verteidigung? Habe das bisher n
 - Mit Fighter zählt weiter seine Bewertung (Teil 159) – Bill Wallace bekommt mit Kniegrenze jetzt Sidekick → Schritt zurück (seine Beinarbeit und seine Kombis), Petrosyan ebenso; Test Teil 159 erwartet darum bei Petrosyan den Konter „Haken“ nach dem Schritt zurück (vorher Block – Jab, Cross). Test Teil 154 kennt die neuen Paarungen.
 - Baseline neu geschrieben: nur die Kickbox-Einheit „Angriff & Abwehr“ des Einsteigerprofils (Wochenwechsel Kick/Hände). Neuer Test Teil 160.
 - Nachgezogen (Betreiber: „Gilt das für die Schwerpunkte aller Fighter?“): Mit Fighter filtert das Ziel seines Schwerpunkts nicht mehr vorab, es zählt in seiner Bewertung (+3). Vorher blieb für den ganzen Schwerpunkt eine einzige Paarung (Hoost, Dekkers, Masato in K-1 nur Low Kick → Checken; Dekkers, Grigorian mit Kniegrenze nur Haken → Abtauchen). Der Low-Kick-Schwerpunkt zählt jetzt jeden Low Kick (auch Calf Kick, Low Kick innen), der High-Kick-Schwerpunkt hat einen eigenen Filter. Ein zweiter Test Teil 160 prüft alle 24 Box- und 21 Kickbox-Fighter mit ihrem eigenen Schwerpunkt: vier Wochen in seinem Stil, mindestens zwei Paarungen, mindestens eine mit Passung.
+
+## Teil 161: Bill Wallace – seine Art der Abwehr zuerst, das vordere Bein, Woche ab Montag (01.01.2027)
+
+Betreiber mit Bildschirmfotos: „Ich habe Bill Wallace – warum diese Übungen?“ (High Kick hinten → Doppeldeckung, Konter Cross, Haken, Roundhouse hinten).
+
+- Ursache: Seine Art der Abwehr (Beinarbeit) zählte nur als Pluspunkt; der Schwerpunkt „High Kick“ (+3) holte damit die Doppeldeckung nach vorn. Die Seite der Kicks kam nicht aus seinen Kombis, darum hinteres Bein. Und die Woche des Wechsels lief intern von Donnerstag bis Mittwoch.
+- Jetzt: Mit Fighter bleibt die Abwehr bei seiner Art (Kopfbewegung, Deckung, Beinarbeit), solange es mindestens zwei solche Paarungen gibt; Schwerpunkt und übrige Bewertung wählen darunter.
+- Neue Kick-Paarung High Kick → Schritt zurück (ab Grundlage): raus aus seiner Reichweite, sofort wieder rein mit Jab, Cross, Roundhouse.
+- Das vordere Bein: Kicks, die ein Fighter in seinen Kombis nur mit dem vorderen Bein tritt (Round- und High Kick zählen zusammen), kommen bei „Angriff & Abwehr“ im Angriff und im Konter vorne – Chips und Figur zeigen V, die Ansage sagt „vorne“. Wer beidseitig kickt (Aerts), behält die übliche Seite.
+- Der Wochenwechsel läuft von Montag bis Sonntag.
+- Bill Wallace mit Kniegrenze, Leichtkontakt: im Wechsel High Kick vorne → Schritt zurück und Sidekick → Schritt zurück, Konter Jab, Cross, Roundhouse vorne.
+- Tests: Teil 154 (der Low-Kick-Schwerpunkt bringt jeden Low Kick, auch den Calf Kick) und Teil 159 (Petrosyan: auch High Kick → Schritt zurück, Konter aus seiner Kombi) angepasst; neuer Test Teil 161. Baseline neu geschrieben: nur die Einheiten „Angriff & Abwehr“ (Woche ab Montag).
