@@ -302,7 +302,7 @@
     Array.isArray(it) ||
     (it.kind != null && !SAN_ITEM_KINDS.includes(it.kind)) ||
     ((it.kind == null || it.kind === "ex") && !(typeof it.id === "string" && EX[it.id])) ||
-    (it.kind === "round" && (!sanKey(it.k) || (it.k === "ex" && !(typeof it.id === "string" && EX[it.id])) || (it.k === "task" && !TASKS.some((q) => q.id === it.id)) || (it.k === "form" && !(typeof it.fid === "string" && pmBuild(it.fid))) || (it.k === "ad" && (!(typeof it.pa === "string" && TECH[it.pa] && typeof it.pd === "string" && TECH[it.pd]) || [it.pa2, it.pd2].some((x) => x != null && !(typeof x === "string" && TECH[x])))))) ||
+    (it.kind === "round" && (!sanKey(it.k) || (it.k === "ex" && !(typeof it.id === "string" && EX[it.id])) || (it.k === "task" && !TASKS.some((q) => q.id === it.id)) || (it.k === "form" && !(typeof it.fid === "string" && pmBuild(it.fid))) || (it.k === "ad" && (!(typeof it.pa === "string" && TECH[it.pa] && typeof it.pd === "string" && TECH[it.pd]) || [it.pa2, it.pd2].some((x) => x != null && !(typeof x === "string" && TECH[x])) || (it.sf != null && !fdKnown(it.sf)))))) ||
     (it.kind === "hard" && !HARD.some((h) => h.id === it.id));
   function sanSession(s, ds, cnt) {
     // (Prüfung 03.12.2026) type null is no older shape (those lack the field) and can't be drawn – left out

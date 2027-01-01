@@ -20,6 +20,7 @@
       old: "Technik & Kondition",
       code: { kickboxing: "A+A", boxing: "A+A", taekwondo: "FRM" },
       then1: "Dann: ",
+      sfNote: (f, fc) => `Im Stil von ${f}: Angriff und Abwehr passen zu seiner Art zu kämpfen${fc ? ", der Konter kommt aus seinen Kombis" : ""}.`,
       then2: "Dann direkt in die andere Richtung: ",
       note: (a, d) => `Angriff & Abwehr: heute ${a} und die Abwehr ${d} – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.`,
       noteP: "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
@@ -43,6 +44,7 @@
       old: "Technique & conditioning",
       code: { kickboxing: "A+D", boxing: "A+D", taekwondo: "FRM" },
       then1: "Then: ",
+      sfNote: (f, fc) => `In the style of ${f}: attack and defence fit the way he fights${fc ? ", the counter comes from his combos" : ""}.`,
       then2: "Then straight the other way: ",
       note: (a, d) => `Attack & defence: today ${a} and the defence ${d} – first each on its own, then as a pair, then with a counter, free at the end. Then a short fight-like finish.`,
       noteP: "With a partner: A attacks, B defends, swap after 5 repetitions. Controlled, the defence matters more than the power.",
@@ -162,6 +164,64 @@
     });
   }
   /* the pair of a unit: in turn by the week; a chosen goal brings its kind of pair */
+  /* (Teil 159, Betreiber 01.01.2027: „… dass die Fighter-Auswahl auch die Elemente für Angriff und Verteidigung
+     beeinflusst“) while a fighter's focus runs, the pairs that fit him: his kind of defence (STY_F a: head movement, guard,
+     footwork), his signature technique (x) and target (b), the attacks and defences of his own combos – and the counter
+     comes from his combos where one goes on after that defence. */
+  const AD_FAM = {
+      k: new Set(["slip", "slipx", "slipin", "duck", "weave", "lean"]),
+      d: new Set(["parry", "block", "roll", "cover", "deflect", "check", "jam"]),
+      f: new Set(["step", "stepbk", "angle", "pivot"]),
+    },
+    AD_X = {
+      jab: ["jab", "jabb"],
+      cross: ["cross", "crossb"],
+      hook: ["hook", "hookb"],
+      body: ["jabb", "crossb", "hookb", "knee", "round", "front"],
+      punch: ["jab", "cross", "hook", "hookb", "upper"],
+      lowk: ["lowk", "lowki", "calf"],
+      midk: ["round", "side", "front"],
+      highk: ["roundh", "hookk", "axe", "sideh"],
+      knee: ["knee", "jknee"],
+      teep: ["front"],
+      spin: ["back", "shook", "sbf"],
+    };
+  function adFighter(n) {
+    const sp = typeof fdSport === "function" ? fdSport(n) : null,
+      F = sp && STY_F[sp] ? STY_F[sp].find((f) => f.n === n) : null;
+    return F ? { F, cbs: fdPool(n, "shadow").map((c) => c[0]) } : null;
+  }
+  function adFit(p, fi) {
+    const { F, cbs } = fi,
+      T = new Set(cbs.flat()),
+      A = [p.att, ...(p.att2 ? [p.att2] : [])],
+      D = [p.d, ...(p.d2 ? [p.d2] : [])],
+      X = AD_X[F.x] || [];
+    let s = 0;
+    if (F.a && AD_FAM[F.a] && D.some((d) => AD_FAM[F.a].has(d))) s += 3;
+    if (A.some((x) => X.includes(x))) s += 2;
+    if (p.c.some((x) => X.includes(x))) s += 1;
+    if (D.some((d) => T.has(d))) s += 2;
+    if (A.some((x) => T.has(x))) s += 1;
+    if (F.b === "k" && [...A, ...p.c].some((x) => AD_X.body.includes(x))) s += 1;
+    return s;
+  }
+  // his counter: what follows this defence in one of his open combos (strikes only, up to three)
+  function adFc(p, fi) {
+    const d = p.d2 || p.d;
+    let best = null;
+    for (const c of fi.cbs) {
+      const i = c.indexOf(d);
+      if (i < 0) continue;
+      const tail = [];
+      for (const x of c.slice(i + 1)) {
+        if (!STRIKE.has(x) || !TECH[x] || tail.length >= 3) break;
+        tail.push(x);
+      }
+      if (tail.length && (!best || tail.length > best.length)) best = tail;
+    }
+    return best;
+  }
   function adPick(ds) {
     let pool = adPairs();
     if (!pool.length) return null;
@@ -174,13 +234,29 @@
         inf: (x) => ["hook", "hookb", "upper"].includes(x.att),
       }[g];
     if (by && pool.some(by)) pool = pool.filter(by);
-    const wk = Math.floor(Math.round(new Date(ds + "T12:00:00").getTime() / 864e5) / 7);
-    return pool[wk % pool.length];
+    const n = typeof fighterNow === "function" ? fighterNow(ds) : null,
+      fi = n ? adFighter(n) : null;
+    if (fi) {
+      const sc = pool.map((p) => adFit(p, fi)),
+        best = Math.max(...sc);
+      // the best ones (one point less still counts), at least two – so the weeks of his focus do not all train one pair
+      if (best > 0) {
+        const ord = pool.map((p, k) => [sc[k], k]).sort((x, y) => y[0] - x[0] || x[1] - y[1]),
+          m = Math.max(2, ord.filter((x) => x[0] >= best - 1).length),
+          keep = new Set(ord.slice(0, m).map((x) => x[1]));
+        pool = pool.filter((p, k) => keep.has(k));
+      }
+    }
+    const wk = Math.floor(Math.round(new Date(ds + "T12:00:00").getTime() / 864e5) / 7),
+      p = pool[wk % pool.length];
+    if (!fi) return p;
+    const fc = adFc(p, fi);
+    return { ...p, ...(fc ? { c: fc, fc: 1 } : {}), sf: n };
   }
   /* the rounds: weights as in the form unit – what fits the time, in the order of learning */
   function adRounds(N, p, partner) {
     const L = [],
-      add = (w, it) => L.push({ w, it: { kind: "round", k: "ad", pa: p.att, pd: p.d, ...(p.d2 ? { pa2: p.att2, pd2: p.d2 } : {}), pc: p.c.slice(0, 3), ...it } });
+      add = (w, it) => L.push({ w, it: { kind: "round", k: "ad", pa: p.att, pd: p.d, ...(p.d2 ? { pa2: p.att2, pd2: p.d2 } : {}), pc: p.c.slice(0, 3), ...(p.sf ? { sf: p.sf } : {}), ...it } });
     add(3, { ph: "atk", tp: "slow", cl: 1 });
     add(4, { ph: "atk", tp: "norm", cl: 1 });
     add(2, { ph: "def", tp: "slow", cl: 1 });
@@ -230,8 +306,8 @@
       N = Math.max(3, Math.floor(((mins - fin) * 60 + AD_B) / (w + AD_B))),
       items = adRounds(N, p, partner).map((it) => (eq.includes("bag") ? { ...it, bag: 1 } : it)),
       f = adFinish(fin, loc, eq.filter((x) => x !== "partner"), used),
-      notes = [T.note(adNm([p.att, ...(p.att2 ? [p.att2] : [])]), adNm([p.d, ...(p.d2 ? [p.d2] : [])])), ...(partner ? [T.noteP] : []), ...(f ? [T.fin] : [])];
-    return { blocks: [{ key: "main", lbl: "ad", min: Math.ceil((items.length * (w + AD_B) - AD_B) / 60), rounds: true, w, b: AD_B, items }, ...(f ? [f] : [])], notes, cv: "ad", meta: { ad: { a: p.att, d: p.d, ...(p.d2 ? { a2: p.att2, d2: p.d2 } : {}) } } };
+      notes = [T.note(adNm([p.att, ...(p.att2 ? [p.att2] : [])]), adNm([p.d, ...(p.d2 ? [p.d2] : [])])), ...(p.sf ? [T.sfNote(p.sf, !!p.fc)] : []), ...(partner ? [T.noteP] : []), ...(f ? [T.fin] : [])];
+    return { blocks: [{ key: "main", lbl: "ad", min: Math.ceil((items.length * (w + AD_B) - AD_B) / 60), rounds: true, w, b: AD_B, items }, ...(f ? [f] : [])], notes, cv: "ad", meta: { ad: { a: p.att, d: p.d, ...(p.d2 ? { a2: p.att2, d2: p.d2 } : {}), ...(p.sf ? { sf: p.sf } : {}) } } };
   }
   /* the title and text of a round of „Angriff & Abwehr“ */
   function adRoundInfo(it) {
@@ -249,6 +325,8 @@
     else if (it.ph === "pair") (title = T.pairT(a, d)), (desc = T.pairD(it.pt));
     else if (it.ph === "ctr") (title = T.ctrT(d, c)), (desc = T.ctrD(it.pt, slow));
     else (title = T.freeT(a, d)), (desc = T.freeD(it.pt));
+    // (Teil 159) in the style of the running fighter: named where his counter and his fight come in
+    if (it.sf && (it.ph === "ctr" || it.ph === "free") && typeof fdKnown === "function" && fdKnown(it.sf)) desc += ` ${fdT().styleOf(it.sf)}.`;
     const label = T.ph[it.ph] + tp,
       // the call at the start of the round: parts the recorded voice has – the phase, the tempo, the techniques
       w1 = (l) => l.map((x) => comboWords([x])).join(", "),

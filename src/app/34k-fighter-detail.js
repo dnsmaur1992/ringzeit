@@ -36,6 +36,8 @@
       coach: "Nur kontrolliert, mit Polster und mit Trainer.",
       drillHow: "Läuft sein Schwerpunkt, kommt in Sparring-Einheiten höchstens einer dieser Drills als Aufgabe, reihum – Woche 1 solo, Woche 2 am Sandsack, ab Woche 3 mit Partner, wenn einer da ist. Nicht in der Entlastungswoche, vor dem Turnier und beim „Form halten“.",
       cbHow: "Läuft sein Schwerpunkt, kommt in etwa zwei von drei Technik-Einheiten eine dieser Kombis in eine Schatten-, Sandsack- oder Pratzenrunde – reihum, damit jede wiederkommt, aber nicht zu oft. Nicht in der Entlastungswoche.",
+      // (Teil 159) his fight in the unit „Angriff & Abwehr“
+      adHow: "Läuft sein Schwerpunkt, wählt „Angriff & Abwehr“ die Angriffe und Abwehren, die zu ihm passen – seine Art der Abwehr (Kopfbewegung, Deckung oder Beinarbeit), seine Haupttechnik, seine Ziele und die Techniken seiner Kombis. Der Konter kommt aus seinen Kombis, wenn eine nach dieser Abwehr weitergeht.",
       exHow: "Läuft sein Schwerpunkt, kann eine davon pro Einheit eine Übung derselben Art ersetzen – nur, wenn sie zum Ziel der Einheit passt und Ort, Ausrüstung und Einschränkungen stimmen; sonst kommt die Ausweichübung oder gar kein Tausch.",
       exNone: "Für ihn ist keine eigene Übung belegt – sein Training läuft über die Kombis und Drills.",
       alt: "Ausweichübung",
@@ -89,6 +91,7 @@
       coach: "Controlled only, with pads and with a coach.",
       drillHow: "While his focus runs, sparring sessions take at most one of these drills as a task, in turn – week 1 solo, week 2 on the bag, from week 3 with a partner when there is one. Not in a deload week, before a tournament or during “Keep in shape”.",
       cbHow: "While his focus runs, about two of three technique sessions put one of these combos into a shadow, bag or pad round – in turn, so each comes back, but not too often. Not in a deload week.",
+      adHow: "While his focus runs, „Attack & defence“ picks the attacks and defences that fit him – his kind of defence (head movement, guard or footwork), his signature technique, his targets and the techniques of his combos. The counter comes from his combos where one goes on after that defence.",
       exHow: "While his focus runs, one of them may take the place of an exercise of the same kind per session – only when it fits the aim of the session and the place, equipment and limitations allow it; otherwise the fallback comes, or no swap at all.",
       exNone: "No exercise of his own is documented – his training runs through the combos and drills.",
       alt: "Fallback",
@@ -309,7 +312,7 @@
         return `<li class="${why ? "fdx" : ""}"><b>${esc(nm[lg])}</b><div class="combo">${chipRun(c, sides(c, s || null))}</div><small>${esc(T.src[src] || T.src.a)}${why ? ` · ${esc(why)}` : ""}</small></li>`;
       })
       .join("");
-    h += sec(2, `<ul class="fdl fdc">${cbs}</ul><p class="sub">${esc(T.cbHow)}</p>${sp === "taekwondo" ? `<p class="sub">${esc(T.tkCb)}</p>` : styCbBtn({ n }, sp)}`, open);
+    h += sec(2, `<ul class="fdl fdc">${cbs}</ul><p class="sub">${esc(T.cbHow)}</p>${sp !== "taekwondo" ? `<p class="sub">${esc(T.adHow)}</p>` : ""}${sp === "taekwondo" ? `<p class="sub">${esc(T.tkCb)}</p>` : styCbBtn({ n }, sp)}`, open);
     const drs = (x.dr || [])
       .map((d) => {
         const why = fdDrillWhy(d, sp),
