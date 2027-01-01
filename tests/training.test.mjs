@@ -12784,12 +12784,23 @@ test("Teil 161 (01.01.2027): Bill Wallace – his kind of defence first, the lea
   const s = JSON.parse(a.run("(()=>{S.sessions={};return JSON.stringify(buildSession('2027-01-05','C','gym',['bag'],{sport:'kickboxing',min:60}))})()"));
   const its = s.blocks.find((b) => b.rounds).items,
     info = (ph) => JSON.parse(a.run(`JSON.stringify(adRoundInfo(${JSON.stringify(its.find((i) => i.ph === ph))}))`));
-  assert.deepEqual(its[0].lk, ["roundh", "round"]);
+  assert.deepEqual(its[0].lk, ["roundh"]);
   assert.match(info("atk").say, /High Kick Kopf vorne$/);
   assert.match(info("atk").svg, /data-nm="High Kick Kopf · V"/);
+  // the counter keeps the flow of its combination – after the cross the round kick is the lead one anyway
   assert.match(info("ctr").say, /Jab, Cross, Roundhouse Körper vorne$/);
+  // (all fighters checked: the lead leg only in the attack – Hoost: lead hook, then the rear kick as in his style, no
+  // lead hook, lead round kick)
+  a.run("S.profile.sfF='Ernesto Hoost';S.profile.disc='lc';");
+  const ho = JSON.stringify({ kind: "round", k: "ad", ph: "ctr", tp: "norm", cl: 1, pa: "roundh", pd: "cover", pc: ["cross", "hook", "round"], lk: ["round"], sf: "Ernesto Hoost" });
+  assert.match(a.run(`adRoundInfo(${ho}).svg`), /data-sd=",,L,R"/);
   assert.equal(a.run(`itemBad(${JSON.stringify(its[0])})`), false);
   assert.equal(a.run(`itemBad(${JSON.stringify({ ...its[0], lk: ["zz"] })})`), true);
+  // the shoulder roll only for those who use it (Mayweather yes; Klitschko, Lewis, Hagler, Spence: parry and block)
+  const rolls = (n) => ["2027-01-04", "2027-01-11", "2027-01-18", "2027-01-25"].some((ds) => a.run(`(()=>{S.profile.sport='boxing';S.profile.sports=['boxing'];S.profile.sfoc={k:'far',start:'2027-01-04'};S.profile.sfF=${JSON.stringify(n)};return adPick('${ds}').d==='roll'})()`));
+  assert.ok(rolls("Floyd Mayweather Jr."));
+  for (const n of ["Wladimir Klitschko", "Lennox Lewis", "Marvin Hagler", "Errol Spence Jr."]) assert.ok(!rolls(n), n);
+  a.run("S.profile.sport='kickboxing';S.profile.sports=['kickboxing'];S.profile.sfoc={k:'highk',start:'2026-12-28'};S.profile.sfF='Bill Wallace';");
   // a fighter who kicks with both legs keeps the usual side (Aerts: high kick rear and lead)
   assert.ok(!a.run("adFighter('Peter Aerts').lk.has('roundh')"));
   // without a fighter no side is set
