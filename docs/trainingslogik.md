@@ -990,3 +990,14 @@ Betreiber: „Ich habe keinen Gürtel bei ITF und auch deshalb den 10. Kup einge
 - Ursache: Die Prüfung vom 10. zum 9. Kup hat keine Form. Die Formen-Einheit fand für den eigenen und den nächsten Grad keine Form und nahm dann die höchste, für die es einen Ablauf gibt – gedacht nur für Dan-Grade.
 - Jetzt: Gibt es für den eigenen, den nächsten oder den Prüfungsgrad keine Form, geht die Einheit den Weg nach oben bis zur ersten Form mit Ablauf – ITF Chon-Ji, WT Taegeuk Il Jang. Nur wenn oben keine mehr kommt (1. Dan, die Dan-Formen haben noch keinen Ablauf), bleibt es bei der höchsten.
 - Unverändert: alle Grade mit eigener Form, die Wiederholungsform, die Technik-Einheiten. Neuer Test Teil 158.
+
+## Teil 159: Der Fighter bestimmt Angriff, Abwehr und Konter bei „Angriff & Abwehr“ (01.01.2027)
+
+Betreiber: „Bitte kümmere dich darum, dass die Fighter-Auswahl auch die Elemente für Angriff und Verteidigung beeinflusst.“
+
+- Läuft der Schwerpunkt eines Fighters (Boxen, Kickboxen), bewertet „Angriff & Abwehr“ jede Paarung nach ihm: seine Art der Abwehr aus dem Stil-Profil (Kopfbewegung, Deckung oder Beinarbeit, +3), seine Haupttechnik als Angriff (+2) oder im Konter (+1), Abwehr (+2) und Angriff (+1) aus seinen offenen Kombis, Körpertreffer bei Körperkämpfern (+1).
+- Gewählt wird weiter reihum nach Woche – aber nur unter den besten Paarungen (ein Punkt weniger zählt mit), mindestens zwei, damit nicht der ganze Schwerpunkt eine einzige Paarung übt.
+- Der Konter kommt aus seinen Kombis, wenn eine nach dieser Abwehr weitergeht (nur Schläge und Tritte, höchstens drei) – z. B. Petrosyan: Block, dann Jab, Cross.
+- Die Einheit sagt es im Hinweis („Im Stil von …: Angriff und Abwehr passen zu seiner Art zu kämpfen, der Konter kommt aus seinen Kombis“), Konter- und freie Runden nennen ihn. Sein Profil erklärt es bei den Kombis.
+- Beispiele: Frazier Slip und Abtauchen unter dem Haken, Mayweather Parieren und Schulterrolle, Ali Seitschritt und Schräg raus, Buakaw Block und Ableiten gegen Kicks, Verhoeven Parieren und Checken.
+- Ohne Fighter bleibt alles wie bisher; Baseline unverändert. Neuer Test Teil 159.
