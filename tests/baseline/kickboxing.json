@@ -1589,11 +1589,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -1604,11 +1604,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -1619,11 +1619,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -1634,11 +1634,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -1649,11 +1649,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -1664,11 +1664,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -1679,11 +1679,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -1694,11 +1694,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -1709,11 +1709,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -1724,11 +1724,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -1739,11 +1739,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -1754,11 +1754,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -1769,11 +1769,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -1831,7 +1831,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Roundhouse Körper und die Abwehr Block – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -1840,8 +1840,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "round",
+       "d": "block"
       },
       "progression": {
        "v": 1,
@@ -5359,11 +5359,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -5374,11 +5374,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -5389,11 +5389,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -5404,11 +5404,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -5419,11 +5419,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -5434,11 +5434,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -5449,11 +5449,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -5464,11 +5464,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -5479,11 +5479,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -5494,11 +5494,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -5509,11 +5509,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -5524,11 +5524,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -5539,11 +5539,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "parry",
+          "pa": "round",
+          "pd": "block",
           "pc": [
-           "jab",
-           "cross"
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -5601,7 +5601,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab und die Abwehr Parieren – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Roundhouse Körper und die Abwehr Block – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -5610,8 +5610,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "parry"
+       "a": "round",
+       "d": "block"
       },
       "progression": {
        "v": 1,
@@ -9058,11 +9058,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -9074,11 +9074,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -9090,11 +9090,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -9106,11 +9106,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -9122,11 +9122,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -9138,11 +9138,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -9154,11 +9154,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -9170,11 +9170,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -9186,11 +9186,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -9202,11 +9202,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -9218,11 +9218,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -9234,11 +9234,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -9250,11 +9250,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -9313,7 +9313,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Sidekick Körper und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -9322,8 +9322,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "side",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -12856,11 +12856,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -12872,11 +12872,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -12888,11 +12888,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -12904,11 +12904,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -12920,11 +12920,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -12936,11 +12936,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -12952,11 +12952,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -12968,11 +12968,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -12984,11 +12984,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -13000,11 +13000,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -13016,11 +13016,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -13032,11 +13032,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -13048,11 +13048,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -13111,7 +13111,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Sidekick Körper und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -13120,8 +13120,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "side",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -16498,12 +16498,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -16514,12 +16513,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -16530,12 +16528,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -16546,12 +16543,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -16562,12 +16558,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -16578,12 +16573,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -16594,12 +16588,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -16610,12 +16603,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -16626,12 +16618,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -16642,12 +16633,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -16658,12 +16648,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -16674,12 +16663,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -16690,12 +16678,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -16753,7 +16740,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Frontkick Körper und die Abwehr Ableiten – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -16762,8 +16749,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "front",
+       "d": "deflect"
       },
       "progression": {
        "v": 1,
@@ -19799,12 +19786,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -19815,12 +19801,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -19831,12 +19816,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -19847,12 +19831,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -19863,12 +19846,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -19879,12 +19861,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -19895,12 +19876,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -19911,12 +19891,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -19927,12 +19906,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -19943,12 +19921,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -19959,12 +19936,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -19975,12 +19951,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -19991,12 +19966,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -20054,7 +20028,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Frontkick Körper und die Abwehr Ableiten – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -20063,8 +20037,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "front",
+       "d": "deflect"
       },
       "progression": {
        "v": 1,
@@ -23300,13 +23274,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -23317,13 +23289,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -23334,13 +23304,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -23351,13 +23319,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -23368,13 +23334,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -23385,13 +23349,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -23402,13 +23364,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -23419,13 +23379,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -23436,13 +23394,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -23453,13 +23409,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -23470,13 +23424,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -23487,13 +23439,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -23504,13 +23454,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -23568,7 +23516,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab → Haken und die Abwehr Slip nach außen → Abtauchen unter dem Haken – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Frontkick Körper und die Abwehr Ableiten – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -23577,10 +23525,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "slip",
-       "a2": "hook",
-       "d2": "duck"
+       "a": "front",
+       "d": "deflect"
       },
       "progression": {
        "v": 1,
@@ -27121,13 +27067,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -27138,13 +27082,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -27155,13 +27097,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -27172,13 +27112,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -27189,13 +27127,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -27206,13 +27142,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -27223,13 +27157,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -27240,13 +27172,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -27257,13 +27187,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -27274,13 +27202,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -27291,13 +27217,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -27308,13 +27232,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -27325,13 +27247,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -27389,7 +27309,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab → Haken und die Abwehr Slip nach außen → Abtauchen unter dem Haken – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Frontkick Körper und die Abwehr Ableiten – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -27398,10 +27318,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "slip",
-       "a2": "hook",
-       "d2": "duck"
+       "a": "front",
+       "d": "deflect"
       },
       "progression": {
        "v": 1,
@@ -30839,13 +30757,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -30856,13 +30772,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -30873,13 +30787,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -30890,13 +30802,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -30907,13 +30817,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -30924,13 +30832,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -30941,13 +30847,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -30958,13 +30862,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -30975,13 +30877,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -30992,13 +30892,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -31009,13 +30907,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -31026,13 +30922,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -31043,13 +30937,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -31107,7 +30999,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab → Haken und die Abwehr Slip nach außen → Abtauchen unter dem Haken – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Frontkick Körper und die Abwehr Ableiten – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -31116,10 +31008,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "slip",
-       "a2": "hook",
-       "d2": "duck"
+       "a": "front",
+       "d": "deflect"
       },
       "progression": {
        "v": 1,
@@ -34811,13 +34701,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -34828,13 +34716,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -34845,13 +34731,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -34862,13 +34746,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -34879,13 +34761,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -34896,13 +34776,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -34913,13 +34791,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -34930,13 +34806,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -34947,13 +34821,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -34964,13 +34836,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -34981,13 +34851,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -34998,13 +34866,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -35015,13 +34881,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hook",
-           "cross"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -35079,7 +34943,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab → Haken und die Abwehr Slip nach außen → Abtauchen unter dem Haken – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Frontkick Körper und die Abwehr Ableiten – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -35088,10 +34952,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "slip",
-       "a2": "hook",
-       "d2": "duck"
+       "a": "front",
+       "d": "deflect"
       },
       "progression": {
        "v": 1,
@@ -38425,11 +38287,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -38441,11 +38303,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -38457,11 +38319,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -38473,11 +38335,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -38489,11 +38351,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -38505,11 +38367,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -38521,11 +38383,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -38537,11 +38399,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -38553,11 +38415,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -38615,7 +38477,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Sidekick Körper und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -38624,8 +38486,8 @@
       "min": 45,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "side",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -41406,11 +41268,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -41422,11 +41284,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -41438,11 +41300,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -41454,11 +41316,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -41470,11 +41332,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -41486,11 +41348,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -41502,11 +41364,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -41518,11 +41380,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -41534,11 +41396,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -41596,7 +41458,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Sidekick Körper und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -41605,8 +41467,8 @@
       "min": 45,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "side",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -44578,12 +44440,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -44594,12 +44455,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -44610,12 +44470,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -44626,12 +44485,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -44642,12 +44500,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -44658,12 +44515,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -44674,12 +44530,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -44690,12 +44545,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -44706,12 +44560,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -44722,12 +44575,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -44738,12 +44590,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -44754,12 +44605,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -44770,12 +44620,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -44833,7 +44682,7 @@
        }
       ],
       "notes": [
-       "Attack & defence: today Cross and the defence Slip outside – first each on its own, then as a pair, then with a counter, free at the end. Then a short fight-like finish.",
+       "Attack & defence: today Front kick body and the defence Deflect – first each on its own, then as a pair, then with a counter, free at the end. Then a short fight-like finish.",
        "With a partner: A attacks, B defends, swap after 5 repetitions. Controlled, the defence matters more than the power.",
        "At the end a short fight-like finish – the conditioning of this unit, apart from the learning."
       ],
@@ -44842,8 +44691,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "front",
+       "d": "deflect"
       },
       "progression": {
        "v": 1,
@@ -48269,12 +48118,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -48285,12 +48133,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -48301,12 +48148,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -48317,12 +48163,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -48333,12 +48178,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -48349,12 +48193,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -48365,12 +48208,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -48381,12 +48223,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -48397,12 +48238,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -48413,12 +48253,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -48429,12 +48268,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -48445,12 +48283,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -48461,12 +48298,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -48524,7 +48360,7 @@
        }
       ],
       "notes": [
-       "Attack & defence: today Cross and the defence Slip outside – first each on its own, then as a pair, then with a counter, free at the end. Then a short fight-like finish.",
+       "Attack & defence: today Front kick body and the defence Deflect – first each on its own, then as a pair, then with a counter, free at the end. Then a short fight-like finish.",
        "With a partner: A attacks, B defends, swap after 5 repetitions. Controlled, the defence matters more than the power.",
        "At the end a short fight-like finish – the conditioning of this unit, apart from the learning."
       ],
@@ -48533,8 +48369,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "front",
+       "d": "deflect"
       },
       "progression": {
        "v": 1,
@@ -51924,11 +51760,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -51940,11 +51776,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -51956,11 +51792,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -51972,11 +51808,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -51988,11 +51824,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -52004,11 +51840,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -52020,11 +51856,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -52036,11 +51872,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -52052,11 +51888,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -52068,11 +51904,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -52084,11 +51920,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -52100,11 +51936,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -52163,7 +51999,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Sidekick Körper und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen.",
        "Schwerpunkt Beweglichkeit · Kick-Mobilität: kontrollierte Bewegung statt Schwung."
@@ -52173,8 +52009,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "side",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -55722,11 +55558,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -55738,11 +55574,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -55754,11 +55590,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -55770,11 +55606,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -55786,11 +55622,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -55802,11 +55638,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -55818,11 +55654,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -55834,11 +55670,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -55850,11 +55686,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -55866,11 +55702,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -55882,11 +55718,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -55898,11 +55734,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -55961,7 +55797,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Sidekick Körper und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen.",
        "Schwerpunkt Beweglichkeit · Kick-Mobilität: kontrollierte Bewegung statt Schwung."
@@ -55971,8 +55807,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "side",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -59424,12 +59260,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -59440,12 +59275,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -59456,12 +59290,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -59472,12 +59305,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -59488,12 +59320,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -59504,12 +59335,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -59520,12 +59350,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -59536,12 +59365,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -59552,12 +59380,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -59568,12 +59395,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -59584,12 +59410,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -59600,12 +59425,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -59616,12 +59440,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -59679,7 +59502,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Frontkick Körper und die Abwehr Ableiten – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -59688,8 +59511,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "front",
+       "d": "deflect"
       },
       "progression": {
        "v": 1,
@@ -63151,12 +62974,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -63167,12 +62989,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -63183,12 +63004,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "slow",
@@ -63199,12 +63019,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "def",
           "tp": "norm",
@@ -63215,12 +63034,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -63231,12 +63049,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -63247,12 +63064,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -63263,12 +63079,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -63279,12 +63094,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -63295,12 +63109,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -63311,12 +63124,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -63327,12 +63139,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -63343,12 +63154,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "front",
+          "pd": "deflect",
           "pc": [
-           "hookb",
-           "hook",
-           "round"
+           "cross",
+           "roundh"
           ],
           "ph": "free",
           "tp": "norm",
@@ -63406,7 +63216,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Frontkick Körper und die Abwehr Ableiten – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -63415,8 +63225,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "front",
+       "d": "deflect"
       },
       "progression": {
        "v": 1,
@@ -66333,11 +66143,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -66348,11 +66158,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -66363,11 +66173,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -66420,7 +66230,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Sidekick Körper und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen.",
        "Wenig-Zeit-Modus: nur das Wesentliche – eigenes Körpergewicht (Sandsack oder Klimmzugstange, falls gewählt), kein Partner, alle Kicks auf Körperhöhe, Aufwärmen in voller Länge."
       ],
@@ -66429,8 +66239,8 @@
       "min": 30,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "side",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -68853,11 +68663,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -68868,11 +68678,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -68883,11 +68693,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -68940,7 +68750,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Sidekick Körper und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen.",
        "Wenig-Zeit-Modus: nur das Wesentliche – eigenes Körpergewicht (Sandsack oder Klimmzugstange, falls gewählt), kein Partner, alle Kicks auf Körperhöhe, Aufwärmen in voller Länge."
       ],
@@ -68949,8 +68759,8 @@
       "min": 30,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "side",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -71803,13 +71613,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -71820,13 +71629,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -71837,13 +71645,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -71854,13 +71661,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -71871,13 +71677,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -71888,13 +71693,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -71905,13 +71709,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -71922,13 +71725,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -71939,13 +71741,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -71956,13 +71757,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -71973,13 +71773,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -71990,13 +71789,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -72007,13 +71805,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -72071,7 +71868,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab → Haken und die Abwehr Slip nach außen → Abtauchen unter dem Haken – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute High Kick Kopf und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -72080,10 +71877,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "slip",
-       "a2": "hook",
-       "d2": "duck"
+       "a": "roundh",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -75558,13 +75353,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "slow",
@@ -75575,13 +75369,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "atk",
           "tp": "norm",
@@ -75592,13 +75385,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "slow",
@@ -75609,13 +75401,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "def",
           "tp": "norm",
@@ -75626,13 +75417,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "slow",
@@ -75643,13 +75433,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -75660,13 +75449,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "slow",
@@ -75677,13 +75465,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -75694,13 +75481,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -75711,13 +75497,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "pair",
           "tp": "norm",
@@ -75728,13 +75513,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "ctr",
           "tp": "norm",
@@ -75745,13 +75529,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -75762,13 +75545,12 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "jab",
-          "pd": "slip",
-          "pa2": "hook",
-          "pd2": "duck",
+          "pa": "roundh",
+          "pd": "stepbk",
           "pc": [
-           "hook",
-           "cross"
+           "jab",
+           "cross",
+           "round"
           ],
           "ph": "free",
           "tp": "norm",
@@ -75826,7 +75608,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Jab → Haken und die Abwehr Slip nach außen → Abtauchen unter dem Haken – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute High Kick Kopf und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -75835,10 +75617,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "jab",
-       "d": "slip",
-       "a2": "hook",
-       "d2": "duck"
+       "a": "roundh",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -79246,11 +79026,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -79262,11 +79042,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -79278,11 +79058,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -79294,11 +79074,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -79310,11 +79090,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -79326,11 +79106,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -79342,11 +79122,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -79358,11 +79138,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -79374,11 +79154,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -79390,11 +79170,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -79406,11 +79186,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -79422,11 +79202,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -79438,11 +79218,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -79501,7 +79281,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Sidekick Körper und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -79510,8 +79290,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "side",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
@@ -82971,11 +82751,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -82987,11 +82767,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "atk",
@@ -83003,11 +82783,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -83019,11 +82799,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "def",
@@ -83035,11 +82815,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -83051,11 +82831,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -83067,11 +82847,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -83083,11 +82863,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -83099,11 +82879,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -83115,11 +82895,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "pair",
@@ -83131,11 +82911,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "ctr",
@@ -83147,11 +82927,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -83163,11 +82943,11 @@
          {
           "kind": "round",
           "k": "ad",
-          "pa": "cross",
-          "pd": "slip",
+          "pa": "side",
+          "pd": "stepbk",
           "pc": [
-           "hookb",
-           "hook",
+           "jab",
+           "cross",
            "round"
           ],
           "ph": "free",
@@ -83226,7 +83006,7 @@
        }
       ],
       "notes": [
-       "Angriff & Abwehr: heute Cross und die Abwehr Slip nach außen – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
+       "Angriff & Abwehr: heute Sidekick Körper und die Abwehr Schritt zurück – erst jedes für sich, dann als Paar, dann mit Konter, zum Schluss frei. Danach ein kurzer kampfnaher Abschluss.",
        "Mit Partner: A greift an, B wehrt ab, nach 5 Wiederholungen tauschen. Kontrolliert, die Abwehr ist wichtiger als die Wucht.",
        "Zum Schluss ein kurzer kampfnaher Abschluss – die Kondition dieser Einheit, getrennt vom Lernen."
       ],
@@ -83235,8 +83015,8 @@
       "min": 75,
       "cv": "ad",
       "ad": {
-       "a": "cross",
-       "d": "slip"
+       "a": "side",
+       "d": "stepbk"
       },
       "progression": {
        "v": 1,
