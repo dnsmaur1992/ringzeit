@@ -12679,3 +12679,33 @@ test("Teil 158 (31.12.2026): no belt yet (10th Kup) – the form unit starts wit
   assert.equal(B("itf", "k6").id, "itf:k5");
   assert.equal(B("itf", "d1").id, "itf:d1");
 });
+test("Teil 159 (01.01.2027): the fighter of the focus chooses attack, defence and counter in „Angriff & Abwehr“", () => {
+  // Betreiber 01.01.2027: „… dass die Fighter-Auswahl auch die Elemente für Angriff und Verteidigung beeinflusst“
+  const a = app();
+  const pick = (sp, n, ds = "2027-01-05") =>
+    JSON.parse(a.run(`(()=>{S.profile.lang='de';S.profile.example=false;S.profile.level=2;S.profile.birthYear=1992;S.profile.limits=[];S.profile.disc='k1';S.profile.sport='${sp}';S.profile.sports=['${sp}'];S.profile.sfoc=${n ? "{k:'far',start:'2026-12-28'}" : "null"};S.profile.sfF=${n ? JSON.stringify(n) : "undefined"};return JSON.stringify(adPick('${ds}'))})()`));
+  const weeks = ["2027-01-05", "2027-01-12", "2027-01-19"];
+  // head movement (Frazier), guard (Mayweather), guard against kicks (Buakaw), footwork (Ali) – his kind of defence in every week
+  const fam = { k: ["slip", "slipx", "slipin", "duck", "weave", "lean"], d: ["parry", "block", "roll", "cover", "deflect", "check", "jam"], f: ["step", "stepbk", "angle", "pivot"] };
+  for (const [sp, n, f] of [["boxing", "Joe Frazier", "k"], ["boxing", "Floyd Mayweather Jr.", "d"], ["kickboxing", "Buakaw Banchamek", "d"], ["boxing", "Muhammad Ali", "f"]]) {
+    const ps = weeks.map((ds) => pick(sp, n, ds));
+    assert.ok(ps.every((p) => fam[f].includes(p.d2 || p.d) && p.sf === n), n + " " + JSON.stringify(ps.map((p) => p.d)));
+    // not one pair for the whole focus
+    assert.ok(new Set(ps.map((p) => p.att + p.d)).size >= 2, n);
+  }
+  // the counter from his combos where one goes on after that defence (Petrosyan: block – jab, cross)
+  const pet = weeks.map((ds) => pick("kickboxing", "Giorgio Petrosyan", ds)).find((p) => p.d === "block");
+  assert.deepEqual([pet.c, pet.fc], [["jab", "cross"], 1]);
+  // without a fighter as before (the same weekly rotation)
+  assert.equal(pick("boxing", null).sf, undefined);
+  assert.equal(JSON.stringify(pick("boxing", null)), a.run("(()=>{S.profile.sfoc=null;delete S.profile.sfF;return JSON.stringify(adPick('2027-01-05'))})()"));
+  // the unit says so, the counter round names him, the store keeps it; the sheet of the fighter explains it
+  const s = JSON.parse(a.run(`(()=>{S.profile.sport='boxing';S.profile.sports=['boxing'];S.profile.sfoc={k:'far',start:'2026-12-28'};S.profile.sfF='Joe Frazier';S.sessions={};const s=buildSession('2027-01-05','C','gym',['bag'],{sport:'boxing',min:60});return JSON.stringify({cv:s.cv,notes:s.notes,ad:s.ad,it:s.blocks.find(b=>b.rounds).items.find(i=>i.ph==='ctr')})})()`));
+  assert.equal(s.cv, "ad");
+  assert.ok(s.notes.some((x) => /^Im Stil von Joe Frazier: Angriff und Abwehr passen zu seiner Art zu kämpfen/.test(x)));
+  assert.equal(s.it.sf, "Joe Frazier");
+  assert.match(a.run(`adRoundInfo(${JSON.stringify(s.it)}).desc`), /Im Stil von Joe Frazier\.$/);
+  assert.equal(a.run(`itemBad(${JSON.stringify(s.it)})`), false);
+  assert.equal(a.run(`itemBad(${JSON.stringify({ ...s.it, sf: "Niemand" })})`), true);
+  assert.match(a.run("FD_TXT.de.adHow"), /„Angriff & Abwehr“ die Angriffe und Abwehren, die zu ihm passen/);
+});
