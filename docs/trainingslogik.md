@@ -1001,3 +1001,15 @@ Betreiber: „Bitte kümmere dich darum, dass die Fighter-Auswahl auch die Eleme
 - Die Einheit sagt es im Hinweis („Im Stil von …: Angriff und Abwehr passen zu seiner Art zu kämpfen, der Konter kommt aus seinen Kombis“), Konter- und freie Runden nennen ihn. Sein Profil erklärt es bei den Kombis.
 - Beispiele: Frazier Slip und Abtauchen unter dem Haken, Mayweather Parieren und Schulterrolle, Ali Seitschritt und Schräg raus, Buakaw Block und Ableiten gegen Kicks, Verhoeven Parieren und Checken.
 - Ohne Fighter bleibt alles wie bisher; Baseline unverändert. Neuer Test Teil 159.
+
+## Teil 160: Kicks bei „Angriff & Abwehr“ (01.01.2027)
+
+Betreiber: „Gibt es auch Kicks bei Angriff und Verteidigung? Habe das bisher nur mit Jab und Cross gesehen … z. B. bekomme ich bei Bill Wallace nur Jab als Bewegung und Parieren.“
+
+- Ursache: Mit einer Knie- oder Hüftgrenze strich „Angriff & Abwehr“ jede Paarung mit Kick-Angriff – strenger als die übrige App. Dazu wechselte die Paarung nur wöchentlich, und nur 3 von 9 Paarungen hatten einen Kick als Angriff.
+- Grenzen wie überall (eigene Kombis, Fighter-Kombis): Knie – keine Low Kicks, Calf Kicks, Knie, gesprungenen oder gedrehten Kicks, kein Checken; Hüfte zusätzlich keine hohen Kicks. Das gilt jetzt auch im Konter: er endet vor einem Kick, den die Grenze nicht erlaubt (vorher konnte mit Hüftgrenze ein High Kick im Konter kommen). Dazu die Disziplin (Calf Kick nur K-1) und bei Kindern keine fortgeschrittenen Techniken.
+- Neue Kick-Paarungen (nur Kickboxen, nur in dieser Einheit): High Kick → Doppeldeckung (ab Grundlage), Sidekick → Schritt zurück (ab Grundlage), Calf Kick → Checken (ab Grundlage, K-1), High Kick → Zurücklehnen (ab Fortgeschritten) – mit Hinweisen, Animation und Ansage.
+- Kickboxen ohne eigenes Ziel und ohne Fighter: im Wechsel eine Woche mit Kick-Angriff, eine Woche mit den Händen.
+- Mit Fighter zählt weiter seine Bewertung (Teil 159) – Bill Wallace bekommt mit Kniegrenze jetzt Sidekick → Schritt zurück (seine Beinarbeit und seine Kombis), Petrosyan ebenso; Test Teil 159 erwartet darum bei Petrosyan den Konter „Haken“ nach dem Schritt zurück (vorher Block – Jab, Cross). Test Teil 154 kennt die neuen Paarungen.
+- Baseline neu geschrieben: nur die Kickbox-Einheit „Angriff & Abwehr“ des Einsteigerprofils (Wochenwechsel Kick/Hände). Neuer Test Teil 160.
+- Nachgezogen (Betreiber: „Gilt das für die Schwerpunkte aller Fighter?“): Mit Fighter filtert das Ziel seines Schwerpunkts nicht mehr vorab, es zählt in seiner Bewertung (+3). Vorher blieb für den ganzen Schwerpunkt eine einzige Paarung (Hoost, Dekkers, Masato in K-1 nur Low Kick → Checken; Dekkers, Grigorian mit Kniegrenze nur Haken → Abtauchen). Der Low-Kick-Schwerpunkt zählt jetzt jeden Low Kick (auch Calf Kick, Low Kick innen), der High-Kick-Schwerpunkt hat einen eigenen Filter. Ein zweiter Test Teil 160 prüft alle 24 Box- und 21 Kickbox-Fighter mit ihrem eigenen Schwerpunkt: vier Wochen in seinem Stil, mindestens zwei Paarungen, mindestens eine mit Passung.
